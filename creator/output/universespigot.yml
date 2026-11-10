@@ -98,7 +98,7 @@ behavior:
   # Makes the speed of cooking configurable
   cookSpeedMultiplier: 1.0
   # Makes entities only pushable by players.
-  onlyPlayersPushEntities: false
+  onlyPlayersPushEntities: true
   # Disables entity suffocation check.
   disableEntitySuffocationCheck: false
   # Disables entity world border damage check.

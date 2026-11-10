@@ -42,6 +42,7 @@ Catálogo unificado y centralizado de la base de conocimiento de **ThunderCerebr
 - **[[wiki/entities/thundermc/composicion-minas|Composición de Minas]]**: Distribución de minerales por rangos y porcentajes de regeneración.
 - **[[wiki/entities/thundermc/custom-plugins/plugins-custom|Plugins Custom ThunderMC]]**: Especificación técnica de EnderChestPlus, RankUp y ValyrTutorial.
 - **[[wiki/entities/thundercosmetics_plugin|ThunderCosmetics (Core Unificado de Cosméticos)]]**: Suite integral propia que unifica Tags, ChatColor, Glow y Mascotas con persistencia SQLite asíncrona y compatibilidad PlaceholderAPI.
+- **[[wiki/entities/thunderkoth_plugin|ThunderKotH (Plugin de KotH y Cinemáticas)]]**: Prototipo de King of the Hill con integración nativa a FancyHolograms, BossBar Adventure y cinemática de Heraldo Gigante con rayo y cuerno de guerra.
 - **[[wiki/entities/thunderhomes_plugin|ThunderHomes (Plugin Custom de Hogares)]]**: Sistema interactivo y animado de gestión de hogares (28 slots en 4 filas centradas) con integración nativa a EssentialsX.
 - **[[wiki/entities/catamines|Catamines]]**: Motor y plugin de minería progresiva por rangos y zona PvP.
 - **[[wiki/entities/thundermc/valyr-protagonista-canonic|Valyr (Protagonista Canónico)]]**: Ficha canónica de diseño, rig facial, armadura oficial (yelmo campamento_dia) y directrices de render 3D.

@@ -2,6 +2,54 @@
 
 Registro cronológico e incremental de todas las operaciones realizadas en **ThunderCerebro**.
 
+## [2026-11-10] survival & watchdog | Auditoría de Crash Dump por Colisiones de Mobs y Preparación de Parche UniverseSpigot
+- **Archivos Modificados**:
+  - [`creator/lab/survival_universespigot.yml`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/survival_universespigot.yml)
+  - [`creator/output/universespigot.yml`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/output/universespigot.yml)
+  - [`raw/survival_universespigot_remote.yml`](file:///C:/Users/PC/Desktop/ThunderCerebro/raw/survival_universespigot_remote.yml)
+- **Diagnóstico del Incidente**:
+  1. **Thread Dump del Watchdog (10s Hang)**: El servidor Survival 1.21.11 congeló el hilo de ticks en `LivingEntity.pushEntities` -> `Level.getPushableEntities` -> `ChunkEntitySlices.getEntities` (Moonrise/Paper).
+  2. **Causa Raíz**: Acumulación densa de arañas (`Arañita` / `Lvl 6 | ᴀʀᴀñᴀ` de MythicMobs en el mundo `Dungeons`). El cómputo de colisiones físicas espaciales escaló de forma cuadrática $O(N^2)$.
+  3. **Aclaración `maxEntityCramming`**: La regla Vanilla es sensible a mayúsculas (`/minecraft:gamerule maxEntityCramming`). Además, por diseño Vanilla (`LivingEntity`), las arañas en estado trepador (`isClimbing() == true`) ignoran la asfixia por cramming.
+- **Solución Configurada**:
+  - Activado `behavior.onlyPlayersPushEntities: true` en `universespigot.yml` para suprimir el cálculo de empuje y colisión entre entidades mob, limitándolo únicamente a interacciones con jugadores.
+- **Estado Operativo**:
+  - **PENDIENTE DE DESPLIEGUE**: Configuración almacenada en memoria local y preparada para subida al servidor Survival (`ymykh9qy.575c7473`) a la espera de la orden directa del Sr Ramos.
+
+## [2026-11-10] thunderkoth & polish | Estandarte Vanilla Clavado en el Suelo y Barreras Láser Rasantes (50% Altura)
+- **Archivos Modificados**:
+  - [`creator/lab/ThunderKoth/src/main/java/com/thunderstudios/koth/effects/KothFlag.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderKoth/src/main/java/com/thunderstudios/koth/effects/KothFlag.java)
+  - [`creator/lab/ThunderKoth/src/main/java/com/thunderstudios/koth/effects/ZoneBoundaryDisplay.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderKoth/src/main/java/com/thunderstudios/koth/effects/ZoneBoundaryDisplay.java)
+  - [`creator/lab/ThunderKoth/src/main/java/com/thunderstudios/koth/listener/KothListener.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderKoth/src/main/java/com/thunderstudios/koth/listener/KothListener.java)
+  - [`creator/lab/ThunderKoth/src/main/java/com/thunderstudios/koth/manager/KothManager.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderKoth/src/main/java/com/thunderstudios/koth/manager/KothManager.java)
+- **Implementación Técnica**:
+  1. **Estandarte Normal Clavado**: Reemplazado el display flotante por un estandarte vanilla de suelo (`LIME_BANNER` / `RED_BANNER`) con su poste de madera plantado directamente en el piso y bloque protegido contra rotura por jugadores en `KothListener`.
+  2. **Barrera Láser Reducida a la Mitad**: Altura reducida de `0.55` a `0.25` bloques, situada a ras de suelo (`minY + 0.005`) para una delimitación sutil a la altura de los pies sin interferir en la visión.
+  3. **Despliegue y Transferencia**: Compilado JAR (41.114 bytes), reinicio ejecutado y usuario transferido a través de Velocity.
+
+## [2026-11-10] thunderkoth & polish | Optimización Visual: Skin Mojang Directa, Bandera ItemDisplay y Barrera Dinámica Verde-Roja
+- **Archivos Modificados**:
+  - [`creator/lab/ThunderKoth/src/main/java/com/thunderstudios/koth/effects/InitiationCinematic.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderKoth/src/main/java/com/thunderstudios/koth/effects/InitiationCinematic.java)
+  - [`creator/lab/ThunderKoth/src/main/java/com/thunderstudios/koth/effects/GladiatorSkin.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderKoth/src/main/java/com/thunderstudios/koth/effects/GladiatorSkin.java)
+  - [`creator/lab/ThunderKoth/src/main/java/com/thunderstudios/koth/effects/KothFlag.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderKoth/src/main/java/com/thunderstudios/koth/effects/KothFlag.java)
+  - [`creator/lab/ThunderKoth/src/main/java/com/thunderstudios/koth/effects/ZoneBoundaryRenderer.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderKoth/src/main/java/com/thunderstudios/koth/effects/ZoneBoundaryRenderer.java)
+  - [`creator/lab/ThunderKoth/src/main/java/com/thunderstudios/koth/hologram/KothHologramHook.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderKoth/src/main/java/com/thunderstudios/koth/hologram/KothHologramHook.java)
+  - [`creator/lab/ThunderKoth/src/main/java/com/thunderstudios/koth/bossbar/KothBossBar.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderKoth/src/main/java/com/thunderstudios/koth/bossbar/KothBossBar.java)
+- **Implementación Técnica**:
+  1. **Skin del Gladiador**: Inyección de payload de sesión Mojang firmado (MineSkin API) para carga inmediata en FancyNpcs sin latencia ni dependencia de colas externas.
+  2. **Cinemática de Crecimiento**: El NPC emerge del centro, crece progresivamente de 0.8x a 2.3x con vórtice senoidal, sopla el cuerno, activa el rayo y se desvanece en implosión de partículas limpia.
+  3. **Bandera con ItemDisplay**: Reemplazado ArmorStand por `ItemDisplay` con billboard vertical; inicia en `LIME_BANNER` a ras de suelo y cambia a `RED_BANNER` ascendiendo por el mástil al capturar.
+  4. **Barrera Láser Rasante**: Borde perimetral a ras de suelo (altura 0.05 a 0.25) con código de color dinámico: verde pasivo, rojo en captura y naranja en disputa.
+  5. **Holograma**: Fondo transparente total y nombre del dominador en formato grande, nítido y blanco brillante.
+
+## [2026-11-10] thunderkoth & sandbox | Prototipo King of the Hill con Cinemática de Heraldo y Hook a FancyHolograms
+- **Código Fuente Creado**: [`creator/lab/ThunderKoth/`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderKoth/)
+- **Binario Generado**: [`creator/output/plugins/ThunderKoth-1.0.0.jar`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/output/plugins/ThunderKoth-1.0.0.jar)
+- **Despliegue Remoto Sandbox (`274758bd`)**: Subido `FancyHolograms-2.9.1.jar` y `ThunderKoth-1.0.0.jar`.
+- **Automatización**: Ejecutado reinicio de sandbox, monitoreo hasta estado `running` y transferencia automática de `Dragonmil65` al servidor de pruebas mediante comando de Velocity (`send Dragonmil65 pruebas`).
+- **Verificación de Carga**: Comprobada la inicialización sin errores de `ThunderKotH v1.0.0` y enlace dinámico a la API de `FancyHolograms`.
+- **Documentación Wiki**: Creada ficha técnica [`wiki/entities/thunderkoth_plugin.md`](file:///C:/Users/PC/Desktop/ThunderCerebro/wiki/entities/thunderkoth_plugin.md) y actualizado [`index.md`](file:///C:/Users/PC/Desktop/ThunderCerebro/index.md).
+
 ## [2026-11-10] gitbook & plugins | Publicación de Monorepo ThunderPlugins y Documentación Técnica en GitBook
 - **Repositorio Remoto**: `thundermc-plugins/ThunderPlugins` (rama `main`)
 - **Directorio Local**: `C:\Users\PC\Desktop\ThunderPlugins`

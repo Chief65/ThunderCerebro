@@ -1,0 +1,33 @@
+# ==============================================================
+#                 THUNDERKOTH - CONFIGURACIÓN
+#             ThunderStudios Network (MC 1.21.11)
+# ==============================================================
+
+koth:
+  name: "Colina Central"
+  # Identificador del holograma en FancyHolograms (si no existe, usa Display nativo)
+  fancyholograms-id: "koth_central"
+
+  # Radio de captura en bloques alrededor del centro
+  radius: 4.0
+
+  # Tiempo requerido para capturar la colina (en segundos continuos)
+  capture-time-seconds: 60
+
+  # Duración máxima del evento si nadie lo captura antes (en segundos)
+  max-duration-seconds: 600
+
+  # Ubicación del centro del KotH (se puede definir in-game con /koth setpos)
+  location:
+    world: "world"
+    x: 0.5
+    y: 70.0
+    z: 0.5
+
+  # Comandos de recompensa ejecutados por consola al coronarse ganador
+  rewards:
+    - "eco give %player% 10000"
+    - "thundergive %player% almas 100"
+    - "title %player% times 0 40 10"
+    - "title %player% title \"&#59E91F¡CONQUISTADOR!\""
+    - "title %player% subtitle \"&fHas dominado la Colina Central.\""

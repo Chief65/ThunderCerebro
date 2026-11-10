@@ -1,0 +1,19 @@
+name: ThunderKoth
+version: 1.0.0
+main: com.thunderstudios.koth.ThunderKothPlugin
+api-version: '1.21'
+author: ThunderStudios
+description: Motor cinemático de KotH conectado a FancyHolograms, FancyNpcs y efectos de combate.
+softdepend:
+  - FancyHolograms
+  - FancyNpcs
+
+commands:
+  koth:
+    description: Comandos de gestión del evento KotH
+    permission: thunderkoth.admin
+
+permissions:
+  thunderkoth.admin:
+    description: Permiso de administración para iniciar o configurar el KotH
+    default: op
