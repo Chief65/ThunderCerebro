@@ -83,6 +83,7 @@ ThunderCerebro/
 
 1. **Servidor de Pruebas / Sandbox (`ymykh9qy.274758bd`)**:
    - **Permiso de Escritura Habilitado**: El agente puede subir, crear, modificar y registrar archivos de prueba de forma autónoma.
+   - **Ciclo de Reinicio y Transferencia Automática**: Tras cada modificación de plugins o configs que requiera reinicio, el agente reinicia el servidor de pruebas y, en cuanto esté en estado `running`, ejecuta automáticamente en el Proxy Velocity (`5db0bd79`) el comando `send Dragonmil65 pruebas`.
 2. **Servidor Survival / Producción (`ymykh9qy.575c7473`)**:
    - **SOLO LECTURA POR DEFECTO**: El agente tiene **PROHIBIDO** editar, subir, renombrar o eliminar archivos en el Survival directamente.
    - **Confirmación Obligatoria**: Antes de realizar cualquier cambio en el Survival, el agente debe formular una pregunta de confirmación explícita al Sr Ramos y esperar su autorización directa.

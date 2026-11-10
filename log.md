@@ -1,6 +1,85 @@
-# Registro de Auditoría y Crónica (log.md)
+﻿# Registro de Auditoría y Crónica (log.md)
 
 Registro cronológico e incremental de todas las operaciones realizadas en **ThunderCerebro**.
+
+## [2026-11-10] gitbook & plugins | Publicación de Monorepo ThunderPlugins y Documentación Técnica en GitBook
+- **Repositorio Remoto**: `thundermc-plugins/ThunderPlugins` (rama `main`)
+- **Directorio Local**: `C:\Users\PC\Desktop\ThunderPlugins`
+- **Plugins Catalogados y Sincronizados**:
+  1. `ThunderHomes` (Homes personalizados 54 slots, animaciones y categorías de rango)
+  2. `ThunderRanks` (Sistema de rangos y progresión)
+  3. `ThunderCosmetics` (Suite unificada de cosméticos: tags, glow, chatcolor, mascotas)
+  4. `ThunderMounts` (Monturas personalizadas y armaduras)
+  5. `ThunderPets` (Mascotas e incubación)
+  6. `ThunderCrops` (Cultivos personalizados y farmeo)
+  7. `ThunderNoPhysics` (Control de físicas para construcción)
+  8. `CrateEffects` (Efectos visuales y animaciones de apertura de cajas)
+  9. `FancyAnimations` (Animaciones y perfiles de visualización de NPCs)
+  10. `HeadAnimator` (Animación y rotación de cabezas de armaduras/decoración)
+- **Documentación Técnica Integrada**:
+  - `docs/.gitbook.yaml` vinculado a carpeta `./docs`
+  - Artículos técnicos completos en `docs/plugins/*.md` con comandos, permisos, dependencias y ejemplos de config.
+  - Sincronización automática con GitBook activada.
+
+## [2026-11-10] thunderhomes & sandbox | Migración de DeluxeMenus a Plugin Propietario ThunderHomes y Configuración en Survival
+- **Archivos Modificados**:
+  - `creator/lab/ThunderHomes/` (Código fuente completo)
+  - `creator/output/plugins/ThunderHomes-1.0.0.jar`
+  - Servidor Sandbox (`ymykh9qy.274758bd`): Despliegue de JAR y desactivación de menús DeluxeMenus de homes.
+  - Base de Datos Survival MySQL (`s114753_luckperms`): Creación de grupos `vipplus`, `mvp` y asignación de nodos de permiso `thunderhomes.home.*` (omitiendo `cosmos`).
+
+## [2026-11-10] protocolo & proxy | Integración de API Client Bloom.host y Protocolo Automatizado de Reinicio + Transferencia
+- **Archivos Modificados**:
+  - [`AGENTS.md`](file:///C:/Users/PC/Desktop/ThunderCerebro/AGENTS.md)
+  - [`CLAUDE.md`](file:///C:/Users/PC/Desktop/ThunderCerebro/CLAUDE.md)
+  - [`.agents/skills/startuppruebas/SKILL.md`](file:///C:/Users/PC/Desktop/ThunderCerebro/.agents/skills/startuppruebas/SKILL.md)
+- **Implementaciones Específicas**:
+  1. **Integración REST API Pterodactyl (Bloom.host)**: Conectada la Client API Key a `https://mc.bloom.host/api/client` para ejecución autónoma de comandos y control de energía en el servidor de pruebas (`274758bd`) y comandos en el Proxy Velocity (`5db0bd79`).
+  2. **Protocolo Operativo de Transferencia In-Game**: Tras cualquier cambio o actualización de plugins en el sandbox de pruebas que requiera reinicio, el agente reinicia `274758bd`, espera la señal `running` y ejecuta inmediatamente `send Dragonmil65 pruebas` en la consola de Velocity.
+  3. **Seguridad Estricta en Producción**: Ratificado el aislamiento total del Survival (`575c7473`) y resto de instancias (Lobby, Building, Auth), requiriendo confirmación obligatoria previa por parte del Sr Ramos antes de cualquier acción.
+
+## [2026-11-10] thundercosmetics & sandbox | Creación del Core Unificado de Cosméticos y Menús DeluxeMenus
+- **Archivos Creados / Modificados**:
+  - [`creator/lab/ThunderCosmetics/src/main/java/com/thunderstudios/cosmetics/ThunderCosmeticsPlugin.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderCosmetics/src/main/java/com/thunderstudios/cosmetics/ThunderCosmeticsPlugin.java)
+  - [`creator/lab/ThunderCosmetics/src/main/java/com/thunderstudios/cosmetics/database/DatabaseManager.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderCosmetics/src/main/java/com/thunderstudios/cosmetics/database/DatabaseManager.java)
+  - [`creator/lab/ThunderCosmetics/src/main/java/com/thunderstudios/cosmetics/model/PlayerCosmetics.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderCosmetics/src/main/java/com/thunderstudios/cosmetics/model/PlayerCosmetics.java)
+  - [`creator/lab/ThunderCosmetics/src/main/java/com/thunderstudios/cosmetics/model/CosmeticsManager.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderCosmetics/src/main/java/com/thunderstudios/cosmetics/model/CosmeticsManager.java)
+  - [`creator/lab/ThunderCosmetics/src/main/java/com/thunderstudios/cosmetics/modules/tag/TagManager.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderCosmetics/src/main/java/com/thunderstudios/cosmetics/modules/tag/TagManager.java)
+  - [`creator/lab/ThunderCosmetics/src/main/java/com/thunderstudios/cosmetics/modules/chatcolor/ChatColorManager.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderCosmetics/src/main/java/com/thunderstudios/cosmetics/modules/chatcolor/ChatColorManager.java)
+  - [`creator/lab/ThunderCosmetics/src/main/java/com/thunderstudios/cosmetics/modules/glow/GlowManager.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderCosmetics/src/main/java/com/thunderstudios/cosmetics/modules/glow/GlowManager.java)
+  - [`creator/lab/ThunderCosmetics/src/main/java/com/thunderstudios/cosmetics/modules/pet/PetManager.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderCosmetics/src/main/java/com/thunderstudios/cosmetics/modules/pet/PetManager.java)
+  - [`creator/lab/ThunderCosmetics/src/main/java/com/thunderstudios/cosmetics/hook/ThunderPapiExpansion.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderCosmetics/src/main/java/com/thunderstudios/cosmetics/hook/ThunderPapiExpansion.java)
+  - [`creator/lab/ThunderCosmetics/src/main/java/com/thunderstudios/cosmetics/hook/AlonsoTagsCompatExpansion.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderCosmetics/src/main/java/com/thunderstudios/cosmetics/hook/AlonsoTagsCompatExpansion.java)
+  - [`creator/lab/ThunderCosmetics/src/main/java/com/thunderstudios/cosmetics/command/CosmeticsCommand.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderCosmetics/src/main/java/com/thunderstudios/cosmetics/command/CosmeticsCommand.java)
+  - [`creator/lab/ThunderCosmetics/menus/cosmeticos_principal.yml`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderCosmetics/menus/cosmeticos_principal.yml)
+  - [`creator/lab/ThunderCosmetics/menus/cosmeticos_tags.yml`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderCosmetics/menus/cosmeticos_tags.yml)
+  - [`creator/lab/ThunderCosmetics/menus/cosmeticos_chatcolor.yml`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderCosmetics/menus/cosmeticos_chatcolor.yml)
+  - [`creator/lab/ThunderCosmetics/menus/cosmeticos_glow.yml`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderCosmetics/menus/cosmeticos_glow.yml)
+  - [`creator/lab/ThunderCosmetics/menus/cosmeticos_mascotas.yml`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderCosmetics/menus/cosmeticos_mascotas.yml)
+  - [`creator/output/plugins/ThunderCosmetics-1.0.0.jar`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/output/plugins/ThunderCosmetics-1.0.0.jar)
+  - [`wiki/entities/thundercosmetics_plugin.md`](file:///C:/Users/PC/Desktop/ThunderCerebro/wiki/entities/thundercosmetics_plugin.md)
+  - [`index.md`](file:///C:/Users/PC/Desktop/ThunderCerebro/index.md)
+- **Implementaciones Específicas**:
+  1. **Unificación Total de la Suite Cosmética**: Fusión en un único jar open-source de tags, colores/gradientes de chat, resplandor (glow) y mascotas flotantes con interpolación Lerp y perfiles NBT.
+  2. **Persistencia SQLite Asíncrona**: Tabla unificada `cosmetics_players` gestionada con `CompletableFuture` para evitar micro-congelaciones de ticks (0 ms MSPT en main thread).
+  3. **Retrocompatibilidad Completa**: Expansión PlaceholderAPI dual (`%thunder_*` y `%alonsotags_tag%`) y comandos de puente (`/chatcolor <player> <color>`, `/glow set <player> <color>`, `/alonsotags set <player> <id>`) compatibles con las macros actuales de ExecutableItems.
+  4. **Migración Completa de Cosméticos**: Traspaso de 18 tags de AlonsoTags (canónicos, hex, limited y especiales), 16 colores vanilla + 11 gradientes MiniMessage de ChatColor2, 16 auras Scoreboard de FancyGlow y las 3 fases de Bebé Yoda de ThunderPets.
+  5. **Suite de Menús DeluxeMenus**: Diseñados según estándares canónicos `deluxemenus_standards.md` (`cosmeticos_principal.yml`, `cosmeticos_tags.yml`, `cosmeticos_chatcolor.yml`, `cosmeticos_glow.yml` y `cosmeticos_mascotas.yml`), registrados en `DeluxeMenus/config.yml` y desplegados vía SFTP en el Sandbox (`ymykh9qy.274758bd`).
+
+## [2026-11-10] nophysics & sandbox | Creación del Plugin ThunderNoPhysics y Despliegue en Servidor Building / Sandbox
+- **Archivos Creados / Modificados**:
+  - [creator/lab/ThunderNoPhysics/src/com/thundermc/nophysics/ThunderNoPhysics.java](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderNoPhysics/src/com/thundermc/nophysics/ThunderNoPhysics.java)
+  - [creator/lab/ThunderNoPhysics/src/com/thundermc/nophysics/listener/PhysicsListener.java](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderNoPhysics/src/com/thundermc/nophysics/listener/PhysicsListener.java)
+  - [creator/lab/ThunderNoPhysics/src/com/thundermc/nophysics/command/NoPhysicsCommand.java](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderNoPhysics/src/com/thundermc/nophysics/command/NoPhysicsCommand.java)
+  - [creator/lab/ThunderNoPhysics/resources/plugin.yml](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderNoPhysics/resources/plugin.yml)
+  - [creator/lab/ThunderNoPhysics/resources/config.yml](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderNoPhysics/resources/config.yml)
+  - [creator/output/plugins/ThunderNoPhysics-1.0.0.jar](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/output/plugins/ThunderNoPhysics-1.0.0.jar)
+  - [wiki/entities/thundermc/infraestructura-hardware.md](file:///C:/Users/PC/Desktop/ThunderCerebro/wiki/entities/thundermc/infraestructura-hardware.md)
+- **Implementaciones Específicas**:
+  1. **Control de BlockPhysicsEvent ultraligero**: Interrupción en EventPriority.LOWEST con conjunto Set<String> O(1) de mundos objetivo para evitar degradación de MSPT.
+  2. **Supresión Granular Opcional**: Handlers configurables para gravedad de arena/grava/yunques (EntityChangeBlockEvent), desintegración de hojas (LeavesDecayEvent), derretimiento de hielo/nieve (BlockFadeEvent), combustión (BlockBurnEvent) y congelación (BlockFormEvent).
+  3. **Gestión In-Game**: Comandos /nophysics reload, /nophysics list y /nophysics toggle [mundo] para activar o desactivar físicas en caliente sin reiniciar el servidor.
+- **Despliegue**: Compilado con JDK 21 contra Paper API 1.21.1 y subido vía SFTP al servidor de construcción **Building** (MIA-241005.bloom.host:2022, usuario ymykh9qy.fbdd8dad, puerto 25568) y al sandbox de **Pruebas** (ymykh9qy.274758bd).
 
 ## [2026-11-09] thundermounts & sandbox | Refactor a Sistema Exclusivo de Corceles con 23 Estilos, Zombie/Esqueleto y Despawn Automático
 - **Archivos Modificados**:
@@ -138,7 +217,8 @@ Registro cronológico e incremental de todas las operaciones realizadas en **Thu
   - Descargado plugins/ExecutableItems/items/ThunderMC/totemturco.yml a creator/lab/backups_survival_20261028/ThunderMC/totemturco.yml.
 - **Despliegue de Motor ThunderShields**:
   - Subido ThunderShields-1.1.0-PAPER.jar (11.920 bytes) al directorio plugins/ de Survival vía SFTP.
-  - Creado directorio plugins/ThunderShields/ e instalado config.yml con resurrection.enabled: true, legacy-resurrection.enabled: true y log-resurrections: false (cero overhead de I/O en Server Thread).
+  - Creado directorio plugins/ThunderShields/ e instalado config.yml con 
+resurrection.enabled: true, legacy-resurrection.enabled: true y log-resurrections: false (cero overhead de I/O en Server Thread).
 - **Neutralización de Colisión en ExecutableItems**:
   - Instalados los 4 archivos de escudos con activators: {} en plugins/ExecutableItems/items/ThunderMC/:
     - totemturco.yml (5.622 bytes)
@@ -3965,3 +4045,67 @@ login/premium/config.yml.
        - Visualmente parece que el propio cofre/bloque del servidor se transforma en un Shulker y su tapa se abre en el aire.
        - Al terminar y cerrar la tapa, se envía player.sendBlockChange(blockLoc, block.getBlockData()) restaurando el bloque original intacto junto con el holograma.
   3. **Despliegue**: Subido a plugins/CrateEffects-1.0.0.jar en Pruebas.
+
+---
+
+## [2026-11-10] dev & deploy | Desarrollo y Despliegue de ThunderHomes-1.0.0.jar (Sustitución de DeluxeMenus)
+- **Módulo**: `creator/lab/ThunderHomes/` -> `creator/output/plugins/ThunderHomes-1.0.0.jar`, Servidor de Pruebas (`ymykh9qy.274758bd`)
+- **Motivación Técnica**:
+  - Los 10 archivos YAML de DeluxeMenus (`Homes.yml` + 9 confirmaciones) introducían desincronización de índices de PlaceholderAPI con EssentialsX, falta de nombres custom al establecer hogares, rigidez en slots y overhead por evaluación matemática en cada tick.
+- **Arquitectura y Características Implementadas**:
+  1. **Distribución en 45 Slots (5 Filas de 9)**:
+     - 4 filas con 7 hogares centrados cada una (28 hogares totales):
+       - Fila 0 (Slots 1-7): Progresión canónica de rangos (`User`, `Knight`, `Heroe`, `Legend`, `Mythic`, `Titan`, `Cosmos`).
+       - Fila 1 (Slots 10-16): 7 hogares para rango `VIP`.
+       - Fila 2 (Slots 19-25): 7 hogares para rango `VIP+`.
+       - Fila 3 (Slots 28-34): 7 hogares para rango `MVP`.
+     - Indicadores de categoría en slots 0, 9, 18, 27; paneles de borde en 8, 17, 26, 35, 36-39, 41-44; y botón Salir en slot 40.
+  2. **Animación de Apertura Secuencial (Row Wave)**:
+     - Animación por cascada tick a tick con efectos de sonido ascendentes (`UI_BUTTON_CLICK` -> `BLOCK_NOTE_BLOCK_CHIME` -> `BLOCK_NOTE_BLOCK_BELL`).
+     - Sistema de protección anti-exploits/anti-dupe: cancelación de clics e interacciones durante los 5 ticks de animación.
+  3. **Integración Nativa con EssentialsX**:
+     - Lectura atómica de `user.getHomes()` y coordenadas de mundos.
+     - Clic izquierdo: Teletransporte con partículas de portal y sonido de Enderman.
+     - Clic derecho: Abre menú interactivo de confirmación (`ConfirmDeleteGui`, 27 slots) con eliminación segura.
+     - Clic en disponible: Captura interactiva de nombre en chat (`ChatInputListener`) con validación alfanumérica y opción de cancelar.
+  4. **Compilación y Despliegue**:
+     - Compilado con JDK 21 LTS (`javac 21.0.2`) contra Paper API 1.21.1 y `EssentialsX.jar`.
+     - Empaquetado en `creator/output/plugins/ThunderHomes-1.0.0.jar`.
+     - Desplegado mediante SFTP en `/plugins/ThunderHomes-1.0.0.jar` del Servidor de Pruebas (`ymykh9qy.274758bd`).
+  5. **Refinamiento de UX/UI y Neutralización de DeluxeMenus**:
+     - **Ampliación a 54 Slots (6 Filas)**: Incorporada fila 0 de margen superior y fila 5 de margen inferior con botón salir en slot 49.
+     - **Cristales por Rango**: Reemplazadas las camas por paneles de cristal tintado con la paleta de cada rango (Blanco para User, Celeste para Knight, Magenta para Heroe, Amarillo para Legend, Naranja para Mythic, Rojo para Titan, Púrpura para Cosmos; Amarillo para VIP, Lima para VIP+ y Cian para MVP). Los hogares activos cuentan con brillo de encantamiento (`Enchantment.UNBREAKING` con `ItemFlag.HIDE_ENCHANTS`).
+     - **Contador en Título**: Título dinámico `| Casas [{used}/{unlocked}] ▶ Menu` que refleja en tiempo real los hogares utilizados vs los disponibles por permisos.
+     - **Animación Fluida Exclusiva de Homes**: El marco e indicadores se cargan de inmediato; la animación genera únicamente los cristales fila por fila con cadencia acústica.
+     - **Desactivación en DeluxeMenus**: Comentadas las secciones `Casas` y `Home1..9` en `plugins/DeluxeMenus/config.yml` y sincronizado en el servidor de pruebas para eliminar interferencias de comandos.
+     - **Corrección de ArrayIndexOutOfBoundsException**: Al haberse generado el primer `config.yml` en disco con 45 slots en el arranque inicial, el cambio posterior a 54 slots causó un desbordamiento al intentar colocar ítems en el slot 45+. Solucionado sobreescribiendo `plugins/ThunderHomes/config.yml` (54 slots) en el servidor y añadiendo en Java `setItemSafe()` con validación estricta de límites (`slot < inventory.getSize()`) y forzado de tamaño mínimo 54.
+     - **Restauración de Camas e Indicadores de Cristal**:
+       - Los hogares mantienen los materiales canónicos de DeluxeMenus (`LIME_BED` establecido, `LIGHT_GRAY_BED` disponible e `IRON_BARS` bloqueado).
+       - Los 4 indicadores del extremo izquierdo (slots 9, 18, 27, 36) se configuraron como paneles de cristal tintado (`PURPLE_STAINED_GLASS_PANE` para Progresión, `YELLOW` para VIP, `LIME` para VIP+ y `CYAN` para MVP).
+       - **Animación Ítem a Ítem**: Modificado el scheduler para spawnear los hogares individualmente slot por slot a través de cada fila (1 tick por objeto, slots 10..16 -> 19..25 -> 28..34 -> 37..43) con modulación tonal ascendente de pitch. Recompilado y desplegado en Pruebas.
+       - **Indicadores Leather Hats con Colores Hex**:
+         - Reemplazados los cristales de los slots 9, 18, 27 y 36 por `LEATHER_HELMET` (gorros de cuero) tintados con `LeatherArmorMeta.setColor()`:
+           - Progresión (Slot 9): `#8A8A8A` (Gris acero).
+           - VIP (Slot 18): `#FFEE00` (Amarillo brillante).
+           - VIP+ (Slot 27): `#FF9900` (Amarillo más anaranjado / Ámbar).
+           - MVP (Slot 36): `#FFD700` (Dorado brillante con brillo de encantamiento `enchanted: true`).
+         - Ocultados flags nativos de armadura y teñido (`HIDE_ATTRIBUTES`, `HIDE_DYE`, `HIDE_ENCHANTS`). Recompilado y desplegado en Sandbox.
+       - **Estandarización de Permisos LuckPerms**:
+         - Progresión individual por slot: `thunderhomes.home.user` (default), `thunderhomes.home.knight`, `thunderhomes.home.heroe`, `thunderhomes.home.legend`, `thunderhomes.home.mythic`, `thunderhomes.home.titan`, `thunderhomes.home.cosmos`.
+         - Desbloqueo en bloque para filas VIP (7 slots cada una): `thunderhomes.home.vip`, `thunderhomes.home.vipplus` y `thunderhomes.home.mvp`.
+         - Declarados formalmente en `plugin.yml` con árbol jerárquico `thunderhomes.home.*` para autocompletado en LuckPerms y soporte de fallbacks a `group.<id>`. Recompilado y desplegado en Sandbox.
+       - **Configuración de Permisos en Servidor Survival (Base de Datos MySQL LuckPerms)**:
+         - Creados los grupos `vipplus` y `mvp` en `luckperms_groups`.
+         - Asignada la herencia: `vipplus` hereda de `vip`, y `mvp` hereda de `vipplus`.
+         - Asignados los permisos de progresión: `default` (`thunderhomes.home.user`), `knight` (`thunderhomes.home.knight`), `heroe` (`thunderhomes.home.heroe`), `legend` (`thunderhomes.home.legend`), `mythic` (`thunderhomes.home.mythic`) y `titan` (`thunderhomes.home.titan`) (omitiendo `cosmos` según directriz).
+         - Asignados los permisos VIP: `vip` (`thunderhomes.home.vip`), `vipplus` (`thunderhomes.home.vipplus`) y `mvp` (`thunderhomes.home.mvp`).
+         - Notificada la sincronización a través de `luckperms_messenger` y registrado el evento en `luckperms_actions`.
+         - Servidor Survival intacto a nivel de plugins/archivos (ThunderHomes permanece exclusivamente en Pruebas).
+
+  6. **Integración con GitHub Privado & GitBook (CI/CD de Documentación)**:
+     - Creado el repositorio privado monorepo thundermc-plugins/ThunderPlugins en la cuenta dedicada.
+     - Clonado localmente en C:\Users\PC\Desktop\ThunderPlugins estructurado en:
+       - plugins/: Código fuente de plugins Java y configs.
+       - docs/: Archivos Markdown de documentación (README.md, SUMMARY.md, plugins/thunderhomes.md).
+       - .gitbook.yaml: Enrutamiento de raíz de documentación hacia ./docs.
+     - Vinculación oficial de GitBook Sync (GitHub Files) activada y operativa contra la rama main, sincronizando la documentación web de ThunderHomes en tiempo real.

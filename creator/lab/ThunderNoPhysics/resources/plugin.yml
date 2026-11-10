@@ -1,0 +1,17 @@
+name: ThunderNoPhysics
+version: 1.0.0
+main: com.thundermc.nophysics.ThunderNoPhysics
+api-version: '1.21'
+author: ThunderStudios
+description: Desactivador granular de fisicas y updates por mundo para servidores de construccion y sandbox.
+
+commands:
+  nophysics:
+    description: Comando de administracion de fisicas por mundo.
+    permission: thundernophysics.admin
+    aliases: [antiphysics, tnp]
+
+permissions:
+  thundernophysics.admin:
+    description: Permiso de administracion de ThunderNoPhysics.
+    default: op

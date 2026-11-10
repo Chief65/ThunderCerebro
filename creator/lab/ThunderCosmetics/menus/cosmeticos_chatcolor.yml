@@ -1,0 +1,380 @@
+menu_title: '&0&l|&r &0Cosméticos ▶ &#FFF275Colores de Chat'
+open_command:
+  - menuchatcolor
+size: 54
+register_command: false
+update: true
+
+items:
+  # ============================================================
+  # FILA 2: COLORES BÁSICOS CLÁSICOS
+  # ============================================================
+  'Color_Blanco':
+    material: WHITE_WOOL
+    slot: 10
+    display_name: '&f&lBlanco Nítido'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&8Color clásico &f'
+      - ''
+      - ' &8● &fTexto de muestra: &f¡Hola desde ThunderMC!'
+      - ''
+      - '&7▶ Clic para activar este color'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics chatcolor select f'
+
+  'Color_Amarillo':
+    material: YELLOW_WOOL
+    slot: 11
+    display_name: '&e&lAmarillo Radiante'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&8Color clásico &e'
+      - ''
+      - ' &8● &fTexto de muestra: &e¡Hola desde ThunderMC!'
+      - ''
+      - '&7▶ Clic para activar este color'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics chatcolor select e'
+
+  'Color_Dorado':
+    material: ORANGE_WOOL
+    slot: 12
+    display_name: '&6&lDorado Legendario'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&8Color clásico &6'
+      - ''
+      - ' &8● &fTexto de muestra: &6¡Hola desde ThunderMC!'
+      - ''
+      - '&7▶ Clic para activar este color'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics chatcolor select 6'
+
+  'Color_Rojo':
+    material: RED_WOOL
+    slot: 13
+    display_name: '&c&lRojo Pasión'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&8Color clásico &c'
+      - ''
+      - ' &8● &fTexto de muestra: &c¡Hola desde ThunderMC!'
+      - ''
+      - '&7▶ Clic para activar este color'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics chatcolor select c'
+
+  'Color_Verde':
+    material: LIME_WOOL
+    slot: 14
+    display_name: '&a&lVerde Lima'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&8Color clásico &a'
+      - ''
+      - ' &8● &fTexto de muestra: &a¡Hola desde ThunderMC!'
+      - ''
+      - '&7▶ Clic para activar este color'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics chatcolor select a'
+
+  'Color_Celeste':
+    material: LIGHT_BLUE_WOOL
+    slot: 15
+    display_name: '&b&lCeleste Cielo'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&8Color clásico &b'
+      - ''
+      - ' &8● &fTexto de muestra: &b¡Hola desde ThunderMC!'
+      - ''
+      - '&7▶ Clic para activar este color'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics chatcolor select b'
+
+  'Color_Rosa':
+    material: PINK_WOOL
+    slot: 16
+    display_name: '&d&lRosa Pastel'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&8Color clásico &d'
+      - ''
+      - ' &8● &fTexto de muestra: &d¡Hola desde ThunderMC!'
+      - ''
+      - '&7▶ Clic para activar este color'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics chatcolor select d'
+
+  # ============================================================
+  # FILA 3 & 4: GRADIENTES ESPECIALES
+  # ============================================================
+  'Grad_BlueRainbow':
+    material: LIGHT_BLUE_DYE
+    slot: 19
+    display_name: '&#3574FF&lArcoíris Azul'
+    item_flags:
+      - HIDE_ATTRIBUTES
+      - HIDE_ENCHANTS
+    enchantments:
+      - UNBREAKING;1
+    lore:
+      - '&8Degradado suave marino'
+      - ''
+      - ' &8● &fTonalidades: &#5DA7EEAzul cielo &7▶ &#1B3CFFCobalto'
+      - ''
+      - '&7▶ Clic para activar este gradiente'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics chatcolor select blue-rainbow'
+
+  'Grad_BrightRainbow':
+    material: PRISMARINE_CRYSTALS
+    slot: 20
+    display_name: '&#55FFFF&lArcoíris Brillante'
+    item_flags:
+      - HIDE_ATTRIBUTES
+      - HIDE_ENCHANTS
+    enchantments:
+      - UNBREAKING;1
+    lore:
+      - '&8Degradado multicolor nítido'
+      - ''
+      - ' &8● &fTonalidades: &#55FF55Verde &7▶ &#55FFFFCian &7▶ &#FF55FFRosa'
+      - ''
+      - '&7▶ Clic para activar este gradiente'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics chatcolor select bright-rainbow'
+
+  'Grad_Sunset':
+    material: FIRE_CHARGE
+    slot: 21
+    display_name: '&#FF9364&lAtardecer'
+    item_flags:
+      - HIDE_ATTRIBUTES
+      - HIDE_ENCHANTS
+    enchantments:
+      - UNBREAKING;1
+    lore:
+      - '&8Degradado crepuscular'
+      - ''
+      - ' &8● &fTonalidades: &#FFBC68Ámbar &7▶ &#EF67B3Coral &7▶ &#D046F5Violeta'
+      - ''
+      - '&7▶ Clic para activar este gradiente'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics chatcolor select sunset'
+
+  'Grad_Ice':
+    material: PACKED_ICE
+    slot: 22
+    display_name: '&#76CDFF&lHielo Puro'
+    item_flags:
+      - HIDE_ATTRIBUTES
+      - HIDE_ENCHANTS
+    enchantments:
+      - UNBREAKING;1
+    lore:
+      - '&8Degradado helado ártico'
+      - ''
+      - ' &8● &fTonalidades: &#76CDFFEscarcha &7▶ &#005ED9Zafiro profundo'
+      - ''
+      - '&7▶ Clic para activar este gradiente'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics chatcolor select ice'
+
+  'Grad_Hot':
+    material: BLAZE_POWDER
+    slot: 23
+    display_name: '&#FF4B29&lLlama Ardiente'
+    item_flags:
+      - HIDE_ATTRIBUTES
+      - HIDE_ENCHANTS
+    enchantments:
+      - UNBREAKING;1
+    lore:
+      - '&8Degradado infernal ígneo'
+      - ''
+      - ' &8● &fTonalidades: &#F59141Llama &7▶ &#FF4B29Magma &7▶ &#F5B72FOro'
+      - ''
+      - '&7▶ Clic para activar este gradiente'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics chatcolor select hot'
+
+  'Grad_Earth':
+    material: MOSS_BLOCK
+    slot: 24
+    display_name: '&#00D728&lNaturaleza'
+    item_flags:
+      - HIDE_ATTRIBUTES
+      - HIDE_ENCHANTS
+    enchantments:
+      - UNBREAKING;1
+    lore:
+      - '&8Degradado botánico'
+      - ''
+      - ' &8● &fTonalidades: &#00D728Esmeralda &7▶ &#644A22Madera antigua'
+      - ''
+      - '&7▶ Clic para activar este gradiente'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics chatcolor select earth'
+
+  'Grad_Magic':
+    material: AMETHYST_SHARD
+    slot: 25
+    display_name: '&#763BBC&lMágico'
+    item_flags:
+      - HIDE_ATTRIBUTES
+      - HIDE_ENCHANTS
+    enchantments:
+      - UNBREAKING;1
+    lore:
+      - '&8Degradado arcano'
+      - ''
+      - ' &8● &fTonalidades: &#763BBCPúrpura &7▶ &#2E7DC4Celestial &7▶ &#D758D4Místico'
+      - ''
+      - '&7▶ Clic para activar este gradiente'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics chatcolor select magic'
+
+  'Grad_Cherry':
+    material: CHERRY_SAPLING
+    slot: 28
+    display_name: '&#F874FF&lCerezo en Flor'
+    item_flags:
+      - HIDE_ATTRIBUTES
+      - HIDE_ENCHANTS
+    enchantments:
+      - UNBREAKING;1
+    lore:
+      - '&8Degradado oriental flor de cerezo'
+      - ''
+      - ' &8● &fTonalidades: &#F2C6DEPétalo &7▶ &#FF68E8Sakura'
+      - ''
+      - '&7▶ Clic para activar este gradiente'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics chatcolor select cherry-blossom'
+
+  'Grad_Rose':
+    material: POPPY
+    slot: 29
+    display_name: '&#FF1B1B&lRosa Carmesí'
+    item_flags:
+      - HIDE_ATTRIBUTES
+      - HIDE_ENCHANTS
+    enchantments:
+      - UNBREAKING;1
+    lore:
+      - '&8Degradado rubí'
+      - ''
+      - ' &8● &fTonalidades: &#FF1B1BCarmesí &7▶ &#FF7C7CRosa suave'
+      - ''
+      - '&7▶ Clic para activar este gradiente'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics chatcolor select rose'
+
+  'Grad_VibrantRainbow':
+    material: DRAGON_BREATH
+    slot: 30
+    display_name: '&#FF0000&lArcoíris Vibrante'
+    item_flags:
+      - HIDE_ATTRIBUTES
+      - HIDE_ENCHANTS
+    enchantments:
+      - UNBREAKING;1
+    lore:
+      - '&8Degradado espectro completo'
+      - ''
+      - ' &8● &fTonalidades: Los 7 colores del arcoíris'
+      - ''
+      - '&7▶ Clic para activar este gradiente'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics chatcolor select vibrant-rainbow-gradient'
+
+  # ============================================================
+  # FILA 5: CONTROL
+  # ============================================================
+  'Boton_Restablecer_Chat':
+    material: GRAY_CONCRETE
+    slot: 40
+    display_name: '&7&lRestablecer Color de Chat'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&8Restablece tu color al gris por defecto'
+      - ''
+      - ' &8● &fColor activo: %thunder_chatcolor%Ejemplo'
+      - ''
+      - '&7▶ Clic para restablecer'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics chatcolor clear'
+
+  # ============================================================
+  # FILA 6: NAVBAR
+  # ============================================================
+  'Navbar_Volver':
+    material: ARROW
+    slot: 45
+    display_name: '&#FFF275Volver al Armario'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&7Regresa al menú general de cosméticos.'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[openguimenu] cosmeticos_principal'
+
+  'Navbar_Cerrar':
+    material: BARRIER
+    slot: 49
+    display_name: '&c&lCerrar Menú'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&7Cierra esta ventana.'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[close]'
+
+  'Navbar_Balance':
+    material: 'head-%player_name%'
+    slot: 53
+    display_name: '&#FFF275Tu Economía'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&8Resumen de divisas'
+      - ''
+      - ' &8● &fDinero: &#59E91F$%vault_eco_balance_formatted%'
+      - ' &8● &fAlmas: &#34B0F3%thundercurrencys_almas% ✹'
+      - ' &8● &fZafiros: &#1E6BFF%thundercurrencys_zafiros% ◆'
+      - ' &8● &fNivel: &#D48BFF%player_level% Nv.'
+      - ''
+      - '&7▶ Clic para ver detalles'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[openguimenu] info_economia'

@@ -1,0 +1,393 @@
+menu_title: '&0&l|&r &0Cosméticos ▶ &#008DFFEtiquetas'
+open_command:
+  - menutags
+size: 54
+register_command: false
+update: true
+
+items:
+  # ============================================================
+  # FILA 2 & 3: CATÁLOGO DE TAGS
+  # ============================================================
+  'Tag_Trueno':
+    material: NAME_TAG
+    slot: 10
+    display_name: '&6⚡ &e&lTRUENO &6⚡'
+    item_flags:
+      - HIDE_ATTRIBUTES
+      - HIDE_ENCHANTS
+    enchantments:
+      - UNBREAKING;1
+    lore:
+      - '&8Tag Épico de Servidor'
+      - ''
+      - ' &8● &fVista previa: &8[&6⚡ &e&lTRUENO &6⚡&8]'
+      - ''
+      - '&7▶ Clic para equipar este tag'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics tag select trueno_legendario'
+
+  'Tag_Veterano':
+    material: NAME_TAG
+    slot: 11
+    display_name: '&b🛡️ VETERANO'
+    item_flags:
+      - HIDE_ATTRIBUTES
+      - HIDE_ENCHANTS
+    enchantments:
+      - UNBREAKING;1
+    lore:
+      - '&8Distinción para miembros leales'
+      - ''
+      - ' &8● &fVista previa: &8[&b🛡️ VETERANO&8]'
+      - ''
+      - '&7▶ Clic para equipar este tag'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics tag select veterano'
+
+  'Tag_Nuevo':
+    material: NAME_TAG
+    slot: 12
+    display_name: '&a⭐ NUEVO'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&8Etiqueta de bienvenida'
+      - ''
+      - ' &8● &fVista previa: &a[NUEVO]'
+      - ''
+      - '&7▶ Clic para equipar este tag'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics tag select new-tag'
+
+  'Tag_Limitado':
+    material: NAME_TAG
+    slot: 13
+    display_name: '&c🔥 LIMITADO'
+    item_flags:
+      - HIDE_ATTRIBUTES
+      - HIDE_ENCHANTS
+    enchantments:
+      - UNBREAKING;1
+    lore:
+      - '&8Edición de Temporada'
+      - ''
+      - ' &8● &fVista previa: &#FF4B4B&l¡&#FF8B2D&lL&#FFD031&lI&#DCFF39&lM&#A5FF3F&lI&#6DFF45&lT&#3BFFC7&lE&#58D0FF&lD&#5489FF&l!'
+      - ''
+      - '&7▶ Clic para equipar este tag'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics tag select limited'
+
+  'Tag_Luna':
+    material: NAME_TAG
+    slot: 14
+    display_name: '&d🌙 NOCTURNO'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&8Caminante de la noche'
+      - ''
+      - ' &8● &fVista previa: &d☽'
+      - ''
+      - '&7▶ Clic para equipar este tag'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics tag select luna'
+
+  'Tag_ZZZ':
+    material: NAME_TAG
+    slot: 15
+    display_name: '&d💤 AFK MASTER'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&8Veterano de la zona de reposo'
+      - ''
+      - ' &8● &fVista previa: &dZzZ'
+      - ''
+      - '&7▶ Clic para equipar este tag'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics tag select zzz'
+
+  'Tag_OFF':
+    material: NAME_TAG
+    slot: 16
+    display_name: '&d🔌 DESCONECTADO'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&8Modo sigilo y desconexión'
+      - ''
+      - ' &8● &fVista previa: &dᴏꜰꜰ'
+      - ''
+      - '&7▶ Clic para equipar este tag'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics tag select off'
+
+  'Tag_King':
+    material: NAME_TAG
+    slot: 19
+    display_name: '&#fcaa03👑 REY'
+    item_flags:
+      - HIDE_ATTRIBUTES
+      - HIDE_ENCHANTS
+    enchantments:
+      - UNBREAKING;1
+    lore:
+      - '&8Soberano de la Network'
+      - ''
+      - ' &8● &fVista previa: &#fcaa03&l[&#fcb403&lK&#fcbe03&lI&#fcc703&lN&#fcd103&lG&#fcdb03&l]'
+      - ''
+      - '&7▶ Clic para equipar este tag'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics tag select king-hex-tag'
+
+  'Tag_Love':
+    material: NAME_TAG
+    slot: 20
+    display_name: '&#fc0398💖 AMOR'
+    item_flags:
+      - HIDE_ATTRIBUTES
+      - HIDE_ENCHANTS
+    enchantments:
+      - UNBREAKING;1
+    lore:
+      - '&8Afecto y lealtad'
+      - ''
+      - ' &8● &fVista previa: &#fc0398&l[&#fc0383&lL&#fc036f&lO&#fc035a&lV&#fc0345&lE&#fc0331&l]'
+      - ''
+      - '&7▶ Clic para equipar este tag'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics tag select love-hex-tag'
+
+  'Tag_Supreme':
+    material: NAME_TAG
+    slot: 21
+    display_name: '&#ff0000✨ SUPREMO'
+    item_flags:
+      - HIDE_ATTRIBUTES
+      - HIDE_ENCHANTS
+    enchantments:
+      - UNBREAKING;1
+    lore:
+      - '&8Rango supremo honorífico'
+      - ''
+      - ' &8● &fVista previa: &#ff0000&l[&#ff2222&lS&#ff4444&lU&#ff6666&lP&#ff8888&lR&#ffaaaa&lE&#ffcccc&lM&#ffffff&lE&#ff0000&l]'
+      - ''
+      - '&7▶ Clic para equipar este tag'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics tag select supreme-hex-tag'
+
+  'Tag_Toxic':
+    material: NAME_TAG
+    slot: 22
+    display_name: '&#00ff00☣ TÓXICO'
+    item_flags:
+      - HIDE_ATTRIBUTES
+      - HIDE_ENCHANTS
+    enchantments:
+      - UNBREAKING;1
+    lore:
+      - '&8Veneno y letalidad'
+      - ''
+      - ' &8● &fVista previa: &#00ff00&l[&#33ff33&lT&#66ff66&lO&#99ff99&lX&#ccffcc&lI&#00ff00&lC&#00ff00&l]'
+      - ''
+      - '&7▶ Clic para equipar este tag'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics tag select toxic-hex-tag'
+
+  'Tag_Amethyst':
+    material: NAME_TAG
+    slot: 23
+    display_name: '&#aa77dd🔮 AMATISTA'
+    item_flags:
+      - HIDE_ATTRIBUTES
+      - HIDE_ENCHANTS
+    enchantments:
+      - UNBREAKING;1
+    lore:
+      - '&8Gema mística brillante'
+      - ''
+      - ' &8● &fVista previa: &#9966cc&l[&#aa77dd&lA&#bb88ee&lM&#cc99ff&lE&#ddaaff&lT&#eebbff&lI&#ffccff&lS&#ffffff&lT&#9966cc&l]'
+      - ''
+      - '&7▶ Clic para equipar este tag'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics tag select amethyst-hex-tag'
+
+  'Tag_Halloween':
+    material: NAME_TAG
+    slot: 24
+    display_name: '&#ff6600🎃 HALLOWEEN'
+    item_flags:
+      - HIDE_ATTRIBUTES
+      - HIDE_ENCHANTS
+    enchantments:
+      - UNBREAKING;1
+    lore:
+      - '&8Espíritu espeluznante'
+      - ''
+      - ' &8● &fVista previa: &#ff6600&l[&#ff8800&lH&#ffaa00&lA&#ffcc00&lL&#ffee00&lL&#ffff00&lO&#ff6600&lW&#ff8800&lE&#ffaa00&lE&#ffcc00&lN&#ff6600&l]'
+      - ''
+      - '&7▶ Clic para equipar este tag'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics tag select halloween-hex-tag'
+
+  'Tag_Candy':
+    material: NAME_TAG
+    slot: 25
+    display_name: '&#ff99cc🍬 CARAMELO'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&8Dulzura y diversión'
+      - ''
+      - ' &8● &fVista previa: &#ff99cc&l[&#ffb3d9&lC&#ffcce6&lA&#ffe6f2&lN&#ffffff&lD&#ff99cc&lY&#ffb3d9&l]'
+      - ''
+      - '&7▶ Clic para equipar este tag'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics tag select candy-tag'
+
+  'Tag_Nerd':
+    material: NAME_TAG
+    slot: 28
+    display_name: '&#3399ff👓 NERD'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&8Intelecto analítico'
+      - ''
+      - ' &8● &fVista previa: &#3399ff&l[&#66b2ff&lN&#99ccff&lE&#cce6ff&lR&#ffffff&lD&#3399ff&l]'
+      - ''
+      - '&7▶ Clic para equipar este tag'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics tag select nerd-tag'
+
+  'Tag_Hacker':
+    material: NAME_TAG
+    slot: 29
+    display_name: '&#00ff00💻 HACKER'
+    item_flags:
+      - HIDE_ATTRIBUTES
+      - HIDE_ENCHANTS
+    enchantments:
+      - UNBREAKING;1
+    lore:
+      - '&8Maestro de la consola'
+      - ''
+      - ' &8● &fVista previa: &#00ff00&l[&#33ff33&lH&#66ff66&lA&#99ff99&lC&#ccffcc&lK&#ffffff&lE&#00ff00&lR&#00ff00&l]'
+      - ''
+      - '&7▶ Clic para equipar este tag'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics tag select hacker-tag'
+
+  'Tag_Sus':
+    material: NAME_TAG
+    slot: 30
+    display_name: '&cඞ SOSPECHOSO'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&8Impostor al acecho'
+      - ''
+      - ' &8● &fVista previa: &c[SUS]'
+      - ''
+      - '&7▶ Clic para equipar este tag'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics tag select sus-red-tag'
+
+  'Tag_Crewmate':
+    material: NAME_TAG
+    slot: 31
+    display_name: '&9🚀 TRIPULANTE'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&8Tripulante espacial'
+      - ''
+      - ' &8● &fVista previa: &9[CREWMATE]'
+      - ''
+      - '&7▶ Clic para equipar este tag'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics tag select crewmate-red-tag'
+
+  # ============================================================
+  # FILA 5: CONTROL DE TAG
+  # ============================================================
+  'Boton_Desequipar_Tag':
+    material: RED_CONCRETE
+    slot: 40
+    display_name: '&c&lDesequipar Tag Actual'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&8Remover personalización'
+      - ''
+      - ' &8● &fTag actual: %thunder_tag%'
+      - ''
+      - '&7▶ Clic para quitar tu etiqueta'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics tag clear'
+
+  # ============================================================
+  # FILA 6: NAVBAR
+  # ============================================================
+  'Navbar_Volver':
+    material: ARROW
+    slot: 45
+    display_name: '&#FFF275Volver al Armario'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&7Regresa al menú general de cosméticos.'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[openguimenu] cosmeticos_principal'
+
+  'Navbar_Cerrar':
+    material: BARRIER
+    slot: 49
+    display_name: '&c&lCerrar Menú'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&7Cierra esta ventana.'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[close]'
+
+  'Navbar_Balance':
+    material: 'head-%player_name%'
+    slot: 53
+    display_name: '&#FFF275Tu Economía'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&8Resumen de divisas'
+      - ''
+      - ' &8● &fDinero: &#59E91F$%vault_eco_balance_formatted%'
+      - ' &8● &fAlmas: &#34B0F3%thundercurrencys_almas% ✹'
+      - ' &8● &fZafiros: &#1E6BFF%thundercurrencys_zafiros% ◆'
+      - ' &8● &fNivel: &#D48BFF%player_level% Nv.'
+      - ''
+      - '&7▶ Clic para ver detalles'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[openguimenu] info_economia'

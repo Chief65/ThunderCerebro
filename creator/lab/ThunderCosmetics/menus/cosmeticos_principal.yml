@@ -1,0 +1,129 @@
+menu_title: '&0&l|&r &0Cosméticos ▶ &#008DFFArmario'
+open_command:
+  - cosmeticos
+  - cosmetics
+  - armario
+size: 36
+register_command: true
+update: true
+
+items:
+  'Categoria_Tags':
+    material: NAME_TAG
+    slot: 10
+    display_name: '&#008DFF&lTítulos & Etiquetas'
+    item_flags:
+      - HIDE_ATTRIBUTES
+      - HIDE_ENCHANTS
+    enchantments:
+      - UNBREAKING;1
+    lore:
+      - '&8Personalización visual'
+      - ''
+      - ' &7Equipa prefijos y etiquetas exclusivas'
+      - ' &7visibles en el chat y sobre tu cabeza.'
+      - ''
+      - ' &8● &fTag actual: %thunder_tag%'
+      - ''
+      - '&7▶ Clic para explorar catálogo'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[openguimenu] cosmeticos_tags'
+
+  'Categoria_ChatColor':
+    material: WRITABLE_BOOK
+    slot: 12
+    display_name: '&#FFF275&lColores de Chat'
+    item_flags:
+      - HIDE_ATTRIBUTES
+      - HIDE_ENCHANTS
+    enchantments:
+      - UNBREAKING;1
+    lore:
+      - '&8Personalización de texto'
+      - ''
+      - ' &7Cambia el tono y estilo de tus mensajes'
+      - ' &7con degradados y colores hex exclusivos.'
+      - ''
+      - ' &8● &fColor activo: %thunder_chatcolor%Ejemplo'
+      - ''
+      - '&7▶ Clic para elegir color'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[openguimenu] cosmeticos_chatcolor'
+
+  'Categoria_Glow':
+    material: GLOWSTONE_DUST
+    slot: 14
+    display_name: '&#59E91F&lResplandor &8(Glow)'
+    item_flags:
+      - HIDE_ATTRIBUTES
+      - HIDE_ENCHANTS
+    enchantments:
+      - UNBREAKING;1
+    lore:
+      - '&8Efecto corporal aura'
+      - ''
+      - ' &7Rodea tu personaje con un aura brillante'
+      - ' &7de alta visibilidad para tus aliados.'
+      - ''
+      - ' &8● &fAura activa: &#59E91F%thunder_glow_color%'
+      - ''
+      - '&7▶ Clic para gestionar resplandor'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[openguimenu] cosmeticos_glow'
+
+  'Categoria_Mascotas':
+    material: PLAYER_HEAD
+    slot: 16
+    skin: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzdkYjk2MzJjNzQ0MDkwZWE4ODE0ZGMyNWIzNTFhNjhlNWJhODI1NWY2Mzc0NTdjY2U4ZWIyMTY1NzkyYTE5YSJ9fX0='
+    display_name: '&#1E6BFF&lCompañeros & Mascotas'
+    item_flags:
+      - HIDE_ATTRIBUTES
+      - HIDE_ENCHANTS
+    enchantments:
+      - UNBREAKING;1
+    lore:
+      - '&8Acompañantes flotantes'
+      - ''
+      - ' &7Invoca a tu pequeño guardián para que'
+      - ' &7te acompañe en tus aventuras en el mundo.'
+      - ''
+      - ' &8● &fCompañero: %thunder_pet%'
+      - ''
+      - '&7▶ Clic para invocar o cuidar'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[openguimenu] cosmeticos_mascotas'
+
+  'Boton_Cerrar':
+    material: BARRIER
+    slot: 31
+    display_name: '&c&lCerrar Armario'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&7Cierra este menú cosmético.'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[close]'
+
+  'Info_Balance':
+    material: 'head-%player_name%'
+    slot: 35
+    display_name: '&#FFF275Tu Economía'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&8Resumen de divisas'
+      - ''
+      - ' &8● &fDinero: &#59E91F$%vault_eco_balance_formatted%'
+      - ' &8● &fAlmas: &#34B0F3%thundercurrencys_almas% ✹'
+      - ' &8● &fZafiros: &#1E6BFF%thundercurrencys_zafiros% ◆'
+      - ' &8● &fNivel: &#D48BFF%player_level% Nv.'
+      - ''
+      - '&7▶ Clic para ver detalles'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[openguimenu] info_economia'

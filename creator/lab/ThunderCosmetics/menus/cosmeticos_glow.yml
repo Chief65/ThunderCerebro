@@ -1,0 +1,331 @@
+menu_title: '&0&l|&r &0Cosméticos ▶ &#59E91FResplandor (Glow)'
+open_command:
+  - menuglow
+size: 54
+register_command: false
+update: true
+
+items:
+  # ============================================================
+  # FILA 2 & 3: COLORES DE GLOW (SCOREBOARD NATIVO)
+  # ============================================================
+  'Glow_Blanco':
+    material: WHITE_STAINED_GLASS
+    slot: 10
+    display_name: '&f&lAura Blanca'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&8Aura resplandeciente nítida'
+      - ''
+      - ' &8● &fColor: &fBlanco'
+      - ''
+      - '&7▶ Clic para activar aura'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics glow select white'
+
+  'Glow_Amarillo':
+    material: YELLOW_STAINED_GLASS
+    slot: 11
+    display_name: '&e&lAura Amarilla'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&8Aura solar dorada'
+      - ''
+      - ' &8● &fColor: &eAmarillo'
+      - ''
+      - '&7▶ Clic para activar aura'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics glow select yellow'
+
+  'Glow_Dorado':
+    material: ORANGE_STAINED_GLASS
+    slot: 12
+    display_name: '&6&lAura Dorada'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&8Aura de oro y fuego'
+      - ''
+      - ' &8● &fColor: &6Dorado'
+      - ''
+      - '&7▶ Clic para activar aura'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics glow select gold'
+
+  'Glow_Rojo':
+    material: RED_STAINED_GLASS
+    slot: 13
+    display_name: '&c&lAura Roja'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&8Aura carmesí de batalla'
+      - ''
+      - ' &8● &fColor: &cRojo'
+      - ''
+      - '&7▶ Clic para activar aura'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics glow select red'
+
+  'Glow_RojoOscuro':
+    material: NETHER_WART_BLOCK
+    slot: 14
+    display_name: '&4&lAura Rojo Oscuro'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&8Aura abisal del Nether'
+      - ''
+      - ' &8● &fColor: &4Rojo Oscuro'
+      - ''
+      - '&7▶ Clic para activar aura'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics glow select dark_red'
+
+  'Glow_Verde':
+    material: LIME_STAINED_GLASS
+    slot: 15
+    display_name: '&a&lAura Verde Lima'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&8Aura vital de la naturaleza'
+      - ''
+      - ' &8● &fColor: &aVerde'
+      - ''
+      - '&7▶ Clic para activar aura'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics glow select green'
+
+  'Glow_VerdeOscuro':
+    material: GREEN_STAINED_GLASS
+    slot: 16
+    display_name: '&2&lAura Verde Esmeralda'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&8Aura de bosque profundo'
+      - ''
+      - ' &8● &fColor: &2Verde Oscuro'
+      - ''
+      - '&7▶ Clic para activar aura'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics glow select dark_green'
+
+  'Glow_Celeste':
+    material: LIGHT_BLUE_STAINED_GLASS
+    slot: 19
+    display_name: '&b&lAura Celeste'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&8Aura etérea del cielo'
+      - ''
+      - ' &8● &fColor: &bCeleste'
+      - ''
+      - '&7▶ Clic para activar aura'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics glow select aqua'
+
+  'Glow_Cian':
+    material: CYAN_STAINED_GLASS
+    slot: 20
+    display_name: '&3&lAura Cian'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&8Aura del océano profundo'
+      - ''
+      - ' &8● &fColor: &3Cian'
+      - ''
+      - '&7▶ Clic para activar aura'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics glow select dark_aqua'
+
+  'Glow_Azul':
+    material: BLUE_STAINED_GLASS
+    slot: 21
+    display_name: '&9&lAura Azul Cobalto'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&8Aura de zafiro'
+      - ''
+      - ' &8● &fColor: &9Azul'
+      - ''
+      - '&7▶ Clic para activar aura'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics glow select blue'
+
+  'Glow_AzulOscuro':
+    material: LAPIS_BLOCK
+    slot: 22
+    display_name: '&1&lAura Azul Oscuro'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&8Aura de medianoche'
+      - ''
+      - ' &8● &fColor: &1Azul Oscuro'
+      - ''
+      - '&7▶ Clic para activar aura'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics glow select dark_blue'
+
+  'Glow_Rosa':
+    material: PINK_STAINED_GLASS
+    slot: 23
+    display_name: '&d&lAura Rosa Mágica'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&8Aura de ensueño'
+      - ''
+      - ' &8● &fColor: &dRosa'
+      - ''
+      - '&7▶ Clic para activar aura'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics glow select light_purple'
+
+  'Glow_Morado':
+    material: PURPLE_STAINED_GLASS
+    slot: 24
+    display_name: '&5&lAura Morada Arcana'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&8Aura del End y misterio'
+      - ''
+      - ' &8● &fColor: &5Morado'
+      - ''
+      - '&7▶ Clic para activar aura'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics glow select dark_purple'
+
+  'Glow_Gris':
+    material: GRAY_STAINED_GLASS
+    slot: 25
+    display_name: '&7&lAura Gris Ceniza'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&8Aura sutil de niebla'
+      - ''
+      - ' &8● &fColor: &7Gris'
+      - ''
+      - '&7▶ Clic para activar aura'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics glow select gray'
+
+  'Glow_GrisOscuro':
+    material: BLACK_STAINED_GLASS
+    slot: 29
+    display_name: '&8&lAura Gris Oscura'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&8Aura sombría de acero'
+      - ''
+      - ' &8● &fColor: &8Gris Oscuro'
+      - ''
+      - '&7▶ Clic para activar aura'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics glow select dark_gray'
+
+  'Glow_Negro':
+    material: OBSIDIAN
+    slot: 33
+    display_name: '&0&lAura Negra de Vacío'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&8Aura de vacío absoluto'
+      - ''
+      - ' &8● &fColor: &0Negro'
+      - ''
+      - '&7▶ Clic para activar aura'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics glow select black'
+
+  # ============================================================
+  # FILA 5: CONTROL
+  # ============================================================
+  'Boton_Apagar_Glow':
+    material: RED_CONCRETE
+    slot: 40
+    display_name: '&c&lApagar Resplandor'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&8Desactiva tu aura de brillo actual'
+      - ''
+      - ' &8● &fAura actual: %thunder_glow_color%'
+      - ''
+      - '&7▶ Clic para desactivar'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics glow off'
+
+  # ============================================================
+  # FILA 6: NAVBAR
+  # ============================================================
+  'Navbar_Volver':
+    material: ARROW
+    slot: 45
+    display_name: '&#FFF275Volver al Armario'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&7Regresa al menú general de cosméticos.'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[openguimenu] cosmeticos_principal'
+
+  'Navbar_Cerrar':
+    material: BARRIER
+    slot: 49
+    display_name: '&c&lCerrar Menú'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&7Cierra esta ventana.'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[close]'
+
+  'Navbar_Balance':
+    material: 'head-%player_name%'
+    slot: 53
+    display_name: '&#FFF275Tu Economía'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&8Resumen de divisas'
+      - ''
+      - ' &8● &fDinero: &#59E91F$%vault_eco_balance_formatted%'
+      - ' &8● &fAlmas: &#34B0F3%thundercurrencys_almas% ✹'
+      - ' &8● &fZafiros: &#1E6BFF%thundercurrencys_zafiros% ◆'
+      - ' &8● &fNivel: &#D48BFF%player_level% Nv.'
+      - ''
+      - '&7▶ Clic para ver detalles'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[openguimenu] info_economia'

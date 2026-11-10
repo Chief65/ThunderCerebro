@@ -23,6 +23,7 @@ Documento maestro de especificaciones de hardware, asignación de recursos y top
 | **Auth** | 2147fa66 | Java - Paper | 1,024 MB (1.0 GB) | 5,000 MB (5 GB) | 161.129.180.125:25564 | Servidor de login/registro (aislado de ataques) |
 | **Lobby** | 64d5226d | Java - Paper | 1,024 MB (1.0 GB) | 5,000 MB (5 GB) | 161.129.180.125:25567 | Hub principal de selección de modalidades |
 | **Pruebas (Ommited)** | 274758bd | Java - Paper | 1,028 MB (1.0 GB) | 5,000 MB (5 GB) | 161.129.180.125:25566 | Entorno sandbox para testeo de configs y plugins |
+| **Building** | fbdd8dad | Java - Paper | 1,024 MB (1.0 GB) | 5,000 MB (5 GB) | 161.129.183.196:25568 | Servidor de construcción y diseño de mapas |
 | **Survival** | 575c7473 | Java - Paper 1.21.11 | 15,100 MB (15.1 GB) | 350,000 MB (350 GB) | 161.129.180.125:25563 | Servidor principal Survival RPG, mundos, minas y mazmorras |
 
 - **Total RAM Asignada**: 20,000 MB / 20,480 MB (Quedan 480 MB libres de margen de seguridad para evitar OOM a nivel de host).

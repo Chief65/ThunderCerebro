@@ -24,6 +24,20 @@ Al activar este skill, adoptas el rol de **Ingeniero de Entorno de Pruebas**. Tu
 | **Clave SSH** | `C:\Users\PC\.ssh\id_ed25519` (ED25519 Key) |
 | **Protocolo** | SFTP / SSH |
 | **Panel** | Bloom.host (Pterodactyl) |
+| **Pterodactyl API Key** | `ptlc_Cs76OLeMr9sSxj4ywMFIgICKc6kl3r48Zhpv9esQrJk` |
+| **API Base URL** | `https://mc.bloom.host/api/client` |
+| **Server ID (Pruebas)** | `274758bd` |
+
+### Enviar Comandos a la Consola de Pruebas (PowerShell):
+```powershell
+$headers = @{
+    "Authorization" = "Bearer ptlc_Cs76OLeMr9sSxj4ywMFIgICKc6kl3r48Zhpv9esQrJk"
+    "Accept" = "application/json"
+    "Content-Type" = "application/json"
+}
+$body = @{ "command" = "<comando>" } | ConvertTo-Json
+Invoke-RestMethod -Uri "https://mc.bloom.host/api/client/servers/274758bd/command" -Headers $headers -Method Post -Body $body
+```
 
 ### Comando de conexión SFTP (PowerShell):
 ```powershell
@@ -52,4 +66,8 @@ echo "ls -la" | sftp -i "$env:USERPROFILE\.ssh\id_ed25519" -P 2022 -o BatchMode=
 1. Diseñar el menú o config en `creator/lab/` o `creator/output/`.
 2. Subir directamente al servidor de pruebas vía SFTP (`ymykh9qy.274758bd`).
 3. Actualizar los configs correspondientes (`DeluxeMenus/config.yml`, etc.).
-4. Notificar al Sr Ramos para la validación in-game.
+4. Si la modificación requiere reinicio:
+   - Enviar señal `restart` al servidor de pruebas (`274758bd`).
+   - Esperar a que el estado sea `running`.
+   - Ejecutar en la consola del Proxy Velocity (`5db0bd79`): `send Dragonmil65 pruebas`.
+5. Notificar al Sr Ramos para la validación in-game.

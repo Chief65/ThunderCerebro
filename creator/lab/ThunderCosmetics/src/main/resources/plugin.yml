@@ -1,0 +1,41 @@
+name: ThunderCosmetics
+version: 1.0.0
+main: com.thunderstudios.cosmetics.ThunderCosmeticsPlugin
+api-version: '1.21'
+author: ThunderStudios
+description: Core unificado de cosméticos (Tags, ChatColor, Glow y Mascotas) para ThunderMC.
+softdepend:
+  - PlaceholderAPI
+  - TAB
+  - Vault
+
+commands:
+  cosmetics:
+    description: Comando principal de cosméticos de ThunderMC
+    aliases: [tc]
+    permission: thundercosmetics.use
+  chatcolor:
+    description: Seleccionar o gestionar color de chat
+    permission: thundercosmetics.use
+  glow:
+    description: Activar o configurar resplandor (Glow)
+    permission: thundercosmetics.use
+  tags:
+    description: Seleccionar o gestionar títulos y tags cosméticos
+    aliases: [tag]
+    permission: thundercosmetics.use
+  alonsotags:
+    description: Comando de compatibilidad con AlonsoTags
+    permission: thundercosmetics.use
+  pets:
+    description: Invocar o gestionar compañeros y mascotas
+    aliases: [pet]
+    permission: thundercosmetics.use
+
+permissions:
+  thundercosmetics.admin:
+    description: Acceso a todos los cosméticos y comandos administrativos
+    default: op
+  thundercosmetics.use:
+    description: Permiso básico para usar cosméticos
+    default: true

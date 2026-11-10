@@ -1,0 +1,45 @@
+# ==========================================================
+# 🛑 ThunderNoPhysics v1.0.0 — ThunderMC (Paper 1.21.x)
+# Desactivador y controlador de físicas y updates por mundo.
+# ==========================================================
+
+# Lista de nombres de mundos donde las físicas estarán desactivadas:
+# (Insensible a mayúsculas y minúsculas)
+disabled-worlds:
+  - "ErozBuilds"
+  - "building"
+  - "world"
+
+# Configuración granular de eventos (true = evento cancelado / física bloqueada):
+features:
+  # Cancela BlockPhysicsEvent:
+  # Evita desprendimiento de antorchas, alfombras colgadas, carteles, caídas de bloques sin soporte,
+  # y actualizaciones en cascada de redstone.
+  block-physics: true
+
+  # Cancela la gravedad de bloques cayendo (arena, grava, yunques):
+  cancel-falling-blocks: true
+
+  # Cancela la caída/desaparición de hojas naturales o sin conectar:
+  cancel-leaf-decay: true
+
+  # Cancela el derretimiento de hielo/nieve o secado de corales:
+  cancel-block-fade: true
+
+  # Cancela que los bloques sean consumidos/destruidos por fuego:
+  cancel-block-burn: true
+
+  # Cancela la propagación de fuego o expansión no deseada de césped/micelio:
+  cancel-block-spread: false
+
+  # Cancela la formación de hielo o acumulación de nieve por clima:
+  cancel-block-form: true
+
+# Mensajes en formato MiniMessage:
+messages:
+  prefix: "<dark_gray>[<gold><b>ThunderNoPhysics</b></gold>]</dark_gray> "
+  no-permission: "<red>No tienes permisos suficientes para usar este comando.</red>"
+  reload-success: "<green>Configuración recargada exitosamente.</green>"
+  world-added: "<green>Físicas <red><b>DESACTIVADAS</b></red> en el mundo <yellow>{world}</yellow>.</green>"
+  world-removed: "<green>Físicas <green><b>REACTIVADAS</b></green> en el mundo <yellow>{world}</yellow>.</green>"
+  status: "<gray>Mundos con físicas desactivadas: <yellow>{worlds}</yellow></gray>"

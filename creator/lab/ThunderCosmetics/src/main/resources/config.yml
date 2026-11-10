@@ -1,0 +1,14 @@
+# ==============================================================
+#                 THUNDERCOSMETICS - CORE CONFIG
+#             ThunderStudios Network (Minecraft 1.21.11)
+# ==============================================================
+
+settings:
+  # Base de datos SQLite local para perfiles unificados
+  database:
+    save-interval-minutes: 5
+
+messages:
+  prefix: "&8[&#008DFFThunderCosmetics&8] "
+  no-permission: "&cNo tienes permiso para utilizar este cosmético."
+  reload-success: "&a¡Configuración y módulos recargados correctamente!"

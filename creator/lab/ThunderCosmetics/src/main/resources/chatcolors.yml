@@ -1,0 +1,131 @@
+# ==============================================================
+#                 THUNDERCOSMETICS - COLORES DE CHAT
+#             ThunderStudios Network (MC 1.21.11)
+# ==============================================================
+
+colors:
+  # ============================================================
+  # COLORES BÁSICOS VANILLA
+  # ============================================================
+  f:
+    name: "&fBlanco"
+    code: "&f"
+    permission: "chatcolor.color.f"
+  e:
+    name: "&eAmarillo"
+    code: "&e"
+    permission: "chatcolor.color.e"
+  6:
+    name: "&6Dorado"
+    code: "&6"
+    permission: "chatcolor.color.6"
+  c:
+    name: "&cRojo"
+    code: "&c"
+    permission: "chatcolor.color.c"
+  4:
+    name: "&4Rojo Oscuro"
+    code: "&4"
+    permission: "chatcolor.color.4"
+  9:
+    name: "&9Azul"
+    code: "&9"
+    permission: "chatcolor.color.9"
+  1:
+    name: "&1Azul Oscuro"
+    code: "&1"
+    permission: "chatcolor.color.1"
+  b:
+    name: "&bCeleste"
+    code: "&b"
+    permission: "chatcolor.color.b"
+  3:
+    name: "&3Cian"
+    code: "&3"
+    permission: "chatcolor.color.3"
+  a:
+    name: "&aVerde"
+    code: "&a"
+    permission: "chatcolor.color.a"
+  2:
+    name: "&2Verde Oscuro"
+    code: "&2"
+    permission: "chatcolor.color.2"
+  5:
+    name: "&5Morado"
+    code: "&5"
+    permission: "chatcolor.color.5"
+  d:
+    name: "&dRosa"
+    code: "&d"
+    permission: "chatcolor.color.d"
+  7:
+    name: "&7Gris"
+    code: "&7"
+    permission: "chatcolor.color.7"
+  8:
+    name: "&8Gris Oscuro"
+    code: "&8"
+    permission: "chatcolor.color.8"
+  0:
+    name: "&0Negro"
+    code: "&0"
+    permission: "chatcolor.color.0"
+
+  # ============================================================
+  # GRADIENTES ESPECIALES MINIMESSAGE
+  # ============================================================
+  blue-rainbow:
+    name: "&#3574FFArcoíris Azul"
+    code: "<gradient:#5da7ee:#3574ff:#1b3cff:#3574ff>"
+    permission: "chatcolor.color.blue-rainbow"
+
+  bright-rainbow:
+    name: "&#55FFFFArcoíris Brillante"
+    code: "<gradient:#55FF55:#55FFFF:#FF5555:#FF55FF:#FFFF55>"
+    permission: "chatcolor.color.bright-rainbow"
+
+  pastel-rainbow:
+    name: "&#A0C4FFArcoíris Pastel"
+    code: "<gradient:#ffadad:#ffd6a5:#fdffb6:#caffbf:#9bf6ff:#a0c4ff:#bdb2ff:#ffc6ff>"
+    permission: "chatcolor.color.pastel-rainbow"
+
+  sunset:
+    name: "&#FF9364Atardecer"
+    code: "<gradient:#ffbc68:#ff9364:#ff6878:#ef67b3:#d046f5>"
+    permission: "chatcolor.color.sunset"
+
+  ice:
+    name: "&#76CDFFHielo Puro"
+    code: "<gradient:#76cdff:#005ed9:#76cdff>"
+    permission: "chatcolor.color.ice"
+
+  hot:
+    name: "&#FF4B29Llama Ardiente"
+    code: "<gradient:#f59141:#ff4b29:#f5b72f>"
+    permission: "chatcolor.color.hot"
+
+  earth:
+    name: "&#00D728Naturaleza"
+    code: "<gradient:#00d728:#795d31:#644a22>"
+    permission: "chatcolor.color.earth"
+
+  magic:
+    name: "&#763BBCMágico"
+    code: "<gradient:#763bbc:#2e7dc4:#d758d4>"
+    permission: "chatcolor.color.magic"
+
+  cherry-blossom:
+    name: "&#F874FFCerezo en Flor"
+    code: "<gradient:#f2c6de:#f874ff:#f6c0ff:#ff68e8>"
+    permission: "chatcolor.color.cherry-blossom"
+
+  rose:
+    name: "&#FF1B1BRosa Carmesí"
+    code: "<gradient:#ff1b1b:#ff1b1b:#ff7c7c>"
+    permission: "chatcolor.color.rose"
+
+  vibrant-rainbow-gradient:
+    name: "&#FF0000Arcoíris Vibrante"
+    code: "<gradient:#ff0000:#ffa500:#ffff00:#008000:#0000ff:#4b0082:#ee82ee>"
+    permission: "chatcolor.color.vibrant-rainbow-gradient"

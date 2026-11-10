@@ -1,0 +1,73 @@
+name: ThunderHomes
+version: 1.0.0
+main: com.thundermc.homes.ThunderHomes
+api-version: '1.21'
+author: 'Sr Ramos & ThunderStudios'
+description: 'Sistema interactivo de gestión de hogares con interfaz animada para ThunderMC 1.21.11'
+depend: [Essentials]
+softdepend: [LuckPerms]
+
+commands:
+  homes:
+    description: Abre el menú interactivo de hogares
+    aliases: [casas, homegui]
+    permission: thunderhomes.use
+    permission-message: "§cNo tienes permiso para usar este comando."
+  thunderhomes:
+    description: Comando administrativo de ThunderHomes
+    permission: thunderhomes.admin
+    permission-message: "§cNo tienes permiso para usar este comando."
+
+permissions:
+  thunderhomes.use:
+    description: Permite abrir el menú de hogares
+    default: true
+  thunderhomes.admin:
+    description: Permite recargar el plugin y acceso total
+    default: op
+  thunderhomes.home.*:
+    description: Desbloquea todos los hogares
+    default: op
+    children:
+      thunderhomes.home.user: true
+      thunderhomes.home.knight: true
+      thunderhomes.home.heroe: true
+      thunderhomes.home.legend: true
+      thunderhomes.home.mythic: true
+      thunderhomes.home.titan: true
+      thunderhomes.home.cosmos: true
+      thunderhomes.home.vip: true
+      thunderhomes.home.vipplus: true
+      thunderhomes.home.mvp: true
+
+  thunderhomes.home.user:
+    description: Desbloquea el hogar de Usuario
+    default: true
+  thunderhomes.home.knight:
+    description: Desbloquea el hogar de Knight
+    default: false
+  thunderhomes.home.heroe:
+    description: Desbloquea el hogar de Heroe
+    default: false
+  thunderhomes.home.legend:
+    description: Desbloquea el hogar de Legend
+    default: false
+  thunderhomes.home.mythic:
+    description: Desbloquea el hogar de Mythic
+    default: false
+  thunderhomes.home.titan:
+    description: Desbloquea el hogar de Titan
+    default: false
+  thunderhomes.home.cosmos:
+    description: Desbloquea el hogar de Cosmos
+    default: false
+
+  thunderhomes.home.vip:
+    description: Desbloquea el grupo de 7 hogares VIP
+    default: false
+  thunderhomes.home.vipplus:
+    description: Desbloquea el grupo de 7 hogares VIP+
+    default: false
+  thunderhomes.home.mvp:
+    description: Desbloquea el grupo de 7 hogares MVP
+    default: false

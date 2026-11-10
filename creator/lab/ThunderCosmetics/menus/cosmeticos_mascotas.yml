@@ -1,0 +1,125 @@
+menu_title: '&0&l|&r &0Cosméticos ▶ &#1E6BFFMascotas'
+open_command:
+  - menumascotas
+size: 36
+register_command: false
+update: true
+
+items:
+  # ============================================================
+  # FILA 2: FASES DE BEBÉ YODA
+  # ============================================================
+  'Pet_Fase1':
+    material: PLAYER_HEAD
+    slot: 11
+    skin: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzdkYjk2MzJjNzQ0MDkwZWE4ODE0ZGMyNWIzNTFhNjhlNWJhODI1NWY2Mzc0NTdjY2U4ZWIyMTY1NzkyYTE5YSJ9fX0='
+    display_name: '&#3CDB10&lBebé Yoda &7[Fase 1]'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&8Acompañante inicial básico'
+      - ''
+      - ' &8● &eCalidad: &#3CDB10SUPER &e⭐&7⭐⭐⭐⭐'
+      - ' &8● &eFase: &f1 &8/ &73 &8(&7Cabeza Estática&8)'
+      - ' &8● &eEfectos: &8Ninguno &7(Rendimiento Óptimo)'
+      - ''
+      - '&7▶ Clic para invocar'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics pet summon baby_yoda_phase1'
+
+  'Pet_Fase2':
+    material: PLAYER_HEAD
+    slot: 13
+    skin: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzdkYjk2MzJjNzQ0MDkwZWE4ODE0ZGMyNWIzNTFhNjhlNWJhODI1NWY2Mzc0NTdjY2U4ZWIyMTY1NzkyYTE5YSJ9fX0='
+    display_name: '&#732AE2&lBebé Yoda &7[Fase 2]'
+    item_flags:
+      - HIDE_ATTRIBUTES
+      - HIDE_ENCHANTS
+    enchantments:
+      - UNBREAKING;1
+    lore:
+      - '&8Acompañante con levitación activa'
+      - ''
+      - ' &8● &eCalidad: &#732AE2ÉPICA &e⭐⭐⭐&7⭐⭐'
+      - ' &8● &eFase: &f2 &8/ &73 &8(&7Cabeza Animada&8)'
+      - ' &8● &eEfectos: &bLevitación senoidal &7+ &dCerezo'
+      - ''
+      - '&7▶ Clic para invocar'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics pet summon baby_yoda_phase2'
+
+  'Pet_Fase3':
+    material: NETHERITE_CHESTPLATE
+    slot: 15
+    display_name: '&#5489FF&lGuardián Bebé Yoda &7[Fase 3]'
+    item_flags:
+      - HIDE_ATTRIBUTES
+      - HIDE_ENCHANTS
+      - HIDE_ARMOR_TRIM
+    enchantments:
+      - UNBREAKING;1
+    lore:
+      - '&8Mini guardián con armadura completa'
+      - ''
+      - ' &8● &eCalidad: &#5489FFLIMITED &e⭐⭐⭐⭐⭐'
+      - ' &8● &eFase: &f3 &8/ &73 &8(&7Medio Personaje Completo&8)'
+      - ' &8● &eArmadura: &8Netherite &7+ &eSilence Trim (Oro)'
+      - ' &8● &eObjeto: &aTótem de la Inmortalidad'
+      - ' &8● &eEfectos: &eDestellos dorados &7+ &eOscilación'
+      - ''
+      - '&7▶ Clic para invocar'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics pet summon baby_yoda_phase3'
+
+  # ============================================================
+  # FILA 4: NAVBAR & CONTROL
+  # ============================================================
+  'Navbar_Volver':
+    material: ARROW
+    slot: 27
+    display_name: '&#FFF275Volver al Armario'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&7Regresa al menú general de cosméticos.'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[openguimenu] cosmeticos_principal'
+
+  'Boton_Guardar_Mascota':
+    material: BARRIER
+    slot: 31
+    display_name: '&c&lGuardar Mascota'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&8Despawn de tu compañero actual'
+      - ''
+      - ' &8● &fCompañero activo: %thunder_pet%'
+      - ''
+      - '&7▶ Clic para guardar'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] cosmetics pet despawn'
+
+  'Navbar_Balance':
+    material: 'head-%player_name%'
+    slot: 35
+    display_name: '&#FFF275Tu Economía'
+    item_flags:
+      - HIDE_ATTRIBUTES
+    lore:
+      - '&8Resumen de divisas'
+      - ''
+      - ' &8● &fDinero: &#59E91F$%vault_eco_balance_formatted%'
+      - ' &8● &fAlmas: &#34B0F3%thundercurrencys_almas% ✹'
+      - ' &8● &fZafiros: &#1E6BFF%thundercurrencys_zafiros% ◆'
+      - ' &8● &fNivel: &#D48BFF%player_level% Nv.'
+      - ''
+      - '&7▶ Clic para ver detalles'
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[openguimenu] info_economia'
