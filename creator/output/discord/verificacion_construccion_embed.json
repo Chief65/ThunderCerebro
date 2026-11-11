@@ -1,0 +1,28 @@
+{
+  "embeds": [
+    {
+      "title": "🚧 Verificación Minecraft | En Construcción",
+      "description": "### 🔨 Módulo de Sincronización en Desarrollo\nEstamos implementando el sistema automatizado de vinculación entre cuentas de **Minecraft** y **Discord**.\n\n-# ᴇꜱᴛᴀᴍᴏꜱ ᴛʀᴀʙᴀᴊᴀɴᴅᴏ ᴘᴀʀᴀ ᴏꜰʀᴇᴄᴇʀᴛᴇ ʟᴀ ᴍᴇᴊᴏʀ ᴇxᴘᴇʀɪᴇɴᴄɪᴀ\n\n`🔗` **¿Qué incluirá este apartado?**\n> **Sincronización de Rangos:** Tus compras y rangos VIP se reflejarán al instante en Discord.\n> **Recompensas Exclusivas:** Recompensas y cosméticos in-game por vincular tu cuenta.\n> **Seguridad Reforzada:** Protección de identidad e historial de sanciones unificado.\n\n`📢` **Estado del Módulo:**\n> El comando y flujo de verificación estarán disponibles próximamente. Notificaremos su apertura oficial por anuncios de la network.",
+      "color": 16762880,
+      "footer": {
+        "text": "ThunderMC Network • Sistema de Verificación Oficial"
+      }
+    }
+  ],
+  "components": [
+    {
+      "type": 1,
+      "components": [
+        {
+          "type": 2,
+          "style": 5,
+          "label": "Volver al Inicio",
+          "emoji": {
+            "name": "⬅️"
+          },
+          "url": "https://discord.com/channels/1552715004669726802/1552723526996336724/1568202169633603704"
+        }
+      ]
+    }
+  ]
+}

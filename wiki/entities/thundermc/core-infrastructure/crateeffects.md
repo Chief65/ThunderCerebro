@@ -8,9 +8,71 @@
 ---
 
 ## 1. Propósito y Filosofía de Aislamiento
-Plugin desacoplado creado para dos propósitos complementarios:
+Plugin desacoplado creado para tres propósitos complementarios:
 1. **Motor Celebratorio Post-Recompensa**: Fuegos artificiales suaves, sonido envolvente y confeti seguro sin daño de impacto.
 2. **Motor de Apertura Shulker Box (CS:GO Roll)**: Animación custom in-world registrada como `OpeningProvider` (`Id: shulker_box`) en ExcellentCrates usando **Display Entities** (`BlockDisplay`, `ItemDisplay`, `TextDisplay`).
+3. **Motor de Apertura Calabaza de Halloween (CS:GO Roll)**: Animación temática (`Id: halloween`) con calabaza luminosa (`JACK_O_LANTERN`), dispersión de murciélagos voladores falsos, audio tétrico combinado y objetos emergiendo del interior de la calabaza hacia la tira CS:GO superior.
+
+---
+
+## 2. Animación Halloween Pumpkin CS:GO (`halloween`) & Efectos de Ambiente
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Player as Jugador
+    participant EC as ExcellentCrates
+    participant AEM as AmbientEffectManager
+    participant HO as HalloweenOpening
+    participant DE as Displays & Bats (World)
+
+    Note over AEM,DE: En Reposo (Idle): Niebla Cozy Smoke a ras de suelo + Llamas Soul Fire en ojos/boca + Witch Orbit
+    Note over AEM,DE: Evento Tétrico Periódico (~13s): Bloque oculta temporalmente -> BlockDisplay tiembla oscilatorio en X/Z (18t) + Sonidos Tenebrosos (Warden Heartbeat, Ghast, Witch, Wither) + Murciélago espectral
+    Player->>EC: Abre Crate Halloween
+    EC->>HO: createOpening() & start()
+    HO->>AEM: registerActiveOpening() -> Pausa efectos de reposo en la ubicación
+    HO->>DE: Spawnea Calabaza Luminosa (JACK_O_LANTERN BlockDisplay) a Yaw 90, Pitch 0 (Facing WEST)
+    HO->>DE: Spawnea 5 Murciélagos reales con dispersión e impulso vertical
+    HO->>Player: Audio Tétrico: Ghast, Wither, Warden, Cave Ambient & Bat Takeoff
+    HO->>DE: Niebla espesa (Soul Fire, Cozy Smoke, Squid Ink)
+    HO->>DE: 3 Ítems CS:GO emergen del interior de la calabaza hacia Y+1.45m
+    loop CS:GO Roll (23 giros con desaceleración)
+        HO->>DE: Cicla ítems aleatorios con sonido BLOCK_BONE_BLOCK_BREAK + UI_BUTTON_CLICK
+    end
+    HO->>DE: Aterriza en Premio Ganador (ItemDisplay pop 1.20x + Glow de rareza)
+    HO->>DE: Rayo cósmico triunfal + Fuegos artificiales Halloween (Naranja, Morado, Verde, Negro)
+    HO->>Player: Sonidos: UI_TOAST_CHALLENGE_COMPLETE + ENTITY_PLAYER_LEVELUP
+    Note over HO,DE: Despawn de murciélagos con humo oscuro y limpieza de displays
+    HO->>AEM: unregisterActiveOpening() -> Reactiva efectos de ambiente
+    HO-->>EC: onStop() -> Entrega recompensa final al jugador
+```
+
+### 2.1 Especificaciones de Ambiente (`AmbientEffectManager`)
+- **Orientación Fija**: La calabaza física se sincroniza a `BlockFace.WEST` (yaw 90.0, pitch 0.0) de forma automática.
+- **Partículas Pasivas (cada 4 ticks)**:
+  - Fuego normal (`FLAME`) sutil proyectado desde los ojos y boca tallados hacia el frente oeste (sin partículas azules ni moradas).
+  - Niebla de ultratumba a ras de suelo (`CAMPFIRE_COSY_SMOKE` en $Y+0.005$, naciendo directamente en la juntura del suelo).
+- **Temblores Periódicos (cada ~13s)**:
+  - **Vibración Física Sin Glow**: Mediante `BlockDisplay` temporal sin resplandor (`glowing: false`), oscila en alta frecuencia $X, Z$ ($\sin(\text{tick} \times 3.8) \times 0.035$) durante 18 ticks mientras oculta el bloque real, acompañado de chispas de llama normal y humo en la base.
+  - **Sonidos Tenebrosos Aleatorios**: Combina latidos profundos del Warden (`ENTITY_WARDEN_HEARTBEAT`), lamentos de Ghast (`ENTITY_GHAST_WARN`), maldición de Elder Guardian (`ENTITY_ELDER_GUARDIAN_CURSE`), risas de bruja (`ENTITY_WITCH_AMBIENT`) y crujidos.
+  - **Aparición de Murciélago**: Un murciélago espectral emerge de la calabaza, vuela erráticamente durante 36 ticks y se desvanece con humo y llamas normales.
+  - **Auto-pausa**: Se desactiva automáticamente mientras un jugador ejecuta la animación de apertura en ese bloque.
+
+### 2.2 Secuencia de Apertura Rediseñada (`HalloweenOpening`)
+1. **Transformación a Jack o' Lantern**: Spawnea un `BlockDisplay` con material `JACK_O_LANTERN` mirando fijamente a `(yaw 90, pitch 0)` (`BlockFace.WEST`) sin glow.
+2. **3 Pulsos de Vibración Pre-Apertura con Expansión**:
+   - **Pulso 1** (ticks 0-9): Crujido de calabaza y puerta vieja con temblor leve ($s=1.0 \to 1.045$). Pausa con latido de Warden.
+   - **Pulso 2** (ticks 15-24): Crujido de hueso y gemido sordo de Ghast con temblor medio ($s=1.045 \to 1.105$). Pausa con latido sordo.
+   - **Pulso 3** (ticks 30-39): Temblor violento ($s=1.105 \to 1.150$) con fuego emergiendo de los ojos.
+3. **Erupción Central**:
+   - La calabaza se fija en tamaño agrandado ($1.15\times$).
+   - Estallan 5 murciélagos voladores con velocidad ascendente.
+   - Erupción de 40 partículas de `FLAME` y lava brotando del centro hacia arriba.
+   - Nube de humo denso a ras de suelo.
+   - Sonidos de chillido de murciélago, gemido de Ghast y disparo de Blaze.
+4. **Ascenso del Carrusel CS:GO**:
+   - Tras el clímax de la erupción, los 3 ítems brotan desde el interior de la calabaza ($Y+0.35$) elevándose hacia $Y+1.45$.
+   - Inicio inmediato del giro CS:GO y proclamación del ganador con rayo y fuegos artificiales temáticos.
 
 ---
 

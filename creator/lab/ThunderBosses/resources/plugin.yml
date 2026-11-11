@@ -1,0 +1,25 @@
+name: ThunderBosses
+version: 1.0.0
+main: com.thunderstudios.bosses.ThunderBossesPlugin
+api-version: '1.21'
+author: ThunderStudios
+description: Sistema integral de Bosses mundiales, cinemáticas sincronizadas, tracking de DPS, GUI interactiva, buzón y tops rotativos FancyHolograms.
+
+depend:
+  - ThunderCinematics
+
+softdepend:
+  - FancyHolograms
+  - MythicMobs
+  - PlaceholderAPI
+
+commands:
+  boss:
+    description: Abre la interfaz interactiva de jefes y buzon de recompensas
+    aliases: [bosses]
+    permission: thunderbosses.player
+    usage: /boss
+  bossmanager:
+    description: Administracion avanzada de jefes, spawn, settops y temporadas
+    permission: thunderbosses.admin
+    usage: /bossmanager <spawn|settops|resetseason|forcespawn|help>

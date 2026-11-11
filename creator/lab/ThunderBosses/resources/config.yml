@@ -1,0 +1,65 @@
+settings:
+  weekly_season_days: 7
+  database_file: "bosses.db"
+
+bosses:
+  jinetecalabaza:
+    display_name: "&#E67E22🎃 &#D35400&lJinete Calabaza"
+    description: "&7El guerrero espectral de la noche eterna sobre su corcel de huesos."
+    mob_type: "mythic:JineteCalabaza"
+    max_health: 5000.0
+    spawn_interval_seconds: 3600
+    combat_time_limit_seconds: 900
+    cinematic_id: "boss_summon"
+    cinematic_radius: 40.0
+    spawn_location:
+      world: "Builds"
+      x: 83.5
+      y: 93.0
+      z: 380.5
+      yaw: 180.0
+      pitch: 0.0
+    rewards:
+      top1:
+        title: "&6&l[🏆 TOP 1 COMBATE]"
+        commands:
+          - "excellentcrates key give %player% llave_alien 2"
+          - "eco give %player% 5000"
+      top2:
+        title: "&f&l[🥈 TOP 2 COMBATE]"
+        commands:
+          - "excellentcrates key give %player% llave_alien 1"
+          - "eco give %player% 3000"
+      top3:
+        title: "&c&l[🥉 TOP 3 COMBATE]"
+        commands:
+          - "eco give %player% 1500"
+      top10:
+        title: "&e&l[🎖 TOP 10 COMBATE]"
+        commands:
+          - "eco give %player% 500"
+      participation:
+        title: "&a&l[⚔ RECOMPENSA DE CAZADOR]"
+        commands:
+          - "eco give %player% 150"
+    weekly_rewards:
+      top1:
+        title: "&6&l[👑 CAMPEÓN SEMANAL]"
+        commands:
+          - "excellentcrates key give %player% llave_alien 5"
+          - "eco give %player% 25000"
+      top2:
+        title: "&f&l[🥈 SUBCAMPEÓN SEMANAL]"
+        commands:
+          - "excellentcrates key give %player% llave_alien 3"
+          - "eco give %player% 15000"
+      top3:
+        title: "&c&l[🥉 TERCER PUESTO SEMANAL]"
+        commands:
+          - "excellentcrates key give %player% llave_alien 2"
+          - "eco give %player% 10000"
+      top10:
+        title: "&e&l[🎖 ÉLITE SEMANAL]"
+        commands:
+          - "excellentcrates key give %player% llave_alien 1"
+          - "eco give %player% 3000"

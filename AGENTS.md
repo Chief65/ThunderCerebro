@@ -87,4 +87,6 @@ ThunderCerebro/
 2. **Servidor Survival / Producción (`ymykh9qy.575c7473`)**:
    - **SOLO LECTURA POR DEFECTO**: El agente tiene **PROHIBIDO** editar, subir, renombrar o eliminar archivos en el Survival directamente.
    - **Confirmación Obligatoria**: Antes de realizar cualquier cambio en el Survival, el agente debe formular una pregunta de confirmación explícita al Sr Ramos y esperar su autorización directa.
+3. **Discord Oficial (Producción)**:
+   - **CONFIRMACIÓN OBLIGATORIA CON MENSAJE GRANDE**: El agente tiene **PROHIBIDO** enviar, modificar o borrar mensajes, embeds, componentes, canales o roles en el servidor de Discord Oficial sin antes solicitar permiso expreso al Sr Ramos mediante un mensaje visible y destacado (bloque de confirmación grande) detallando la acción y esperar su autorización directa.
 

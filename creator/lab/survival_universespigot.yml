@@ -26,18 +26,6 @@ asynchronous:
     # Configure the maximum amount of threads for world-ticking.
     # Recommended value: The amount of worlds in the server
     threads: 6
-  data-saving:
-    # Optimizes world/player data saving through multiple threads.
-    # Recommended value: true
-    enabled: false
-  inventory-updates:
-    # Optimizes inventory updates through multiple threads.
-    # Recommended value: false
-    enabled: false
-  packet-sending:
-    # Optimizes packet sending through multiple threads.
-    # Recommended value: false
-    enabled: false
 behavior:
   # Disables the usage of books.
   disableBooks: false
@@ -49,14 +37,16 @@ behavior:
   disableFluidTicking: false
   # Disables chunk ticking.
   disableChunkTicking: false
+  # Disables raid ticking.
+  disableRaidTicking: false
+  # Disables item enchantment ticking.
+  disableEnchantmentTicking: false
   # Disables block survival checks (i.e cactus wont break by nearby blocks).
   disableBlockSurvivalChecks: false
   # Prevents cactus flowers from growing.
   disableCactusFlowerGrow: false
   # Removes players from being listed on tablist by default.
   removePlayersFromTabList: false
-  # Uses an alternative system to Paper KeepAlive that doesn't kick the player by packet order.
-  alternativeKeepAlive: true
   # Disables minecraft locator bar system.
   disableLocatorBar: false
   # Prevents sensitive mobs to water from getting damage.
@@ -65,8 +55,8 @@ behavior:
   windChargesIgnoreExplosionKnockbackResistanceAttribute: false
   # Cancels projectile hits when the hit event is cancelled.
   cancelProjectileHitsWhenEventIsCancelled: false
-  # Retains player motions when a relative teleport happens.
-  retainPlayerMotionOnRelativeTeleports: false
+  # Prevents parrots from sitting on player shoulders.
+  disableParrotsSittingOnShoulder: false
   # Removes the inaccuracy on projectile movement.
   alwaysAccurateProjectiles: false
   # Disables 1.21.6 projectile margin expansion logic.
@@ -79,6 +69,12 @@ behavior:
   disableWorldDataSaving: false
   # Disables Minecraft Chat Signing to prevent player reporting
   disableChatReporting: false
+  # Disables player map items ticking in their inventory.
+  disablePlayerMapItemTicking: false
+  # Disables player inventory ticking.
+  disablePlayerInventoryTicking: false
+  # Disables entity freezing.
+  disableEntityFreezing: false
   # Disables entity portal tick handling (Affects players).
   disablePortalHandling: false
   # Disables Spigot Activation Range System.
@@ -95,10 +91,10 @@ behavior:
   oldDeathItemDropBehavior: true
   # Reverts food regeneration to 1.8 version.
   revertFoodRegeneration: false
-  # Makes the speed of cooking configurable
-  cookSpeedMultiplier: 1.0
+  # Minimum distance (in blocks) from a player required for mobs to spawn
+  minSpawnDistanceFromPlayer: 24.0
   # Makes entities only pushable by players.
-  onlyPlayersPushEntities: true
+  onlyPlayersPushEntities: false
   # Disables entity suffocation check.
   disableEntitySuffocationCheck: false
   # Disables entity world border damage check.
@@ -163,6 +159,8 @@ behavior:
   player:
     # Disables player swimming pose.
     disableSwimmingPose: false
+    # Disables pose collision checks and always use the player's desired pose
+    disablePlayerPoseCollisionCheck: false
   projectile-hit-box:
     # Specify which projectile entities should have an alternative hit bounding box.
     # Supported Format: `EntityType;X;Y;Z`
@@ -172,6 +170,10 @@ behavior:
     - EXAMPLE;0.67;0.3;0.67
   disable-goals:
     # Specify which entities should have their goals disabled.
+    entities:
+    - EXAMPLE
+  disable-default-equipment-population:
+    # Specify which entities should have their default equipment slot population disabled.
     entities:
     - EXAMPLE
   load-chunks:
@@ -194,10 +196,6 @@ behavior:
   disableVexCollisions: false
   # Disables block light updates (Might cause lighting issues).
   disableBlockLightUpdates: false
-  # Disables grass light checks.
-  disableGrassLightChecks: true
-  # Disables snow light checks.
-  disableSnowLightChecks: true
   # Disables spawner light checks.
   disableSpawnerLightChecks: true
   spawner:
@@ -230,7 +228,7 @@ alternative-farms:
 combat:
   mace:
     # Limits mace fall distance calculations to mitigate infinite damage.
-    limit-fall-distance: 15.0
+    limit-fall-distance: 10.0
     # Skips mace fall distance calculation to disable damage scaling.
     ignore-fall-distance: false
   # An alternative entity tracking order to have more consistent entity-tracking updates.
@@ -261,6 +259,8 @@ combat:
   enableBowBoosting: false
   # This will cause projectiles to have old collision from 1.8.
   oldCollisionsProjectile: false
+  # Fixes projectiles sometimes passing through players.
+  accurateProjectileCollisions: false
   # Disables the sweeping edge effect of swords.
   disableSweepingEdge: false
   # This will make fishing hooks knockback entities when struck.
@@ -283,9 +283,6 @@ combat:
     # Vertical limit of applied knockback.
     verticalLimit: 0.4000000059604645
 experimental:
-  # Optimizes player movement by reducing chunk source updates.
-  # Recommended value: true
-  reducePlayerChunkSourceUpdates: true
   # Disables the Paper chunk load version check (This allows, for example, to load chunks from 1.20.2 to 1.20.1).
   disableChunkNewerVersionLoadCheck: false
   # Allows changing the transport type used by Netty.
@@ -302,14 +299,18 @@ developer:
   recalculateChunksOutOfBounds: false
   # Skips validation for vanilla enchantment levels.
   allowInvalidEnchantLevels: false
+  # Skips validation for resource identifiers.
+  disableIdentifierValidation: false
+  # Allows asynchronous operations happen safely on World#isChunkGenerated.
+  asynchronousIsChunkGeneratedAPI: false
   # The minimum upward movement (in blocks) required to count as a jump.
   # Vanilla uses > 0.0, meaning any tiny upward movement is treated as a jump.
   # Raising this can reduce false positives from very small vertical changes
   # caused by lag, slabs, carpets, or floating-point precision.
   # Lowering it makes jump detection more sensitive.
   minJumpVerticalDeltaThreshold: 0.0
-  # Disables Spigot AsyncCatcher to allow operations like world loading to happen async.
-  disableAsyncCatcher: false
+  # Disables API DataVersion checks.
+  disableDataVersionChecks: false
   # Skips world session.lock file validation
   disableSessionLockFile: false
   # Prevents reuse of world time packets.
@@ -318,8 +319,8 @@ developer:
   callItemDamageEventForZeroDamage: false
   # Prevents sending shoot sounds to the player when the shoot event is cancelled.
   cancelArrowShootSoundWhenShootEventIsCancelled: false
-  # Prevents passengers from being dismounted from a player when teleporting.
-  retainPassengersForAPITeleports: false
+  # Calls EntityDamageEvent earlier.
+  callEntityDamageEventEarlier: false
   # Adds the packet ID before compressing packet data for custom efficient decoding process.
   # Recommended value: false (only compatible with custom proxy)
   addPacketIdBeforeCompressedData: false
@@ -330,16 +331,6 @@ misc:
   unlockAllRecipes: false
   # Makes Paper's max-joins-per-tick setting work per second instead of per tick.
   throttleLoginsPerSecond: false
-  # Disables the join/quit messages in chat.
-  disableJoinQuitMessage: false
-  log-cleaner:
-    # Clean old logs inside server's logs folder.
-    enabled: false
-    # Delete logs older than X days on server startup.
-    older-than: 30
-    # Retains only X number of log files on server startup.
-    # Recommended value: -1 (disabled)
-    max-count: -1
   sentry:
     # Sentry DSN for improved error logging
     dsn: ''
@@ -350,8 +341,6 @@ fixes:
   disableUnsupportedPostProcessingWarning: false
   # Prevents tracking unacknowledged chat messages to avoid player kicks.
   disableUnacknowledgedChatKick: false
-  # Prevents plugins from parsing placeholders in unintended ways.
-  fixPluginPlaceholderExploits: true
   # Allows tripwire hook duplication to work again.
   allowTripwireDisarmingExploit: false
   # Fixes ghost blocks caused by offhand placement.
@@ -370,9 +359,24 @@ fixes:
   disableSavingFireworks: true
   # Makes hoppers respect potions custom max stack size when hopper-amount > 1.
   respectCustomPotionsMaxStackSizeOnHoppers: false
-  # Recovers the vanilla void rings generation that Paper patched.
-  vanillaEndVoidRings: false
 limiters:
+  item:
+    # Limits the amount of item merging attempts per tick.
+    # Recommended value: 100-200
+    max-merge-attempts-per-tick: -1
+  redstone:
+    # Limits redstone operations in the configured region size if they pass a threshold.
+    enabled: true
+    # Maximum time (in milliseconds) that redstone can process per region per tick.
+    max-milliseconds-per-region: 5
+    # Size of regions for redstone limiting (in blocks).
+    # Each region is tracked independently. Smaller regions = more granular control but more overhead.
+    # Must be a power of 2: 256, 512, 1024, 2048, etc.
+    #
+    # Default: 512 (good balance for most servers)
+    # Smaller (256): More precise limiting, better for dense redstone areas
+    # Larger (1024-2048): Less overhead, better for spread-out builds
+    region-size: 512
   projectile:
     # Limits the amount of chunk loads per tick by projectiles.
     maxProjectileLoadsPerTick: 10
@@ -386,7 +390,7 @@ limiters:
     # Configures the limit of minecart per collision before removing them.
     excessMinecartsLimit: 8
     # Configures the limit of boat per collision before removing them.
-    excessBoatsLimit: 8
+    excessBoatsLimit: 2
   # Specify which entities should not be ticked.
   non-tickable-entities:
   - ENTITY_TYPE
@@ -405,17 +409,13 @@ particles:
   disableBubbleColumnParticles: true
   # Disables mob spawner particles.
   disableSpawnerParticles: true
-  # Disables new combat particles.
-  disableNewCombatParticles: false
 sounds:
   # Disables shoulder entity ambient sound.
   disableShoulderEntityAmbientSound: true
   # Disables piglin angry sound.
   disablePiglinAngerSound: false
-  # Disables entity footstep particle.
-  disableFootStepSounds: false
-  # Disables new combat sounds.
-  disableNewCombatSounds: false
+  # Disables water swimming sound.
+  disableWaterSwimSound: false
   # Disables shield sounds.
   disableShieldSounds: false
   # Disables piston sounds.
@@ -433,9 +433,6 @@ performance:
   # Throttles AI goal selector in entity inactive ticks.
   # Recommended value: true
   throttleInactiveGoalSelector: true
-  # Optimises datapack operations.
-  # Recommended value: true
-  optimiseDataPacks: false
   # Caches world configurations to reduce I/O operations.
   cacheWorldConfigurations: true
   # Disables server debug logging to improve performance.
@@ -457,7 +454,7 @@ performance:
     # Determines how much distance modifies an entity tick frequency. F=(distanceToPlayer^2) / (2^value)
     activation-distance-modifier: 9
     # Determines which entities wont be affected by Dynamic Brain logic.
-    disabled-entities: 
+    disabled-entities:
     - villager
     - zombie_villager
     - ender_dragon
@@ -465,9 +462,15 @@ performance:
     - warden
     - elder_guardian
     - copper_golem
-  # Disables the light checks for monsters that are not moving or attacking.
+  chunks:
+    # The minimum number of chunks to unload each tick.
+    min-unload-per-tick: 50
+    # The factor to determine maximum unload chunks per tick.
+    # The final value is current pending unload chunks * max-unload-per-tick-factor
+    max-unload-per-tick-factor: 0.05
+  # Optimizes how container data is loaded to improve performance.
   # Recommended value: false
-  disableMonsterNoActionTimeLightChecks: false
+  optimizedContainerLoading: false
   # Disables the criterion trigger for achievements which can be heavier sometimes (Advancements will not work!).
   # Recommended value: true (causes lazy recipe suggestion updates)
   disableCriterionTrigger: false
@@ -477,27 +480,13 @@ performance:
   virtual-threads:
     # Enables the use of Java 21+ Virtual Threads.
     enabled: false
-    # Uses virtual threads for the Bukkit scheduler.
-    bukkit-scheduler: false
     # Uses virtual threads for the Chat scheduler.
     chat-scheduler: false
-    # Uses virtual threads for the Authenticator scheduler.
-    authenticator-scheduler: false
     # Uses virtual threads for logging commands.
     command-logging: false
-    # Uses virtual threads for tab completing.
-    tab-completing: false
   # Disables block entity ticking such as hoppers, campfires, furnaces...
   disableBlockEntityTicking: false
-  # Disables moist checks for farmlands. This setting will cause farmland to never dry out
-  alwaysMoistFarmland: false
-  # Disables moist checks for sugarcane. This setting will cause sugarcane to never dry out
-  alwaysMoistSugarcane: false
-  # Check if cactus can survive before growing
-  checkIfCactusCanSurviveBeforeGrowth: true
   hoppers:
-    # Optimises hoppers by using faster logic.
-    enabled: true
     # Throttles the hopper for the specified amount of ticks if target container is full.
     # Recommended value: 8
     throttleFullTargetContainer: 5
@@ -518,9 +507,6 @@ performance:
     # Recommended value: true
     enableEfficientTickLimiter: true
     entity:
-      # Configure the amount of ticks should pass before executing entity collisions.
-      # Recommended value: 5
-      ticksBetweenCollisions: 5
       # Configure the amount of ticks should pass before updating entity line of sight.
       # Recommended value: 10
       ticksBetweenLineOfSightUpdate: 10
@@ -528,7 +514,7 @@ performance:
       # Recommended value: 4-5
       ticksBetweenWaterChecks: 4
       # Configure the amount of ticks should pass before checking for entity equipment changes.
-      # Recommended value: 4
+      # Recommended value: 1
       ticksBetweenEquipmentUpdate: 4
       # Configure the amount of ticks should pass before updating fluids on entity eyes.
       # Recommended value: 2
@@ -536,7 +522,3 @@ performance:
       # Configure the amount of ticks should pass before activating entities.
       # Recommended value: 3
       ticksBetweenActivationRangeDelay: 3
-    world:
-      # Configure the amount of ticks should pass before ticking raids.
-      # Recommended value: 1
-      ticksBetweenRaidTicking: 1

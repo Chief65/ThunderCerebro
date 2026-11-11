@@ -41,8 +41,13 @@ public class CrateEffectsCommand implements CommandExecutor, TabCompleter {
         }
 
         if (args[0].equalsIgnoreCase("reload")) {
+            plugin.reloadConfig();
             plugin.getEffectConfig().load();
-            sender.sendMessage(Component.text("[CrateEffects] Configuracion recargada correctamente.", NamedTextColor.GREEN));
+            plugin.registerOpeningProviders();
+            if (plugin.getHologramManager() != null) {
+                plugin.getHologramManager().load();
+            }
+            sender.sendMessage(Component.text("[CrateEffects] Configuracion, providers y hologramas recargados correctamente.", NamedTextColor.GREEN));
             return true;
         }
 

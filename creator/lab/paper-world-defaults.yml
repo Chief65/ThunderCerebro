@@ -16,7 +16,7 @@
 _version: 31
 anticheat:
   anti-xray:
-    enabled: false
+    enabled: true
     engine-mode: 1
     hidden-blocks:
     - copper_ore
@@ -62,26 +62,26 @@ chunks:
     snowball: -1
   fixed-chunk-inhabited-time: -1
   flush-regions-on-save: false
-  max-auto-save-chunks-per-tick: 24
-  prevent-moving-into-unloaded-chunks: false
+  max-auto-save-chunks-per-tick: 8
+  prevent-moving-into-unloaded-chunks: true
 collisions:
   allow-player-cramming-damage: false
   allow-vehicle-collisions: true
-  fix-climbing-bypassing-cramming-rule: false
-  max-entity-collisions: 8
+  fix-climbing-bypassing-cramming-rule: true
+  max-entity-collisions: 2
   only-players-collide: false
 command-blocks:
   force-follow-perm-level: true
   permissions-level: 2
 entities:
   armor-stands:
-    do-collision-entity-lookups: true
-    tick: true
+    do-collision-entity-lookups: false
+    tick: false
   behavior:
     allow-spider-world-border-climbing: true
     baby-zombie-movement-modifier: 0.5
     cooldown-failed-beehive-releases: true
-    disable-chest-cat-detection: false
+    disable-chest-cat-detection: true
     disable-creeper-lingering-effect: false
     disable-player-crits: false
     door-breaking-difficulty:
@@ -120,7 +120,7 @@ entities:
         per-player: false
     player-insomnia-start-ticks: 72000
     should-remove-dragon: false
-    spawner-nerfed-mobs-should-jump: false
+    spawner-nerfed-mobs-should-jump: true
     stuck-entity-poi-retry-delay: 200
     zombie-villager-infection-chance: default
     zombies-target-turtle-eggs: true
@@ -145,29 +145,29 @@ entities:
     despawn-range-shape: ELLIPSOID
     despawn-ranges:
       ambient:
-        hard: default
-        soft: default
+        hard: 72
+        soft: 30
       axolotls:
-        hard: default
-        soft: default
+        hard: 72
+        soft: 30
       creature:
-        hard: default
-        soft: default
+        hard: 72
+        soft: 30
       misc:
-        hard: default
-        soft: default
+        hard: 72
+        soft: 30
       monster:
-        hard: default
-        soft: default
+        hard: 72
+        soft: 30
       underground_water_creature:
-        hard: default
-        soft: default
+        hard: 72
+        soft: 30
       water_ambient:
-        hard: default
-        soft: default
+        hard: 72
+        soft: 30
       water_creature:
-        hard: default
-        soft: default
+        hard: 72
+        soft: 30
     despawn-time:
       llama_spit: disabled
       snowball: disabled
@@ -183,7 +183,7 @@ entities:
     iron-golems-can-spawn-in-air: false
     max-arrow-despawn-invulnerability: 200
     monster-spawn-max-light-level: default
-    non-player-arrow-despawn-rate: default
+    non-player-arrow-despawn-rate: '20'
     per-player-mob-spawns: true
     scan-for-legacy-ender-dragon: true
     skeleton-horse-thunder-spawn-chance: default
@@ -240,16 +240,16 @@ environment:
   locate-structures-outside-world-border: false
   max-block-ticks: 65536
   max-fluid-ticks: 65536
-  nether-ceiling-void-damage-height: disabled
+  nether-ceiling-void-damage-height: 127
   optimize-explosions: false
   portal-create-radius: 16
   portal-search-radius: 128
   portal-search-vanilla-dimension-scaling: true
   treasure-maps:
-    enabled: true
+    enabled: false
     find-already-discovered:
       loot-tables: default
-      villager-trade: false
+      villager-trade: true
   void-damage-amount: 4.0
   void-damage-min-build-height-offset: -64.0
   water-over-lava-flow-speed: 5
@@ -295,7 +295,7 @@ misc:
   disable-sprint-interruption-on-attack: false
   legacy-ender-pearl-behavior: false
   max-leash-distance: default
-  redstone-implementation: VANILLA
+  redstone-implementation: ALTERNATE_CURRENT
   show-sign-click-command-failure-msgs-to-player: false
   update-pathfinding-on-block-update: true
 scoreboards:
@@ -309,8 +309,8 @@ tick-rates:
       validatenearbypoi: -1
   container-update: 1
   dry-farmland: 1
-  grass-spread: 1
-  mob-spawner: 1
+  grass-spread: 4
+  mob-spawner: 2
   sensor:
     villager:
       secondarypoisensor: 40

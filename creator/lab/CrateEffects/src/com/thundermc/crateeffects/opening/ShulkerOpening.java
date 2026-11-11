@@ -139,6 +139,9 @@ public class ShulkerOpening extends WorldOpening {
             }
 
             if (crateBlock != null) {
+                if (effectsPlugin.getHologramManager() != null) {
+                    effectsPlugin.getHologramManager().hideHologram(crateBlock.getLocation());
+                }
                 originalBlockData = crateBlock.getBlockData();
                 // Epicentro: anclado exactamente en la base del bloque físico (Y=0 del bloque)
                 displayLocation = crateBlock.getLocation().clone().add(0.5, 0.0, 0.5);
@@ -786,6 +789,9 @@ public class ShulkerOpening extends WorldOpening {
 
         // Restaurar el bloque físico y holograma oficial
         if (crateBlock != null) {
+            if (effectsPlugin.getHologramManager() != null) {
+                effectsPlugin.getHologramManager().showHologram(crateBlock.getLocation());
+            }
             restoreRealBlock();
             this.showHologram(WorldPos.from(crateBlock));
             crateBlock = null;

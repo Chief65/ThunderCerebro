@@ -27,11 +27,12 @@ MinionCalabaza:
   Equipment:
     # Cabeza personalizada #120021
     - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDNjMDAxNTRjNTYxZjNkNjZhYzY5YjM3ZDA1NmE2MTBmMzcwMGY0MWVhOTMyM2NkZDQwZWViYTVlNmYzZGY5MSJ9fX0=} HEAD
-    # Sin torso ni armadura (solo la cabeza flota y revolotea con el Allay)
-    - AIR CHEST
+    # Pechera de cuero naranja con trim Silence de cobre
+    - MinionCalabaza_Pechera CHEST
     - AIR LEGS
     - AIR FEET
-    - AIR HAND
+    # Azada de Netherite encantada
+    - MinionCalabaza_Azada HAND
     - AIR OFFHAND
   AIGoalSelectors:
     - 0 clear

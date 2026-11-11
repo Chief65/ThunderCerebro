@@ -67,3 +67,126 @@ rarity_palettes:
     shape: "BALL"
     flicker: true
     trail: false
+
+# ==============================================================================
+#                 Animación de Preview de Cajas (Estilo Homes)
+#   Muestra secuencialmente las recompensas al abrir la preview de cualquier caja
+# ==============================================================================
+preview_animation:
+  enabled: true
+  # Ticks de retardo entre la aparición de cada recompensa (1 tick = ultra fluido)
+  tick_delay: 1
+  # Efectos de sonido (BLOCK_NOTE_BLOCK_CHIME incremental y BLOCK_NOTE_BLOCK_BELL final)
+  sound_effects: true
+  chime_volume: 0.45
+  bell_volume: 0.7
+
+# ==============================================================================
+#                 Hologramas Custom de Cajas (Diseño ThunderMC)
+#  - Sin línea superior de precio
+#  - Fondo 100% transparente (sin recuadro gris oscuro)
+#  - Un solo bloque monolítico sincronizado (idéntico al sistema de NPCs)
+#  - Control total línea por línea por cada caja
+# ==============================================================================
+holograms:
+  enabled: true
+  # Desactiva los hologramas nativos de ExcellentCrates para que no se dupliquen
+  disable_excellentcrates_holograms: true
+
+  # Altura respecto a la base del bloque de la caja (bajado a ras para reposar sobre la caja)
+  y_offset: 1.35
+  # Escala unificada del display
+  scale: 0.90
+
+  # Configuración específica por ID de caja (línea por línea)
+  crates:
+    gadgets:
+      lines:
+        - "&6&lCAJA"
+        - "&e&lGADGETS"
+        - "&f&lCONSIGUE LLAVES"
+        - "&7/almas &8- &7/tienda"
+        - "&e★★★★&7★"
+        - "&7▲ &fClick-Izq: &7Preview ▲"
+        - "&a▲ &aClick-Der: &aAbrir &a▲"
+
+    mitica:
+      lines:
+        - "&c&lCAJA"
+        - "&4&lMITICA"
+        - "&f&lCONSIGUE LLAVES"
+        - "&7/almas &8- &7/tienda"
+        - "&e★★★★★"
+        - "&7▲ &fClick-Izq: &7Preview ▲"
+        - "&a▲ &aClick-Der: &aAbrir &a▲"
+
+    limitada:
+      lines:
+        - "&c&lCAJA"
+        - "&#FF55FF&l¡&#00FFFF&lL&#FFFF55&lI&#55FF55&lM&#FF5555&lI&#FFAA00&lT&#55FFFF&lE&#FF55FF&lD&#FFFF55&l!"
+        - "&f&lCONSIGUE LLAVES"
+        - "&7/almas &8- &7/tienda"
+        - "&e★★★★★"
+        - "&7▲ &fClick-Izq: &7Preview ▲"
+        - "&a▲ &aClick-Der: &aAbrir &a▲"
+
+    limited:
+      lines:
+        - "&c&lCAJA"
+        - "&#FF55FF&l¡&#00FFFF&lL&#FFFF55&lI&#55FF55&lM&#FF5555&lI&#FFAA00&lT&#55FFFF&lE&#FF55FF&lD&#FFFF55&l!"
+        - "&f&lCONSIGUE LLAVES"
+        - "&7/almas &8- &7/tienda"
+        - "&e★★★★★"
+        - "&7▲ &fClick-Izq: &7Preview ▲"
+        - "&a▲ &aClick-Der: &aAbrir &a▲"
+
+    rara:
+      lines:
+        - "&9&lCAJA"
+        - "&b&lRARA"
+        - "&f&lCONSIGUE LLAVES"
+        - "&7/almas &8- &7/tienda"
+        - "&e★★★&7★★"
+        - "&7▲ &fClick-Izq: &7Preview ▲"
+        - "&a▲ &aClick-Der: &aAbrir &a▲"
+
+    super:
+      lines:
+        - "&2&lCAJA"
+        - "&a&lSUPER"
+        - "&f&lCONSIGUE LLAVES"
+        - "&7/almas &8- &7/tienda"
+        - "&e★★&7★★★"
+        - "&7▲ &fClick-Izq: &7Preview ▲"
+        - "&a▲ &aClick-Der: &aAbrir &a▲"
+
+    consumibles:
+      lines:
+        - "&2&lCAJA"
+        - "&a&lCONSUMIBLES"
+        - "&f&lCONSIGUE LLAVES"
+        - "&7/almas &8- &7/tienda"
+        - "&e★★&7★★★"
+        - "&7▲ &fClick-Izq: &7Preview ▲"
+        - "&a▲ &aClick-Der: &aAbrir &a▲"
+
+    halloween:
+      lines:
+        - "&#FF5500&lCAJA"
+        - "&#FFAA00&lHALLOWEEN"
+        - "&f&lCONSIGUE LLAVES"
+        - "&7/almas &8- &7/tienda"
+        - "&6★★★★★"
+        - "&7▲ &fClick-Izq: &7Preview ▲"
+        - "&a▲ &aClick-Der: &aAbrir &a▲"
+
+    vote:
+      lines:
+        - "&3&lCAJA"
+        - "&b&lVOTE"
+        - "&f&lCONSIGUE LLAVES"
+        - "&7/vote"
+        - "&e★★★&7★★"
+        - "&7▲ &fClick-Izq: &7Preview ▲"
+        - "&a▲ &aClick-Der: &aAbrir &a▲"
+

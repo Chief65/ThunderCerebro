@@ -49,12 +49,13 @@ get sorteos_db.json
 ## 🛡️ Reglas de Operación (Producción)
 
 1. **Servicio en vivo**: tratar como producción. **Pedir confirmación explícita al Sr Ramos antes de subir, sobrescribir o borrar** cualquier archivo.
-2. **Backup obligatorio**: antes de sobrescribir, renombrar a `.bak` en remoto.
-3. **Validar antes de subir**: `python -m py_compile gateway_bot.py` en local.
-4. **Datos vivos** (`postulaciones_db.json`, `sorteos_db.json`): el bot los escribe en caliente. **Nunca sobrescribirlos con el bot encendido**; solo descargarlos. Fuente de verdad = Vultam, no el PC.
-5. **Reinicio**: sin API Key, el reinicio lo hace el Sr Ramos desde el panel (Console → Restart). Avisarle tras cada subida.
-6. **Instancia única**: nunca ejecutar `INICIAR_BOT.bat` en local mientras Vultam está activo (doble sesión de Gateway con el mismo token).
-7. **`.env`**: contiene el token del bot. No mostrar su contenido en el chat.
+2. **Discord Oficial (Producción)**: **Confirmación obligatoria con mensaje grande**. Antes de enviar, editar o borrar mensajes/embeds/componentes en canales del Discord Oficial, solicitar permiso con un aviso destacado y esperar autorización.
+3. **Backup obligatorio**: antes de sobrescribir, renombrar a `.bak` en remoto.
+4. **Validar antes de subir**: `python -m py_compile gateway_bot.py` en local.
+5. **Datos vivos** (`postulaciones_db.json`, `sorteos_db.json`): el bot los escribe en caliente. **Nunca sobrescribirlos con el bot encendido**; solo descargarlos. Fuente de verdad = Vultam, no el PC.
+6. **Reinicio**: sin API Key, el reinicio lo hace el Sr Ramos desde el panel (Console → Restart). Avisarle tras cada subida.
+7. **Instancia única**: nunca ejecutar `INICIAR_BOT.bat` en local mientras Vultam está activo (doble sesión de Gateway con el mismo token).
+8. **`.env`**: contiene el token del bot. No mostrar su contenido en el chat.
 
 ## 📁 Código fuente local
 - Desarrollo: `creator/lab/discord_bot/`

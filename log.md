@@ -2,6 +2,187 @@
 
 Registro cronológico e incremental de todas las operaciones realizadas en **ThunderCerebro**.
 
+## [2026-11-11] crateeffects & thunderbosses | Hologramas Unificados de Cajas (Línea por Línea), Tops Triplicados y Reactivación de ThunderShields
+- **Archivos Creados / Modificados**:
+  - [`creator/lab/ThunderBosses/src/com/thunderstudios/bosses/ThunderBossesPlugin.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderBosses/src/com/thunderstudios/bosses/ThunderBossesPlugin.java)
+  - [`creator/lab/ThunderBosses/src/com/thunderstudios/bosses/hologram/LeaderboardHologramManager.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderBosses/src/com/thunderstudios/bosses/hologram/LeaderboardHologramManager.java)
+  - [`creator/lab/ThunderBosses/src/com/thunderstudios/bosses/hook/ThunderBossesExpansion.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderBosses/src/com/thunderstudios/bosses/hook/ThunderBossesExpansion.java)
+  - [`creator/lab/CrateEffects/src/com/thundermc/crateeffects/CrateEffects.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/CrateEffects/src/com/thundermc/crateeffects/CrateEffects.java)
+  - [`creator/lab/CrateEffects/src/com/thundermc/crateeffects/CrateEffectsCommand.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/CrateEffects/src/com/thundermc/crateeffects/CrateEffectsCommand.java)
+  - [`creator/lab/CrateEffects/src/com/thundermc/crateeffects/hologram/CrateHologramManager.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/CrateEffects/src/com/thundermc/crateeffects/hologram/CrateHologramManager.java)
+  - [`creator/lab/CrateEffects/src/com/thundermc/crateeffects/opening/HalloweenOpening.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/CrateEffects/src/com/thundermc/crateeffects/opening/HalloweenOpening.java)
+  - [`creator/lab/CrateEffects/src/com/thundermc/crateeffects/opening/ShulkerOpening.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/CrateEffects/src/com/thundermc/crateeffects/opening/ShulkerOpening.java)
+  - [`creator/lab/CrateEffects/resources/config.yml`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/CrateEffects/resources/config.yml)
+  - [`creator/output/plugins/ThunderBosses-1.0.0.jar`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/output/plugins/ThunderBosses-1.0.0.jar)
+  - [`creator/output/plugins/CrateEffects-1.0.0.jar`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/output/plugins/CrateEffects-1.0.0.jar)
+  - [`wiki/entities/thundermc/core-infrastructure/crateeffects.md`](file:///C:/Users/PC/Desktop/ThunderCerebro/wiki/entities/thundermc/core-infrastructure/crateeffects.md)
+  - [`wiki/entities/thundermc/core-infrastructure/thunderbosses.md`](file:///C:/Users/PC/Desktop/ThunderCerebro/wiki/entities/thundermc/core-infrastructure/thunderbosses.md)
+- **Implementación Técnica**:
+  1. **Tops de Bosses Triplicados & Ranking Personal**:
+     - Ciclo de rotación de tops de `ThunderBosses` triplicado a 12s por top (24s el ciclo total).
+     - Implementada expansión PAPI `thunderbosses` para mostrar la posición personal (`25º Dragonmil65 X KILLS/DMG`) en la base del holograma.
+  2. **Hologramas Custom de Cajas Unificados**:
+     - Neutralizado el gestor default de ExcellentCrates en `plugins/ExcellentCrates/config.yml` (`Holograms.Enabled: false`).
+     - Desplegado sistema de holograma monolítico unificado (un solo TextDisplay, idéntico a NPCs) con fondo transparente, sombra y altura calibrada a ras ($Y+1.35$, escala `0.90x`).
+     - Purgadas entradas persistentes de `FancyHolograms/holograms.yml` y configurada persistencia volátil (`persistent: false`).
+     - Sincronización atómica con aperturas (`hideHologram` / `showHologram` con `forceHideHologram` y `forceShowHologram`), asegurando que desaparezca en la apertura y reaparezca al concluir formalmente en `onStop()`.
+     - Control total configurable línea por línea vía `lines:` en `plugins/CrateEffects/config.yml` para cada caja (`gadgets`, `mitica`, `limitada`, `rara`, `super`, `consumibles`, `halloween`, `vote`).
+  3. **Reactivación de ThunderShields**:
+     - Reactivado `ThunderShields-1.1.0-PAPER.jar` en `/plugins` del servidor de pruebas tras eliminar el sufijo `.dis`.
+     - Sistema de resurrección nativa determinista y soporte retroactivo verificado en arranque.
+- **Despliegue Operativo**:
+  - Compilados y desplegados los JARs en el servidor de pruebas (`274758bd`).
+  - Servidor reiniciado limpiamente y Dragonmil65 transferido vía Velocity.
+
+## [2026-11-10] discord_bot | Despliegue de Portal Components V2 e Hilos en Discord Oficial
+- **Archivos Creados / Modificados**:
+  - [`creator/lab/discord_bot/deploy_portal_official.py`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/discord_bot/deploy_portal_official.py)
+  - [`CLAUDE.md`](file:///C:/Users/PC/Desktop/ThunderCerebro/CLAUDE.md)
+  - [`AGENTS.md`](file:///C:/Users/PC/Desktop/ThunderCerebro/AGENTS.md)
+  - [`.agents/skills/startupfabio/SKILL.md`](file:///C:/Users/PC/Desktop/ThunderCerebro/.agents/skills/startupfabio/SKILL.md)
+- **Implementación Técnica**:
+  1. **Regla de Producción Discord Oficial**: Establecida la obligación de confirmación previa con bloque destacado antes de cualquier alteración en canales/roles de producción en Discord.
+  2. **Creación de Hilos Oficiales**: Generados 6 hilos dedicados en `🏡・𝖨nformacion` (`1567986286831214624`): `🕹️・empezar-a-jugar`, `🤖・verificacion-minecraft`, `🎙️・chat-de-voz`, `📜・normativa-y-reglas`, `🔎・postulaciones` y `🎫・soporte-y-tickets`.
+  3. **Portal Components V2**: Publicado mensaje interactivo principal con banner GIF recortado (`cartel_thundermc_short.gif`), botones conectados a los IDs oficiales y logo dividido en 10 fragmentos con enlaces de footer.
+  4. **Poblado de Contenidos**: Desplegados embeds oficiales en cada hilo, incluyendo los estados *En Construcción* en Verificación Minecraft y Postulaciones, y enlace dinámico de retorno "Volver al Inicio" hacia el mensaje principal.
+
+## [2026-11-10] discord_bot | Embeds de Mantenimiento ("Bajo Construcción") en Verificación Minecraft y Postulaciones
+- **Archivos Creados / Modificados**:
+  - [`creator/lab/discord_bot/send_construccion_embeds.py`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/discord_bot/send_construccion_embeds.py)
+  - [`creator/output/discord/verificacion_construccion_embed.json`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/output/discord/verificacion_construccion_embed.json)
+  - [`creator/output/discord/postulaciones_construccion_embed.json`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/output/discord/postulaciones_construccion_embed.json)
+- **Implementación Técnica**:
+  1. **Postulaciones (`1568202156090073101`)**: Eliminado el formulario antiguo interactivo con selector (`1568310308051882086`) y desplegado embed informativo de *Convocatorias & Postulaciones | En Construcción* con color `#FFC800`, botón de retorno al portal de inicio y botón de soporte vía tickets.
+  2. **Verificación Minecraft (`1568311086321631273`)**: Canal de destino del botón de verificación en el portal principal (`#embeds`), actualizado con embed de *Verificación Minecraft | En Construcción* con detalle de futuras funcionalidades (sincronización de rangos, cosméticos y recompensas) y botón de retorno al portal.
+
+## [2026-11-10] thunderbosses & polish | Supresión de Hologramas Encima del Boss y Comando `/bossmanager setspawn`
+- **Archivos Modificados**:
+  - [`creator/lab/ThunderBosses/src/com/thunderstudios/bosses/hologram/BossHologramHook.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderBosses/src/com/thunderstudios/bosses/hologram/BossHologramHook.java)
+  - [`creator/lab/ThunderBosses/src/com/thunderstudios/bosses/model/BossDefinition.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderBosses/src/com/thunderstudios/bosses/model/BossDefinition.java)
+  - [`creator/lab/ThunderBosses/src/com/thunderstudios/bosses/command/BossManagerCommand.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderBosses/src/com/thunderstudios/bosses/command/BossManagerCommand.java)
+  - [`creator/output/plugins/ThunderBosses-1.0.0.jar`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/output/plugins/ThunderBosses-1.0.0.jar)
+  - [`wiki/entities/thundermc/core-infrastructure/thunderbosses.md`](file:///C:/Users/PC/Desktop/ThunderCerebro/wiki/entities/thundermc/core-infrastructure/thunderbosses.md)
+- **Implementación Técnica**:
+  1. **Visual Limpio del Jefe**: Desactivados por completo los hologramas flotantes sobre la cabeza del boss. Únicamente se renderiza su nombre nativo (`Display` de MythicMobs) y la BossBar de vida en la parte superior de la pantalla.
+  2. **Comando `/bossmanager setspawn <bossId>`**: Permite fijar la posición exacta del jugador (`world`, `x`, `y`, `z`, `yaw`, `pitch`), actualizando dinámicamente el `BossDefinition` en memoria y persistiendo las coordenadas en `config.yml`.
+- **Despliegue Operativo**:
+  - Compilado JAR (57.244 bytes) y subido a Pruebas vía SFTP.
+  - Servidor reiniciado y `Dragonmil65` transferido vía Velocity.
+
+## [2026-11-10] thunderbosses & thundercinematics | Despliegue de Sistema Integral de Bosses, Tops Rotativos, Buzón y Parche de Interacción
+- **Archivos Creados / Modificados**:
+  - [`creator/lab/ThunderCinematics/src/com/thunderstudios/cinematics/engine/CinematicEngine.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderCinematics/src/com/thunderstudios/cinematics/engine/CinematicEngine.java)
+  - [`creator/lab/ThunderCinematics/src/com/thunderstudios/cinematics/engine/CinematicSession.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderCinematics/src/com/thunderstudios/cinematics/engine/CinematicSession.java)
+  - [`creator/lab/ThunderCinematics/src/com/thunderstudios/cinematics/engine/PlayerStateBackup.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderCinematics/src/com/thunderstudios/cinematics/engine/PlayerStateBackup.java)
+  - [`creator/lab/ThunderCinematics/src/com/thunderstudios/cinematics/listener/CinematicListener.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderCinematics/src/com/thunderstudios/cinematics/listener/CinematicListener.java)
+  - [`creator/lab/ThunderBosses/src/com/thunderstudios/bosses/ThunderBossesPlugin.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderBosses/src/com/thunderstudios/bosses/ThunderBossesPlugin.java)
+  - [`creator/lab/ThunderBosses/src/com/thunderstudios/bosses/database/DatabaseManager.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderBosses/src/com/thunderstudios/bosses/database/DatabaseManager.java)
+  - [`creator/lab/ThunderBosses/src/com/thunderstudios/bosses/manager/BossSpawnManager.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderBosses/src/com/thunderstudios/bosses/manager/BossSpawnManager.java)
+  - [`creator/lab/ThunderBosses/src/com/thunderstudios/bosses/manager/DamageTracker.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderBosses/src/com/thunderstudios/bosses/manager/DamageTracker.java)
+  - [`creator/lab/ThunderBosses/src/com/thunderstudios/bosses/manager/MailboxManager.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderBosses/src/com/thunderstudios/bosses/manager/MailboxManager.java)
+  - [`creator/lab/ThunderBosses/src/com/thunderstudios/bosses/manager/SeasonManager.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderBosses/src/com/thunderstudios/bosses/manager/SeasonManager.java)
+  - [`creator/lab/ThunderBosses/src/com/thunderstudios/bosses/hologram/BossHologramHook.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderBosses/src/com/thunderstudios/bosses/hologram/BossHologramHook.java)
+  - [`creator/lab/ThunderBosses/src/com/thunderstudios/bosses/hologram/LeaderboardHologramManager.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderBosses/src/com/thunderstudios/bosses/hologram/LeaderboardHologramManager.java)
+  - [`creator/lab/ThunderBosses/src/com/thunderstudios/bosses/gui/BossMenuGUI.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderBosses/src/com/thunderstudios/bosses/gui/BossMenuGUI.java)
+  - [`creator/lab/ThunderBosses/src/com/thunderstudios/bosses/gui/MailboxGUI.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderBosses/src/com/thunderstudios/bosses/gui/MailboxGUI.java)
+  - [`creator/output/plugins/ThunderBosses-1.0.0.jar`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/output/plugins/ThunderBosses-1.0.0.jar)
+  - [`creator/output/plugins/ThunderCinematics-1.0.0.jar`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/output/plugins/ThunderCinematics-1.0.0.jar)
+  - [`wiki/entities/thundermc/core-infrastructure/thunderbosses.md`](file:///C:/Users/PC/Desktop/ThunderCerebro/wiki/entities/thundermc/core-infrastructure/thunderbosses.md)
+- **Implementación Técnica**:
+  1. **Parche de Interacción / Cofres**: Corregido orden de desregistro de espectadores en `CinematicSession.end()` y añadida auto-recuperación en `CinematicListener.onPlayerInteract()` con sincronización forzada `closeInventory()` y `updateInventory()`.
+  2. **ThunderBosses Core**: Sistema desacoplado con persistencia SQLite (`bosses.db`) para temporadas semanales (7d), tracking de DPS, y buzón de recompensas offline/full-inv.
+  3. **Alertas & Cinemática Sincronizada**: Anuncios a 10m, 5m, 1m y cuenta regresiva 5s..1s antes de activar `ThunderCinematics`.
+  4. **Tops Rotativos FancyHolograms (`/bossmanager settops <boss>`)**: Ciclo rotativo entre Top 10 Kills y Top 10 Damage con barra de carga animada (`&a&m   &8&m   `) y temporizador de temporada semanal.
+  5. **GUI & Buzón Integrado (`/boss`)**: Menú interactivo con estado del próximo jefe, ranking personal y buzón con botón de "Reclamar Todo".
+- **Despliegue Operativo**:
+  - Compilados ambos JARs y subidos a Pruebas vía SFTP.
+  - Servidor reiniciado y permisos `thunderbosses.*` asignados.
+
+## [2026-11-10] thundercinematics & core | Desarrollo y Despliegue de Motor de Cinemáticas Desacoplado y Escena `boss_summon`
+- **Archivos Creados**:
+  - [`creator/lab/ThunderCinematics/src/com/thunderstudios/cinematics/ThunderCinematics.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderCinematics/src/com/thunderstudios/cinematics/ThunderCinematics.java)
+  - [`creator/lab/ThunderCinematics/src/com/thunderstudios/cinematics/engine/CinematicEngine.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderCinematics/src/com/thunderstudios/cinematics/engine/CinematicEngine.java)
+  - [`creator/lab/ThunderCinematics/src/com/thunderstudios/cinematics/engine/CinematicSession.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderCinematics/src/com/thunderstudios/cinematics/engine/CinematicSession.java)
+  - [`creator/lab/ThunderCinematics/src/com/thunderstudios/cinematics/engine/PlayerStateBackup.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderCinematics/src/com/thunderstudios/cinematics/engine/PlayerStateBackup.java)
+  - [`creator/lab/ThunderCinematics/src/com/thunderstudios/cinematics/camera/CameraPath.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderCinematics/src/com/thunderstudios/cinematics/camera/CameraPath.java)
+  - [`creator/lab/ThunderCinematics/src/com/thunderstudios/cinematics/camera/OrbitCameraPath.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderCinematics/src/com/thunderstudios/cinematics/camera/OrbitCameraPath.java)
+  - [`creator/lab/ThunderCinematics/src/com/thunderstudios/cinematics/camera/DollyCameraPath.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderCinematics/src/com/thunderstudios/cinematics/camera/DollyCameraPath.java)
+  - [`creator/lab/ThunderCinematics/src/com/thunderstudios/cinematics/scenes/CinematicScene.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderCinematics/src/com/thunderstudios/cinematics/scenes/CinematicScene.java)
+  - [`creator/lab/ThunderCinematics/src/com/thunderstudios/cinematics/scenes/BossSummonScene.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderCinematics/src/com/thunderstudios/cinematics/scenes/BossSummonScene.java)
+  - [`creator/lab/ThunderCinematics/src/com/thunderstudios/cinematics/listener/CinematicListener.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderCinematics/src/com/thunderstudios/cinematics/listener/CinematicListener.java)
+  - [`creator/lab/ThunderCinematics/src/com/thunderstudios/cinematics/api/CinematicAPI.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderCinematics/src/com/thunderstudios/cinematics/api/CinematicAPI.java)
+  - [`creator/lab/ThunderCinematics/src/com/thunderstudios/cinematics/command/CinematicCommand.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderCinematics/src/com/thunderstudios/cinematics/command/CinematicCommand.java)
+  - [`creator/output/plugins/ThunderCinematics-1.0.0.jar`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/output/plugins/ThunderCinematics-1.0.0.jar)
+  - [`wiki/entities/thundermc/core-infrastructure/thundercinematics.md`](file:///C:/Users/PC/Desktop/ThunderCerebro/wiki/entities/thundermc/core-infrastructure/thundercinematics.md)
+- **Implementación Técnica**:
+  1. **Control de Cámara Cinemática Seguro**: Congelamiento de jugadores mediante cambio temporal a `SPECTATOR`, invulnerabilidad activa y anulación de eventos de movimiento/interacción.
+  2. **Interpolación Orbital & Shake**: Trayectorias con suavizado Ease-In-Out coseno (`OrbitCameraPath`) calculando dinámicamente `yaw` y `pitch` hacia el punto focal, con trauma de sacudida de pantalla (`shakeTrauma`) ante rayos y rugidos.
+  3. **Escena de Ejemplo `boss_summon` (5.0s / 100t)**:
+     - Ticks 0-35: Glifo ritual en tierra con partículas de fuego y humo denso, advertencia en actionbar y primer rayo cósmico con screen shake.
+     - Ticks 35-50: Segundo rayo, grieta de lava y humo, plunge de cámara hacia ángulo bajo.
+     - Ticks 50-65: Tercer rayo directo al centro, estruendo masivo (Wither + Warden roar), explosión de lava y ascenso del avatar Netherite desde el subsuelo.
+     - Ticks 65-85: Onda expansiva de partículas de fuego y tótem, título centelleante `"IGNIS EL DESTRUCTOR"` y rugido de dragón.
+     - Ticks 85-100: Retorno atómico y seguro al modo y posición original del jugador con mensaje de inicio de batalla.
+  4. **Protección Anti-Desconexión**: Respaldo en memoria `PlayerStateBackup` con restauración forzada en `PlayerQuitEvent`, `PlayerDeathEvent` y `onDisable`.
+- **Despliegue Operativo**:
+  - Compilado JAR (25.025 bytes) y subido a Pruebas vía SFTP.
+  - Servidor reiniciado, permisos asignados y Dragonmil65 transferido exitosamente vía Velocity.
+
+## [2026-11-10] crateeffects & polish | Refinamiento de Animación Halloween: Jack o' Lantern, 3 Vibraciones, Humo Rasante y Fuego Puro
+- **Archivos Modificados**:
+  - [`creator/lab/CrateEffects/src/com/thundermc/crateeffects/ambient/AmbientEffectManager.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/CrateEffects/src/com/thundermc/crateeffects/ambient/AmbientEffectManager.java)
+  - [`creator/lab/CrateEffects/src/com/thundermc/crateeffects/opening/HalloweenOpening.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/CrateEffects/src/com/thundermc/crateeffects/opening/HalloweenOpening.java)
+  - [`creator/output/plugins/CrateEffects-1.0.0.jar`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/output/plugins/CrateEffects-1.0.0.jar)
+  - [`wiki/entities/thundermc/core-infrastructure/crateeffects.md`](file:///C:/Users/PC/Desktop/ThunderCerebro/wiki/entities/thundermc/core-infrastructure/crateeffects.md)
+- **Implementación Técnica**:
+  1. **Purga de Partículas Azules y Moradas**: Eliminadas totalmente las partículas de `SOUL_FIRE_FLAME`, `WITCH` y `SQUID_INK`. Se utilizan exclusivamente `FLAME` (fuego normal), `LAVA` y `CAMPFIRE_COSY_SMOKE`.
+  2. **Humo a Ras de Suelo**: Posición ajustada a $Y+0.005$ para que el humo nazca directamente de la base de contacto con el suelo.
+  3. **Vibraciones Sin Glow**: Suprimido el efecto glowing en las vibraciones de reposo y de apertura.
+  4. **Apertura Jack o' Lantern con 3 Pulsos y Crecimiento ($1.15\times$)**:
+     - Bloque visual transformado en `JACK_O_LANTERN` mirando a `(yaw 90, pitch 0)` (`WEST`).
+     - 3 pulsos progresivos de vibración con audio de crujidos, latidos de Warden y aumento de escala escalonado ($1.0 \to 1.045 \to 1.105 \to 1.150$).
+     - Erupción de 5 murciélagos reales y llamarada central con 40 partículas `FLAME` y lava.
+     - Ascenso de los 3 ítems del carrusel CS:GO desde el interior de la calabaza una vez culminada la erupción.
+- **Despliegue Operativo**:
+  - Compilado y empaquetado JAR (55.334 bytes).
+  - Subido a Pruebas vía SFTP.
+  - Servidor de pruebas reiniciado y `Dragonmil65` transferido vía Velocity.
+
+## [2026-11-10] crateeffects & ambient | Efectos de Ambiente y Orientación (Yaw 90, Pitch 0) para Crate Halloween
+- **Archivos Creados / Modificados**:
+  - [`creator/lab/CrateEffects/src/com/thundermc/crateeffects/ambient/AmbientEffectManager.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/CrateEffects/src/com/thundermc/crateeffects/ambient/AmbientEffectManager.java)
+  - [`creator/lab/CrateEffects/src/com/thundermc/crateeffects/opening/HalloweenOpening.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/CrateEffects/src/com/thundermc/crateeffects/opening/HalloweenOpening.java)
+  - [`creator/lab/CrateEffects/src/com/thundermc/crateeffects/CrateEffects.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/CrateEffects/src/com/thundermc/crateeffects/CrateEffects.java)
+  - [`creator/output/plugins/CrateEffects-1.0.0.jar`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/output/plugins/CrateEffects-1.0.0.jar)
+  - [`wiki/entities/thundermc/core-infrastructure/crateeffects.md`](file:///C:/Users/PC/Desktop/ThunderCerebro/wiki/entities/thundermc/core-infrastructure/crateeffects.md)
+- **Implementación Técnica**:
+  1. **Orientación Fija**: Sincronización continua de la calabaza con `BlockFace.WEST` (yaw 90.0, pitch 0.0) tanto en el bloque físico como en el `BlockDisplay` de la animación.
+  2. **Efectos Continuos de Reposo (cada 4 ticks)**:
+     - Partículas a ras de suelo (`CAMPFIRE_COSY_SMOKE`) generando niebla de cementerio.
+     - Fuego fatuo (`SOUL_FIRE_FLAME`) sutil proyectado desde los ojos y boca en el frontal oeste.
+     - Órbita mágica de brujería (`WITCH`).
+  3. **Eventos Tétricos Periódicos (cada ~13s)**:
+     - Temblores físicos de alta frecuencia ($X, Z$) mediante `BlockDisplay` oscilatorio temporal (18 ticks) con chispas de tinta y fuego mientras el bloque físico se oculta en el cliente.
+     - Mezcla de audios oscuros aleatorios (latido de Warden, gemido de Ghast, risa de bruja, maldición de Guardian y crujidos).
+     - Murciélago espectral que brota de la calabaza, vuela erráticamente durante 2 segundos y se disuelve en humo.
+     - Desactivación y reactivación automática de efectos pasivos durante la apertura activa (`registerActiveOpening`).
+- **Despliegue Operativo**:
+  - Subido `CrateEffects-1.0.0.jar` (54.492 bytes) a Pruebas vía SFTP.
+  - Servidor de pruebas reiniciado y Dragonmil65 transferido exitosamente a `pruebas` vía Velocity.
+
+## [2026-11-10] crateeffects & halloween | Animación Única de Crate Halloween: Murciélagos, Calabaza y Ruleta CS:GO
+- **Archivos Creados / Modificados**:
+  - [`creator/lab/CrateEffects/src/com/thundermc/crateeffects/opening/HalloweenOpening.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/CrateEffects/src/com/thundermc/crateeffects/opening/HalloweenOpening.java)
+  - [`creator/lab/CrateEffects/src/com/thundermc/crateeffects/opening/HalloweenOpeningProvider.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/CrateEffects/src/com/thundermc/crateeffects/opening/HalloweenOpeningProvider.java)
+  - [`creator/lab/CrateEffects/src/com/thundermc/crateeffects/CrateEffects.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/CrateEffects/src/com/thundermc/crateeffects/CrateEffects.java)
+  - `plugins/ExcellentCrates/crates/halloween.yml` (Vinculada `Animation.Id: halloween`)
+- **Implementación Técnica**:
+  1. **Apertura Tétrica**: Ocultación del bloque real, spawn de `BlockDisplay` con `JACK_O_LANTERN` iluminada y resplandor naranja, audio combinado de Ghast, Wither, Warden, cueva y aleteo.
+  2. **Murciélagos Falsos**: Dispersión de 5 murciélagos voladores con impulso vertical que se disuelven en partículas de tinta oscura tras 28 ticks.
+  3. **Objetos Emergiendo**: Los 3 ItemDisplays de la tira CS:GO brotan desde el fondo de la calabaza con partículas de `SOUL_FIRE_FLAME` y ascienden hacia la cima a $Y+1.45\,\text{m}$.
+  4. **Ruleta CS:GO Tétrica**: Giro con desaceleración de 23 pasos, sonidos de crujido de hueso (`BONE_BLOCK_BREAK`), títulos Adventure flotantes limpios sin fondo y aterrizaje del ítem ganador.
+  5. **Victoria de Halloween**: Rayo cósmico, fuegos artificiales de colores temáticos (naranja, morado, verde y negro) y entrega limpia de la recompensa.
+
 ## [2026-11-10] survival & watchdog | Auditoría de Crash Dump por Colisiones de Mobs y Preparación de Parche UniverseSpigot
 - **Archivos Modificados**:
   - [`creator/lab/survival_universespigot.yml`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/survival_universespigot.yml)

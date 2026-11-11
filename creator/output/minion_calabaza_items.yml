@@ -1,0 +1,34 @@
+# ==============================================================================
+# PROYECTO: ThunderMC 1.21.11 - Ítems del Minion Calabaza
+# ARCHIVO: plugins/MythicMobs/items/minion_calabaza_items.yml
+# MOTOR: MythicMobs (Paper/Purpur 1.21.11)
+# ==============================================================================
+
+MinionCalabaza_Pechera:
+  Id: LEATHER_CHESTPLATE
+  Display: '<#FFA726>🎃 Pechera de Calabaza'
+  Options:
+    Color: 249,128,29
+    Trim:
+      Material: copper
+      Pattern: silence
+    Unbreakable: true
+
+MinionCalabaza_Pechera_Huesos:
+  Id: LEATHER_CHESTPLATE
+  Display: '<#FFA726>🎃 Pechera de Huesos Calabaza'
+  Options:
+    Color: 249,128,29
+    Trim:
+      Material: copper
+      Pattern: rib
+    Unbreakable: true
+
+MinionCalabaza_Azada:
+  Id: NETHERITE_HOE
+  Display: '<#FFA726>🎃 Segadora de Almas'
+  Enchantments:
+    - SHARPNESS:4
+    - UNBREAKING:3
+  Options:
+    Unbreakable: true

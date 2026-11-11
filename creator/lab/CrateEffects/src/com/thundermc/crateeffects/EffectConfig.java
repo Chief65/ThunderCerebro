@@ -67,6 +67,12 @@ public class EffectConfig {
     private Sound climaxSound;
     private float climaxPitch;
 
+    private boolean previewAnimationEnabled;
+    private int previewAnimationTickDelay;
+    private boolean previewAnimationSounds;
+    private float previewAnimationChimeVolume;
+    private float previewAnimationBellVolume;
+
     private final Map<String, RarityPalette> rarityPalettes = new HashMap<>();
     private RarityPalette defaultPalette;
 
@@ -100,6 +106,12 @@ public class EffectConfig {
         this.launchPitch = (float) config.getDouble("sounds.launch_pitch", 1.1);
         this.climaxSound = parseSound(config.getString("sounds.climax_sound", "ENTITY_FIREWORK_ROCKET_LARGE_BLAST"), Sound.ENTITY_FIREWORK_ROCKET_LARGE_BLAST);
         this.climaxPitch = (float) config.getDouble("sounds.climax_pitch", 1.0);
+
+        this.previewAnimationEnabled = config.getBoolean("preview_animation.enabled", true);
+        this.previewAnimationTickDelay = Math.max(1, config.getInt("preview_animation.tick_delay", 1));
+        this.previewAnimationSounds = config.getBoolean("preview_animation.sound_effects", true);
+        this.previewAnimationChimeVolume = (float) config.getDouble("preview_animation.chime_volume", 0.45);
+        this.previewAnimationBellVolume = (float) config.getDouble("preview_animation.bell_volume", 0.7);
 
         this.rarityPalettes.clear();
         ConfigurationSection palSec = config.getConfigurationSection("rarity_palettes");
@@ -209,4 +221,10 @@ public class EffectConfig {
     public float getLaunchPitch() { return launchPitch; }
     public Sound getClimaxSound() { return climaxSound; }
     public float getClimaxPitch() { return climaxPitch; }
+
+    public boolean isPreviewAnimationEnabled() { return previewAnimationEnabled; }
+    public int getPreviewAnimationTickDelay() { return previewAnimationTickDelay; }
+    public boolean isPreviewAnimationSounds() { return previewAnimationSounds; }
+    public float getPreviewAnimationChimeVolume() { return previewAnimationChimeVolume; }
+    public float getPreviewAnimationBellVolume() { return previewAnimationBellVolume; }
 }

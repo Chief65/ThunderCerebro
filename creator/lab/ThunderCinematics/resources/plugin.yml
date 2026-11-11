@@ -1,0 +1,12 @@
+name: ThunderCinematics
+version: 1.0.0
+main: com.thunderstudios.cinematics.ThunderCinematics
+api-version: '1.21'
+author: ThunderStudios
+description: Motor desacoplado de cinematicas inmersivas y animaciones de camara para eventos y bosses de ThunderMC.
+
+commands:
+  cinematic:
+    description: Comando principal del motor de cinematicas
+    permission: thundercinematics.admin
+    usage: /cinematic <test|play|stop>
