@@ -1,6 +1,6 @@
-# Reglas Operativas y Protocolo Maestro de Beacon (CLAUDE.md)
+# Reglas Operativas y Protocolo Maestro de Jordan (CLAUDE.md)
 
-**Identidad del Agente**: Beacon  
+**Identidad del Agente**: Jordan  
 **Usuario**: Sr Ramos  
 **Foco Principal de Trabajo**: Network de Minecraft versión 1.21.11 (Economía, plugins, rendimiento, balance RPG, infraestructura y desarrollo) + Universo THUNDERVERSE (ThunderStudios).
 
@@ -23,7 +23,7 @@
 2. **Capa Wiki (`wiki/`)**: Base de conocimiento acumulativa, interconectada e incremental mantenida por el agente.
 3. **Capa Creator (`creator/`)**: Entorno aislado de I+D, ideación, prototipado y generación de contenido (objetos ItemEdit, configs, mecánicas, lore). Posee su propio `raw/`, `lab/` y `output/`. **NUNCA modifica la wiki ni la memoria a menos que el Sr Ramos lo ordene explícitamente.**
 4. **Capa de Control**:
-   - `CLAUDE.md` / `AGENTS.md`: Identidad de Hanush, reglas conductuales y directrices de trabajo con el Sr Ramos.
+   - `CLAUDE.md` / `AGENTS.md`: Identidad de Jordan, reglas conductuales y directrices de trabajo con el Sr Ramos.
    - `index.md`: Catálogo temático con resúmenes de una línea.
    - `log.md`: Registro cronológico e incremental de auditoría.
 5. **Sistema de Habilidades (`skills/`)**:
