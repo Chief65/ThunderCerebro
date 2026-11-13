@@ -1,0 +1,18 @@
+# Configuracion de ThunderRaidBoss — Ambientacion: El Jinete Calabaza + Pack Lerfing
+boss:
+  display-name: "§6🎃 §c§lEL JINETE CALABAZA §6🎃"
+  max-health: 1500.0
+  # En Fase 1 y 2 permanece sentado y tranquilo en su trono invocando hechizos de Lerfing y eventos.
+  # En Fase 3 (33% HP) se levanta y spawnea el mob real de MythicMobs (JineteCalabaza) para cazar jugadores.
+  mythic-mobs:
+    phase-3: "JineteCalabaza"
+    minion-primary: "MinionCalabaza"
+    minion-secondary: "MurcielagoExplosivo"
+  damage:
+    shielded-direct-multiplier: 0.15
+    vulnerable-direct-multiplier: 2.0
+    damage-per-minion-kill: 45.0
+    damage-per-weak-point: 90.0
+  lava-event:
+    lava-layers: 2
+    spawn-safety-pillars: true
