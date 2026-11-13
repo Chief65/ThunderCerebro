@@ -1,0 +1,8089 @@
+Nuclear_Creeper:
+  Type: creeper
+  Display: '&6Super Creeper - Lvl <caster.level>'
+  Health: 20
+  Damage: 4
+  Options:
+    FollowRange: 50
+    SuperCharged: true
+    FuseTicks: 60
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=10} @self ~onSpawn
+  - summon{type=Nuclear_Left_Overs;amount=1;radius=0} @self ~onAttack
+  - explosion{yield=3} @self ~onAttack
+  Faction: Skeleton
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - FALL 1
+  - SONIC_BOOM 1
+  - WITHER 1
+
+Nuclear_Left_Overs:
+  Type: SILVERFISH
+  Display: '&6Super Creeper - Lvl <caster.level>'
+  Health: 2000
+  Damage: 1
+  Options:
+    FollowRange: 50
+    MovementSpeed: 0.01
+    Silent: true
+    Invisible: true
+    VisibleByDefault: true
+  AITargetSelectors:
+  - clear
+  AIGoalSelectors:
+  - clear
+  Skills:
+  - remove{delay=100} @self ~onSpawn
+  - skill{s=SuperCreeperExplode} @self ~onSpawn
+
+#slightly increased power generic vanilla mobs
+Generic_Zombie:
+  Type: zombie
+  Display: '&6Zombie - Lvl <caster.level>'
+  Health: 24
+  Damage: 4
+  Options:
+    FollowRange: 50
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  LevelModifiers:
+    Health: 6
+    Damage: 1
+  Skills:
+  - setlevel{a=set;l=5} @self ~onSpawn
+  Faction: Zombie
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - FALL 1
+  - SONIC_BOOM 1
+  - WITHER 1
+
+Generic_Ghast:
+  Type: ghast
+  Display: '&6Meteor Ghost - Lvl <caster.level>'
+  Health: 10
+  Damage: 6
+  Options:
+    FollowRange: 50
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=10} @self ~onSpawn
+  Faction: Skeleton
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - FALL 1
+  - SONIC_BOOM 1
+  - WITHER 1
+
+Generic_Silverfish:
+  Type: silverfish
+  Display: '&6Silverfish - Lvl <caster.level>'
+  Health: 20
+  Damage: 4
+  Options:
+    FollowRange: 50
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=5} @self ~onSpawn
+  Faction: Spider
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - FALL 1
+  - SONIC_BOOM 1
+  - WITHER 1
+
+Generic_Creeper:
+  Type: creeper
+  Display: '&6Creeper - Lvl <caster.level>'
+  Health: 25
+  Damage: 4
+  Options:
+    FollowRange: 50
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=1} @self ~onSpawn
+  - explosion{yield=3} @self ~onAttack
+  Faction: Zombie
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - FALL 1
+  - SONIC_BOOM 1
+  - WITHER 1
+
+overworld_creeper:
+  Type: creeper
+  Display: '&6Creeper - Lvl <caster.level>'
+  Health: 25
+  Damage: 4
+  Options:
+    FollowRange: 50
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=1} @self ~onSpawn
+  - explosion{yield=3} @self ~onAttack
+  Faction: Zombie
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - FALL 1
+  - SONIC_BOOM 1
+  - WITHER 1
+
+Generic_Charged_Creeper:
+  Type: creeper
+  Display: '&6Super Creeper - Lvl <caster.level>'
+  Health: 25
+  Damage: 4
+  Options:
+    FollowRange: 50
+    SuperCharged: true
+    FuseTicks: 60
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=10} @self ~onSpawn
+  - summon{type=Super_Creeper_Left_Overs;amount=1;radius=0} @self ~onAttack
+  - explosion{yield=3} @self ~onAttack
+  Faction: Skeleton
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - FALL 1
+  - SONIC_BOOM 1
+  - WITHER 1
+
+Super_Creeper_Left_Overs:
+  Type: SILVERFISH
+  Display: '&6Super Creeper - Lvl <caster.level>'
+  Health: 2000
+  Damage: 1
+  Options:
+    FollowRange: 50
+    MovementSpeed: 0.01
+    Silent: true
+    Invisible: true
+    VisibleByDefault: true
+  AITargetSelectors:
+  - clear
+  AIGoalSelectors:
+  - clear
+  Skills:
+  - remove{delay=100} @self ~onSpawn
+  - skill{s=SuperCreeperExplode} @self ~onSpawn
+
+Generic_Drowned:
+  Type: DROWNED
+  Display: '&9Drowned - Lvl <caster.level>'
+  Health: 25
+  Damage: 5
+  Options:
+    FollowRange: 50
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  LevelModifiers:
+    Health: 6
+    Damage: 1
+  Skills:
+  - setlevel{a=set;l=5} @self ~onSpawn
+  Faction: Zombie
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - FALL 1
+  - SONIC_BOOM 1
+  - WITHER 1
+
+Generic_Witch:
+  Type: WITCH
+  Display: '&6Witch - Lvl <caster.level>'
+  Health: 30
+  Damage: 5
+  Options:
+    FollowRange: 40
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=10} @self ~onSpawn
+  DamageModifiers:
+  - POISON 3
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - FALL 1
+  - SONIC_BOOM 1
+  - WITHER 1
+  - ENTITY_ATTACK 0.5
+  - PROJECTILE 0.5
+  Faction: Witch
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+
+Generic_Spider:
+  Type: spider
+  Display: '&6Spider - Lvl <caster.level>'
+  Health: 16
+  Damage: 5
+  Options:
+    FollowRange: 35
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  LevelModifiers:
+    Health: 4
+    Damage: 1
+  Skills:
+  - setlevel{a=set;l=1} @self ~onSpawn
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - FALL 1
+  - SONIC_BOOM 1
+  - WITHER 1
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+
+Ravines_Spider:
+  Type: cave_spider
+  Display: '&6Ravines Spider - Lvl <caster.level>'
+  Health: 24
+  Damage: 4
+  Options:
+    FollowRange: 35
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=5} @self ~onSpawn
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - FALL 1
+  - SONIC_BOOM 1
+  - WITHER 1
+  Faction: Spider
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+
+Generic_Skeleton:
+  Type: skeleton
+  Display: '&6Skeleton - Lvl <caster.level>'
+  Health: 21
+  Equipment:
+  - bow HAND
+  Options:
+    FollowRange: 35
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  LevelModifiers:
+    Health: 4
+    Damage: 1
+  Skills:
+  - damage{amount=3} @target ~onBowHit
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - FALL 1
+  - SONIC_BOOM 1
+  - WITHER 1
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+
+Generic_Wither_Skeleton:
+  Type: wither_skeleton
+  Display: '&6Wither Skeleton - Lvl <caster.level>'
+  Health: 32
+  Damage: 7
+  Options:
+    FollowRange: 35
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=20} @self ~onSpawn
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - FALL 1
+  - SONIC_BOOM 1
+  - WITHER 1
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+
+Generic_Slime:
+  Type: slime
+  Display: '&6Slime - Lvl <caster.level>'
+  Health: 25
+  Damage: 4
+  Options:
+    FollowRange: 35
+    Size: 3
+  Skills:
+  - setlevel{a=set;l=1} @self ~onSpawn
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - FALL 1
+  - SONIC_BOOM 1
+  - WITHER 1
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - monsters
+  - golems
+  - OtherFaction
+  - players
+
+Flame_Skeleton:
+  Type: skeleton
+  Display: '&cFlame Skeleton - Lvl <caster.level>'
+  Health: 30
+  Options:
+    MovementSpeed: 0.12
+    FollowRange: 35
+  Equipment:
+  - redstone_block HEAD
+  - bow HAND
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - ignite{ticks=80} @target ~onBowHit
+  - damage{amount=3} @target ~onBowHit
+  - setlevel{a=set;l=5} @self ~onSpawn
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 1
+  - WITHER 1
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - monsters
+  - golems
+  - OtherFaction
+  - players
+
+Shaman_Undead:
+  Type: skeleton
+  Display: '&cShaman Undead - Lvl <caster.level>'
+  Health: 20
+  Attack: 4
+  Options:
+    AlwaysShowName: false
+  Equipment:
+  - golden_chestplate CHEST
+  - leather_leggings LEGS
+  - leather_boots FEET
+  - stick HAND
+  - torch OFFHAND
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.1
+    FollowRange: 45
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 1
+  - WITHER 1
+  - ENTITY_EXPLOSION 3
+  - FALL 0
+  Skills:
+  - skill{s=playerBigLeapAway} ~onDamaged 0.5
+  - setstance{stance=neutral} @self ~onSpawn
+  - setlevel{a=set;l=10} @self ~onSpawn
+  - randomskill{
+    skills=
+    normal_fireball 1,
+    giga_fireball 0.15,
+    } ~onTimer:30 0.4
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - monsters
+  - golems
+  - OtherFaction
+  - players
+
+Greenhorn_Archer:
+  Type: skeleton
+  Display: '&3Greenhorn Archer - Lvl <caster.level>'
+  Health: 25
+  Options:
+    MovementSpeed: 0.25
+    FollowRange: 45
+  Equipment:
+  - leather_helmet HEAD
+  - leather_chestplate CHEST
+  - leather_leggings LEGS
+  - leather_boots FEET
+  - bow HAND
+  - crossbow OFFHAND
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - skill{s=ArrowBarrage} ~onBowHit
+  - setlevel{a=set;l=10} @self ~onSpawn
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 1
+  - WITHER 1
+#Miniboss 1
+Warrior_Of_The_Plains:
+  Type: SKELETON
+  Display: '&3Cave Warrior - Lvl 30'
+  Health: 50
+  Damage: 7
+  Faction: boss
+  Equipment:
+  - iron_sword HAND
+  - shield OFFHAND
+  - iron_helmet HEAD
+  - iron_chestplate CHEST
+  - iron_leggings LEGS
+  - iron_boots FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.36
+    MaxCombatDistance: 50
+    FollowRange: 50
+  BossBar:
+    Enabled: true
+    Title: '&3Cave Warrior - Lvl 30'
+    Range: 50
+    Color: GREEN
+    Style: SOLID
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - equip{item=diamond_sword HAND} ~onTimer:150
+  - equip{item=bow HAND} ~onDamaged >1 0.25
+  - skill{s=eat_apple} ~onTimer:180 <80% 0.6
+  - skill{s=playerCrit} ~onTimer:80 0.8
+  - skill{s=playerJumpRun} ~onTimer:25
+  - skill{s=playerBigLeapToward} ~onTimer:70
+  - skill{s=playerBigLeapUpward} ~onDamaged 0.15
+  - throw{velocity=10;velocityY=2} @Target ~onBowHit
+  - damage{amount=6} @target ~onBowHit
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 5
+  - LAVA 5
+  - FIRE 5
+  - SONIC_BOOM 5
+  - WITHER 2
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+
+Zombie_Knight:
+  Type: ZOMBIE
+  Display: '&7Zombie Knight - Lvl <caster.level>'
+  Health: 20
+  Damage: 5
+  Equipment:
+  - iron_axe HAND
+  - shield OFFHAND
+  - iron_helmet HEAD
+  - iron_chestplate CHEST
+  - iron_leggings LEGS
+  - iron_boots FEET
+  Options:
+    MovementSpeed: 0.24
+    FollowRange: 40
+    KnockbackResistance: 1
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - setlevel{a=set;l=10} @self ~onSpawn
+  Faction: Zombie
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 1
+  - WITHER 1
+  AITargetSelectors:
+  - clear
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+
+zombie_dragon:
+  Type: ZOMBIE
+  Display: '&5Dragon Zombie - Lvl <caster.level>'
+  Health: 24
+  Damage: 5
+  Equipment:
+  - dragon_head HEAD
+  - netherite_chestplate CHEST
+  - netherite_leggings LEGS
+  - netherite_boots FEET
+  Options:
+    MovementSpeed: 0.25
+    FollowRange: 50
+    KnockbackResistance: 1
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - setstance{stance=neutral} @self ~onSpawn
+  - setlevel{a=set;l=35} @self ~onSpawn
+  - skill{s=flamethrower_mob} ~onAttack 1
+  - skill{s=normal_fireball} ~onDamaged 0.2
+  Faction: Zombie
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 1
+  - WITHER 1
+
+sunflower_zombie:
+  Type: ZOMBIE
+  Display: '&eSunflower Zombie - Lvl <caster.level>'
+  Health: 20
+  Damage: 4
+  Equipment:
+  - sunflower HAND
+  - sunflower OFFHAND
+  - yellow_glazed_terracotta HEAD
+  - leather_chestplate{color=YELLOW} CHEST
+  - leather_leggings{color=YELLOW} LEGS
+  - leather_boots{color=YELLOW} FEET
+  Options:
+    MovementSpeed: 0.32
+    FollowRange: 50
+    KnockbackResistance: 1
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - setlevel{a=set;l=35} @self ~onSpawn
+  - potion{type=POISON;duration=200;level=3;p=true} @target ~onAttack
+
+Electric_Knight:
+  Type: ZOMBIE
+  Display: '&eElectric Knight - Lvl <caster.level>'
+  Health: 25
+  Damage: 6
+  Equipment:
+  - golden_axe HAND
+  - shield OFFHAND
+  - golden_helmet HEAD
+  - golden_chestplate CHEST
+  - golden_leggings LEGS
+  - golden_boots FEET
+  Options:
+    MovementSpeed: 0.26
+    FollowRange: 40
+    KnockbackResistance: 1
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - setstance{stance=neutral} @self ~onSpawn
+  - setlevel{a=set;l=25} @self ~onSpawn
+  - skill{s=lightning_storm_mob} ~onDamaged 0.2
+  Faction: Zombie
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 1
+  - WITHER 1
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+
+black_knight:
+  Type: WITHER_SKELETON
+  Display: '&7Black Knight - Lvl <caster.level>'
+  Health: 30
+  Damage: 8
+  Equipment:
+  - netherite_axe HAND
+  - shield OFFHAND
+  - netherite_helmet HEAD
+  - netherite_chestplate CHEST
+  - netherite_leggings LEGS
+  - netherite_boots FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.28
+    FollowRange: 40
+    KnockbackResistance: 1
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - skill{s=smasher_attack} ~onDamaged 0.1
+  - setlevel{a=set;l=40} @self ~onSpawn
+  Faction: Dark
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FALL 1
+  - FIRE_TICK 1
+  - SONIC_BOOM 10
+
+black_knight_super:
+  Type: WITHER_SKELETON
+  Display: '&7Elite Black Knight - Lvl <caster.level>'
+  Health: 50
+  Damage: 10
+  Equipment:
+  - netherite_axe{enchants=DAMAGE_ALL:1} HAND
+  - shield{enchants=DAMAGE_ALL:1} OFFHAND
+  - netherite_helmet{enchants=DAMAGE_ALL:1} HEAD
+  - netherite_chestplate{enchants=DAMAGE_ALL:1} CHEST
+  - netherite_leggings{enchants=DAMAGE_ALL:1} LEGS
+  - netherite_boots{enchants=DAMAGE_ALL:1} FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.30
+    FollowRange: 40
+    KnockbackResistance: 1
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - skill{s=smasher_attack} ~onDamaged 0.1
+  - setlevel{a=set;l=50} @self ~onSpawn
+  Faction: Dark
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FALL 1
+  - FIRE_TICK 1
+  - SONIC_BOOM 10
+
+Wind_Sword_Master:
+  Type: SKELETON
+  Display: '&3Wind Sword Master - Lvl 20'
+  Health: 20
+  Damage: 5
+  Equipment:
+  - iron_sword HAND
+  - shield OFFHAND
+  - chainmail_helmet HEAD
+  - chainmail_chestplate CHEST
+  - chainmail_leggings LEGS
+  - chainmail_boots FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.33
+    MaxCombatDistance: 50
+    FollowRange: 50
+  AITargetSelectors:
+  - 0 clear
+  - 1 players
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - randomskill{skills=hurricane_wave 1,tornado_bullets 0.6,tornado_circle 0.8} ~onTimer:260
+  - equip{item=iron_sword HAND} ~onTimer:240
+  - equip{item=bow HAND} ~onDamaged >1 0.4
+  - skill{s=eat_apple} ~onTimer:140 <50% 0.6
+  - skill{s=playerCrit} ~onTimer:80 0.8
+  - skill{s=playerBigLeapAway} ~onDamaged 0.25
+  - throw{velocity=10;velocityY=2} @Target ~onBowHit
+  - damage{amount=5} @target ~onBowHit
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Campfire_Golem:
+  Type: IRON_GOLEM
+  Display: '&6Campfire Golem - Lvl 30'
+  Health: 50
+  Damage: 5
+  Faction: Living
+  Options:
+    FollowRange: 40
+    PreventOtherDrops: true
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - potion{type=REGENERATION;duration=999999;level=1;p=false} @self ~onSpawn
+  AITargetSelectors:
+  - clear
+  - OtherFactionMonsters
+
+Titanic_Golem:
+  Type: IRON_GOLEM
+  Display: '&7Titanic Golem - Lvl 20'
+  Health: 35
+  Damage: 5
+  Faction: Living
+  Options:
+    FollowRange: 40
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - potion{type=REGENERATION;duration=999999;level=3;p=false} @self ~onSpawn
+  AITargetSelectors:
+  - clear
+  - attacker
+  - OtherFactionMonsters
+  Faction: Living
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Hunter_Vindicator:
+  Type: Vindicator
+  Display: '&7Contracted Hunter - Lvl 15'
+  Health: 34
+  Damage: 3
+  Faction: neutral
+  Options:
+    MovementSpeed: 0.3
+    FollowRange: 40
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - potion{type=REGENERATION;duration=999999;level=2;p=false} @self ~onSpawn
+  Faction: Living
+  AITargetSelectors:
+  - clear
+  - attacker
+  - OtherFaction
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Hunter_Vampire_Vindicator:
+  Type: Vindicator
+  Display: '&cVampire Hunter - Lvl 30'
+  Health: 48
+  Damage: 3
+  Faction: neutral
+  Options:
+    MovementSpeed: 0.4
+    FollowRange: 40
+  Equipment:
+  - netherite_axe HAND
+  - netherite_sword OFFHAND
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - potion{type=REGENERATION;duration=999999;level=2;p=false} @self ~onSpawn
+  Faction: Living
+  AITargetSelectors:
+  - clear
+  - attacker
+  - OtherFaction
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Hunter_Pillager:
+  Type: Pillager
+  Display: '&7Contracted Archer - Lvl 15'
+  Health: 29
+  Damage: 5
+  Faction: neutral
+  Options:
+    FollowRange: 40
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - damage{amount=5} @target ~onBowHit
+  - potion{type=REGENERATION;duration=999999;level=2;p=false} @self ~onSpawn
+  Faction: Living
+  AITargetSelectors:
+  - clear
+  - attacker
+  - OtherFaction
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Web_Spider:
+  Type: spider
+  Display: '&eWeb Spider - Lvl <caster.level>'
+  Health: 19
+  Damage: 5
+  Options:
+    FollowRange: 40
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  LevelModifiers:
+    Health: 4
+    Damage: 1
+  Skills:
+  - skill{s=shoot_web} ~onTimer:100 0.3
+  - setlevel{a=set;l=10} @self ~onSpawn
+  Faction: Spider
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Forest_Bandit:
+  Type: VINDICATOR
+  Display: '&2Forest Bandit - Lvl <caster.level>'
+  Health: 20
+  Damage: 5
+  Disguise: player setSkin meeeh.png setCustomName "&7Forest Bandit - Lvl 15"
+  Equipment:
+  - iron_sword HAND
+  - golden_sword OFFHAND
+  - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmVlMmIxNTQ4NTQ1ZTJhMjQ5N2JkMjRhYWM3OTE3OTI2NTRlZjU4N2E1YWI3M2QzNmFiN2Y1ZDliZjcyYTU0NyJ9fX0=} HEAD
+  - leather_chestplate CHEST
+  - leather_leggings LEGS
+  - leather_boots FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.4
+    FollowRange: 40
+  Skills:
+  - setlevel{a=set;l=10} @self ~onSpawn
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+#Miniboss 2
+lightning_evoker:
+  Type: EVOKER
+  Display: '&eLightning Evoker - Lvl <caster.level>'
+  Health: 105
+  Damage: 4
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.2
+    FollowRange: 40
+    MaxCombatDistance: 39
+  DamageModifiers:
+  - FALL 0
+  BossBar:
+    Enabled: true
+    Title: '&eLightning Evoker - Lvl 30'
+    Range: 50
+    Color: GREEN
+    Style: SOLID
+  Skills:
+  - setstance{stance=neutral} @self ~onSpawn
+  - randomskill{
+    skills=
+    lightning_strike_mob 1,
+    lightning_chase 1,
+    lightning_storm_mob 1,
+    } ~onTimer:140 0.5
+  - skill{s=playerBigLeapAway} ~onDamaged 0.3
+  - setlevel{a=set;l=30} @self ~onSpawn
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Slime_Jockey:
+  Type: SKELETON
+  Display: '&2Slime Jockey - Lvl <caster.level>'
+  Health: 20
+  Damage: 5
+  Equipment:
+  - leather_helmet HEAD
+  - leather_chestplate CHEST
+  - leather_leggings LEGS
+  - leather_boots FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.2
+    FollowRange: 40
+  Skills:
+  - damage{amount=5} @target ~onBowHit
+  - setlevel{a=set;l=10} @self ~onSpawn
+  - mount{type=Generic_Slime} ~onSpawn
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Giant_Slime:
+  Type: slime
+  Display: '&6Giant Slime - Lvl <caster.level>'
+  Health: 20
+  Damage: 5
+  Options:
+    FollowRange: 40
+    Size: 6
+  Skills:
+  - setlevel{a=set;l=20} @self ~onSpawn
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 20
+  - SONIC_BOOM 10
+  - WITHER 5
+
+skeleton_soldier:
+  Type: SKELETON
+  Display: '&6Lord Geneor Soldier - Lvl <caster.level>'
+  Health: 20
+  Damage: 5
+  Equipment:
+  - iron_sword HAND
+  - chainmail_helmet HEAD
+  - iron_chestplate CHEST
+  - chainmail_leggings LEGS
+  - chainmail_boots FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.35
+    FollowRange: 40
+  Skills:
+  - setlevel{a=set;l=15} @self ~onSpawn
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+skeleton_horse_soldier:
+  Type: SKELETON
+  Display: '&6Geneor Bone Warrior - Lvl <caster.level>'
+  Health: 20
+  Damage: 5
+  Equipment:
+  - Power20Bow HAND
+  - chainmail_helmet HEAD
+  - iron_chestplate CHEST
+  - chainmail_leggings LEGS
+  - chainmail_boots FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.2
+    FollowRange: 40
+  Skills:
+  - setlevel{a=set;l=15} @self ~onSpawn
+  - mount{type=Skeleton_Horse_Spit} ~onSpawn
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+galford_soldier:
+  Type: SKELETON
+  Display: '&6Galford Soldier - Lvl <caster.level>'
+  Health: 23
+  Damage: 8
+  Equipment:
+  - iron_sword HAND
+  - chainmail_helmet HEAD
+  - iron_chestplate CHEST
+  - chainmail_leggings LEGS
+  - chainmail_boots FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.35
+    FollowRange: 40
+  Skills:
+  - setlevel{a=set;l=25} @self ~onSpawn
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+galford_archer:
+  Type: SKELETON
+  Display: '&6Galford Warrior - Lvl <caster.level>'
+  Health: 25
+  Damage: 6
+  Equipment:
+  - power30Bow HAND
+  - chainmail_helmet HEAD
+  - iron_chestplate CHEST
+  - chainmail_leggings LEGS
+  - chainmail_boots FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.3
+    FollowRange: 40
+  Skills:
+  - setlevel{a=set;l=25} @self ~onSpawn
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Bone_Horse_Jockey:
+  Type: SKELETON
+  Display: '&6Horse Bone Warrior - Lvl <caster.level>'
+  Health: 20
+  Damage: 5
+  Equipment:
+  - leather_helmet HEAD
+  - leather_chestplate CHEST
+  - leather_leggings LEGS
+  - leather_boots FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.2
+    FollowRange: 40
+  Skills:
+  - damage{amount=5} @target ~onBowHit
+  - setlevel{a=set;l=15} @self ~onSpawn
+  - mount{type=Skeleton_Horse_Spit} ~onSpawn
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Skeleton_Horse_Spit:
+  Type: SKELETON_HORSE
+  Display: '&7Skeleton Horse - Lvl <caster.level>'
+  Health: 20
+  Damage: 4
+  Options:
+    MovementSpeed: 0.35
+    FollowRange: 40
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - setlevel{a=set;l=20} @self ~onSpawn
+  AIGoalSelectors:
+  - clear
+  - meleeattack
+  - randomstroll
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Forest_Ravager:
+  Type: RAVAGER
+  Display: '&cForest Ravager - Lvl <caster.level>'
+  Health: 29
+  Damage: 6
+  Options:
+    FollowRange: 40
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=10} @self ~onSpawn
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+  - FALL 0
+
+Titanic_Ravager:
+  Type: RAVAGER
+  Display: '&cTitanic Ravager - Lvl <caster.level>'
+  Health: 49
+  Damage: 5
+  Options:
+    FollowRange: 40
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=20} @self ~onSpawn
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+  - FALL 0
+
+Ravager_Jockey:
+  Type: SKELETON
+  Display: '&6Undead Raider - Lvl <caster.level>'
+  Health: 22
+  Damage: 5
+  Equipment:
+  - chainmail_helmet HEAD
+  - chainmail_chestplate CHEST
+  - chainmail_leggings LEGS
+  - chainmail_boots FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.3
+    FollowRange: 40
+  Skills:
+  - equip{item=iron_axe HAND} ~onDamaged 0.5
+  - equip{item=bow HAND} ~onTimer:150
+  - damage{amount=6} @target ~onBowHit
+  - setlevel{a=set;l=35} @self ~onSpawn
+  - mount{type=Titanic_Ravager_Ride} ~onSpawn
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Titanic_Ravager_Ride:
+  Type: RAVAGER
+  Display: '&cWild Ravager - Lvl <caster.level>'
+  Health: 30
+  Damage: 5
+  Options:
+    FollowRange: 40
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - setlevel{a=set;l=25} @self ~onSpawn
+  - damage{amount=6} @PIR{r=4} ~onTimer:40
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Forest_Blight:
+  Type: ENDERMITE
+  Display: '&5Forest Blight - Lvl <caster.level>'
+  Health: 5
+  Damage: 10
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.2
+    FollowRange: 40
+  Skills:
+  - setlevel{a=set;l=20} @self ~onSpawn
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - monsters
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Combat_Mooshroom:
+  Type: MOOSHROOM
+  Display: '&5Wild Mooshroom - Lvl <caster.level>'
+  Health: 20
+  Damage: 7
+  Options:
+    FollowRange: 30
+    MovementSpeed: 0.35
+    PreventOtherDrops: true
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=10} @self ~onSpawn
+  - throw{velocity=15;velocityY=2} @Target ~onAttack
+  - throw{velocity=15;velocityY=5;delay=5} @Target ~onAttack
+  Faction: Living
+  AITargetSelectors:
+  - clear
+  - attacker
+  - monsters
+  AIGoalSelectors:
+  - clear
+  - meleeattack
+  - randomstroll
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+  - FALL 0
+
+Steel_Legion_Follower:
+  Type: ZOMBIFIED_PIGLIN
+  Display: '&3Steel Legion Soldier'
+  Health: 20
+  Damage: 5
+  Faction: steel_legion
+  Disguise: player setSkin meeeh.png setCustomName "&7Steel Legion Soldier - Lvl 15"
+  Equipment:
+  - iron_sword HAND
+  - shield OFFHAND
+  - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDE5MDFlZjQ3OTk3ZmYxNDA3ZjVhY2JjMmFiYzFiMTllY2NmMTVhZWUzMDQxZGE5MTJhNDJmYTMwNjZmY2U5NyJ9fX0=} HEAD
+  - iron_chestplate CHEST
+  - iron_leggings LEGS
+  - iron_boots FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.32
+    MaxCombatDistance: 50
+    FollowRange: 50
+  Faction: Living
+  AITargetSelectors:
+  - attacker
+  - monsters
+  - OtherFactionMonsters
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+  - FALL 0
+  Skills:
+  - skill{s=eat_apple} ~onTimer:100 <80% 0.4
+  - skill{s=playerBigLeapToward} ~onTimer:60 0.5
+  - skill{s=playerBigLeapUpward} ~onDamaged 0.1
+
+Steel_Legion_Follower_Leader:
+  Type: ZOMBIFIED_PIGLIN
+  Display: '&3Steel Legion Leader'
+  Health: 15
+  Damage: 4
+  Faction: steel_legion
+  Disguise: player setSkin meeeh.png setCustomName "&7Steel Legion Leader - Lvl 25"
+  Equipment:
+  - iron_sword HAND
+  - shield OFFHAND
+  - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTViMTIzNGFlZGNlODkxMDYwOTk1YjM5NDUxMGE1NjFhOWVmNWQ1YjYyMjczN2I0MTQzYTc0MzEyMmY4OGRhNSJ9fX0=} HEAD
+  - iron_chestplate CHEST
+  - iron_leggings LEGS
+  - iron_boots FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.37
+    MaxCombatDistance: 50
+    FollowRange: 50
+  Faction: Living
+  AITargetSelectors:
+  - attacker
+  - monsters
+  - OtherFactionMonsters
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+  - FALL 0
+  Skills:
+  - summon{type=Steel_Legion_Follower;amount=6;radius=7} @Self ~onSpawn
+  - skill{s=eat_apple} ~onTimer:100 <80% 0.4
+  - skill{s=playerBigLeapToward} ~onTimer:70
+  - skill{s=playerBigLeapUpward} ~onDamaged 0.1
+
+cave_camp:
+  Type: ZOMBIFIED_PIGLIN
+  Display: '&3Mining Legion Soldier'
+  Health: 20
+  Damage: 4
+  Faction: Mining
+  Disguise: player setSkin meeeh.png setCustomName "&7Mining Legion Soldier - Lvl 10"
+  Equipment:
+  - iron_sword HAND
+  - shield OFFHAND
+  - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDE5MDFlZjQ3OTk3ZmYxNDA3ZjVhY2JjMmFiYzFiMTllY2NmMTVhZWUzMDQxZGE5MTJhNDJmYTMwNjZmY2U5NyJ9fX0=} HEAD
+  - iron_chestplate CHEST
+  - iron_leggings LEGS
+  - iron_boots FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.32
+    MaxCombatDistance: 40
+    FollowRange: 40
+  AITargetSelectors:
+  - attacker
+  - monsters
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+  - FALL 0
+  Skills:
+  - skill{s=eat_apple} ~onTimer:100 <80% 0.4
+  - skill{s=playerBigLeapToward} ~onTimer:60 0.5
+  - skill{s=playerBigLeapUpward} ~onDamaged 0.1
+
+cave_camp_leader:
+  Type: ZOMBIFIED_PIGLIN
+  Display: '&3Mining Legion Leader'
+  Health: 18
+  Damage: 5
+  Faction: Mining
+  Disguise: player setSkin meeeh.png setCustomName "&7Mining Legion Leader - Lvl 25"
+  Equipment:
+  - iron_sword HAND
+  - shield OFFHAND
+  - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTViMTIzNGFlZGNlODkxMDYwOTk1YjM5NDUxMGE1NjFhOWVmNWQ1YjYyMjczN2I0MTQzYTc0MzEyMmY4OGRhNSJ9fX0=} HEAD
+  - iron_chestplate CHEST
+  - iron_leggings LEGS
+  - iron_boots FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.37
+    MaxCombatDistance: 40
+    FollowRange: 40
+  AITargetSelectors:
+  - attacker
+  - monsters
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+  - FALL 0
+  Skills:
+  - summon{type=cave_camp;amount=15;radius=15} @Self ~onSpawn
+  - skill{s=eat_apple} ~onTimer:100 <80% 0.4
+  - skill{s=playerBigLeapToward} ~onTimer:70
+  - skill{s=playerBigLeapUpward} ~onDamaged 0.1
+
+Pillager_Tower:
+  Type: Pillager
+  Display: '&7Hostile Pillager Tower - Lvl 28'
+  Health: 15
+  Damage: 4
+  faction: hostile
+  Options:
+    FollowRange: 40
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - players
+  - golems
+  - OtherFaction
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+  Skills:
+  - damage{amount=7} @target ~onBowHit
+  - potion{type=REGENERATION;duration=999999;level=2;p=false} @self ~onSpawn
+  - mount{type=Pillager_Stack1} ~onSpawn
+
+Pillager_Stack1:
+  Type: Pillager
+  Display: '&7Pillager Tower Link - Lvl 15'
+  Health: 5
+  Damage: 4
+  faction: hostile
+  Options:
+    FollowRange: 40
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - damage{amount=7} @target ~onBowHit
+  - mount{type=Pillager_Stack2} ~onSpawn
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - players
+  - golems
+  - OtherFaction
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Pillager_Stack2:
+  Type: Pillager
+  Display: '&7Pillager Tower Link - Lvl 15'
+  Health: 10
+  Damage: 4
+  faction: hostile
+  Options:
+    FollowRange: 40
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - players
+  - golems
+  - OtherFaction
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+  Skills:
+  - damage{amount=7} @target ~onBowHit
+  - mount{type=Pillager_Stack3} ~onSpawn
+
+Pillager_Stack3:
+  Type: Pillager
+  Display: '&7Pillager Tower Link - Lvl 15'
+  Health: 15
+  Damage: 4
+  faction: hostile
+  Options:
+    FollowRange: 40
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - damage{amount=7} @target ~onBowHit
+  - mount{type=Pillager_Stack4} ~onSpawn
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - players
+  - golems
+  - OtherFaction
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Pillager_Stack4:
+  Type: Pillager
+  Display: '&7Pillager Tower Link - Lvl 15'
+  Health: 20
+  Damage: 4
+  faction: hostile
+  Options:
+    FollowRange: 40
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - damage{amount=7} @target ~onBowHit
+  - mount{type=Pillager_Stack5} ~onSpawn
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - players
+  - golems
+  - OtherFaction
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Pillager_Stack5:
+  Type: Pillager
+  Display: '&7Pillager Tower Link - Lvl 15'
+  Health: 20
+  Damage: 4
+  faction: hostile
+  Options:
+    FollowRange: 40
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - damage{amount=7} @target ~onBowHit
+  - mount{type=Pillager_Stack6} ~onSpawn
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - players
+  - golems
+  - OtherFaction
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Pillager_Stack6:
+  Type: Pillager
+  Display: '&7Pillager Tower Link - Lvl 15'
+  Health: 20
+  Damage: 4
+  faction: hostile
+  Options:
+    FollowRange: 40
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - damage{amount=7} @target ~onBowHit
+  - mount{type=Pillager_Stack7} ~onSpawn
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - players
+  - golems
+  - OtherFaction
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Pillager_Stack7:
+  Type: Pillager
+  Display: '&7Pillager Tower Link - Lvl 15'
+  Health: 20
+  Damage: 4
+  faction: hostile
+  Options:
+    FollowRange: 40
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - damage{amount=7} @target ~onBowHit
+  - mount{type=Pillager_Stack8} ~onSpawn
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - players
+  - golems
+  - OtherFaction
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Pillager_Stack8:
+  Type: Pillager
+  Display: '&7Pillager Tower Link - Lvl 15'
+  Health: 20
+  Damage: 4
+  faction: hostile
+  Options:
+    FollowRange: 40
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - damage{amount=7} @target ~onBowHit
+  - mount{type=Pillager_Stack9} ~onSpawn
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - players
+  - golems
+  - OtherFaction
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Pillager_Stack9:
+  Type: Pillager
+  Display: '&7Pillager Tower Link - Lvl 15'
+  Health: 20
+  Damage: 4
+  faction: hostile
+  Options:
+    FollowRange: 40
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - damage{amount=6} @target ~onBowHit
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - players
+  - golems
+  - OtherFaction
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Berserker_Zombie:
+  Type: ZOMBIE
+  Display: '&3Berserker Zombie - Lvl 15'
+  Health: 20
+  Damage: 7
+  Equipment:
+  - diamond_axe HAND
+  - diamond_axe OFFHAND
+  - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDM4M2JhOWY0YzIxZTVjYjMzOTljMDY1MjI1NGYxZDljN2NmMmViNDY3NjdiM2U5MmY2ZThmNzc3YmZhNzM2OSJ9fX0=} HEAD
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.42
+    MaxCombatDistance: 50
+    FollowRange: 50
+  AITargetSelectors:
+  - attacker
+  - monsters
+  - OtherFaction
+  Skills:
+  - effect:sound{s=entity.blaze.death;volume=3;pitch=0.5} @self ~onDeath
+  Faction: Zombie
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Titanic_Hoglin:
+  Type: RAVAGER
+  Display: '&3Titanic Hoglin - Lvl <caster.level>'
+  Health: 35
+  Damage: 7
+  Options:
+    FollowRange: 40
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - setlevel{a=set;l=30} @self ~onSpawn
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Titanic_Ravager_Ride:
+  Type: RAVAGER
+  Display: '&cWild Ravager - Lvl <caster.level>'
+  Health: 45
+  Damage: 6
+  Options:
+    FollowRange: 40
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - setlevel{a=set;l=25} @self ~onSpawn
+  - damage{amount=6} @PIR{r=4} ~onTimer:40
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Earth_Ravager:
+  Type: RAVAGER
+  Display: '&4Earth Ravager - Lvl <caster.level>'
+  Health: 44
+  Damage: 7
+  Options:
+    FollowRange: 50
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - setlevel{a=set;l=35} @self ~onSpawn
+  - skill{s=ground_slam} ~onDamaged 0.2
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Phantom_Jockey:
+  Type: SKELETON
+  Display: '&2Phantom Jockey - Lvl <caster.level>'
+  Health: 20
+  Damage: 5
+  Equipment:
+  - leather_helmet HEAD
+  - leather_chestplate CHEST
+  - leather_leggings LEGS
+  - leather_boots FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.3
+    FollowRange: 40
+  Skills:
+  - damage{amount=5} @target ~onBowHit
+  - setlevel{a=set;l=10} @self ~onSpawn
+  - mount{type=Phantom_Ride} ~onSpawn
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Phantom_Ride:
+  Type: PHANTOM
+  Display: '&3Phantom - Lvl <caster.level>'
+  Health: 22
+  Damage: 4
+  Options:
+    FollowRange: 40
+    Size: 6
+  Skills:
+  - setlevel{a=set;l=20} @self ~onSpawn
+  Faction: Skeleton
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Sword_Piglin:
+  Type: PIGLIN
+  Display: '&6Golden Saint - Lvl 25'
+  Health: 25
+  Damage: 6
+  Equipment:
+  - crossbow HAND
+  - golden_chestplate CHEST
+  - golden_leggings LEGS
+  - golden_boots FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.4
+    MaxCombatDistance: 50
+    FollowRange: 50
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - skill{s=eat_apple} ~onTimer:180 <80% 0.6
+  - damage{amount=5} @target ~onBowHit
+  - skill{s=defensive_sword_rain} ~onDamaged 0.2
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Infested_Zombie:
+  Type: GUARDIAN
+  Display: '&3Guardian Parasite - Lvl <caster.level>'
+  Health: 30
+  Damage: 7
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.2
+    FollowRange: 40
+  Skills:
+  - setlevel{a=set;l=20} @self ~onSpawn
+  - mount{type=Infested_Zombie_Ride} ~onSpawn
+  - damage{amount=1000} @Children ~onDeath
+  Faction: Zombie
+  AITargetSelectors:
+  - players
+  - attacker
+  - golems
+  - OtherFaction
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Infested_Zombie_Ride:
+  Type: ZOMBIE
+  Display: '&3Infested Zombie - Lvl <caster.level>'
+  Health: 30
+  Damage: 4
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.3
+    FollowRange: 40
+  Skills:
+  - setlevel{a=set;l=20} @self ~onSpawn
+  - damage{amount=1000} @Parent ~onDeath
+  Faction: Zombie
+  AITargetSelectors:
+  - players
+  - attacker
+  - golems
+  - OtherFaction
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Lightning_Drowned:
+  Type: DROWNED
+  Display: '&eThunder Cursed Zombie - Lvl 30'
+  Health: 25
+  Damage: 5
+  Equipment:
+  - glowstone HEAD
+  - trident{enchants=DAMAGE_ALL:90} HAND
+  - trident OFFHAND
+  - golden_chestplate CHEST
+  - golden_leggings LEGS
+  - golden_boots FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.3
+    MaxCombatDistance: 50
+    FollowRange: 50
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - setstance{stance=neutral} @self ~onSpawn
+  - skill{s=targeted_lightning} ~onTimer:80 0.5
+  Faction: Zombie
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Water_Snake:
+  Type: SILVERFISH
+  Display: '&9Water Snake - Lvl 15'
+  Health: 10
+  Damage: 8
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.3
+    MaxCombatDistance: 50
+    FollowRange: 50
+    PreventBlockInfection: true
+  DamageModifiers:
+  - FALL 0
+  Faction: Zombie
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Fisherman:
+  Type: SKELETON
+  Display: '&9Fisherman - Lvl 25'
+  Health: 32
+  Damage: 7
+  Equipment:
+  - fishing_rod HAND
+  - leather_helmet{color=BLUE} HEAD
+  - leather_chestplate{color=BLUE} CHEST
+  - leather_leggings{color=BLUE} LEGS
+  - leather_boots{color=BLUE} FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.3
+    MaxCombatDistance: 50
+    FollowRange: 50
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - setstance{stance=neutral} @self ~onSpawn
+  - skill{s=pull_shot} @target ~onTimer:40 
+  Faction: Zombie
+  AITargetSelectors:
+  - clear
+  - attacker
+  Faction: Zombie
+  AITargetSelectors:
+  - attacker
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Wither_Sword_Mage:
+  Type: WITHER_SKELETON
+  Display: '&5Dark Fairy - Lvl <caster.level>'
+  Health: 55
+  Damage: 8
+  Equipment:
+  - bow{enchants=ARROW_KNOCKBACK:2} HAND
+  - stick{enchants=DAMAGE_ALL:2} OFFHAND
+  - leather_helmet{color=LIGHT_BLUE} HEAD
+  - elytra CHEST
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.28
+    FollowRange: 40
+    KnockbackResistance: 0.7
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - skill{s=demon_sword_summon} ~onBowHit 0.3
+  - damage{amount=5} @target ~onBowHit
+  - setlevel{a=set;l=40} @self ~onSpawn
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Four_Horseman_Leader:
+  Type: SKELETON
+  Display: '&5The Four Horseman Leader - Lvl <caster.level>'
+  Health: 40
+  Damage: 8
+  Faction: horseman
+  Equipment:
+  - shield OFFHAND
+  - netherite_sword HAND
+  - netherite_helmet HEAD
+  - netherite_chestplate CHEST
+  - netherite_leggings LEGS
+  - netherite_boots FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.4
+    FollowRange: 60
+    MaxCombatDistance: 60
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - lightning @self ~onSpawn
+  - skill{s=demon_sword_encirclement} ~onAttack 0.1
+  - setlevel{a=set;l=50} @self ~onSpawn
+  - mount{type=Four_Horseman_Mount} ~onSpawn
+  - summon{type=Four_Horseman_Other;amount=3;radius=3} @Self ~onSpawn
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Four_Horseman_Other:
+  Type: SKELETON
+  Display: '&5The Four Horseman - Lvl <caster.level>'
+  Health: 35
+  Damage: 6
+  Faction: horseman
+  Equipment:
+  - shield OFFHAND
+  - bow HAND
+  - netherite_helmet HEAD
+  - netherite_chestplate CHEST
+  - netherite_leggings LEGS
+  - netherite_boots FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.4
+    FollowRange: 60
+    MaxCombatDistance: 60
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - mount{type=Four_Horseman_Mount} ~onSpawn
+  - damage{amount=7} @target ~onBowHit
+  - setlevel{a=set;l=45} @self ~onSpawn
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Four_Horseman_Mount:
+  Type: SKELETON_HORSE
+  Display: '&7Skeleton Horse - Lvl <caster.level>'
+  Health: 25
+  Damage: 6
+  Faction: horseman
+  Options:
+    MovementSpeed: 0.4
+    FollowRange: 60
+    MaxCombatDistance: 60
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - setlevel{a=set;l=40} @self ~onSpawn
+  AIGoalSelectors:
+  - clear
+  - meleeattack
+  - randomstroll
+  Faction: Skeleton
+  AITargetSelectors:
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Dark_Blight:
+  Type: ENDERMITE
+  Display: '&5Dark Blight - Lvl <caster.level>'
+  Health: 10
+  Damage: 10
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.3
+    FollowRange: 40
+  Skills:
+  - setlevel{a=set;l=35} @self ~onSpawn
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Dark_Warden:
+  Type: WARDEN
+  Display: '&5Terror of The Dark - Lvl 60'
+  Health: 620
+  Damage: 20
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Faction: Other
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 20
+  - SONIC_BOOM 10
+  - WITHER 5
+  BossBar:
+    Enabled: true
+    Title: '&5&LTerror of the Dark - Lvl 60'
+    Range: 50
+    Color: PURPLE
+    Style: SOLID
+  Skills:
+  - potion{type=REGENERATION;duration=999999;level=2;p=false} @self ~onSpawn
+
+Death_Zombie:
+  Type: HUSK
+  Display: '&5Life Taker Zombie - Lvl 32'
+  Health: 40
+  Damage: 7
+  Equipment:
+  - netherite_hoe HAND
+  - netherite_hoe OFFHAND
+  - sculk HEAD
+  - leather_chestplate{color=BLACK} CHEST
+  - leather_leggings{color=BLACK} LEGS
+  - leather_boots{color=BLACK} FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.32
+    FollowRange: 50
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - healpercent{m=0.05} @self ~onAttack
+  - effect:sound{s=entity.generic.eat;volume=1;pitch=0.5} @self ~onAttack
+  - effect:sound{s=entity.player.burp;volume=1;pitch=0.5} @self ~onAttack
+  - effect:particles{particle=block_crack;material=yellow_wool;hs=1;vs=1;a=40} @Self ~onAttack
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Jungle_Frog:
+  Type: FROG
+  Display: '&2Poison Jungle Frog - Lvl <caster.level>'
+  Health: 22
+  Damage: 7
+  Options:
+    FollowRange: 50
+    MovementSpeed: 2.2
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - potion{type=REGENERATION;duration=999999;level=2;p=false} @Self ~onSpawn
+  - effect:sound{s=entity.frog.ambient;volume=2;pitch=0.5} @self ~onTimer:140
+  - setlevel{a=set;l=15} @self ~onSpawn
+  - potion{type=POISON;duration=100;level=0} @Target ~onAttack
+  - jump{velocity=0.9} ~onTimer:80 0.3
+  AIGoalSelectors:
+  - meleeattack
+  - randomstroll
+  AITargetSelectors:
+  - clear
+  - attacker
+  - monsters
+  Faction: Living
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Jungle_Magma_Cube:
+  Type: MAGMA_CUBE
+  Display: '&4Giant Fire Cube - Lvl <caster.level>'
+  Health: 32
+  Damage: 7
+  Options:
+    FollowRange: 35
+    Size: 7
+  Skills:
+  - setlevel{a=set;l=20} @self ~onSpawn
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Magma_Cube_Abomination:
+  Type: MAGMA_CUBE
+  Display: '&4Magma Cube Abomination - Lvl <caster.level>'
+  Health: 120
+  Damage: 12
+  Options:
+    FollowRange: 35
+    Size: 12
+  Skills:
+  - setlevel{a=set;l=35} @self ~onSpawn
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Bronze_Skeleton:
+  Type: SKELETON
+  Display: '&8Bronze Risen - Lvl 5'
+  Health: 20
+  Damage: 5
+  Equipment:
+  - stone_sword HAND
+  - shield OFFHAND
+  - leather_helmet HEAD
+  - leather_chestplate CHEST
+  - leather_leggings LEGS
+  - leather_boots FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.24
+    MaxCombatDistance: 50
+    FollowRange: 50
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Golden_Skeleton:
+  Type: SKELETON
+  Display: '&6Golden Risen - Lvl 15'
+  Health: 20
+  Damage: 5
+  Equipment:
+  - golden_sword HAND
+  - shield OFFHAND
+  - golden_helmet HEAD
+  - golden_chestplate CHEST
+  - golden_leggings LEGS
+  - golden_boots FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.29
+    MaxCombatDistance: 50
+    FollowRange: 50
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Iron_Skeleton:
+  Type: SKELETON
+  Display: '&7Iron Risen - Lvl 30'
+  Health: 20
+  Damage: 6
+  Equipment:
+  - iron_sword HAND
+  - shield OFFHAND
+  - iron_helmet HEAD
+  - iron_chestplate CHEST
+  - iron_leggings LEGS
+  - iron_boots FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.31
+    MaxCombatDistance: 50
+    FollowRange: 50
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Diamond_Skeleton:
+  Type: skeleton
+  Display: '&BDiamond Risen - Lvl 40'
+  Health: 20
+  Damage: 6
+  Equipment:
+  - diamond_sword HAND
+  - shield OFFHAND
+  - diamond_helmet HEAD
+  - diamond_chestplate CHEST
+  - diamond_leggings LEGS
+  - diamond_boots FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.33
+    MaxCombatDistance: 50
+    FollowRange: 50
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Jungle_Ocelot:
+  Type: OCELOT
+  Display: '&2Jungle Hunter - Lvl <caster.level>'
+  Health: 25
+  Damage: 6
+  Options:
+    FollowRange: 50
+    MovementSpeed: 0.6
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - potion{type=REGENERATION;duration=999999;level=2;p=false} @Self ~onSpawn
+  AIGoalSelectors:
+  - meleeattack
+  - randomstroll
+  Faction: Living
+  AITargetSelectors:
+  - attacker
+  - OtherFactionMonsters
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Gravity_Knight:
+  Type: ZOMBIE
+  Display: '&7Gravity Knight - Lvl <caster.level>'
+  Health: 25
+  Damage: 8
+  Equipment:
+  - diamond_axe HAND
+  - shield OFFHAND
+  - netherite_helmet HEAD
+  - diamond_chestplate CHEST
+  - chainmail_leggings LEGS
+  - diamond_boots FEET
+  Options:
+    MovementSpeed: 0.27
+    FollowRange: 50
+    KnockbackResistance: 1
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - setlevel{a=set;l=23} @self ~onSpawn
+  - skill{s=gravitas} ~onDamaged 0.2
+  Faction: Zombie
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Earth_Slime:
+  Type: slime
+  Display: '&3Earth Slime - Lvl <caster.level>'
+  Health: 25
+  Damage: 6
+  Options:
+    FollowRange: 50
+    Size: 5
+  Skills:
+  - skill{s=tremors} ~onDamaged 0.2
+  - setlevel{a=set;l=30} @self ~onSpawn
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Tribal_Zombie_Leader:
+  Type: BABY_ZOMBIE
+  Display: '&2Tribal Zombie - Lvl <caster.level>'
+  Health: 18
+  Damage: 4
+  Options:
+    FollowRange: 50
+    Age: -1
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Equipment:
+  - stick HAND
+  - wither_skeleton_skull HEAD
+  Skills:
+  - setlevel{a=set;l=10} @self ~onSpawn
+  - summon{type=Tribal_Zombie_Follower;amount=5;radius=4} @Self ~onSpawn
+  Faction: Zombie
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Tribal_Zombie_Follower:
+  Type: BABY_ZOMBIE
+  Display: '&2 Tribal Zombie - Lvl <caster.level>'
+  Health: 8
+  Damage: 4
+  Options:
+    FollowRange: 50
+    Age: -1
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Equipment:
+  - stick HAND
+  - wither_skeleton_skull HEAD
+  Skills:
+  - setlevel{a=set;l=10} @self ~onSpawn
+  Faction: Zombie
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Goblin_Leader:
+  Type: BABY_ZOMBIE
+  Display: '&2Goblin Leader - Lvl <caster.level>'
+  Health: 14
+  Damage: 5
+  Options:
+    FollowRange: 30
+    Age: -1
+    MovementSpeed: 0.3
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Equipment:
+  - stone_axe HAND
+  - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjE5YTFjMmQzYzFjYjdlYmQ5ODEzNzM1Mzc0NzE4Y2E4MTFiYzNiMWZiYmQyN2ZiYmU2N2IyMDFhNzBlY2FlYSJ9fX0=} HEAD
+  - leather_chestplate{color=GREEN} CHEST
+  - leather_leggings{color=GREEN} LEGS
+  - leather_boots{color=GREEN} FEET
+  Skills:
+  - setlevel{a=set;l=10} @self ~onSpawn
+  - summon{type=Goblin_Follower;amount=25;radius=20} @Self ~onSpawn
+  Faction: Camp
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Goblin_Follower:
+  Type: BABY_ZOMBIE
+  Display: '&2Goblin - Lvl <caster.level>'
+  Health: 7
+  Damage: 3
+  Options:
+    FollowRange: 30
+    Age: -1
+    MovementSpeed: 0.3
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Equipment:
+  - WOODEN_AXE HAND
+  - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjE5YTFjMmQzYzFjYjdlYmQ5ODEzNzM1Mzc0NzE4Y2E4MTFiYzNiMWZiYmQyN2ZiYmU2N2IyMDFhNzBlY2FlYSJ9fX0=} HEAD
+  - leather_chestplate{color=GREEN} CHEST
+  - leather_leggings{color=GREEN} LEGS
+  - leather_boots{color=GREEN} FEET
+  Skills:
+  - setlevel{a=set;l=10} @self ~onSpawn
+  Faction: Camp
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+ghoul:
+  Type: SKELETON
+  Display: '&7Death Phantom - Lvl 20'
+  Health: 30
+  Damage: 5
+  Faction: Ghoul
+  Equipment:
+  - iron_hoe HAND
+  - iron_hoe OFFHAND
+  - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTdjODdkMjVlMjNjYzQ3MDdkZjFmMzYzZmUwYzcwZWQ5M2E2Yjk5MGQxM2M3ZTgyZWMyNTk4MjJkNDFjMTQ4MiJ9fX0=} HEAD
+  - iron_chestplate CHEST
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    FollowRange: 35
+    Silent: true
+    MovementSpeed: 0.3
+  Skills:
+  - effect:sound{s=entity.husk.hurt;volume=1;pitch=0.5} @self ~onDamaged 0.2
+  - potion{type=INVISIBILITY;duration=999999;level=4} @Self ~onSpawn
+  - healpercent{m=0.1} @self ~onAttack
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+despawning_villager:
+  Type: VILLAGER
+  Display: '&6Villager'
+  Health: 30
+  Damage: 5
+  Faction: Villager
+
+Cave_Spider_Jockey:
+  Type: SKELETON
+  Display: '&3Cave Spider Jockey - Lvl <caster.level>'
+  Health: 20
+  Equipment:
+  - bow HAND
+  Options:
+    FollowRange: 50
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - damage{amount=5} @target ~onBowHit
+  - setlevel{a=set;l=10} @self ~onSpawn
+  - mount{type=Cave_Spider_Ride} @self ~onSpawn
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Cave_Spider_Ride:
+  Type: CAVE_SPIDER
+  Display: '&2Cave Spider - Lvl <caster.level>'
+  Health: 15
+  Damage: 6
+  Options:
+    FollowRange: 35
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=15} @self ~onSpawn
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Glass_Ravines_Magma_Cube_Upper:
+  Type: MAGMA_CUBE
+  Display: '&4Glass Cube - Lvl <caster.level>'
+  Health: 7
+  Damage: 5
+  Options:
+    FollowRange: 35
+    Size: 2
+  Skills:
+  - setlevel{a=set;l=5} @self ~onSpawn
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Glass_Ravines_Magma_Cube:
+  Type: MAGMA_CUBE
+  Display: '&4Giant Ravine Cube - Lvl <caster.level>'
+  Health: 19
+  Damage: 7
+  Options:
+    FollowRange: 35
+    Size: 5
+  Skills:
+  - setlevel{a=set;l=10} @self ~onSpawn
+  Faction: Ravines
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Glass_Ravines_Blaze:
+  Type: BLAZE
+  Display: '&4Ravine Blaze - Lvl <caster.level>'
+  Health: 19
+  Damage: 6
+  Options:
+    FollowRange: 35
+    Size: 5
+  Skills:
+  - setlevel{a=set;l=10} @self ~onSpawn
+  - damage{amount=5} @target ~onBowHit
+  Faction: Ravines
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Glass_Ravines_Fish:
+  Type: GUARDIAN
+  Display: '&4Lava Fish - Lvl <caster.level>'
+  Health: 7
+  Damage: 4
+  Options:
+    FollowRange: 16
+    Size: 5
+  Skills:
+  - damage{amount=5} @target ~onBowHit
+  - potion{type=FIRE_RESISTANCE;duration=999999;level=4} @self ~onSpawn
+  - setlevel{a=set;l=10} @self ~onSpawn
+  AIGoalSelectors:
+  - float
+  Faction: Ravines
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Giant_Phantom:
+  Type: Phantom
+  Display: '&eGiant Air Phantom - Lvl <caster.level>'
+  Health: 15
+  Damage: 5
+  Options:
+    FollowRange: 40
+    Size: 8
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=10} @self ~onSpawn
+  Faction: Zombie
+  AITargetSelectors:
+  - attacker
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Desert_Husk:
+  Type: HUSK
+  Display: '&8Husk - Lvl <caster.level>'
+  Health: 30
+  Damage: 6
+  Options:
+    FollowRange: 50
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=10} @self ~onSpawn
+  Faction: Zombie
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Giant_Forest_Zombie:
+  Type: Iron_Golem
+  Display: '&2Giant Forest Zombie - Lvl <caster.level>'
+  Health: 52
+  Damage: 12
+  Disguise: GIANT
+  Options:
+    FollowRange: 50
+    MovementSpeed: 0.25
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=25} @self ~onSpawn
+  Faction: Zombie
+  AITargetSelectors:
+  - clear
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Torch_Man:
+  Type: ZOMBIE
+  Display: '&6Torch Man - Lvl <caster.level>'
+  Health: 60
+  Damage: 1
+  Disguise: PLAYER setCustomName "&6Torch Man"
+  Faction: Zombie
+  Equipment:
+  - jack_o_lantern HEAD
+  - torch HAND
+  Options:
+    FollowRange: 50
+    MovementSpeed: 0.3
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=10} @self ~onSpawn
+  - potion{type=WEAKNESS;duration=9999999;level=5;p=false} @self ~onSpawn
+  - skill{s=torch_man_runaway} ~onAttack
+  - dropitem{i=torch} @self ~onAttack
+  - remove{delay=3600} @self
+  AITargetSelectors:
+  - clear
+  - players
+  AIGoalSelectors:
+  - clear
+  - meleeattack
+
+Forest_Elf:
+  Type: SKELETON
+  Display: '&2Forest Elf - Lvl <caster.level>'
+  Health: 25
+  Damage: 5
+  Disguise: player setSkin meeeh.png setCustomName "&2Forest Elf - Lvl 25"
+  Equipment:
+  - bow HAND
+  - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDcyYTgyMDFiMjI4YjI0ZjQ3YzcwNGMyODYzZGNmN2FhMzgyZGM0Njc2ZWNjZmI2NGIxOGMxNmJhZWEwNDhhOSJ9fX0=} HEAD
+  - leather_chestplate{color=GREEN} CHEST
+  - leather_leggings{color=GREEN} LEGS
+  - leather_boots{color=GREEN} FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.38
+    FollowRange: 50
+  Skills:
+  - setlevel{a=set;l=25} @self ~onSpawn
+  - damage{amount=6} @target ~onBowHit
+  - skill{s=playerBigLeapToward} ~onTimer:70
+  - skill{s=playerBigLeapAway} ~onDamaged 0.2
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Spring_Essence:
+  Type: SILVERFISH
+  Display: '&6Spring Essence - Lvl <caster.level>'
+  Health: 30
+  Damage: 1
+  Options:
+    FollowRange: 50
+    MovementSpeed: 0.4
+    Silent: true
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=10} @self ~onSpawn
+  - potion{type=INVISIBILITY;duration=9999999;level=5;p=false} @self ~onSpawn
+  - potion{type=REGENERATION;duration=100;level=1;p=true} @PIR{r=15} ~onTimer:50
+  - effect:particles{particle=villager_happy;amount=100;hS=12;vS=12;speed=1} @self ~onTimer:20
+  AITargetSelectors:
+  - clear
+  AIGoalSelectors:
+  - clear
+  - float
+  - movetowater
+
+Glitter_Essence:
+  Type: SILVERFISH
+  Display: '&6Glitter Essence - Lvl <caster.level>'
+  Health: 30
+  Damage: 1
+  Options:
+    FollowRange: 50
+    MovementSpeed: 0.3
+    Silent: true
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=10} @self ~onSpawn
+  - potion{type=INVISIBILITY;duration=999999;level=4;p=false} @Self ~onSpawn
+  - effect:particles{particle=villager_happy;amount=30;hS=6;vS=6;speed=1} @self ~onTimer:20
+  - potion{type=LUCK;duration=200;level=2;p=true} @PIR{r=9} ~onTimer:40
+  AITargetSelectors:
+  - clear
+  AIGoalSelectors:
+  - clear
+
+Waterfall_Shulker:
+  Type: SHULKER
+  Display: '&9Waterfall Shulker - Lvl <caster.level>'
+  Health: 15
+  Damage: 3
+  Options:
+    FollowRange: 50
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=10} @self ~onSpawn
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Cherry_Ninja:
+  Type: ZOMBIE
+  Display: '&dCherry Ninja - Lvl <caster.level>'
+  Health: 22
+  Damage: 5
+  Disguise: player setSkin meeeh.png setCustomName "&dCherry Ninja - Lvl 25"
+  Options:
+    FollowRange: 50
+    MovementSpeed: 0.39
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Equipment:
+  - iron_sword HAND
+  - crossbow OFFHAND
+  - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmM0ODIxYmZmNGQ3MWJmYzVjMmQ4YTU2NjYzZjNjYTdiOGYxM2EzZDUwMWVhOGExYWRlNmE3MGY4NzBlMWVmYyJ9fX0=} HEAD
+  - leather_chestplate{color=GRAY} CHEST
+  - leather_leggings{color=GRAY} LEGS
+  - leather_boots{color=GRAY} FEET
+  Skills:
+  - setlevel{a=set;l=25} @self ~onSpawn
+  - skill{s=future_sight_mob} ~onDamaged 0.15
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+shrine_ninja:
+  Type: ZOMBIE
+  Display: '&dShrine Ninja - Lvl <caster.level>'
+  Health: 30
+  Damage: 7
+  Disguise: player setSkin meeeh.png setCustomName "&dShrine Ninja - Lvl 40"
+  Options:
+    FollowRange: 50
+    MovementSpeed: 0.45
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Equipment:
+  - iron_sword HAND
+  - crossbow OFFHAND
+  - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmM0ODIxYmZmNGQ3MWJmYzVjMmQ4YTU2NjYzZjNjYTdiOGYxM2EzZDUwMWVhOGExYWRlNmE3MGY4NzBlMWVmYyJ9fX0=} HEAD
+  - leather_chestplate{color=YELLOW} CHEST
+  - leather_leggings{color=YELLOW} LEGS
+  - leather_boots{color=YELLOW} FEET
+  Skills:
+  - setlevel{a=set;l=40} @self ~onSpawn
+  - skill{s=future_sight_mob} ~onDamaged 0.3
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+pagoda_ninja:
+  Type: ZOMBIE
+  Display: '&dPagoda Ninja - Lvl <caster.level>'
+  Health: 25
+  Damage: 5
+  Disguise: player setSkin meeeh.png setCustomName "&dPagoda Ninja - Lvl 30"
+  Options:
+    FollowRange: 50
+    MovementSpeed: 0.45
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Equipment:
+  - golden_sword HAND
+  - golden_sword OFFHAND
+  - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmM0ODIxYmZmNGQ3MWJmYzVjMmQ4YTU2NjYzZjNjYTdiOGYxM2EzZDUwMWVhOGExYWRlNmE3MGY4NzBlMWVmYyJ9fX0=} HEAD
+  - leather_chestplate{color=BLACK} CHEST
+  - leather_leggings{color=BLACK} LEGS
+  - leather_boots{color=BLACK} FEET
+  Skills:
+  - setlevel{a=set;l=30} @self ~onSpawn
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Cave_Ninja:
+  Type: ZOMBIE
+  Display: '&7Cave Ninja - Lvl <caster.level>'
+  Health: 22
+  Damage: 4
+  Disguise: player setSkin meeeh.png setCustomName "&7Cave Ninja - Lvl 25"
+  Options:
+    FollowRange: 50
+    MovementSpeed: 0.37
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Equipment:
+  - iron_sword HAND
+  - crossbow OFFHAND
+  - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmM0ODIxYmZmNGQ3MWJmYzVjMmQ4YTU2NjYzZjNjYTdiOGYxM2EzZDUwMWVhOGExYWRlNmE3MGY4NzBlMWVmYyJ9fX0=} HEAD
+  - leather_chestplate{color=BLACK} CHEST
+  - leather_leggings{color=BLACK} LEGS
+  - leather_boots{color=BLACK} FEET
+  Skills:
+  - setlevel{a=set;l=15} @self ~onSpawn
+  - skill{s=future_sight_mob} ~onDamaged 0.15
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Waterfall_Skeleton:
+  Type: SKELETON
+  Display: '&5Life Taker Skeleton - Lvl 22'
+  Health: 30
+  Damage: 5
+  Equipment:
+  - diamond_hoe HAND
+  - diamond_hoe OFFHAND
+  - blue_wool HEAD
+  - leather_chestplate{color=light_blue} CHEST
+  - leather_leggings{color=light_blue} LEGS
+  - leather_boots{color=light_blue} FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.38
+    FollowRange: 50
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - healpercent{m=0.05} @self ~onAttack
+  - effect:sound{s=entity.generic.eat;volume=1;pitch=0.5} @self ~onAttack
+  - effect:sound{s=entity.player.burp;volume=1;pitch=0.5} @self ~onAttack
+  - effect:particles{particle=block_crack;material=yellow_wool;hs=1;vs=1;a=40} @Self ~onAttack
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Sword_Summoner:
+  Type: SKELETON
+  Display: '&dDark Sword Summoner - Lvl <caster.level>'
+  Health: 50
+  Damage: 4
+  Disguise: player setSkin meeeh.png setCustomName "&dDark Sword Summoner"
+  Equipment:
+  - stick HAND
+  - netherite_sword OFFHAND
+  - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjNmZmI0NWYyODJhY2U5ZTE3MWQ3MjdmMmQyMjliODk4NGFhNjc3YjhkYzdmNzg4OWMwZjM3YzhiOWUyZTFmOCJ9fX0=} HEAD
+  - leather_chestplate{color=GRAY} CHEST
+  - leather_leggings{color=GRAY} LEGS
+  - leather_boots{color=GRAY} FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.1
+    FollowRange: 50
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - randomskill{
+    skills=
+    demon_sword_summon 1,
+    demon_sword_assault 1,
+    demon_sword_encirclement 1,
+    } ~onTimer:280
+  - setlevel{a=set;l=35} @self ~onSpawn
+  - skill{s=playerBigLeapAway} ~onDamaged 0.2
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Sword_Summoner_End:
+  Type: SKELETON
+  Display: '&dDark Sword Summoner - Lvl <caster.level>'
+  Health: 50
+  Damage: 4
+  Disguise: player setSkin meeeh.png setCustomName "&dDark Sword Summoner"
+  Equipment:
+  - stick HAND
+  - netherite_sword OFFHAND
+  - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjNmZmI0NWYyODJhY2U5ZTE3MWQ3MjdmMmQyMjliODk4NGFhNjc3YjhkYzdmNzg4OWMwZjM3YzhiOWUyZTFmOCJ9fX0=} HEAD
+  - leather_chestplate{color=GRAY} CHEST
+  - leather_leggings{color=GRAY} LEGS
+  - leather_boots{color=GRAY} FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.1
+    FollowRange: 50
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - randomskill{
+    skills=
+    demon_sword_summon 1,
+    demon_sword_assault 1,
+    demon_sword_encirclement 1,
+    } ~onTimer:140
+  - setlevel{a=set;l=35} @self ~onSpawn
+  - skill{s=playerBigLeapAway} ~onDamaged 0.2
+  Faction: Dark
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Generic_Hoglin:
+  Type: HOGLIN
+  Display: '&6Hoglin - Lvl <caster.level>'
+  Health: 34
+  Damage: 8
+  Options:
+    Silent: True
+    FollowRange: 50
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=20} @self ~onSpawn
+  - sound{s=entity.hoglin.hurt;v=1;p=1} @self ~onDamaged 0.5
+  - sound{s=entity.hoglin.attack;v=1;p=1} @self ~onAttack 0.5
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Generic_Blaze:
+  Type: BLAZE
+  Display: '&4Volcanic Blaze - Lvl <caster.level>'
+  Health: 25
+  Damage: 7
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    FollowRange: 35
+    Size: 5
+  Skills:
+  - setlevel{a=set;l=25} @self ~onSpawn
+  - damage{amount=6} @target ~onBowHit
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Generic_Wither_Skeleton:
+  Type: WITHER_SKELETON
+  Display: '&4Wither Skeleton - Lvl <caster.level>'
+  Health: 25
+  Damage: 7
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    FollowRange: 35
+    Size: 5
+  Skills:
+  - setlevel{a=set;l=25} @self ~onSpawn
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Wither_Skeleton_Archer:
+  Type: WITHER_SKELETON
+  Display: '&4Wither Skeleton Archer- Lvl <caster.level>'
+  Health: 25
+  Damage: 6
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Equipment:
+  - bow HAND
+  Options:
+    FollowRange: 35
+    Size: 5
+  Skills:
+  - setlevel{a=set;l=28} @self ~onSpawn
+  - damage{amount=6} @target ~onBowHit
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Generic_Piglin_Brute:
+  Type: PIGLIN_BRUTE
+  Display: '&4Volcanic Piglin Brute - Lvl <caster.level>'
+  Health: 23
+  Damage: 6
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    FollowRange: 35
+    Size: 5
+    MovementSpeed: 0.25
+  Skills:
+  - setlevel{a=set;l=25} @self ~onSpawn
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Generic_Zombified_Piglin:
+  Type: ZOMBIFIED_PIGLIN
+  Display: '&4Volcanic Zombie Piglin - Lvl <caster.level>'
+  Health: 26
+  Damage: 6
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+    MovementSpeed: 0.25
+  Options:
+    FollowRange: 35
+    Size: 5
+  Skills:
+  - setlevel{a=set;l=25} @self ~onSpawn
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Poison_Snake:
+  Type: SILVERFISH
+  Display: '&3Poisonous Silverfish - Lvl 20'
+  Health: 6
+  Damage: 6
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.25
+    MaxCombatDistance: 50
+    FollowRange: 50
+    PreventBlockInfection: true
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - potion{type=POISON;duration=200;level=0} @Target ~onAttack
+  Faction: Zombie
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 10
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Swamp_Orc:
+  Type: VINDICATOR
+  Display: '&2Swamp Orc - Lvl <caster.level>'
+  Health: 20
+  Damage: 6
+  Disguise: Husk
+  Options:
+    FollowRange: 50
+    MovementSpeed: 0.3
+    Silent: true
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Equipment:
+  - stick HAND
+  - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMmIxYzg5YjcxMWNkMTZhODBmYzM3NjNhYjJmMGQzZjY4MjdhZmQwYThlMmZlYTVlMDBjOWE2NzkwNjk2MDNlZCJ9fX0=} HEAD
+  - leather_chestplate CHEST
+  - leather_leggings LEGS
+  - leather_boots FEET
+  Skills:
+  - setlevel{a=set;l=15} @self ~onSpawn
+  - effect:sound{s=entity.zombified_piglin.ambient;volume=1;pitch=0.8} @self ~onTimer:150 0.3
+  - effect:sound{s=entity.zombie.hurt;volume=1;pitch=0.6} @self ~onDamaged
+  Faction: Orc
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Swamp_Witch:
+  Type: WITCH
+  Display: '&3Swamp Witch - Lvl <caster.level>'
+  Health: 18
+  Damage: 6
+  Options:
+    FollowRange: 40
+    MovementSpeed: 0.4
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - skill{s=drink_regen_potion} @self ~onDamaged
+  - setlevel{a=set;l=25} @self ~onSpawn
+  - randomskill{
+    skills=
+    cripple_potion 1,
+    super_damage_potion 1,
+    super_poison_potion 1,
+    } ~onTimer:800 1
+  DamageModifiers:
+  - ENTITY_ATTACK 0.4
+  - PROJECTILE 0.4
+  Faction: Witch
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Mist_Knight:
+  Type: ZOMBIE
+  Display: '&3Mist Knight - Lvl <caster.level>'
+  Health: 31
+  Damage: 6
+  Equipment:
+  - wooden_axe HAND
+  - shield OFFHAND
+  - leather_helmet{color=WHITE} HEAD
+  - leather_chestplate{color=WHITE} CHEST
+  - leather_leggings{color=WHITE} LEGS
+  - leather_boots{color=WHITE} FEET
+  Options:
+    MovementSpeed: 0.27
+    FollowRange: 50
+    KnockbackResistance: 1
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - setlevel{a=set;l=20} @self ~onSpawn
+  - skill{s=cloud_summon} ~onDamaged 0.2
+  - skill{s=cloud_summon_self} ~onDamaged 0.3
+  Faction: Zombie
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Zombie_Apparition:
+  Type: ENDERMAN
+  Display: '&dApparition Zombie - Lvl ???'
+  Health: 12
+  Damage: 8
+  Options:
+    FollowRange: 50
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - potion{type=INVISIBILITY;duration=999999;level=4} @Self ~onSpawn
+  - potion{type=GLOWING;duration=999999;level=4} @Self ~onSpawn
+  Faction: Zombie
+  AITargetSelectors:
+  - attacker
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Apparition_Pillager:
+  Type: ENDERMAN
+  Display: '&dPillager Apparition - Lvl ???'
+  Health: 12
+  Damage: 7
+  Disguise: Pillager
+  Options:
+    FollowRange: 50
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - potion{type=INVISIBILITY;duration=999999;level=4} @Self ~onSpawn
+  - potion{type=GLOWING;duration=999999;level=4} @Self ~onSpawn
+  Faction: Zombie
+  AITargetSelectors:
+  - attacker
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Apparition_Vindicator:
+  Type: VINDICATOR
+  Display: '&dGhost Apparition - Lvl ???'
+  Health: 12
+  Damage: 7
+  Options:
+    FollowRange: 50
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - potion{type=INVISIBILITY;duration=999999;level=4} @Self ~onSpawn
+  - potion{type=GLOWING;duration=999999;level=4} @Self ~onSpawn
+  Faction: Zombie
+  AITargetSelectors:
+  - attacker
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+evilbat:
+  Type: BAT
+  Display: '&dHidden Butler - Lvl ???'
+  Health: 8
+  Damage: 5
+  AITargetSelectors:
+  - clear
+  - attacker
+  - players
+  AIGoalSelectors:
+  - clear
+  - meleeattack
+  Options:
+    FollowRange: 50
+    MovementSpeed: 0.3
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - leap{velocity=100} @NearestPlayer{r=20} ~onTimer:4
+  - damage{amount=4} @PIR{r=2} ~onTimer:20
+  Faction: Zombie
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+butler:
+  Type: VINDICATOR
+  Display: '&dHidden Butler - Lvl ???'
+  Health: 30
+  Damage: 7
+  Options:
+    FollowRange: 50
+    MovementSpeed: 0.3
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - potion{type=INVISIBILITY;duration=999999;level=4} @Self ~onSpawn
+  Faction: Zombie
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+living_armor:
+  Type: ZOMBIE
+  Display: '&dRevived Armor - Lvl ???'
+  Health: 20
+  Damage: 6
+  Equipment:
+  - iron_helmet HEAD
+  - iron_chestplate CHEST
+  - iron_leggings LEGS
+  - iron_boots FEET
+  Options:
+    FollowRange: 50
+    Silent: True
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - potion{type=INVISIBILITY;duration=999999;level=4} @Self ~onSpawn
+  Faction: Zombie
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+animated_armor:
+  Type: ZOMBIE
+  Display: '&6Duelist Phantom - Lvl ???'
+  Health: 25
+  Damage: 7
+  Equipment:
+  - iron_sword HAND
+  - iron_sword OFFHAND
+  - iron_helmet HEAD
+  - iron_chestplate CHEST
+  - iron_leggings LEGS
+  - iron_boots FEET
+  Options:
+    FollowRange: 50
+    Silent: True
+    MovementSpeed: 0.37
+    PreventOtherDrops: true
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - potion{type=INVISIBILITY;duration=999999;level=4} @Self ~onSpawn
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 5
+  - LAVA 5
+  - FIRE 5
+  - SONIC_BOOM 10
+  - WITHER 5
+  AITargetSelectors:
+  - clear
+  - monsters
+  - attacker
+  - players
+
+# ======= PASSIVE MOBS ==================
+
+Generic_Cow:
+  Type: COW
+  Display: '&3Cow - Lvl <caster.level>'
+  Health: 10
+  Damage: 5
+  Options:
+    FollowRange: 30
+    Despawn: true
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=1} @self ~onSpawn
+
+Generic_Chicken:
+  Type: CHICKEN
+  Display: '&3Chicken - Lvl <caster.level>'
+  Health: 6
+  Damage: 5
+  Options:
+    FollowRange: 30
+    Despawn: true
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=1} @self ~onSpawn
+
+Generic_Sheep:
+  Type: SHEEP
+  Display: '&3Sheep - Lvl <caster.level>'
+  Health: 8
+  Damage: 5
+  Options:
+    FollowRange: 30
+    Despawn: true
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=1} @self ~onSpawn
+
+Generic_Pig:
+  Type: PIG
+  Display: '&3Pig - Lvl <caster.level>'
+  Health: 8
+  Damage: 5
+  Options:
+    FollowRange: 30
+    Despawn: true
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=1} @self ~onSpawn
+
+Generic_Rabbit:
+  Type: RABBIT
+  Display: '&3Rabbit - Lvl <caster.level>'
+  Health: 4
+  Damage: 5
+  Options:
+    FollowRange: 30
+    Despawn: true
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=1} @self ~onSpawn
+# aquatic/beach/lava
+
+Generic_Dolphin:
+  Type: DOLPHIN
+  Display: '&3Dolphin - Lvl <caster.level>'
+  Health: 20
+  Damage: 4
+  Options:
+    FollowRange: 30
+    Despawn: true
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=1} @self ~onSpawn
+
+Generic_Strider:
+  Type: STRIDER
+  Display: '&3Stider - Lvl <caster.level>'
+  Health: 40
+  Damage: 4
+  Options:
+    FollowRange: 30
+    Despawn: true
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=1} @self ~onSpawn
+
+Generic_Salmon:
+  Type: SALMON
+  Display: '&3Salmon - Lvl <caster.level>'
+  Health: 3
+  Damage: 3
+  Options:
+    FollowRange: 30
+    Despawn: true
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=1} @self ~onSpawn
+
+Generic_Tropical:
+  Type: TROPICAL_FISH
+  Display: '&3Tropical Fish - Lvl <caster.level>'
+  Health: 3
+  Damage: 5
+  Options:
+    FollowRange: 30
+    Despawn: true
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=1} @self ~onSpawn
+
+Generic_Cod:
+  Type: COD
+  Display: '&3Cod - Lvl <caster.level>'
+  Health: 3
+  Damage: 5
+  Options:
+    FollowRange: 30
+    Despawn: true
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=1} @self ~onSpawn
+
+Generic_Turtle:
+  Type: TURTLE
+  Display: '&3Turtle - Lvl <caster.level>'
+  Health: 50
+  Damage: 5
+  Options:
+    FollowRange: 30
+    Despawn: true
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=1} @self ~onSpawn
+
+Generic_Squid:
+  Type: SQUID
+  Display: '&3Squid - Lvl <caster.level>'
+  Health: 4
+  Damage: 5
+  Options:
+    FollowRange: 30
+    Despawn: true
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=1} @self ~onSpawn
+  
+Generic_Glow_Squid:
+  Type: GLOW_SQUID
+  Display: '&3Rare Glow Squid - Lvl <caster.level>'
+  Health: 10
+  Damage: 5
+  Options:
+    FollowRange: 30
+    Despawn: true
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=1} @self ~onSpawn
+
+# ===================================================
+
+Regenerating_Bush:
+  Type: SILVERFISH
+  Display: '&3Regenerating Bush - Lvl <caster.level>'
+  Health: 2
+  Damage: 5
+  Disguise: FALLING_BLOCK JUNGLE_LEAVES setCustomName "&2Regenerating Bush"
+  Options:
+    FollowRange: 30
+    PreventBlockInfection: true
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=1} @self ~onSpawn
+  - skill{s=feed_bush} @Trigger ~onInteract
+  AIGoalSelectors:
+  - clear
+  AITargetSelectors:
+  - clear
+
+Regenerating_Bush_Tamed:
+  Type: SILVERFISH
+  Display: '&3Regenerating Bush - Lvl <caster.level>'
+  Health: 2
+  Damage: 5
+  Disguise: FALLING_BLOCK JUNGLE_LEAVES
+  Options:
+    FollowRange: 30
+    PreventBlockInfection: true
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=1} @self ~onSpawn
+  AIGoalSelectors:
+  - clear
+  AITargetSelectors:
+  - clear
+
+Generic_Piglin:
+  Type: PIGLIN
+  Display: '&4Volcanic Piglin - Lvl <caster.level>'
+  Health: 25
+  Damage: 5
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    FollowRange: 35
+    Size: 5
+  Skills:
+  - setlevel{a=set;l=25} @self ~onSpawn
+  - damage{amount=6} @target ~onBowHit
+
+Explosive_Barrel:
+  Type: SILVERFISH
+  Display: '&4Explosive Barrel'
+  Health: 2
+  Damage: 5
+  Disguise: FALLING_BLOCK BARREL setCustomName "&cExplosive Barrel"
+  Options:
+    FollowRange: 30
+    PreventBlockInfection: true
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=1} @self ~onSpawn
+  - explosion{yield=2;delay=20} @self ~onDeath
+  - damage{amount=10;ignorearmor=false;delay=20} @EntitiesInRadius{r=3} ~onDeath
+  - damage{amount=5;ignorearmor=false;delay=20} @EntitiesInRadius{r=4} ~onDeath
+  - damage{amount=2;ignorearmor=false;delay=20} @EntitiesInRadius{r=5} ~onDeath
+  AIGoalSelectors:
+  - clear
+  AITargetSelectors:
+  - clear
+
+generic_wolf:
+  Type: WOLF
+  Display: '&3Wolf - Lvl <caster.level>'
+  Health: 20
+  Damage: 5
+  Options:
+    MovementSpeed: 0.4
+    FollowRange: 40
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    Tameable: true
+    MovementSpeed: 0.5
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - potion{type=REGENERATION;duration=999999;level=2;p=false} @self ~onSpawn
+  - summon{type=generic_wolf_tamed;amount=1;radius=0} @self ~onTame
+  - remove{delay=10} @self ~onTame
+
+generic_wolf_tamed:
+  Type: WOLF
+  Display: '&3Tamed Wolf - Lvl <caster.level>'
+  Health: 20
+  Damage: 5
+  Options:
+    Despawn: false
+    MovementSpeed: 0.4
+    FollowRange: 40
+    Tamed: true
+    PreventRenaming: false
+    PreventLeashing: false
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - setowner @NearestPlayer ~onSpawn
+  - potion{type=JUMP_BOOST;duration=999999;level=7;p=false} @self ~onSpawn
+  - potion{type=REGENERATION;duration=999999;level=2;p=false} @self ~onSpawn
+
+Generic_Goat:
+  Type: GOAT
+  Display: '&3Goat - Lvl <caster.level>'
+  Health: 4
+  Damage: 5
+  Options:
+    FollowRange: 30
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=1} @self ~onSpawn
+
+generic_alley:
+  Type: ALLAY
+  Display: '&3Allay - Lvl <caster.level>'
+  Health: 10
+  Damage: 5
+  Options:
+    MovementSpeed: 0.4
+    FollowRange: 40
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    Tameable: true
+    MovementSpeed: 0.5
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - potion{type=REGENERATION;duration=999999;level=2;p=false} @self ~onSpawn
+
+#Mercenaries can be right clicked and paid to follow the player and defend them from hostile mobs
+
+Mercenary_Fighter:
+  Type: SKELETON
+  Display: '&3Mercenary Knight - Lvl <caster.level>'
+  Health: 27
+  Damage: 5
+  Faction: Living
+  Disguise: player setSkin meeeh.png setCustomName "&3Mercenary Knight - Lvl 15"
+  Options:
+    MovementSpeed: 0.3
+    FollowRange: 30
+    KnockbackResistance: 1
+  HealthBar:
+    Enabled: true
+    Offset: 1
+  Skills:
+  - setlevel{a=set;l=15} @self ~onSpawn
+  - skill{s=eat_apple} ~onTimer:180 <80% 0.6
+  - skill{s=Mercenary_Hire_16} ~onInteract
+  - skill{s=Mercenary_Intro} ~onInteract
+  - skill{s=Mercenary_TP} ~onTimer:140
+  AITargetSelectors:
+  - clear
+  - attacker
+  - OtherFactionMonsters
+  AIGoalSelectors:
+  - gotoowner 20
+  Equipment:
+  - iron_sword HAND
+  - shield OFFHAND
+  - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvY2FmZGUyODRkN2M4ZDQ0YWE1OWIyNjdmNmYwODcxY2RjZWY5OTI2YzgxNjA3YWJiZGI2MWIxNGUxYjZhOTQyZiJ9fX0=} HEAD
+  - iron_chestplate CHEST
+  - iron_leggings LEGS
+  - iron_boots FEET
+
+Mercenary_Archer:
+  Type: SKELETON
+  Display: '&3Mercenary Archer - Lvl <caster.level>'
+  Health: 23
+  Damage: 5
+  Faction: Living
+  Disguise: player setSkin meeeh.png setCustomName "&3Mercenary Archer - Lvl 15"
+  Options:
+    MovementSpeed: 0.33
+    FollowRange: 30
+  HealthBar:
+    Enabled: true
+    Offset: 1
+  Skills:
+  - setlevel{a=set;l=15} @self ~onSpawn
+  - skill{s=eat_apple} ~onTimer:170 <80% 0.6
+  - skill{s=Mercenary_Hire_16} ~onInteract
+  - skill{s=Mercenary_Intro} ~onInteract
+  - skill{s=Mercenary_TP} ~onTimer:140
+  - damage{amount=6} @target ~onBowHit
+  AITargetSelectors:
+  - clear
+  - attacker
+  - OtherFactionMonsters
+  AIGoalSelectors:
+  - gotoowner 20
+  Equipment:
+  - bow HAND
+  - shield OFFHAND
+  - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYWRmMjM3ZmE2ODk2ZjllNTBlMGNkMjdiMDM0MTA4NWE5YzU5MzI5MTQ0YWRiOGMyZTk4Nzc1YTkwOWZhZDMxZiJ9fX0=} HEAD
+  - leather_chestplate CHEST
+  - leather_leggings LEGS
+  - leather_boots FEET
+
+Mercenary_Berserker:
+  Type: SKELETON
+  Display: '&3Mercenary Berserker - Lvl <caster.level>'
+  Health: 19
+  Damage: 5
+  Faction: Living
+  Disguise: player setSkin meeeh.png setCustomName "&3Mercenary Berserker - Lvl 15"
+  Options:
+    MovementSpeed: 0.37
+    FollowRange: 30
+    KnockbackResistance: 1
+  HealthBar:
+    Enabled: true
+    Offset: 1
+  Skills:
+  - setlevel{a=set;l=15} @self ~onSpawn
+  - skill{s=eat_apple} ~onTimer:160 <80% 0.6
+  - skill{s=Mercenary_Hire_16} ~onInteract
+  - skill{s=Mercenary_Intro} ~onInteract
+  - skill{s=Mercenary_TP} ~onTimer:140
+  AITargetSelectors:
+  - clear
+  - attacker
+  - OtherFactionMonsters
+  AIGoalSelectors:
+  - gotoowner 20
+  Equipment:
+  - iron_axe HAND
+  - shield OFFHAND
+  - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOGI0YWViZThmNzA5MDlmZDI4NGExMDNlYTk3ZTJhZWU1NmJhMDQ0ZTRmNjVhNDU1OWI3ODMwMzllZjg3YTJiMSJ9fX0=} HEAD
+  - chainmail_chestplate CHEST
+  - chainmail_leggings LEGS
+  - chainmail_boots FEET
+
+Mercenary_Shaman:
+  Type: SKELETON
+  Display: '&3Mercenary Shaman - Lvl <caster.level>'
+  Health: 16
+  Damage: 5
+  Faction: Living
+  Disguise: player setSkin meeeh.png setCustomName "&3Mercenary Shaman - Lvl 15"
+  Options:
+    MovementSpeed: 0.32
+    FollowRange: 30
+  HealthBar:
+    Enabled: true
+    Offset: 1
+  Skills:
+  - setlevel{a=set;l=15} @self ~onSpawn
+  - skill{s=eat_apple} ~onTimer:140 <80% 0.6
+  - skill{s=Mercenary_Hire_16} ~onInteract
+  - skill{s=Mercenary_Intro} ~onInteract
+  - skill{s=Mercenary_TP} ~onTimer:140
+  - heal{amount=5} @Owner ~onAttack
+  - effect:particles{particle=block_crack;material=villager_happy;hs=1;vs=1;a=20} @Self ~onAttack
+  - effect:particles{particle=villager_happy;material=yellow_wool;hs=1;vs=1;a=20} @Owner ~onAttack
+  AITargetSelectors:
+  - clear
+  - attacker
+  - OtherFactionMonsters
+  AIGoalSelectors:
+  - gotoowner 20
+  Equipment:
+  - stick HAND
+  - shield OFFHAND
+  - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2I0YTg3MzVmN2FkZDI1NjNmNzhhMjFhYTJiNTg3ZjcwZjU2NjQwODRhMDYyNDVjMTY5YWYwMWJkNDA0ZTlhNiJ9fX0=} HEAD
+  - golden_chestplate CHEST
+  - golden_leggings LEGS
+  - golden_boots FEET
+
+Mercenary_Hunter:
+  Type: PILLAGER
+  Display: '&3Mercenary Arbalist - Lvl <caster.level>'
+  Health: 22
+  Damage: 5
+  Faction: Living
+  Disguise: player setSkin meeeh.png setCustomName "&3Mercenary Arbalist - Lvl 15"
+  Options:
+    MovementSpeed: 0.33
+    FollowRange: 30
+  HealthBar:
+    Enabled: true
+    Offset: 1
+  Skills:
+  - setlevel{a=set;l=15} @self ~onSpawn
+  - skill{s=eat_apple} ~onTimer:170 <80% 0.6
+  - skill{s=Mercenary_Hire_16} ~onInteract
+  - skill{s=Mercenary_Intro} ~onInteract
+  - skill{s=Mercenary_TP} ~onTimer:140
+  - damage{amount=7} @target ~onBowHit
+  AITargetSelectors:
+  - clear
+  - attacker
+  - OtherFactionMonsters
+  AIGoalSelectors:
+  - gotoowner 20
+  Equipment:
+  - crossbow HAND
+  - shield OFFHAND
+  - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzBhM2FmM2JiOTgxNmYyYjlhYzZmM2U2MzUyNTY2YzI0NTk0Y2NhZjA4M2IzMDJiZjZjNzc4ZGM3YWEzYWVmYyJ9fX0=} HEAD
+  - leather_chestplate CHEST
+  - leather_leggings LEGS
+  - iron_boots FEET
+
+Crate_Guard:
+  Type: ZOMBIE
+  Display: '&7Crate Guard - Lvl <caster.level>'
+  Health: 35
+  Damage: 5
+  Equipment:
+  - iron_axe HAND
+  - shield OFFHAND
+  - iron_block HEAD
+  - iron_chestplate CHEST
+  - iron_leggings LEGS
+  - iron_boots FEET
+  Options:
+    MovementSpeed: 0.24
+    FollowRange: 40
+    KnockbackResistance: 1
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  DamageModifiers:
+  - FALL 0
+  AIGoalSelectors:
+  - gotoowner 20
+  Skills:
+  - setowner @Parent ~onSpawn
+  - potion{type=DAMAGE_RESISTANCE;duration=50;level=10} @Parent ~onTimer:40
+
+Generic_Parrot:
+  Type: parrot
+  Display: '&6Parrot - Lvl <caster.level>'
+  Health: 10
+  Damage: 5
+  Options:
+    FollowRange: 50
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=1} @self ~onSpawn
+
+# =============== Bosses ===========
+
+MiniBoss1:
+  Type: skeleton
+  Display: '&cThe Immured Shaman'
+  Health: 500
+  Attack: 6
+  Modules:
+    ThreatTable: true
+  LevelModifiers:
+    Health: 35
+    Damage: 1
+  Equipment:
+  - sculk HEAD
+  - golden_chestplate CHEST
+  - golden_leggings LEGS
+  - golden_boots FEET
+  - stick HAND
+  - torch OFFHAND
+  Options:
+    MovementSpeed: 0.05
+    FollowRange: 80
+  DamageModifiers:
+  - POISON 5
+  - MAGIC 1
+  - FIRE_TICK 5
+  - LAVA 5
+  - FIRE 5
+  - WITHER 5
+  - ENTITY_EXPLOSION 3
+  - FALL 0
+  Skills:
+  - skill{s=immured_music} ~onSpawn
+  - setlevel{a=set;l=1} @self ~onSpawn
+  - skill{s=boss_players1} @self ~onSpawn
+  - skill{s=boss_players2} @self ~onSpawn
+  - skill{s=boss_players3} @self ~onSpawn
+  - skill{s=boss_players4} @self ~onSpawn
+  - skill{s=boss_players5} @self ~onSpawn
+  - skill{s=playerBigLeapAway} ~onDamaged 0.2
+  - setstance{stance=neutral} @self ~onSpawn
+  - randomskill{
+    skills=
+    normal_fireball 1,
+    blue_flames_spread 0.4,
+    giga_fireball 0.2,
+    } ~onTimer:80 1 >25%
+  - skill{s=shaman_phase2} @self ~onDamaged 1 <25%
+  - skill{s=boss_defeated1} ~onDeath
+  Faction: Skeleton
+  BossBar:
+    Enabled: true
+    Title: '&c&L<mob.name>'
+    Range: 50
+    Color: RED
+    Style: SOLID
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+
+MiniBoss2:
+  Type: SKELETON
+  Display: '&3General of Lordgeneor'
+  Health: 500
+  Damage: 8
+  Modules:
+    ThreatTable: true
+  LevelModifiers:
+    Health: 35
+    Damage: 1
+  Faction: boss
+  Equipment:
+  - iron_sword HAND
+  - shield OFFHAND
+  - iron_helmet HEAD
+  - iron_chestplate CHEST
+  - iron_leggings LEGS
+  - iron_boots FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.36
+    MaxCombatDistance: 50
+    FollowRange: 50
+  BossBar:
+    Enabled: true
+    Title: '&4&LGeneral of Lordgeneor'
+    Range: 50
+    Color: GREEN
+    Style: SOLID
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - skill{s=evergaol2_music} ~onSpawn
+  - setlevel{a=set;l=1} @self ~onSpawn
+  - skill{s=boss_players1} @self ~onSpawn
+  - skill{s=boss_players2} @self ~onSpawn
+  - skill{s=boss_players3} @self ~onSpawn
+  - skill{s=boss_players4} @self ~onSpawn
+  - skill{s=boss_players5} @self ~onSpawn
+  - equip{item=diamond_sword HAND} ~onTimer:150 1 >41%
+  - equip{item=Geneor30Bow HAND} ~onDamaged >1 0.20
+  - skill{s=eat_apple} ~onTimer:300 <25% 1
+  - skill{s=playerCrit} ~onAttack 0.2 >41%
+  - skill{s=playerJumpRun} ~onTimer:50 1 >41%
+  - skill{s=playerBigLeapToward} ~onTimer:70 >41%
+  - skill{s=playerBigLeapUpward} ~onDamaged 0.15 >41%
+  - throw{velocity=10;velocityY=2} @Target ~onBowHit
+  - skill{s=evergaol2_phase2} ~onDamaged <40%
+  - skill{s=boss_defeated1} ~onDeath
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 5
+  - LAVA 5
+  - FIRE 5
+  - SONIC_BOOM 5
+  - WITHER 2
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+
+Evergaol2_Skeleton:
+  Type: SKELETON
+  Display: '&7Lordgeneor Soldier - Lvl 5'
+  Health: 9
+  Damage: 4
+  Equipment:
+  - iron_sword HAND
+  - shield OFFHAND
+  - chainmail_helmet HEAD
+  - chainmail_chestplate CHEST
+  - chainmail_leggings LEGS
+  - chainmail_boots FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.31
+    MaxCombatDistance: 50
+    FollowRange: 50
+  Skills:
+  - damage{amount=6} @target ~onBowHit
+  - mount{type=Evergaol2_Mount} ~onSpawn
+  Faction: boss
+  AITargetSelectors:
+  - clear
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Evergaol2_Mount:
+  Type: SKELETON_HORSE
+  Display: '&7Evergaol Horse - Lvl <caster.level>'
+  Health: 6
+  Damage: 2
+  Options:
+    MovementSpeed: 0.35
+    FollowRange: 40
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  DamageModifiers:
+  - FALL 0
+  AIGoalSelectors:
+  - clear
+  - meleeattack
+  - randomstroll
+  Faction: boss
+  AITargetSelectors:
+  - clear
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Rumpwart:
+  Type: WITCH
+  Display: '&3Rumpwart the Scoundrel'
+  Health: 130
+  Damage: 4
+  LevelModifiers:
+    Health: 75
+    Damage: 1
+  Options:
+    FollowRange: 50
+    MovementSpeed: 0.35
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - skill{s=evergaol3_music} ~onSpawn
+  - setlevel{a=set;l=1} @self ~onSpawn
+  - skill{s=boss_players1} @self ~onSpawn
+  - skill{s=boss_players2} @self ~onSpawn
+  - skill{s=boss_players3} @self ~onSpawn
+  - skill{s=boss_players4} @self ~onSpawn
+  - skill{s=boss_players5} @self ~onSpawn
+  - skill{s=summon_poison_creepers} @Self ~onDamaged 0.3
+  - skill{s=cripple_potion} @NearestPlayer ~onDamaged 0.3
+  - skill{s=boss_defeated1} ~onDeath
+  - leap{velocity=550} @NearestPlayer ~onDamaged 0.1
+  BossBar:
+    Enabled: true
+    Title: '&3&LRumpwart the Scoundrel'
+    Range: 50
+    Color: GREEN
+    Style: SOLID
+  Faction: boss
+  AITargetSelectors:
+  - players
+  AIGoalSelectors:
+  - fleeplayers
+
+Evergaol3_Creeper:
+  Type: creeper
+  Display: '&3Rumpwart Creeper - Lvl <caster.level>'
+  Health: 20
+  Damage: 2
+  Options:
+    FollowRange: 60
+    MovementSpeed: 0.3
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - potion{type=POISON;duration=1500;level=0} @Self ~onSpawn
+  - setlevel{a=set;l=1} @self ~onSpawn
+  - explosion{yield=2} @self ~onAttack
+  - potion{type=POISON;duration=100;level=1} @PIR{r=7} ~onAttack
+  Faction: boss
+
+Evergaol3_Regen_Creeper:
+  Type: creeper
+  Display: '&3Rumpwart Failed Creeper - Lvl <caster.level>'
+  Health: 20
+  Damage: 4
+  Options:
+    FollowRange: 60
+    MovementSpeed: 0.3
+    SuperCharged: true
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - potion{type=REGENERATION;duration=800;level=2} @Self ~onSpawn
+  - setlevel{a=set;l=1} @self ~onSpawn
+  - potion{type=REGENERATION;duration=100;level=5} @PIR{r=7} ~onAttack
+  Faction: boss
+
+MiniBoss4:
+  Type: Stray
+  Display: '&9Death Ice Knight'
+  Health: 80
+  Damage: 12
+  Modules:
+    ThreatTable: true
+  LevelModifiers:
+    Health: 50
+    Damage: 2
+  Faction: boss
+  Equipment:
+  - diamond_axe{enchants=DAMAGE_ALL:1} HAND
+  - shield{enchants=DAMAGE_ALL:1} OFFHAND
+  - diamond_helmet{enchants=DAMAGE_ALL:1} HEAD
+  - diamond_chestplate{enchants=DAMAGE_ALL:1} CHEST
+  - diamond_leggings{enchants=DAMAGE_ALL:1} LEGS
+  - diamond_boots{enchants=DAMAGE_ALL:1} FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.28
+    MaxCombatDistance: 100
+    FollowRange: 100
+    KnockbackResistance: 1
+  BossBar:
+    Enabled: true
+    Title: '&7&LDeath Ice Knight'
+    Range: 100
+    Color: BLUE
+    Style: SOLID
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - skill{s=evergaol4_music} ~onSpawn
+  - setlevel{a=set;l=1} @self ~onSpawn
+  - skill{s=boss_players1} @self ~onSpawn
+  - skill{s=boss_players2} @self ~onSpawn
+  - skill{s=boss_players3} @self ~onSpawn
+  - skill{s=boss_players4} @self ~onSpawn
+  - skill{s=boss_players5} @self ~onSpawn
+  - skill{s=ice_bullets} ~onTimer:220 >70%
+  - skill{s=ice_explode} ~onTimer:340 <70%
+  - skill{s=freeze_time} ~onDamaged 0.3 <50%
+  - skill{s=drink_speed_potion} ~onDamaged 0.3 <40%
+  - skill{s=boss_defeated1} ~onDeath
+  DamageModifiers:
+  - POISON 5
+  - MAGIC 1
+  - FIRE_TICK 30
+  - LAVA 30
+  - FIRE 30
+  - SONIC_BOOM 5
+  - WITHER 2
+  Faction: boss
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+
+MiniBoss5:
+  Type: Elder_Guardian
+  Display: '&6The Confined Apostle'
+  Health: 160
+  Damage: 10
+  LevelModifiers:
+    Health: 75
+    Damage: 2
+  Faction: boss
+  Modules:
+    ThreatTable: true
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.27
+    MaxCombatDistance: 40
+    FollowRange: 40
+    KnockbackResistance: 1
+  BossBar:
+    Enabled: true
+    Title: '&6&LThe Confined Apostle'
+    Range: 100
+    Color: GREEN
+    Style: SOLID
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - skill{s=evergaol5_music} ~onSpawn
+  - setlevel{a=set;l=1} @self ~onSpawn
+  - skill{s=boss_players1} @self ~onSpawn
+  - skill{s=boss_players2} @self ~onSpawn
+  - skill{s=boss_players3} @self ~onSpawn
+  - skill{s=boss_players4} @self ~onSpawn
+  - skill{s=boss_players5} @self ~onSpawn
+  - skill{s=guardian_lightning} ~onTimer:180
+  - skill{s=boss_defeated1} ~onDeath
+  - potion{type=REGENERATION;duration=999999;level=2;p=false} @self ~onSpawn
+  DamageModifiers:
+  - PROJECTILE 0.5
+  - poison 1
+  - MAGIC 10
+  - FIRE_TICK 5
+  - LAVA 5
+  - FIRE 5
+  - SONIC_BOOM 5
+  - WITHER 5
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+
+Golden_Skeleton_Apostle:
+  Type: SKELETON
+  Display: '&6Golden Apostle Follower'
+  Health: 25
+  Damage: 4
+  Equipment:
+  - Apostle_Bow HAND
+  - golden_helmet HEAD
+  - golden_chestplate CHEST
+  - golden_leggings LEGS
+  - golden_boots FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.29
+    FollowRange: 50
+  Faction: boss
+  DamageModifiers:
+  - poison 1
+  - MAGIC 0.5
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+MiniBoss6:
+  Type: VINDICATOR
+  Display: '&6The Weapon Master'
+  Health: 85
+  Damage: 10
+  Modules:
+    ThreatTable: true
+  LevelModifiers:
+    Health: 50
+    Damage: 2
+  Faction: boss
+  Disguise: player setSkin meeeh.png setCustomName "&7The Weapon Master"
+  Equipment:
+  - iron_sword{enchants=DAMAGE_ALL:1} HAND
+  - iron_sword{enchants=DAMAGE_ALL:1} OFFHAND
+  - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZWEwMDc2YWI5YTVjMGVkOGViZDA4YmIxODEzNzMyMWRmMGZkYzhhYmM3NDk5NDY1Y2MzMjIyMWNhMTkyYWQ0MyJ9fX0=} HEAD 
+  - iron_chestplate{enchants=DAMAGE_ALL:1} CHEST
+  - iron_leggings{enchants=DAMAGE_ALL:1} LEGS
+  - iron_boots{enchants=DAMAGE_ALL:1} FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.39
+    MaxCombatDistance: 100
+    FollowRange: 100
+  BossBar:
+    Enabled: true
+    Title: '&L&BThe Weapon Master'
+    Range: 100
+    Color: YELLOW
+    Style: SOLID
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - skill{s=evergaol6_music} ~onSpawn
+  - setlevel{a=set;l=1} @self ~onSpawn
+  - skill{s=boss_players1} @self ~onSpawn
+  - skill{s=boss_players2} @self ~onSpawn
+  - skill{s=boss_players3} @self ~onSpawn
+  - skill{s=boss_players4} @self ~onSpawn
+  - skill{s=boss_players5} @self ~onSpawn
+  - skill{s=berserker_stance} ~onDamaged
+  - skill{s=crossbow_stance} ~onDamaged
+  - randomskill{
+    skills=
+    defensive_sword_rain 0.5,
+    holy_sword_rain 1,
+    } ~onDamaged 0.1 <50%
+  - randomskill{
+    skills=
+    sidestep_left 1,
+    sidestep_right 1,
+    } ~onDamaged 0.2
+  - skill{s=playerCrit} ~onAttack 0.3
+  - skill{s=eat_apple} ~onTimer:600 <40% 1
+  - skill{s=boss_defeated1} ~onDeath
+  DamageModifiers:
+  - PROJECTILE 1
+  - POISON 5
+  - MAGIC 1
+  - FIRE_TICK 5
+  - LAVA 5
+  - FIRE 5
+  - SONIC_BOOM 5
+  - WITHER 5
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+
+MiniBoss7:
+  Type: GIANT
+  Display: '&9Frost Giant King'
+  Health: 100
+  Damage: 19
+  Modules:
+    ThreatTable: true
+  LevelModifiers:
+    Health: 50
+    Damage: 3
+  Faction: boss
+  Disguise: Giant
+  Equipment:
+  - diamond_sword{enchants=DAMAGE_ALL:1} HAND
+  - diamond_sword{enchants=DAMAGE_ALL:1} OFFHAND
+  - diamond_helmet{enchants=DAMAGE_ALL:1} HEAD 
+  - diamond_chestplate{enchants=DAMAGE_ALL:1} CHEST
+  - diamond_leggings{enchants=DAMAGE_ALL:1} LEGS
+  - diamond_boots{enchants=DAMAGE_ALL:1} FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.1
+    MaxCombatDistance: 100
+    FollowRange: 100
+    KnockbackResistance: 1
+    Despawn: CHUNK
+  BossBar:
+    Enabled: true
+    Title: '&L&BFrost Giant King'
+    Range: 100
+    Color: BLUE
+    Style: SOLID
+  AITargetSelectors:
+  - clear
+  - players
+  AIGoalSelectors:
+  - clear
+  - meleeattack
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - remove @EIR{r=20;target=monsters} ~onDeath
+  - damage{amount=6} @PIR{r=7} ~onTimer:30
+  - mount{type=frost_giant_throne} @self ~onSpawn
+  - throw{velocity=10;velocityY=10} @Target ~onAttack
+  - skill{s=evergaol7_music} ~onSpawn
+  - setlevel{a=set;l=1} @self ~onSpawn
+  - randomskill{
+    skills=
+    ice_rain 0.4,
+    ice_bombs 0.6,
+    ice_explode2 0.3
+    } ~onTimer:260
+  - skill{s=boss_players1} @self ~onSpawn
+  - skill{s=boss_players1} @self ~onSpawn
+  - skill{s=boss_players2} @self ~onSpawn
+  - skill{s=boss_players3} @self ~onSpawn
+  - skill{s=boss_players4} @self ~onSpawn
+  - skill{s=boss_players5} @self ~onSpawn
+  - skill{s=boss_defeated1} ~onDeath
+  - remove @Children ~onDeath
+  DamageModifiers:
+  - ENTITY_EXPLOSION 0
+  - PROJECTILE 1
+  - POISON 5
+  - MAGIC 1
+  - FIRE_TICK 20
+  - LAVA 5
+  - FIRE 20
+  - SONIC_BOOM 5
+  - WITHER 5
+  AITargetSelectors:
+  - clear
+  - attacker
+  - players
+
+frost_giant_throne:
+  Type: SILVERFISH
+  Display: '&9Throne'
+  Health: 100
+  Damage: 1
+  Options:
+    FollowRange: 50
+    MovementSpeed: 0.01
+    Silent: true
+    KnockbackResistance: 1
+    Despawn: CHUNK
+  Skills:
+  - potion{type=INVISIBILITY;duration=9999999;level=5;p=false} @self ~onSpawn
+  - remove{delay=5000} @self ~onSpawn
+  AITargetSelectors:
+  - clear
+  AIGoalSelectors:
+  - clear
+
+MiniBoss9:
+  Type: WITHER_SKELETON
+  Display: '&7Reaper of the West'
+  Health: 125
+  Damage: 18
+  Modules:
+    ThreatTable: true
+  LevelModifiers:
+    Health: 80
+    Damage: 3
+  Faction: boss
+  Equipment:
+  - Reaper_Bow HAND
+  - netherite_hoe{enchants=DAMAGE_ALL:1} OFFHAND
+  - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTMxYWY4MDViYTZlZTZkNGU3NDU2ZWE3MzgxZmY2YTFjNjgwM2MxNzBhMDBhYjU2M2I2NzczNjgyZDBiZDYzZSJ9fX0=} HEAD 
+  - netherite_chestplate{enchants=DAMAGE_ALL:1} CHEST
+  - netherite_leggings{enchants=DAMAGE_ALL:1} LEGS
+  - netherite_boots{enchants=DAMAGE_ALL:1} FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.2
+    MaxCombatDistance: 100
+    FollowRange: 100
+    KnockbackResistance: 1
+  BossBar:
+    Enabled: true
+    Title: '&L&7Reaper of the West'
+    Range: 100
+    Color: BLACK
+    Style: SOLID
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - skill{s=evergaol9_music} ~onSpawn
+  - setlevel{a=set;l=1} @self ~onSpawn
+  - skill{s=boss_players1} @self ~onSpawn
+  - skill{s=boss_players2} @self ~onSpawn
+  - skill{s=boss_players3} @self ~onSpawn
+  - skill{s=boss_players4} @self ~onSpawn
+  - skill{s=boss_players5} @self ~onSpawn
+  - healpercent{m=0.03} @self ~onAttack
+  - skill{s=melee_stance} ~onDamaged 0.3
+  - effect:sound{s=entity.generic.eat;volume=1;pitch=0.5} @self ~onAttack
+  - effect:sound{s=entity.player.burp;volume=1;pitch=0.5} @self ~onAttack
+  - healpercent{m=0.03} @self ~onBowHit
+  - effect:sound{s=entity.generic.eat;volume=1;pitch=0.5} @self ~onBowHit
+  - skill{s=corrupted_nebula} @self ~onDamaged <25%
+  - skill{s=reaper_clouds} ~onTimer:400
+  - skill{s=boss_defeated1} ~onDeath
+  DamageModifiers:
+  - PROJECTILE 1
+  - POISON 5
+  - MAGIC 1
+  - FIRE_TICK 5
+  - LAVA 5
+  - FIRE 5
+  - SONIC_BOOM 5
+  - WITHER 5
+  - FALL 5
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+
+MiniBoss10:
+  Type: RAVAGER
+  Display: '&7Abomination Ravager'
+  Health: 210
+  Damage: 14
+  Modules:
+    ThreatTable: true
+  LevelModifiers:
+    Health: 180
+    Damage: 3
+  Faction: boss
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MaxCombatDistance: 100
+    FollowRange: 100
+  BossBar:
+    Enabled: true
+    Title: '&2&LAbomination Ravager'
+    Range: 60
+    Color: GREEN
+    Style: SOLID
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - randomskill{
+    skills=
+    tremors 1,
+    ground_slam 1
+    } ~onTimer:220 >50%
+  - randomskill{
+    skills=
+    dripstone_wave 1,
+    dripstone_smasher 1,
+    tremors 0.5,
+    ground_slam 0.5
+    } ~onTimer:220 <50%
+  - skill{s=dungeon3_music} ~onSpawn
+  - setlevel{a=set;l=1} @self ~onSpawn
+  - skill{s=boss_players1} @self ~onSpawn
+  - skill{s=boss_players2} @self ~onSpawn
+  - skill{s=boss_players3} @self ~onSpawn
+  - skill{s=boss_players4} @self ~onSpawn
+  - skill{s=boss_players5} @self ~onSpawn
+  - skill{s=boss_defeated1} ~onDeath
+  DamageModifiers:
+  - POISON 5
+  - MAGIC 1
+  - FIRE_TICK 5
+  - LAVA 5
+  - FIRE 5
+  - SONIC_BOOM 5
+  - WITHER 2
+  AITargetSelectors:
+  - attacker
+  - players
+
+MegaBoss1:
+  Type: EVOKER
+  Display: '&eThunder Evoker - Lvl <caster.level>'
+  Health: 1000
+  Damage: 3
+  Modules:
+    ThreatTable: true
+  LevelModifiers:
+    Health: 30
+    Damage: 1
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.2
+    FollowRange: 100
+  DamageModifiers:
+  - FALL 0
+  BossBar:
+    Enabled: true
+    Title: '&e&LThunder Evoker'
+    Range: 40
+    Color: GREEN
+    Style: SOLID
+  Skills:
+  - setstance{stance=neutral} @self ~onSpawn
+  - randomskill{
+    skills=
+    lightning_strike_mob 1,
+    lightning_chase 1,
+    lightning_storm_mob 1,
+    } ~onTimer:140 0.5
+  - skill{s=playerBigLeapAway} ~onDamaged 0.3
+  - skill{s=dungeon1_music} ~onSpawn
+  - setlevel{a=set;l=1} @self ~onSpawn
+  - skill{s=boss_players1} @self ~onSpawn
+  - skill{s=boss_players2} @self ~onSpawn
+  - skill{s=boss_players3} @self ~onSpawn
+  - skill{s=boss_players4} @self ~onSpawn
+  - skill{s=boss_players5} @self ~onSpawn
+  - skill{s=boss_defeated1} ~onDeath
+  Faction: Boss
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+MegaBoss2:
+  Type: VEX
+  Display: '&bGhost King Phantom'
+  Health: 90
+  Damage: 10
+  Disguise: PHANTOM setSize 10
+  Modules:
+    ThreatTable: true
+  LevelModifiers:
+    Health: 65
+    Damage: 2
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    FollowRange: 60
+    Size: 20
+  BossBar:
+    Enabled: true
+    Title: '&b&LGhost King Phantom'
+    Range: 50
+    Color: CYAN
+    Style: SOLID
+  Skills:
+  - setstance{stance=neutral} @self ~onSpawn
+  - skill{s=vexBigLeapAway} ~onDamaged 0.5
+  - skill{s=dungeon2_music} ~onSpawn
+  - setlevel{a=set;l=1} @self ~onSpawn
+  - skill{s=boss_players1} @self ~onSpawn
+  - skill{s=boss_players2} @self ~onSpawn
+  - skill{s=boss_players3} @self ~onSpawn
+  - skill{s=boss_players4} @self ~onSpawn
+  - skill{s=boss_players5} @self ~onSpawn
+  - skill{s=boss_defeated1} ~onDeath
+  - randomskill{skills=hurricane_wave 1,skyking_tornado_bullets 1,tornado_circle 1} ~onTimer:260
+  DamageModifiers:
+  - PROJECTILE 1
+  - POISON 2
+  - MAGIC 1
+  - FIRE_TICK 3
+  - LAVA 5
+  - FIRE 5
+  - SONIC_BOOM 5
+  - WITHER 3
+  - FALL 3
+
+MegaBoss3:
+  Type: TURTLE
+  Display: '&2The Tower Master'
+  Health: 1000
+  Damage: 5
+  LevelModifiers:
+    Health: 80
+    Damage: 2
+  Faction: boss
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MaxCombatDistance: 40
+    FollowRange: 40
+    MovementSpeed: 0.1
+  BossBar:
+    Enabled: true
+    Title: '&3&LThe Tower Master'
+    Range: 25
+    Color: GREEN
+    Style: SOLID
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - skill{s=dungeon4_music} ~onSpawn
+  - setlevel{a=set;l=1} @self ~onSpawn
+  - skill{s=boss_players1} @self ~onSpawn
+  - skill{s=boss_players2} @self ~onSpawn
+  - skill{s=boss_players3} @self ~onSpawn
+  - skill{s=boss_players4} @self ~onSpawn
+  - skill{s=boss_players5} @self ~onSpawn
+  - leap{velocity=50} @NearestPlayer ~onTimer:10 >66%
+  - damage{amount=1} @PIR{r=2} ~onTimer:20
+  - sound{s=entity.cat.hiss;v=1;p=0.5} @self ~onDamaged 0.2
+  - skill{s=boss_defeated1} ~onDeath
+  - skill{s=towermaster} ~onDamaged <65%
+  DamageModifiers:
+  - POISON 5
+  - MAGIC 1
+  - FIRE_TICK 5
+  - LAVA 5
+  - FIRE 5
+  - SONIC_BOOM 5
+  - WITHER 2
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+  AITargetSelectors:
+  - clear
+  - meleeattack
+
+Tower1:
+  Type: Iron_Golem
+  Display: '&2Tower Golem'
+  Health: 60
+  Damage: 6
+  Options:
+    FollowRange: 50
+    MovementSpeed: 0.25
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Faction: boss
+  AITargetSelectors:
+  - clear
+  - attacker
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+  Skills:
+  - mount{type=Tower2} @self ~onSpawn
+
+Tower2:
+  Type: skeleton
+  Display: '&3Towerhorn Archer'
+  Health: 25
+  Options:
+    MovementSpeed: 0.25
+    FollowRange: 45
+  Equipment:
+  - leather_helmet HEAD
+  - leather_chestplate CHEST
+  - leather_leggings LEGS
+  - leather_boots FEET
+  - bow HAND
+  - crossbow OFFHAND
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - skill{s=ArrowBarrage} ~onBowHit
+  - mount{type=Tower3} @self ~onSpawn
+  Faction: boss
+  AITargetSelectors:
+  - attacker
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 1
+  - WITHER 1
+
+Tower3:
+  Type: wither_skeleton
+  Display: '&6Tower Wither Skeleton'
+  Health: 25
+  Damage: 2
+  Options:
+    FollowRange: 50
+    MovementSpeed: 0.3
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=1} @self ~onSpawn
+  - mount{type=Tower4} @self ~onSpawn
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - FALL 1
+  - SONIC_BOOM 1
+  - WITHER 1
+  Faction: boss
+  AITargetSelectors:
+  - attacker
+  - OtherFaction
+  - players
+
+Tower4:
+  Type: Pillager
+  Display: '&7Tower Archer'
+  Health: 25
+  Damage: 1
+  Faction: neutral
+  Options:
+    FollowRange: 40
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - damage{amount=5} @target ~onBowHit
+  - potion{type=REGENERATION;duration=999999;level=2;p=false} @self ~onSpawn
+  - mount{type=Tower5} @self ~onSpawn
+  Faction: boss
+  AITargetSelectors:
+  - clear
+  - attacker
+  - players
+  - OtherFaction
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Tower5:
+  Type: creeper
+  Display: '&6Tower Creeper'
+  Health: 25
+  Damage: 1
+  Options:
+    FollowRange: 50
+    MovementSpeed: 0.3
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - explosion{yield=3} @self ~onAttack
+  - mount{type=Tower6} @self ~onSpawn
+  Faction: boss
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - FALL 1
+  - SONIC_BOOM 1
+  - WITHER 1
+
+Tower6:
+  Type: WITHER_SKELETON
+  Display: '&5Dark Tower Fairy'
+  Health: 27
+  Damage: 6
+  Equipment:
+  - bow HAND
+  - stick{enchants=DAMAGE_ALL:2} OFFHAND
+  - leather_helmet{color=LIGHT_BLUE} HEAD
+  - elytra CHEST
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.28
+    FollowRange: 40
+    KnockbackResistance: 0.7
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - skill{s=demon_sword_summon} ~onBowHit 0.2
+  - damage{amount=7} @target ~onBowHit
+  - mount{type=Tower7} @self ~onSpawn
+  Faction: boss
+  AITargetSelectors:
+  - attacker
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Tower7:
+  Type: skeleton
+  Display: '&cShaman Undead - Lvl <caster.level>'
+  Health: 21
+  Attack: 4
+  Options:
+    AlwaysShowName: false
+  Equipment:
+  - golden_chestplate CHEST
+  - leather_leggings LEGS
+  - leather_boots FEET
+  - stick HAND
+  - torch OFFHAND
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.1
+    FollowRange: 45
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 1
+  - WITHER 1
+  - ENTITY_EXPLOSION 3
+  - FALL 0
+  Skills:
+  - mount{type=Tower8} @self ~onSpawn
+  - skill{s=playerBigLeapAway} ~onDamaged 0.5
+  - setstance{stance=neutral} @self ~onSpawn
+  - setlevel{a=set;l=10} @self ~onSpawn
+  - randomskill{
+    skills=
+    normal_fireball 1,
+    giga_fireball 0.15,
+    } ~onTimer:30 0.4
+  Faction: boss
+  AITargetSelectors:
+  - attacker
+  - OtherFaction
+  - players
+
+Tower8:
+  Type: WITCH
+  Display: '&6Witch - Lvl <caster.level>'
+  Health: 10
+  Damage: 3
+  Options:
+    FollowRange: 40
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=10} @self ~onSpawn
+  - potion{type=REGENERATION;duration=99999;level=3} @self ~onSpawn
+  - mount{type=Tower9} @self ~onSpawn
+  DamageModifiers:
+  - POISON 3
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - FALL 1
+  - SONIC_BOOM 1
+  - WITHER 1
+  - ENTITY_ATTACK 0.5
+  - PROJECTILE 0.5
+  Faction: boss
+  AITargetSelectors:
+  - attacker
+  - OtherFaction
+  - players
+
+Tower9:
+  Type: RAVAGER
+  Display: '&cTower Ravager'
+  Health: 30
+  Damage: 5
+  Options:
+    FollowRange: 40
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=20} @self ~onSpawn
+  Faction: boss
+  AITargetSelectors:
+  - attacker
+  - OtherFaction
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+  - FALL 0
+
+MegaBoss4:
+  Type: VEX
+  Display: '&eFountain Guardian'
+  Health: 150
+  Damage: 12
+  Modules:
+    ThreatTable: true
+  Disguise: player setSkin meeeh.png setCustomName "&7Fountain Guardian"
+  Equipment:
+  - iron_axe{enchants=KNOCKBACK:8} HAND
+  - bow OFFHAND
+  - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmI1ZDVkNmM4YzhhMjk5NzBiNzEyMzUyMTBkNzAyM2JhMWMyZGZlZTRjZDVhNzlhNzliMTY4ZTAyZmQ5YTI4ZSJ9fX0=} HEAD
+  - elytra CHEST
+  - golden_leggings LEGS
+  - golden_boots FEET
+  LevelModifiers:
+    Health: 120
+    Damage: 2
+  Faction: boss
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MaxCombatDistance: 100
+    FollowRange: 100
+    KnockbackResistance: 1
+  BossBar:
+    Enabled: true
+    Title: '&e&LFountain Guardian'
+    Range: 100
+    Color: BLUE
+    Style: SOLID
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - skill{s=dungeon8_music} ~onSpawn
+  - setlevel{a=set;l=1} @self ~onSpawn
+  - skill{s=boss_players1} @self ~onSpawn
+  - skill{s=boss_players2} @self ~onSpawn
+  - skill{s=boss_players3} @self ~onSpawn
+  - skill{s=boss_players4} @self ~onSpawn
+  - skill{s=boss_players5} @self ~onSpawn
+  - skill{s=boss_defeated1} ~onDeath
+  - skill{s=vex_shoot} ~onTimer:60 0.4
+  - skill{s=stay_out_of_ground} ~onTimer:4 1
+  DamageModifiers:
+  - POISON 0
+  - MAGIC 0
+  - FIRE_TICK 0
+  - LAVA 0
+  - FIRE 0
+  - SONIC_BOOM 0
+  - WITHER 0
+
+MegaBoss5:
+  Type: WITHER
+  Display: '&b&LDeath Crystal Heads'
+  Health: 210
+  Damage: 10
+  Modules:
+    ThreatTable: true
+  LevelModifiers:
+    Health: 190
+    Damage: 2
+  Faction: boss
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MaxCombatDistance: 100
+    FollowRange: 200
+    KnockbackResistance: 1
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - potion{type=WITHER;duration=100;level=0} @Target ~onBowHit
+  - damage{a=5} @Target ~onBowHit
+  - skill{s=defensive_crystal_rain} ~onDamaged 0.2
+  - skill{s=dungeon9_music} ~onSpawn
+  - setlevel{a=set;l=1} @self ~onSpawn
+  - skill{s=boss_players1} @self ~onSpawn
+  - skill{s=boss_players2} @self ~onSpawn
+  - skill{s=boss_players3} @self ~onSpawn
+  - skill{s=boss_players4} @self ~onSpawn
+  - skill{s=boss_players5} @self ~onSpawn
+  - skill{s=boss_defeated1} ~onDeath
+  Faction: boss
+
+MegaBoss6:
+  Type: VEX 
+  Display: '&B&Señor del origen'
+  Health: 1000
+  Damage: 21
+  Modules:
+    ThreatTable: true
+  LevelModifiers:
+    Health: 100
+    Damage: 4
+  Faction: boss
+  Disguise: player setSkin meeeh.png setCustomName "&6Lord of Origin"
+  Equipment:
+  - diamond_axe{enchants=DAMAGE_ALL:1} HAND
+  - bow{enchants=DAMAGE_ALL:1} OFFHAND
+  - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjcxNWNhMGY3NDI1NDRhZTNjYTEwNDI5NzU3OGMyZWQ3MDBlYTNhNTQ5ODA0MTM1MTJmNWU3YTBiYzA2NzI5YSJ9fX0=} HEAD
+  - diamond_chestplate{enchants=DAMAGE_ALL:1} CHEST
+  - diamond_leggings{enchants=DAMAGE_ALL:1} LEGS
+  - diamond_boots{enchants=DAMAGE_ALL:1} FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.4
+    MaxCombatDistance: 300
+    FollowRange: 300
+    Despawn: CHUNK
+  BossBar:
+    Enabled: true
+    Title: '&L&BLord of Origin'
+    Range: 300
+    Color: RED
+    Style: SOLID
+  DamageModifiers:
+  - FALL 0
+  - ENTITY_EXPLOSION 0
+  - BLOCK_EXPLOSION 0
+  Skills:
+  - setstance{stance=neutral} @self ~onSpawn
+  - fly{duration=100} @PIR{r=300} ~onSpawn
+  - fly{duration=100} @PIR{r=300} ~onTimer:10
+  - message{m="&6You feel the diamond shard powers welling up inside you... You can now &bFly! &6Hold jump to start flying and defeat the &bLord of Origin!";delay=100} @PlayersInRadius{r=100} ~onSpawn
+  - skill{s=dungeon10_music} ~onSpawn
+  - randomskill{
+    skills=
+    origin_arrow_barrage 1,
+    origin_shoot1 1
+    } ~onTimer:300 1
+  - randomskill{
+    skills=
+    planet_fireball_wave 0.15,
+    final_soul_blast_mob 0.15,
+    explosive_nebula 0.15,
+    final_boss_hurricane_attack 0.15,
+    demon_sword_assault_final 0.15,
+    demon_sword_encirclement_final 0.15,
+    giant_sword_rain 0.15
+    } ~onTimer:240 <80%
+  - skill{s=origin_heal} @self ~onTimer:100
+  - setlevel{a=set;l=1} @self ~onSpawn
+  - skill{s=boss_players1} @self ~onSpawn
+  - skill{s=boss_players2} @self ~onSpawn
+  - skill{s=boss_players3} @self ~onSpawn
+  - skill{s=boss_players4} @self ~onSpawn
+  - skill{s=boss_players5} @self ~onSpawn
+  - skill{s=finalboss_defeated1} ~onDeath
+  DamageModifiers:
+  - PROJECTILE 1
+  - POISON 5
+  - MAGIC 1
+  - FIRE_TICK 5
+  - LAVA 5
+  - FIRE 5
+  - SONIC_BOOM 5
+  - WITHER 5
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+
+# ========================================================================
+
+leather_zombie:
+  Type: zombie
+  Display: '&6Dungeon Zombie - Lvl <caster.level>'
+  Health: 12
+  Damage: 4
+  Options:
+    FollowRange: 16
+    PreventSunburn: true
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=1} @self ~onSpawn
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - FALL 1
+  - SONIC_BOOM 1
+  - WITHER 1
+  Equipment:
+  - leather_helmet HEAD
+  - leather_chestplate CHEST
+  - leather_leggings LEGS
+  - leather_boots FEET
+
+quartz_zombie1:
+  Type: zombie
+  Display: '&6Pillar Head - Lvl <caster.level>'
+  Health: 25
+  Damage: 4
+  Options:
+    FollowRange: 50
+    PreventSunburn: true
+    MovementSpeed: 0.25
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=20} @self ~onSpawn
+  - skill{s=shoot_explosive_bullet} @self ~onTimer:60 0.3
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - FALL 1
+  - SONIC_BOOM 1
+  - WITHER 1
+  Equipment:
+  - tnt HAND
+  - quartz_pillar{color=white} HEAD
+  - leather_chestplate{color=white} CHEST
+  - leather_leggings{color=white} LEGS
+  - leather_boots{color=white} FEET
+
+dungeon_skeleton:
+  Type: skeleton
+  Display: '&6Dungeon Skeleton - Lvl <caster.level>'
+  Health: 11
+  Equipment:
+  - bow HAND
+  Options:
+    FollowRange: 18
+    PreventSunburn: true
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - damage{amount=3} @target ~onBowHit
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 5
+  - LAVA 1
+  - FIRE 5
+  - FALL 1
+  - SONIC_BOOM 1
+  - WITHER 1
+  Equipment:
+  - leather_helmet HEAD
+  - leather_chestplate CHEST
+  - leather_leggings LEGS
+  - leather_boots FEET
+
+dungeon_zombie_knight:
+  Type: ZOMBIE
+  Display: '&7Dungeon Zombie Knight'
+  Health: 35
+  Damage: 4
+  Equipment:
+  - iron_axe HAND
+  - shield OFFHAND
+  - iron_helmet HEAD
+  - iron_chestplate CHEST
+  - iron_leggings LEGS
+  - iron_boots FEET
+  Options:
+    MovementSpeed: 0.24
+    FollowRange: 20
+    KnockbackResistance: 1
+    PreventSunburn: true
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  DamageModifiers:
+  - FALL 1
+  Skills:
+  - setlevel{a=set;l=10} @self ~onSpawn
+  - effect:sound{s=block.anvil.place;volume=2;pitch=0.5} @self ~onDeath
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 1
+  - WITHER 1
+  BossBar:
+    Enabled: true
+    Title: '&3Dungeon Zombie Knight'
+    Range: 16
+    Color: GREEN
+    Style: SOLID
+
+dungeon_spider:
+  Type: spider
+  Display: '&6Spider - Lvl <caster.level>'
+  Health: 8
+  Damage: 3
+  Options:
+    FollowRange: 16
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=1} @self ~onSpawn
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - FALL 1
+  - SONIC_BOOM 10
+  - WITHER 1
+  AITargetSelectors:
+  - clear
+  - attacker
+  - players
+
+dungeon_electric_knight:
+  Type: ZOMBIE
+  Display: '&eDungeon Electric Knight - Lvl <caster.level>'
+  Health: 45
+  Damage: 7
+  Equipment:
+  - golden_axe HAND
+  - shield OFFHAND
+  - golden_helmet HEAD
+  - golden_chestplate CHEST
+  - golden_leggings LEGS
+  - golden_boots FEET
+  Options:
+    MovementSpeed: 0.29
+    FollowRange: 30
+    KnockbackResistance: 1
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - skill{s=mini_music1} @self ~onSpawn
+  - setstance{stance=neutral} @self ~onSpawn
+  - setlevel{a=set;l=25} @self ~onSpawn
+  - skill{s=lightning_storm_mob} ~onDamaged 0.2
+  - skill{s=miniboss_defeated1} ~onDeath
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 1
+  - WITHER 1
+  BossBar:
+    Enabled: true
+    Title: '&eElectric Dungeon Knight'
+    Range: 25
+    Color: YELLOW
+    Style: SOLID
+
+dungeon_shaman:
+  Type: skeleton
+  Display: '&cDungeon Fire Shaman - Lvl <caster.level>'
+  Health: 21
+  Attack: 4
+  Options:
+    AlwaysShowName: false
+    PreventSunburn: true
+  Equipment:
+  - netherite_helmet HEAD
+  - golden_chestplate CHEST
+  - leather_leggings LEGS
+  - leather_boots FEET
+  - stick HAND
+  - torch OFFHAND
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.01
+    FollowRange: 45
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 1
+  - WITHER 1
+  - ENTITY_EXPLOSION 3
+  - FALL 0
+  Skills:
+  - skill{s=playerBigLeapAway} ~onDamaged 0.2
+  - setstance{stance=neutral} @self ~onSpawn
+  - setlevel{a=set;l=10} @self ~onSpawn
+  - randomskill{
+    skills=
+    normal_fireball 1,
+    giga_fireball 0.1,
+    } ~onTimer:30 0.4
+
+dungeon_ice_shaman:
+  Type: skeleton
+  Display: '&cDungeon Ice Shaman - Lvl <caster.level>'
+  Health: 21
+  Attack: 4
+  Options:
+    AlwaysShowName: false
+    PreventSunburn: true
+  Equipment:
+  - diamond_helmet HEAD
+  - golden_chestplate CHEST
+  - leather_leggings LEGS
+  - leather_boots FEET
+  - stick HAND
+  - torch OFFHAND
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.01
+    FollowRange: 45
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 1
+  - WITHER 1
+  - ENTITY_EXPLOSION 3
+  - FALL 0
+  Skills:
+  - skill{s=ice_bullets} ~onDamaged 0.3
+  - skill{s=playerBigLeapAway} ~onDamaged 0.2
+  - setstance{stance=neutral} @self ~onSpawn
+  - setlevel{a=set;l=10} @self ~onSpawn
+
+dungeon_lightning_shaman:
+  Type: skeleton
+  Display: '&cDungeon Lightning Shaman - Lvl <caster.level>'
+  Health: 21
+  Attack: 4
+  Options:
+    AlwaysShowName: false
+    PreventSunburn: true
+  Equipment:
+  - golden_helmet HEAD
+  - golden_chestplate CHEST
+  - leather_leggings LEGS
+  - leather_boots FEET
+  - stick HAND
+  - torch OFFHAND
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.01
+    FollowRange: 45
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 1
+  - WITHER 1
+  - ENTITY_EXPLOSION 3
+  - FALL 0
+  Skills:
+  - setstance{stance=neutral} @self ~onSpawn
+  - skill{s=targeted_lightning} ~onTimer:400
+  - skill{s=playerBigLeapAway} ~onDamaged 0.2
+  - setstance{stance=neutral} @self ~onSpawn
+  - setlevel{a=set;l=10} @self ~onSpawn
+
+dungeon_wind_shaman:
+  Type: skeleton
+  Display: '&7Dungeon Wind Shaman - Lvl <caster.level>'
+  Health: 21
+  Attack: 4
+  Options:
+    AlwaysShowName: false
+    PreventSunburn: true
+  Equipment:
+  - golden_helmet HEAD
+  - golden_chestplate CHEST
+  - leather_leggings LEGS
+  - leather_boots FEET
+  - stick HAND
+  - torch OFFHAND
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.01
+    FollowRange: 45
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 1
+  - WITHER 1
+  - ENTITY_EXPLOSION 3
+  - FALL 0
+  Skills:
+  - setstance{stance=neutral} @self ~onSpawn
+  - skill{s=hurricane_wave} ~onTimer:240
+  - setlevel{a=set;l=10} @self ~onSpawn
+
+azure_ice_shaman:
+  Type: skeleton
+  Display: '&BAzure Ice Shaman - Lvl <caster.level>'
+  Health: 21
+  Damage: 4
+  Equipment:
+  - diamond_helmet HEAD
+  - diamond_chestplate CHEST
+  - leather_leggings LEGS
+  - leather_boots FEET
+  - stick HAND
+  - torch OFFHAND
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.2
+    FollowRange: 45
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 1
+  - WITHER 1
+  - ENTITY_EXPLOSION 3
+  - FALL 0
+  Skills:
+  - skill{s=ice_bullets} ~onDamaged 0.3
+  - skill{s=playerBigLeapAway} ~onDamaged 0.2
+  - setstance{stance=neutral} @self ~onSpawn
+  - setlevel{a=set;l=50} @self ~onSpawn
+
+azure_lightning_shaman:
+  Type: skeleton
+  Display: '&BAzure Lightning Shaman - Lvl <caster.level>'
+  Health: 21
+  Damage: 4
+  Equipment:
+  - golden_helmet HEAD
+  - diamond_chestplate CHEST
+  - leather_leggings LEGS
+  - leather_boots FEET
+  - iron_sword HAND
+  - torch OFFHAND
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.2
+    FollowRange: 45
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 1
+  - WITHER 1
+  - ENTITY_EXPLOSION 3
+  - FALL 0
+  Skills:
+  - setstance{stance=neutral} @self ~onSpawn
+  - skill{s=targeted_lightning} ~onTimer:300
+  - skill{s=playerBigLeapAway} ~onDamaged 0.2
+  - setstance{stance=neutral} @self ~onSpawn
+  - setlevel{a=set;l=50} @self ~onSpawn
+
+azure_wind_shaman:
+  Type: skeleton
+  Display: '&BAzure Wind Shaman - Lvl <caster.level>'
+  Health: 21
+  Damage: 4
+  Equipment:
+  - netherite_helmet HEAD
+  - diamond_chestplate CHEST
+  - leather_leggings LEGS
+  - leather_boots FEET
+  - stick HAND
+  - torch OFFHAND
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.2
+    FollowRange: 45
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 1
+  - WITHER 1
+  - ENTITY_EXPLOSION 3
+  - FALL 0
+  Skills:
+  - setstance{stance=neutral} @self ~onSpawn
+  - skill{s=hurricane_wave} ~onTimer:160
+  - setlevel{a=set;l=50} @self ~onSpawn
+
+dungeon_demon_shaman:
+  Type: skeleton
+  Display: '&7Dungeon Demon Sword Shaman - Lvl <caster.level>'
+  Health: 21
+  Attack: 4
+  Options:
+    AlwaysShowName: false
+    PreventSunburn: true
+  Equipment:
+  - golden_helmet HEAD
+  - golden_chestplate CHEST
+  - leather_leggings LEGS
+  - leather_boots FEET
+  - netherite_sword HAND
+  - torch OFFHAND
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.01
+    FollowRange: 45
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 1
+  - WITHER 1
+  - ENTITY_EXPLOSION 3
+  - FALL 0
+  Skills:
+  - setstance{stance=neutral} @self ~onSpawn
+  - skill{s=demon_sword_encirclement} ~onTimer:400
+  - setstance{stance=neutral} @self ~onSpawn
+  - setlevel{a=set;l=10} @self ~onSpawn
+
+dungeon_blaze_island1:
+  Type: BLAZE
+  Display: '&4Lava Blaze - Lvl <caster.level>'
+  Health: 20
+  Damage: 4
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    FollowRange: 25
+    Size: 5
+    KnockbackResistance: 1
+  Skills:
+  - setlevel{a=set;l=10} @self ~onSpawn
+  - damage{amount=5} @target ~onBowHit
+  - effect:sound{s=block.anvil.place;volume=2;pitch=0.5} @self ~onDeath
+  BossBar:
+    Enabled: true
+    Title: '&4&LLava Blaze'
+    Range: 25
+    Color: RED
+    Style: SOLID
+
+dungeon_bronze1:
+  Type: SKELETON
+  Display: '&8Bronze Knight - Lvl 5'
+  Health: 7
+  Damage: 4
+  Equipment:
+  - bow HAND
+  - stick OFFHAND
+  - leather_helmet HEAD
+  - netherite_chestplate CHEST
+  - leather_leggings LEGS
+  - leather_boots FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.24
+    MaxCombatDistance: 50
+    FollowRange: 50
+  Faction: Skeleton
+  Skills:
+  - damage{amount=3} @target ~onBowHit
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 2
+  - LAVA 1
+  - FIRE 2
+  - SONIC_BOOM 10
+  - WITHER 5
+
+dungeon_bronze2:
+  Type: SKELETON
+  Display: '&8Bronze Knight - Lvl 5'
+  Health: 9
+  Damage: 4
+  Equipment:
+  - iron_sword HAND
+  - shield OFFHAND
+  - leather_helmet HEAD
+  - netherite_chestplate CHEST
+  - leather_leggings LEGS
+  - leather_boots FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.24
+    MaxCombatDistance: 50
+    FollowRange: 50
+  Faction: Skeleton
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Wither_Skeleton_Archer_Dungeon1:
+  Type: WITHER_SKELETON
+  Display: '&4Wither Skeleton Archer- Lvl <caster.level>'
+  Health: 20
+  Damage: 4
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Equipment:
+  - Power10Bow HAND
+  Options:
+    FollowRange: 35
+    Size: 5
+  Skills:
+  - setlevel{a=set;l=15} @self ~onSpawn
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Wither_Skeleton_Sword_Dungeon1:
+  Type: WITHER_SKELETON
+  Display: '&4Wither Skeleton Slasher - Lvl <caster.level>'
+  Health: 20
+  Damage: 4
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    FollowRange: 35
+    Size: 5
+  Skills:
+  - setlevel{a=set;l=15} @self ~onSpawn
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+dungeon_skeleton2:
+  Type: skeleton
+  Display: '&6Skeleton - Lvl 10'
+  Health: 16
+  Equipment:
+  - bow HAND
+  Options:
+    FollowRange: 25
+    PreventSunburn: true
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - damage{amount=4} @target ~onBowHit
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - FALL 1
+  - SONIC_BOOM 1
+  - WITHER 1
+  Equipment:
+  - iron_helmet HEAD
+  - leather_chestplate CHEST
+  - chainmail_leggings LEGS
+  - leather_boots FEET
+
+overworld_skeleton2:
+  Type: skeleton
+  Display: '&6Armed Skeleton - Lvl 20'
+  Health: 24
+  Options:
+    FollowRange: 25
+    PreventSunburn: true
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - FALL 1
+  - SONIC_BOOM 1
+  - WITHER 1
+  Equipment:
+  - power30Bow HAND
+  - iron_helmet HEAD
+  - golden_chestplate CHEST
+  - chainmail_leggings LEGS
+  - iron_boots FEET
+
+overworld_skeleton3:
+  Type: skeleton
+  Display: '&6Armed Sword Skeleton - Lvl 20'
+  Health: 24
+  Damage: 6
+  Options:
+    FollowRange: 25
+    PreventSunburn: true
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - FALL 1
+  - SONIC_BOOM 1
+  - WITHER 1
+  Equipment:
+  - diamond_axe HAND
+  - iron_helmet HEAD
+  - golden_chestplate CHEST
+  - chainmail_leggings LEGS
+  - iron_boots FEET
+
+dungeon_sword_piglin:
+  Type: PIGLIN
+  Display: '&6Dungeon Saint - Lvl 15'
+  Health: 25
+  Damage: 5
+  Equipment:
+  - crossbow HAND
+  - golden_chestplate CHEST
+  - golden_leggings LEGS
+  - golden_boots FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.4
+    MaxCombatDistance: 50
+    FollowRange: 50
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - skill{s=eat_apple} ~onTimer:180 <80% 0.6
+  - damage{amount=4} @target ~onBowHit
+  - skill{s=defensive_sword_rain} ~onDamaged 0.2
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Dungeon_Husk:
+  Type: HUSK
+  Display: '&8Dungeon Husk - Lvl <caster.level>'
+  Health: 17
+  Damage: 5
+  Options:
+    FollowRange: 50
+    MovementSpeed: 0.25
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=10} @self ~onSpawn
+  Faction: Zombie
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+  Equipment:
+  - chainmail_helmet HEAD
+  - chainmail_chestplate CHEST
+  - leather_leggings LEGS
+  - leather_boots FEET
+
+appearing_platform1:
+  Type: SILVERFISH
+  Display: '&6Platform'
+  Health: 30
+  Damage: 1
+  Options:
+    FollowRange: 50
+    MovementSpeed: 0.01
+    Silent: true
+    Invisible: true
+    VisibleByDefault: false
+    Collidable: false
+    NoGravity: true
+    Invincible: true
+  AITargetSelectors:
+  - clear
+  AIGoalSelectors:
+  - clear
+  Skills:
+  - sound{s=block.amethyst_block.break;v=1;p=0.5} @self ~onTimer:120
+  - setblock{m=AMETHYST_BLOCK;md=0} @self ~onTimer:120
+  - setblock{m=AMETHYST_BLOCK;md=0} @Forward{f=1} ~onTimer:120
+  - setblock{m=AMETHYST_BLOCK;md=0} @Forward{f=-1} ~onTimer:120
+  - setblock{m=AMETHYST_BLOCK;md=0} @Forward{f=1;rot=90} ~onTimer:120
+  - setblock{m=AMETHYST_BLOCK;md=0} @Forward{f=1;rot=-90} ~onTimer:120
+  - sound{s=block.amethyst_block.step;v=1;p=0.5;delay=60} @self ~onTimer:120
+  - setblock{m=AIR;md=0;delay=60} @self ~onTimer:120
+  - setblock{m=AIR;md=0;delay=60} @Forward{f=1} ~onTimer:120
+  - setblock{m=AIR;md=0;delay=60} @Forward{f=-1} ~onTimer:120
+  - setblock{m=AIR;md=0;delay=60} @Forward{f=1;rot=90} ~onTimer:120
+  - setblock{m=AIR;md=0;delay=60} @Forward{f=1;rot=-90} ~onTimer:120
+
+appearing_platform2:
+  Type: SILVERFISH
+  Display: '&6Platform'
+  Health: 30
+  Damage: 1
+  Options:
+    FollowRange: 50
+    MovementSpeed: 0.01
+    Silent: true
+    Invisible: true
+    VisibleByDefault: false
+    Collidable: false
+    NoGravity: true
+    Invincible: true
+  AITargetSelectors:
+  - clear
+  AIGoalSelectors:
+  - clear
+  Skills:
+  - sound{s=block.amethyst_block.break;v=1;p=0.5} @self ~onTimer:120
+  - setblock{m=AMETHYST_BLOCK;md=0;delay=60} @self ~onTimer:120
+  - setblock{m=AMETHYST_BLOCK;md=0;delay=60} @Forward{f=1} ~onTimer:120
+  - setblock{m=AMETHYST_BLOCK;md=0;delay=60} @Forward{f=-1} ~onTimer:120
+  - setblock{m=AMETHYST_BLOCK;md=0;delay=60} @Forward{f=1;rot=90} ~onTimer:120
+  - setblock{m=AMETHYST_BLOCK;md=0;delay=60} @Forward{f=1;rot=-90} ~onTimer:120
+  - sound{s=block.amethyst_block.step;v=1;p=0.5;delay=60} @self ~onTimer:120
+  - setblock{m=AIR;md=0} @self ~onTimer:120
+  - setblock{m=AIR;md=0} @Forward{f=1} ~onTimer:120
+  - setblock{m=AIR;md=0} @Forward{f=-1} ~onTimer:120
+  - setblock{m=AIR;md=0} @Forward{f=1;rot=90} ~onTimer:120
+  - setblock{m=AIR;md=0} @Forward{f=1;rot=-90} ~onTimer:120
+
+ghost_skeleton:
+  Type: SKELETON
+  Display: '&4Apparition Archer- Lvl <caster.level>'
+  Health: 25
+  Damage: 5
+  Faction: Ghoul
+  Equipment:
+  - power30bow HAND
+  - skeleton_skull HEAD
+  - iron_chestplate CHEST
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    FollowRange: 35
+    Size: 5
+  Skills:
+  - setlevel{a=set;l=20} @self ~onSpawn
+  - potion{type=INVISIBILITY;duration=999999;level=4} @Self ~onSpawn
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+dungeon_ghost_fish:
+  Type: GUARDIAN
+  Display: '&4Ghost Fish - Lvl 25'
+  Health: 6
+  Damage: 6
+  Options:
+    FollowRange: 20
+
+doppelganger:
+  Type: ENDERMAN
+  Display: '&7Mimic Snatcher - Lvl 20'
+  Health: 35
+  Damage: 5
+  Equipment:
+  - iron_sword HAND
+  - iron_sword OFFHAND
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.32
+    FollowRange: 40
+    PreventOtherDrops: true
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+  - FALL 1
+  Skills:
+  - doppleganger @NearestPlayer ~onAttack
+  - skill{s=doppeltp} ~onTimer:20
+  - sound{s=entity.zombie.hurt;v=4;p=0.5} @self ~onDamaged 0.3
+  AITargetSelectors:
+  - clear
+  - attacker
+  - players
+
+#Designed for a 2v1 gank fight, miniboss, copies the players appearance on attacking
+doppelganger_boss:
+  Type: SKELETON
+  Display: '&3Elite Dopperganger'
+  Health: 35
+  Damage: 6
+  Equipment:
+  - iron_sword HAND
+  - shield OFFHAND
+  - iron_helmet HEAD
+  - iron_chestplate CHEST
+  - iron_leggings LEGS
+  - iron_boots FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.32
+    MaxCombatDistance: 40
+    FollowRange: 40
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 4
+  - LAVA 1
+  - FIRE 4
+  - SONIC_BOOM 10
+  - WITHER 5
+  - FALL 0
+  Skills:
+  - doppleganger @NearestPlayer ~onAttack
+  - doppleganger @NearestPlayer ~onBowHit
+  - equip{item=iron_sword HAND} ~onTimer:170
+  - equip{item=bow HAND} ~onDamaged 0.4
+  - skill{s=playerCrit} ~onAttack 0.2
+  - damage{amount=5} @target ~onBowHit
+  - skill{s=eat_apple} ~onTimer:280 <80%
+  - skill{s=playerBigLeapToward} ~onTimer:60 0.5
+  - skill{s=playerBigLeapUpward} ~onDamaged 0.1
+  BossBar:
+    Enabled: true
+    Title: '&3Doppelganger Duo - Lvl 25'
+    Range: 30
+    Color: GREEN
+    Style: SOLID
+
+dungeon_golem:
+  Type: IRON_GOLEM
+  Display: '&7Dungeon Golem - Lvl 30'
+  Health: 50
+  Damage: 7
+  Options:
+    FollowRange: 40
+    MovementSpeed: 0.33
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - potion{type=REGENERATION;duration=999999;level=1;p=false} @self ~onSpawn
+  AITargetSelectors:
+  - clear
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+  BossBar:
+    Enabled: true
+    Title: '&3Dungeon Golem - Lvl 30'
+    Range: 30
+    Color: GREEN
+    Style: SOLID
+
+ravager_dungeon_jockey:
+  Type: SKELETON
+  Display: '&6Dungeon Raider - Lvl <caster.level>'
+  Health: 32
+  Damage: 6
+  Equipment:
+  - chainmail_helmet HEAD
+  - chainmail_chestplate CHEST
+  - chainmail_leggings LEGS
+  - chainmail_boots FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.25
+    FollowRange: 40
+  Skills:
+  - equip{item=iron_axe HAND} ~onDamaged 0.5
+  - equip{item=bow HAND} ~onTimer:150
+  - damage{amount=5} @target ~onBowHit
+  - setlevel{a=set;l=25} @self ~onSpawn
+  - mount{type=dungeon_basic_ravager} ~onSpawn
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+dungeon_basic_ravager:
+  Type: RAVAGER
+  Display: '&4Dungeon Earth Ravager - Lvl <caster.level>'
+  Health: 38
+  Damage: 8
+  Options:
+    FollowRange: 50
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - setlevel{a=set;l=35} @self ~onSpawn
+  - skill{s=ground_slam} ~onDamaged 0.2
+  Faction: Skeleton
+  AITargetSelectors:
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+dungeon_ravager:
+  Type: RAVAGER
+  Display: '&4Dungeon Ravager - Lvl <caster.level>'
+  Health: 48
+  Damage: 9
+  Options:
+    FollowRange: 50
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - setlevel{a=set;l=35} @self ~onSpawn
+  - skill{s=ground_slam} ~onDamaged 0.2
+  Faction: Skeleton
+  AITargetSelectors:
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+  BossBar:
+    Enabled: true
+    Title: '&4Dungeon Ravager - Lvl 35'
+    Range: 30
+    Color: GREEN
+    Style: SOLID
+
+wind_sword_master_dungeon:
+  Type: SKELETON
+  Display: '&3Hurricane Blade Master - Lvl 30'
+  Health: 50
+  Damage: 6
+  Equipment:
+  - iron_sword HAND
+  - shield OFFHAND
+  - chainmail_helmet HEAD
+  - chainmail_chestplate CHEST
+  - chainmail_leggings LEGS
+  - chainmail_boots FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.33
+    MaxCombatDistance: 50
+    FollowRange: 50
+  AITargetSelectors:
+  - 0 clear
+  - 1 players
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - randomskill{skills=tornado_bullets 0.6,tornado_circle 0.8} ~onTimer:260
+  - equip{item=iron_sword HAND} ~onTimer:240
+  - equip{item=bow HAND} ~onDamaged >1 0.4
+  - skill{s=eat_apple} ~onTimer:360 <60%
+  - skill{s=playerCrit} ~onAttack 0.4
+  - damage{amount=4} @target ~onBowHit
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+  BossBar:
+    Enabled: true
+    Title: '&3Hurricane Blade Master - Lvl 35'
+    Range: 30
+    Color: GREEN
+    Style: SOLID
+
+dungeon_witch:
+  Type: WITCH
+  Display: '&6Dungeon Witch - Lvl <caster.level>'
+  Health: 20
+  Damage: 4
+  Options:
+    FollowRange: 40
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=15} @self ~onSpawn
+  DamageModifiers:
+  - POISON 3
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - FALL 1
+  - SONIC_BOOM 1
+  - WITHER 1
+  - ENTITY_ATTACK 0.8
+  - PROJECTILE 0.8
+  Faction: Witch
+  AITargetSelectors:
+  - clear
+  - players
+
+dungeon_wither_archer2:
+  Type: WITHER_SKELETON
+  Display: '&4Wither Skeleton Archer - Lvl <caster.level>'
+  Health: 34
+  Damage: 4
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Equipment:
+  - Power20Bow HAND
+  Options:
+    FollowRange: 35
+    Size: 5
+  Skills:
+  - setlevel{a=set;l=25} @self ~onSpawn
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+dungeon_wither_archer3:
+  Type: WITHER_SKELETON
+  Display: '&4Wither Skeleton Archer - Lvl <caster.level>'
+  Health: 54
+  Damage: 4
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Equipment:
+  - Power40Bow HAND
+  Options:
+    FollowRange: 35
+    Size: 5
+  Skills:
+  - setlevel{a=set;l=40} @self ~onSpawn
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+jewel_guard:
+  Type: SKELETON
+  Display: '&5Forvalor Guard - Lvl <caster.level>'
+  Health: 25
+  Damage: 4
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Equipment:
+  - Power30Bow HAND
+  - diamond_helmet HEAD
+  - iron_chestplate CHEST
+  - chainmail_leggings LEGS
+  - chainmail_boots FEET
+  Options:
+    MaxCombatDistance: 40
+    FollowRange: 40
+    MovementSpeed: 0.01
+  Skills:
+  - setlevel{a=set;l=40} @self ~onSpawn
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+labyrinth_skeleton:
+  Type: SKELETON
+  Display: '&7Labyrinth Iron Risen - Lvl 30'
+  Health: 25
+  Damage: 5
+  Equipment:
+  - iron_sword HAND
+  - shield OFFHAND
+  - iron_helmet HEAD
+  - iron_chestplate CHEST
+  - iron_leggings LEGS
+  - iron_boots FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.25
+    FollowRange: 50
+  Faction: fodder
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+pirate_sword:
+  Type: SKELETON
+  Display: '&8Dungeon Pirate - Lvl 40'
+  Health: 25
+  Damage: 5
+  Equipment:
+  - netherite_sword HAND
+  - netherite_sword OFFHAND
+  - wither_skeleton_skull HEAD
+  - netherite_chestplate CHEST
+  - chainmail_leggings LEGS
+  - netherite_boots FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.35
+    FollowRange: 50
+  Faction: dungeon
+  Skills:
+  - potion{type=FIRE_RESISTANCE;duration=999999;level=4} @Self ~onSpawn
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 0
+  - LAVA 0
+  - FIRE 0
+  - SONIC_BOOM 10
+  - WITHER 5
+
+pirate_archer:
+  Type: SKELETON
+  Display: '&8Dungeon Pirate - Lvl 40'
+  Health: 25
+  Damage: 7
+  Equipment:
+  - Power50Bow HAND
+  - iron_sword OFFHAND
+  - wither_skeleton_skull HEAD
+  - netherite_chestplate CHEST
+  - chainmail_leggings LEGS
+  - netherite_boots FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.35
+    FollowRange: 50
+  Skills:
+  - potion{type=FIRE_RESISTANCE;duration=999999;level=4} @Self ~onSpawn
+  Faction: dungeon
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 0
+  - LAVA 0
+  - FIRE 0
+  - SONIC_BOOM 10
+  - WITHER 5
+
+pirate_scythe:
+  Type: HUSK
+  Display: '&5Life Taker Pirate - Lvl 40'
+  Health: 50
+  Damage: 6
+  Equipment:
+  - netherite_hoe HAND
+  - netherite_hoe OFFHAND
+  - wither_skeleton_skull HEAD
+  - leather_chestplate{color=BLACK} CHEST
+  - leather_leggings{color=BLACK} LEGS
+  - leather_boots{color=BLACK} FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.32
+    FollowRange: 50
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - healpercent{m=0.05} @self ~onAttack
+  - effect:sound{s=entity.generic.eat;volume=1;pitch=0.5} @self ~onAttack
+  - effect:sound{s=entity.player.burp;volume=1;pitch=0.5} @self ~onAttack
+  - effect:particles{particle=block_crack;material=yellow_wool;hs=1;vs=1;a=40} @Self ~onAttack
+  - potion{type=FIRE_RESISTANCE;duration=999999;level=4} @Self ~onSpawn
+  Faction: Skeleton
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+Lava_Spirit:
+  Type: cave_spider
+  Display: '&6Fire Spirit'
+  Health: 5
+  Damage: 5
+  Options:
+    FollowRange: 35
+    Silent: True
+    MovementSpeed: 0.03
+    PreventOtherDrops: true
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - potion{type=FIRE_RESISTANCE;duration=999999;level=4} @self ~onSpawn
+  - potion{type=INVISIBILITY;duration=999999;level=4} @Self ~onSpawn
+  - ignite{ticks=99999} @self ~onSpawn
+  - ignite{ticks=60} @target ~onAttack
+  - leap{velocity=70;delay=4} @target ~onTimer:20
+  - jump{velocity=0.4} @self ~onTimer:20
+  Faction: Skeleton
+  AITargetSelectors:
+  - clear
+  - players
+
+demon_ghast:
+  Type: GHAST
+  Display: '&6Demon Ghost - Lvl <caster.level>'
+  Health: 6
+  Damage: 10
+  Options:
+    FollowRange: 50
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - setlevel{a=set;l=10} @self ~onSpawn
+  AIGoalSelectors:
+  - clear
+
+dungeon_lightning_drowned:
+  Type: DROWNED
+  Display: '&eDungeon Thunder Drowned - Lvl 45'
+  Health: 50
+  Damage: 6
+  Equipment:
+  - glowstone HEAD
+  - trident{enchants=DAMAGE_ALL:90} HAND
+  - trident OFFHAND
+  - golden_chestplate CHEST
+  - golden_leggings LEGS
+  - golden_boots FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.3
+    MaxCombatDistance: 30
+    FollowRange: 30
+    KnockbackResistance: 0.8
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - setstance{stance=neutral} @self ~onSpawn
+  - skill{s=targeted_lightning} ~onTimer:80 1
+  BossBar:
+    Enabled: true
+    Title: '&eThunder Cursed Drowned - Lvl 45'
+    Range: 20
+    Color: YELLOW
+    Style: SOLID
+
+dungeon_infested_zombie:
+  Type: GUARDIAN
+  Display: '&3Guardian Parasite - Lvl <caster.level>'
+  Health: 40
+  Damage: 6
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.2
+    FollowRange: 40
+  Skills:
+  - setlevel{a=set;l=40} @self ~onSpawn
+  - mount{type=dungeon_infested_zombie_ride} ~onSpawn
+  - damage{amount=1000} @Children ~onDeath
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+dungeon_infested_zombie_ride:
+  Type: ZOMBIE
+  Display: '&3Infested Zombie - Lvl <caster.level>'
+  Health: 40
+  Damage: 4
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.3
+    FollowRange: 40
+  Skills:
+  - setlevel{a=set;l=40} @self ~onSpawn
+  - damage{amount=1000} @Parent ~onDeath
+  - potion{type=FIRE_RESISTANCE;duration=999999;level=4} @self ~onSpawn
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+#Deadlier guardian with more HP and attack and higher attack range
+elder_guardian_dungeon:
+  Type: Elder_Guardian
+  Display: '&7Ocean Rock Elder Guardian - Lvl 50'
+  Health: 150
+  Damage: 5
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.27
+    MaxCombatDistance: 60
+    FollowRange: 60
+    KnockbackResistance: 1
+  BossBar:
+    Enabled: true
+    Title: '&B&LOcean Rock Elder Guardian - Lvl 50'
+    Range: 60
+    Color: BLUE
+    Style: SOLID
+  DamageModifiers:
+  - FALL 0
+  DamageModifiers:
+  - PROJECTILE 0.5
+  - poison 1
+  - MAGIC 10
+  - FIRE_TICK 5
+  - LAVA 5
+  - FIRE 5
+  - SONIC_BOOM 5
+  - WITHER 5
+
+dungeon_water_fish:
+  Type: GUARDIAN
+  Display: '&9Ocean Rock Fish - Lvl 45'
+  Health: 4
+  Damage: 7
+  Options:
+    FollowRange: 20
+
+dungeon_trident_drowned:
+  Type: DROWNED
+  Display: '&eStone Head - Lvl 40'
+  Health: 40
+  Damage: 6
+  Equipment:
+  - prismarine HEAD
+  - trident{enchants=DAMAGE_ALL:90} HAND
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.3
+    MaxCombatDistance: 30
+    FollowRange: 30
+  DamageModifiers:
+  - FALL 0
+
+wither_archer9:
+  Type: WITHER_SKELETON
+  Display: '&4Wither Skeleton Archer - Lvl <caster.level>'
+  Health: 50
+  Damage: 6
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Equipment:
+  - Power50Bow HAND
+  Options:
+    FollowRange: 35
+    Size: 5
+  Skills:
+  - setlevel{a=set;l=50} @self ~onSpawn
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+wither_sword9:
+  Type: WITHER_SKELETON
+  Display: '&4Wither Skeleton Slasher - Lvl <caster.level>'
+  Health: 70
+  Damage: 6
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    FollowRange: 35
+    Size: 5
+  Skills:
+  - setlevel{a=set;l=50} @self ~onSpawn
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+dungeon_blaze9:
+  Type: BLAZE
+  Display: '&4Dungeon Blaze - Lvl <caster.level>'
+  Health: 51
+  Damage: 6
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    FollowRange: 35
+    Size: 5
+  Skills:
+  - setlevel{a=set;l=50} @self ~onSpawn
+  - damage{amount=7} @target ~onBowHit
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+
+#Stronger variants of mini/megabosses with new moves and increased aggression and movement patterns
+origin_boss1:
+  Type: SKELETON
+  Display: '&6Gladiator Weapon Master'
+  Health: 1000
+  Damage: 8
+  LevelModifiers:
+    Health: 20
+    Damage: 2
+  Faction: boss
+  Disguise: player setSkin meeeh.png setCustomName "&7Gladiator Weapon Master"
+  Equipment:
+  - iron_sword{enchants=DAMAGE_ALL:1} HAND
+  - iron_sword{enchants=DAMAGE_ALL:1} OFFHAND
+  - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZWEwMDc2YWI5YTVjMGVkOGViZDA4YmIxODEzNzMyMWRmMGZkYzhhYmM3NDk5NDY1Y2MzMjIyMWNhMTkyYWQ0MyJ9fX0=} HEAD 
+  - netherite_chestplate{enchants=DAMAGE_ALL:1} CHEST
+  - netherite_leggings{enchants=DAMAGE_ALL:1} LEGS
+  - netherite_boots{enchants=DAMAGE_ALL:1} FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.40
+    MaxCombatDistance: 100
+    FollowRange: 100
+  BossBar:
+    Enabled: true
+    Title: '&L&BGladiator Weapon Master'
+    Range: 40
+    Color: YELLOW
+    Style: SOLID
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - sendtitle{title="&4Great Foe Defeated";d=200;fo=20;fi=20} @PlayersInRadius{r=40} ~onDeath
+  - setlevel{a=set;l=1} @self ~onSpawn
+  - skill{s=berserker_stance2} ~onDamaged
+  - skill{s=crossbow_stance2} ~onTimer:400
+  - skill{s=crossbow_stance2} ~onDamaged 0.2
+  - randomskill{
+    skills=
+    defensive_sword_rain 0.5,
+    demon_sword_assault 1
+    } ~onDamaged 0.1 <50%
+  - randomskill{
+    skills=
+    sidestep_left 1,
+    sidestep_right 1,
+    } ~onDamaged 0.2
+  - skill{s=playerCrit} ~onAttack 0.3
+  - skill{s=eat_apple} ~onTimer:400 <40% 1
+  DamageModifiers:
+  - PROJECTILE 1
+  - POISON 5
+  - MAGIC 1
+  - FIRE_TICK 5
+  - LAVA 5
+  - FIRE 5
+  - SONIC_BOOM 5
+  - WITHER 5
+  AITargetSelectors:
+  - attacker
+  - golems
+  - OtherFaction
+  - players
+
+origin_boss2:
+  Type: wither_skeleton
+  Display: '&4Shaman of The Depths'
+  Health: 500
+  Damage: 8
+  LevelModifiers:
+    Health: 50
+    Damage: 2
+  Equipment:
+  - chiseled_nether_bricks HEAD
+  - golden_chestplate CHEST
+  - golden_leggings LEGS
+  - golden_boots FEET
+  - blaze_rod HAND
+  - soul_lantern OFFHAND
+  Options:
+    MovementSpeed: 0.2
+    FollowRange: 80
+  DamageModifiers:
+  - POISON 5
+  - MAGIC 1
+  - FIRE_TICK 5
+  - LAVA 5
+  - FIRE 5
+  - WITHER 5
+  - ENTITY_EXPLOSION 2
+  - FALL 0
+  Skills:
+  - sendtitle{title="&4Great Foe Defeated";d=200;fo=20;fi=20} @PlayersInRadius{r=40} ~onDeath
+  - setlevel{a=set;l=1} @self ~onSpawn
+  - skill{s=playerBigLeapAway} ~onDamaged 0.2
+  - setstance{stance=neutral} @self ~onSpawn
+  - randomskill{
+    skills=
+    super_normal_fireball 1,
+    super_blue_flames_spread 0.4,
+    super_giga_fireball 0.3,
+    } ~onTimer:80 1 >25%
+  Faction: Skeleton
+  BossBar:
+    Enabled: true
+    Title: '&c&L<mob.name>'
+    Range: 50
+    Color: RED
+    Style: SOLID
+  AITargetSelectors:
+  - attacker
+  - players
+
+origin_boss3:
+  Type: Iron_Golem
+  Display: '&6&LSoul Cake Baker'
+  Health: 250
+  Damage: 18
+  Disguise: GIANT
+  Equipment:
+  - cake HAND
+  Options:
+    FollowRange: 100
+    MovementSpeed: 0.30
+    MaxCombatDistance: 50
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Skills:
+  - throw{velocity=10;velocityY=7} @Target ~onAttack
+  - sendtitle{title="&4Great Foe Defeated";d=200;fo=20;fi=20} @PlayersInRadius{r=40} ~onDeath
+  Faction: boss
+  AITargetSelectors:
+  - clear
+  - players
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 1
+  - LAVA 1
+  - FIRE 1
+  - SONIC_BOOM 10
+  - WITHER 5
+  BossBar:
+    Enabled: true
+    Title: '&e&LSoul Cake Baker'
+    Range: 40
+    Color: RED
+    Style: SOLID
+
+volcano_warrior:
+  Type: SKELETON
+  Display: '&4Volcano Warrior - Lvl 65'
+  Health: 150
+  Damage: 6
+  Faction: boss
+  Equipment:
+  - iron_sword HAND
+  - shield OFFHAND
+  - netherite_helmet HEAD
+  - netherite_chestplate CHEST
+  - iron_leggings LEGS
+  - iron_boots FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.4
+    MaxCombatDistance: 50
+    FollowRange: 50
+  BossBar:
+    Enabled: true
+    Title: '&4Volcano Warrior - Lvl 60'
+    Range: 35
+    Color: RED
+    Style: SOLID
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - skill{s=getstar7-2} ~onDeath
+  - equip{item=diamond_sword HAND} ~onTimer:150
+  - equip{item=Power40Bow HAND} ~onDamaged >1 0.25
+  - skill{s=eat_apple} ~onTimer:400 <80% 1
+  - skill{s=playerCrit} ~onTimer:120 0.8
+  - skill{s=playerJumpRun} ~onTimer:25
+  - skill{s=playerBigLeapToward} ~onTimer:70
+  - skill{s=playerBigLeapUpward} ~onDamaged 0.15
+  - throw{velocity=10;velocityY=2} @Target ~onBowHit
+  - damage{amount=4} @target ~onBowHit
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 5
+  - LAVA 5
+  - FIRE 5
+  - SONIC_BOOM 5
+  - WITHER 2
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - players
+
+gothic_knight:
+  Type: SKELETON
+  Display: '&7Gothic Knight - Lvl 30'
+  Health: 40
+  Damage: 3
+  Faction: overworld
+  Equipment:
+  - netherite_sword HAND
+  - shield OFFHAND
+  - netherite_helmet HEAD
+  - netherite_chestplate CHEST
+  - iron_leggings LEGS
+  - iron_boots FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.35
+    MaxCombatDistance: 50
+    FollowRange: 50
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - equip{item=netherite_sword HAND} ~onTimer:150
+  - equip{item=power30Bow HAND} ~onDamaged >1 0.25
+  - skill{s=playerJumpRun} ~onTimer:25
+  - skill{s=playerBigLeapToward} ~onTimer:70
+  - throw{velocity=10;velocityY=2} @Target ~onBowHit
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 5
+  - LAVA 5
+  - FIRE 5
+  - SONIC_BOOM 5
+  - WITHER 2
+
+# Strongest variants of archers and melee fighters
+origin_warrior:
+  Type: WITHER_SKELETON
+  Display: '&4Castle Origin Guard - Lvl 80'
+  Health: 90
+  Damage: 6
+  Faction: origin
+  Equipment:
+  - iron_sword HAND
+  - shield OFFHAND
+  - netherite_helmet HEAD
+  - netherite_chestplate CHEST
+  - iron_leggings LEGS
+  - iron_boots FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.38
+    MaxCombatDistance: 100
+    FollowRange: 100
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - equip{item=netherite_sword HAND} ~onTimer:150
+  - equip{item=Power40Bow HAND} ~onDamaged >1 0.25
+  - skill{s=eat_apple} ~onTimer:160 <80% 0.6
+  - skill{s=playerCrit} ~onTimer:80 0.8
+  - skill{s=playerBigLeapToward} ~onTimer:70
+  - skill{s=playerBigLeapUpward} ~onDamaged 0.15
+  - throw{velocity=10;velocityY=2} @Target ~onBowHit
+  - damage{amount=4} @target ~onBowHit
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 5
+  - LAVA 5
+  - FIRE 5
+  - SONIC_BOOM 5
+  - WITHER 2
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - players
+
+origin_archer:
+  Type: WITHER_SKELETON
+  Display: '&4Castle Origin Archer - Lvl 80'
+  Health: 75
+  Damage: 5
+  Faction: origin
+  Equipment:
+  - Power50Bow HAND
+  - bow OFFHAND
+  - golden_helmet HEAD
+  - netherite_chestplate CHEST
+  - golden_leggings LEGS
+  - golden_boots FEET
+  HealthBar:
+    Enabled: true
+    Offset: 1.45
+  Options:
+    MovementSpeed: 0.38
+    MaxCombatDistance: 100
+    FollowRange: 100
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - skill{s=playerBigLeapUpward} ~onDamaged 0.15
+  - throw{velocity=10;velocityY=2} @Target ~onBowHit
+  - damage{amount=4} @target ~onBowHit
+  DamageModifiers:
+  - poison 1
+  - MAGIC 1
+  - FIRE_TICK 5
+  - LAVA 5
+  - FIRE 5
+  - SONIC_BOOM 5
+  - WITHER 2
+  Faction: Skeleton
+  AITargetSelectors:
+  - attacker
+  - players

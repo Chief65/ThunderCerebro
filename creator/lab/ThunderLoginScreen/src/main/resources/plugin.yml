@@ -1,0 +1,17 @@
+name: ThunderLoginScreen
+version: 1.0.0
+main: com.thunderstudios.loginscreen.ThunderLoginScreenPlugin
+api-version: '1.21'
+author: ThunderStudios
+description: Maqueta visual interactiva de pantalla de inicio de sesion estilo COD para ThunderMC 1.21.11.
+softdepend:
+  - FancyNpcs
+  - FancyAnimations
+
+commands:
+  probariniciodesesion:
+    description: Abre la maqueta de pantalla de inicio de sesion estilo COD
+    aliases:
+      - probarlogin
+      - codlogin
+      - testloginscreen

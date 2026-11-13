@@ -38,6 +38,7 @@ Catálogo unificado y centralizado de la base de conocimiento de **ThunderCerebr
 - **[[wiki/entities/thundermc/ecosistema-plugins|Ecosistema Plugins ThunderMC]]**: Mapeo completo de los 74 plugins activos clasificados por subsistemas técnicos.
 - **[[wiki/entities/thundermc/infraestructura-hardware|Infraestructura Hardware]]**: Especificaciones del servidor dedicado, asignación de RAM y configuración de JVM flags.
 - **[[wiki/entities/thundermc/mobs-mazmorras|Mobs y Jefes de Mazmorras]]**: Catálogo técnico y habilidades de los jefes en MythicMobs.
+- **[[wiki/entities/thundermc/lerfing-essential-mobs-pack|Pack MythicMobs de Lerfing (Mobs, Skills & Bullets)]]**: Librería modular de 255 mobs, 165 skills traducidas al español y 29 proyectiles-entidad (`Bullets.yml`) en el servidor Survival.
 - **[[wiki/entities/thundermc/evento-halloween-mobs|Mobs Evento Halloween]]**: Diseño, cinemática Allay y configuración de producción del Fantasma Slimer en MythicMobs.
 - **[[wiki/entities/thundermc/composicion-minas|Composición de Minas]]**: Distribución de minerales por rangos y porcentajes de regeneración.
 - **[[wiki/entities/thundermc/custom-plugins/plugins-custom|Plugins Custom ThunderMC]]**: Especificación técnica de EnderChestPlus, RankUp y ValyrTutorial.
@@ -55,6 +56,7 @@ Catálogo unificado y centralizado de la base de conocimiento de **ThunderCerebr
 - **[[Plan de Monetizacion/plan-monetizacion-thundermc|Plan Maestro de Monetización]]**: Documento maestro operativo de comercialización y Tebex.
 
 ## 📚 Desgloses de Fuentes
+- **[[wiki/sources/lerfing-essential-mobs-pack|Desglose Pack MythicMobs de Lerfing]]**: Especificación técnica de los 255 mobs (`Lerfing_Essential_Mobs.yml`), 165 skills (`Lerfing_Skills_ES.yml`), 29 proyectiles (`Bullets.yml`) y auditoría de referencias rotas.
 - **[[wiki/sources/nlogin-official-docs|Documentación Oficial nLogin]]**: Especificación técnica de comandos, esquema de base de datos, 2FA y seguridad.
 - **[[wiki/sources/shopguiplus-official-docs|Documentación Oficial ShopGUIPlus]]**: Especificación técnica de tiendas, ítems, metadatos, formatos y hooks de comandos.
 - **[[wiki/sources/llm-wiki-idea|Manifiesto LLM Wiki]]**: Documento fundacional del patrón de wiki persistente.

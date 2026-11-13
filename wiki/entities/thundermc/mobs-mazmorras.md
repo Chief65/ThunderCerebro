@@ -76,6 +76,8 @@ Este catálogo documenta la estructura de enemigos y jefes de las Mazmorras extr
 ---
 
 ## Referencias Cruzadas
+- [[wiki/entities/thundermc/lerfing-essential-mobs-pack|Pack MythicMobs de Lerfing (Mobs, Skills & Bullets)]]
+- [[wiki/sources/lerfing-essential-mobs-pack|Desglose de Fuente: Pack Custom MythicMobs de Lerfing]]
 - [[wiki/entities/thundermc/gameplay-mechanics/mythicmobs|MythicMobs]]
 - [[wiki/concepts/dungeons-y-jefes|Dungeons y Jefes]]
 - [[wiki/comparisons/minas-vs-dungeons-balance|Balance Minas vs Dungeons]]

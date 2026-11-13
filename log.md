@@ -2,6 +2,22 @@
 
 Registro cronológico e incremental de todas las operaciones realizadas en **ThunderCerebro**.
 
+## [2026-11-13] thunderloginscreen & sandbox | Prototipo de Pantalla de Inicio de Sesión Estilo COD (`/probariniciodesesion`) con Personaje Ambiental y Portal
+- **Archivos Creados**:
+  - [`creator/lab/ThunderLoginScreen/src/main/java/com/thunderstudios/loginscreen/ThunderLoginScreenPlugin.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderLoginScreen/src/main/java/com/thunderstudios/loginscreen/ThunderLoginScreenPlugin.java)
+  - [`creator/lab/ThunderLoginScreen/src/main/java/com/thunderstudios/loginscreen/session/LoginScreenSession.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderLoginScreen/src/main/java/com/thunderstudios/loginscreen/session/LoginScreenSession.java)
+  - [`creator/lab/ThunderLoginScreen/src/main/java/com/thunderstudios/loginscreen/session/LoginSessionManager.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderLoginScreen/src/main/java/com/thunderstudios/loginscreen/session/LoginSessionManager.java)
+  - [`creator/lab/ThunderLoginScreen/src/main/java/com/thunderstudios/loginscreen/session/PlayerBackup.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderLoginScreen/src/main/java/com/thunderstudios/loginscreen/session/PlayerBackup.java)
+  - [`creator/lab/ThunderLoginScreen/src/main/java/com/thunderstudios/loginscreen/command/ProbarInicioDeSesionCommand.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderLoginScreen/src/main/java/com/thunderstudios/loginscreen/command/ProbarInicioDeSesionCommand.java)
+  - [`creator/lab/ThunderLoginScreen/src/main/java/com/thunderstudios/loginscreen/listener/LoginScreenListener.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderLoginScreen/src/main/java/com/thunderstudios/loginscreen/listener/LoginScreenListener.java)
+  - [`creator/output/plugins/ThunderLoginScreen-1.0.0.jar`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/output/plugins/ThunderLoginScreen-1.0.0.jar)
+- **Implementación Técnica**:
+  1. **Escena Cinemática en Mundo Real**: Anclaje de cámara con aislamiento per-player (`setVisibleByDefault(false)` + `player.showEntity(...)`) y ocultación de terceros.
+  2. **Personaje Real con Espera Ambiental**: Instancia de `FancyNpcs` a la derecha copiando skin y equipamiento real del jugador, con motor cinemático de espera (respiración senoidal, balanceo de torso, ladeo de cabeza, asentimientos, micro-rotaciones y gestos de brazo) y su Nick flotante encima.
+  3. **Interfaz Depurada Sin Solapamiento**: Únicamente el recuadro claro de Iniciar Sesión / Registro arriba a la izquierda y el bloque de texto de contraseña abajo, con interceptación en `EventPriority.LOWEST` de chat y comandos (`/login`, `/register`), barra de carga animada y transición al Lobby con sonido y partículas de portal.
+- **Despliegue Operativo**:
+  - Compilado y desplegado en el servidor de pruebas (`ymykh9qy.274758bd`).
+
 ## [2026-11-13] ingest & mythicmobs | Ingesta del Pack Custom MythicMobs de Lerfing (`Lerfing_Essential_Mobs`, `Lerfing_Skills_ES`, `Bullets`) desde Survival
 - **Archivos Fuente Descargados (`raw/`)**:
   - [`raw/thunderia/MythicMobs_Lerfing_Pack/Lerfing_Essential_Mobs.yml`](file:///C:/Users/PC/Desktop/ThunderCerebro/raw/thunderia/MythicMobs_Lerfing_Pack/Lerfing_Essential_Mobs.yml) (`165.630 bytes`, `8.089 líneas`, **255 Mobs**)
