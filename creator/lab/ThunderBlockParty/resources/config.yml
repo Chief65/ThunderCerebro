@@ -1,0 +1,6 @@
+# Configuracion de ThunderBlockParty
+max-rounds: 5
+min-players-to-advance: 1
+max-calls-per-round: 6
+min-call-time-seconds: 2.0
+call-time-decrement: 0.5

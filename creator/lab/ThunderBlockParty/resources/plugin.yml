@@ -1,0 +1,23 @@
+name: ThunderBlockParty
+version: 1.0.0
+main: com.thunderstudios.blockparty.ThunderBlockPartyPlugin
+api-version: '1.21'
+author: ThunderStudios
+description: Prototipo de Block Party (5 rondas, parches 2x2-3x3, bloques trampa, reduccion de arena y llamada forzada)
+
+commands:
+  touchminigame:
+    description: Inicia o gestiona el minijuego de Block Party
+    aliases: [blockparty, bp]
+    permission: thunderblockparty.admin
+  pos1:
+    description: Selecciona la posicion 1 de la arena Block Party
+    permission: thunderblockparty.admin
+  pos2:
+    description: Selecciona la posicion 2 de la arena Block Party
+    permission: thunderblockparty.admin
+
+permissions:
+  thunderblockparty.admin:
+    description: Permiso de administracion para configurar e iniciar Block Party
+    default: op
