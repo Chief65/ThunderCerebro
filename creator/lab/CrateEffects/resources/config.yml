@@ -83,10 +83,10 @@ preview_animation:
 
 # ==============================================================================
 #                 Hologramas Custom de Cajas (Diseño ThunderMC)
-#  - Sin línea superior de precio
-#  - Fondo 100% transparente (sin recuadro gris oscuro)
-#  - Un solo bloque monolítico sincronizado (idéntico al sistema de NPCs)
 #  - Control total línea por línea por cada caja
+#  - Etiquetas inline por línea soportadas en cualquier posición de la línea:
+#      * !scale:2   (o !scale:1.5, !escala:2) -> Define el tamaño de esa línea específica
+#      * !fondo     (o !fondo:80)             -> Activa background oscuro de baja opacidad en esa línea
 # ==============================================================================
 holograms:
   enabled: true
@@ -95,8 +95,13 @@ holograms:
 
   # Altura respecto a la base del bloque de la caja (bajado a ras para reposar sobre la caja)
   y_offset: 1.35
-  # Escala unificada del display
+  # Escala por defecto para las líneas que no especifiquen !scale:X
   scale: 0.90
+  # Separación vertical base entre líneas (se multiplica dinámicamente por el scale de cada línea)
+  line_spacing: 0.26
+  # Opacidad (0-255) y color RGB cuando una línea incluye la etiqueta !fondo (90 = opacidad baja ~35%)
+  background_opacity: 90
+  background_rgb: "0, 0, 0"
 
   # Configuración específica por ID de caja (línea por línea)
   crates:
