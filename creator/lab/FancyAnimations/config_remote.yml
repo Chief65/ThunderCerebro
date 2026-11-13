@@ -8,6 +8,9 @@
 # - "none": Los NPCs se mantienen estáticos a menos que se les active manualmente con /fanim.
 default-profile: "ambient"
 
+# Escala (tamaño) por defecto asignada a todos los NPCs (1.0 = normal, 1.2 = +20% tamaño estándar ThunderMC):
+default-scale: 1.2
+
 # Intervalo de actualización cinemática en ticks (1 tick = 20 FPS, 2 ticks = 10 FPS).
 update-interval: 1
 
@@ -59,14 +62,18 @@ display-names:
   enabled: true
 
   # --- Capa 1: Título / Nombre (Con fondo negro translúcido, tamaño grande) ---
-  title-normal-format: "&f%name%"
-  title-hover-format: "&a&l%name%"
+  title-normal-format: "&#FEEB00%name%"
+  title-hover-format: "&#FEEB00&l%name%"
   # Formato exclusivo para Bedrock al apuntar (compensa la falta de escala 3D con marcadores elegantes):
-  bedrock-title-hover-format: "&a▶ &a&l%name% &a◀"
-  title-height-offset: 2.32
-  title-normal-scale: 1.40
+  bedrock-title-hover-format: "&#FEEB00▶ &#FEEB00&l%name% &#FEEB00◀"
+  title-height-offset: 2.34
+  title-normal-scale: 1.45
   title-hover-scale: 1.65
   title-interpolation-ticks: 3
+
+  # --- Capa Superior (Opcional): Ítem flotante sobre el texto del título (/npc titleitem <ID_OBJETO>) ---
+  title-item-height-offset: 2.78
+  title-item-scale: 1.25
 
   # --- Capa 2: Subtítulo (Background 100% transparente, escala estándar 1.0 en ambas situaciones) ---
   subtitle-format: "&7ᴄʟɪᴄᴋ ᴘᴀʀᴀ ᴠᴇʀ"

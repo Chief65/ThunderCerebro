@@ -1,0 +1,102 @@
+# ========================================================
+#   FancyAnimations — Configuración Maestra (ThunderMC)
+#   Addon oficial open-source para FancyNpcs 1.21.11
+# ========================================================
+
+# Perfil por defecto asignado a los NPCs existentes no configurados y a los que se creen nuevos:
+# - "ambient": Aplica automáticamente el conjunto de animación ambiental vivo.
+# - "none": Los NPCs se mantienen estáticos a menos que se les active manualmente con /fanim.
+default-profile: ambient
+default-scale: 1.2
+
+# Intervalo de actualización cinemática en ticks (1 tick = 20 FPS, 2 ticks = 10 FPS).
+# 1 tick proporciona máxima fluidez visual e interpolación perfecta en Java y Bedrock.
+update-interval: 1
+
+# ========================================================
+#   Conjunto Ambiental (Preset Base)
+#   Define qué animaciones componen el perfil "ambient".
+# ========================================================
+ambient-preset:
+  # Respiración: micro-oscilación vertical senoidal en eje Y
+  breathing: true
+  # Balanceo: desplazamiento horizontal sutil de peso corporal en hombros y torso
+  swaying: true
+  # Ladeo de cabeza: oscilación angular suave que emula inclinación de cuello
+  head-tilt: true
+  # Cabeceo / Asentimiento: inclinación sutil periódica hacia abajo/arriba de forma viva
+  nodding: true
+  # Micro-rotación: pequeños cambios orgánicos de mirada hacia el entorno
+  micro-rotation: true
+  # Gestos aleatorios: movimientos de saludo con brazo periódicos
+  random-gestures: false
+  look-at-player: true
+  cursor-glow: true
+
+# ========================================================
+#   Calibración Cinemática (Física y Amplitudes)
+# ========================================================
+kinematics:
+  breathing-speed: 0.08
+  breathing-amplitude: 0.03
+  swaying-speed: 0.04
+  swaying-amplitude: 2.2
+  head-tilt-speed: 0.05
+  head-tilt-amplitude: 3.5
+  nod-amplitude: 9.0
+  micro-rotation-max-angle: 15.0
+  track-player-distance: 8.0
+  track-player-speed: 0.18
+  cursor-glow-distance: 6.0
+npcs:
+  pruebas:
+    breathing: true
+    swaying: true
+    head-tilt: true
+    nodding: true
+    micro-rotation: true
+    look-at-player: true
+    cursor-glow: true
+    random-gestures: false
+    description: '&fGana dinero'
+  8246c888-b3bd-4b42-b3cf-15602291366c:
+    description: '&fGana dinero'
+display-names:
+  enabled: true
+  subtitle: Click para ver
+  height-offset: 2.1
+  normal-scale: 1.0
+  hover-scale: 1.18
+  interpolation-ticks: 3
+  title-normal-format: '&#FEEB00%name%'
+  title-hover-format: '&#FEEB00&l%name%'
+  title-height-offset: 2.34
+  title-normal-scale: 1.45
+  title-hover-scale: 1.65
+  title-interpolation-ticks: 3
+  title-item-height-offset: 2.78
+  title-item-scale: 1.25
+  subtitle-format: '&7ᴄʟɪᴄᴋ ᴘᴀʀᴀ ᴠᴇʀ'
+  subtitle-height-offset: 2.02
+  subtitle-scale: 1.0
+  bedrock-adaptation:
+    enabled: true
+    particles: true
+    hover-sound: true
+  bedrock-title-hover-format: '&#FEEB00▶ &#FEEB00&l%name% &#FEEB00◀'
+hover-action-bar:
+  enabled: true
+  text: '&a▶ &fᴅᴀʟᴇ ᴄʟɪᴄᴋ ᴀʟ ɴᴘᴄ ᴘᴀʀᴀ ᴠᴇʀ'
+  default-description: '&fNpc clickeable'
+sounds:
+  ambient:
+    enabled: true
+    sound: ENTITY_VILLAGER_AMBIENT
+    volume: 0.5
+    min-interval-ticks: 200
+    max-interval-ticks: 500
+  click:
+    enabled: true
+    sound: ENTITY_VILLAGER_YES
+    volume: 1.0
+    pitch: 1.0

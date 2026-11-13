@@ -216,6 +216,99 @@ public class PacketUtil {
     }
 
     /**
+     * Spawnea un ítem flotante encima del título del NPC (estilo HolographicDisplays):
+     * - En Java: ITEM_DISPLAY con transformación GROUND (7), escala configurable e interpolación suave de giro 360°.
+     * - En Bedrock: ITEM (ItemEntity virtual sin gravedad) para compatibilidad nativa con Geyser.
+     */
+    public static void spawnTitleItem(Player player, int entityId, UUID uuid, Location loc, org.bukkit.inventory.ItemStack bukkitItem, float scale, boolean isBedrock) {
+        if (!initialized) init();
+        if (!packetEventsAvailable || player == null || !player.isOnline() || bukkitItem == null) return;
+
+        try {
+            com.github.retrooper.packetevents.protocol.item.ItemStack peItem =
+                    io.github.retrooper.packetevents.util.SpigotConversionUtil.fromBukkitItemStack(bukkitItem);
+            Vector3d pos = new Vector3d(loc.getX(), loc.getY(), loc.getZ());
+
+            if (isBedrock) {
+                WrapperPlayServerSpawnEntity spawnPacket = new WrapperPlayServerSpawnEntity(
+                        entityId,
+                        Optional.of(uuid),
+                        EntityTypes.ITEM,
+                        pos,
+                        0.0f, 0.0f, 0.0f,
+                        0,
+                        Optional.of(new Vector3d(0.0, 0.0, 0.0))
+                );
+                PacketEvents.getAPI().getPlayerManager().sendPacket(player, spawnPacket);
+
+                List<EntityData<?>> metadataList = new ArrayList<>();
+                metadataList.add(new EntityData<>(0, EntityDataTypes.BYTE, (byte) 0));
+                metadataList.add(new EntityData<>(5, EntityDataTypes.BOOLEAN, true));
+                metadataList.add(new EntityData<>(8, EntityDataTypes.ITEMSTACK, peItem));
+
+                WrapperPlayServerEntityMetadata metaPacket = new WrapperPlayServerEntityMetadata(entityId, metadataList);
+                PacketEvents.getAPI().getPlayerManager().sendPacket(player, metaPacket);
+            } else {
+                WrapperPlayServerSpawnEntity spawnPacket = new WrapperPlayServerSpawnEntity(
+                        entityId,
+                        Optional.of(uuid),
+                        EntityTypes.ITEM_DISPLAY,
+                        pos,
+                        0.0f, loc.getYaw(), 0.0f,
+                        0,
+                        Optional.empty()
+                );
+                PacketEvents.getAPI().getPlayerManager().sendPacket(player, spawnPacket);
+
+                List<EntityData<?>> metadataList = new ArrayList<>();
+                // Index 0: Flags generales
+                metadataList.add(new EntityData<>(0, EntityDataTypes.BYTE, (byte) 0));
+                // Index 8: Retraso de inicio de interpolación
+                metadataList.add(new EntityData<>(8, EntityDataTypes.INT, 0));
+                // Index 9: Duración de interpolación de transformación
+                metadataList.add(new EntityData<>(9, EntityDataTypes.INT, 2));
+                // Index 10: Duración de interpolación de posición/rotación (1 tick para giro continuo fluido)
+                metadataList.add(new EntityData<>(10, EntityDataTypes.INT, 1));
+                // Index 11: Traslación (0, 0, 0)
+                metadataList.add(new EntityData<>(11, EntityDataTypes.VECTOR3F, new Vector3f(0.0f, 0.0f, 0.0f)));
+                // Index 12: Escala
+                metadataList.add(new EntityData<>(12, EntityDataTypes.VECTOR3F, new Vector3f(scale, scale, scale)));
+                // Index 15: Billboard FIXED (0) para permitir rotación 3D continua en el eje Y
+                metadataList.add(new EntityData<>(15, EntityDataTypes.BYTE, (byte) 0));
+                // Index 23: ItemStack del ItemDisplay
+                metadataList.add(new EntityData<>(23, EntityDataTypes.ITEMSTACK, peItem));
+                // Index 24: ItemDisplayContext GROUND (7) - modelo 3D flotante estilo HolographicDisplays
+                metadataList.add(new EntityData<>(24, EntityDataTypes.BYTE, (byte) 7));
+
+                WrapperPlayServerEntityMetadata metaPacket = new WrapperPlayServerEntityMetadata(entityId, metadataList);
+                PacketEvents.getAPI().getPlayerManager().sendPacket(player, metaPacket);
+            }
+        } catch (Exception ignored) {
+        }
+    }
+
+    /**
+     * Actualiza la posición vertical y la rotación Y (yaw) del ítem flotante sobre el título.
+     */
+    public static void teleportTitleItem(Player player, int entityId, Location loc) {
+        if (!initialized) init();
+        if (!packetEventsAvailable || player == null || !player.isOnline()) return;
+
+        try {
+            Vector3d pos = new Vector3d(loc.getX(), loc.getY(), loc.getZ());
+            WrapperPlayServerEntityTeleport tpPacket = new WrapperPlayServerEntityTeleport(
+                    entityId,
+                    pos,
+                    loc.getYaw(),
+                    0.0f,
+                    false
+            );
+            PacketEvents.getAPI().getPlayerManager().sendPacket(player, tpPacket);
+        } catch (Exception ignored) {
+        }
+    }
+
+    /**
      * Envía un swing de brazo (gesto / saludo) a todos los jugadores en un radio de 48 bloques.
      * action: 0 = Swing brazo principal, 3 = Swing brazo secundario
      */

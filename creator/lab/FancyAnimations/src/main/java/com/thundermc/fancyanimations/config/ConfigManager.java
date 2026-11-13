@@ -15,6 +15,7 @@ public class ConfigManager {
 
     private final JavaPlugin plugin;
     private String defaultProfile = "ambient";
+    private double defaultScale = 1.2;
     private NpcAnimationProfile ambientPreset = NpcAnimationProfile.createAmbientDefault();
 
     // Cinemática
@@ -35,16 +36,20 @@ public class ConfigManager {
     private boolean displayNamesEnabled = true;
 
     // Capa 1: Título / Nombre (Fondo negro translúcido, tamaño grande)
-    private String titleNormalFormat = "&f%name%";
-    private String titleHoverFormat = "&a&l%name%";
-    private String bedrockTitleHoverFormat = "&a▶ &a&l%name% &a◀";
+    private String titleNormalFormat = "&#FEEB00%name%";
+    private String titleHoverFormat = "&#FEEB00&l%name%";
+    private String bedrockTitleHoverFormat = "&#FEEB00▶ &#FEEB00&l%name% &#FEEB00◀";
     private boolean bedrockAdaptationEnabled = true;
     private boolean bedrockParticlesEnabled = false;
     private boolean bedrockHoverSoundEnabled = true;
-    private double titleHeightOffset = 2.32;
-    private double titleNormalScale = 1.40;
+    private double titleHeightOffset = 2.34;
+    private double titleNormalScale = 1.45;
     private double titleHoverScale = 1.65;
     private int titleInterpolationTicks = 3;
+
+    // Capa 3 (Superior): Ítem flotante sobre el texto del título (estilo HolographicDisplays)
+    private double titleItemHeightOffset = 2.78;
+    private double titleItemScale = 1.25;
 
     // Capa 2: Subtítulo (Fondo negro semitransparente, tamaño estándar constante)
     private String subtitleFormat = "&7ᴄʟɪᴄᴋ ᴘᴀʀᴀ ᴠᴇʀ";
@@ -73,6 +78,7 @@ public class ConfigManager {
     private final Map<String, String> npcCustomDisplayNames = new HashMap<>();
     private final Map<String, String> npcCustomSubtitles = new HashMap<>();
     private final Map<String, String> npcDescriptions = new HashMap<>();
+    private final Map<String, String> npcTitleItems = new HashMap<>();
 
     public ConfigManager(JavaPlugin plugin) {
         this.plugin = plugin;
@@ -84,6 +90,10 @@ public class ConfigManager {
         FileConfiguration config = plugin.getConfig();
 
         this.defaultProfile = config.getString("default-profile", "ambient");
+        this.defaultScale = config.getDouble("default-scale", 1.2);
+        if (this.defaultScale <= 0) {
+            this.defaultScale = 1.2;
+        }
         this.updateInterval = Math.max(1, config.getInt("update-interval", 1));
 
         // Preset ambiental
@@ -123,24 +133,46 @@ public class ConfigManager {
         ConfigurationSection dn = config.getConfigurationSection("display-names");
         if (dn != null) {
             this.displayNamesEnabled = dn.getBoolean("enabled", true);
-            this.titleNormalFormat = dn.getString("title-normal-format", "&f%name%");
-            String rawHover = dn.getString("title-hover-format", "&a&l%name%");
-            if (rawHover == null || rawHover.contains("▶") || rawHover.contains("◀")) {
-                this.titleHoverFormat = "&a&l%name%";
+            String rawNormal = dn.getString("title-normal-format", "&#FEEB00%name%");
+            if (rawNormal == null || rawNormal.trim().isEmpty() || rawNormal.equals("&f%name%")) {
+                this.titleNormalFormat = "&#FEEB00%name%";
+            } else {
+                this.titleNormalFormat = rawNormal;
+            }
+            String rawHover = dn.getString("title-hover-format", "&#FEEB00&l%name%");
+            if (rawHover == null || rawHover.trim().isEmpty() || rawHover.equals("&a&l%name%") || rawHover.contains("▶") || rawHover.contains("◀")) {
+                this.titleHoverFormat = "&#FEEB00&l%name%";
             } else {
                 this.titleHoverFormat = rawHover;
             }
-            this.titleHeightOffset = dn.getDouble("title-height-offset", 2.32);
-            this.titleNormalScale = dn.getDouble("title-normal-scale", 1.40);
+            this.titleHeightOffset = dn.getDouble("title-height-offset", 2.34);
+            if (this.titleHeightOffset <= 2.32) {
+                this.titleHeightOffset = 2.34;
+            }
+            this.titleNormalScale = dn.getDouble("title-normal-scale", 1.45);
+            if (this.titleNormalScale <= 1.40) {
+                this.titleNormalScale = 1.45;
+            }
             this.titleHoverScale = dn.getDouble("title-hover-scale", 1.65);
+            if (this.titleHoverScale < 1.65) {
+                this.titleHoverScale = 1.65;
+            }
             this.titleInterpolationTicks = dn.getInt("title-interpolation-ticks", 3);
+
+            this.titleItemHeightOffset = dn.getDouble("title-item-height-offset", 2.78);
+            this.titleItemScale = dn.getDouble("title-item-scale", 1.25);
 
             this.subtitleFormat = dn.getString("subtitle-format", "&7ᴄʟɪᴄᴋ ᴘᴀʀᴀ ᴠᴇʀ");
             this.subtitleHeightOffset = dn.getDouble("subtitle-height-offset", 2.02);
             this.subtitleScale = dn.getDouble("subtitle-scale", 1.0);
 
             // Adaptación para Bedrock
-            this.bedrockTitleHoverFormat = dn.getString("bedrock-title-hover-format", "&a▶ &a&l%name% &a◀");
+            String rawBedrockHover = dn.getString("bedrock-title-hover-format", "&#FEEB00▶ &#FEEB00&l%name% &#FEEB00◀");
+            if (rawBedrockHover == null || rawBedrockHover.trim().isEmpty() || rawBedrockHover.equals("&a▶ &a&l%name% &a◀")) {
+                this.bedrockTitleHoverFormat = "&#FEEB00▶ &#FEEB00&l%name% &#FEEB00◀";
+            } else {
+                this.bedrockTitleHoverFormat = rawBedrockHover;
+            }
             ConfigurationSection bed = dn.getConfigurationSection("bedrock-adaptation");
             if (bed != null) {
                 this.bedrockAdaptationEnabled = bed.getBoolean("enabled", true);
@@ -183,6 +215,7 @@ public class ConfigManager {
         this.npcCustomDisplayNames.clear();
         this.npcCustomSubtitles.clear();
         this.npcDescriptions.clear();
+        this.npcTitleItems.clear();
 
         ConfigurationSection npcsSection = config.getConfigurationSection("npcs");
         if (npcsSection != null) {
@@ -210,6 +243,9 @@ public class ConfigManager {
                     if (npcSec.contains("description")) {
                         this.npcDescriptions.put(key.toLowerCase(), npcSec.getString("description"));
                     }
+                    if (npcSec.contains("title-item")) {
+                        this.npcTitleItems.put(key.toLowerCase(), npcSec.getString("title-item"));
+                    }
                 }
             }
         }
@@ -218,6 +254,7 @@ public class ConfigManager {
     public void save() {
         FileConfiguration config = plugin.getConfig();
         config.set("default-profile", defaultProfile);
+        config.set("default-scale", defaultScale);
         config.set("update-interval", updateInterval);
 
         // Guardar preset
@@ -251,6 +288,8 @@ public class ConfigManager {
         config.set("display-names.title-normal-scale", titleNormalScale);
         config.set("display-names.title-hover-scale", titleHoverScale);
         config.set("display-names.title-interpolation-ticks", titleInterpolationTicks);
+        config.set("display-names.title-item-height-offset", titleItemHeightOffset);
+        config.set("display-names.title-item-scale", titleItemScale);
 
         config.set("display-names.subtitle-format", subtitleFormat);
         config.set("display-names.subtitle-height-offset", subtitleHeightOffset);
@@ -267,9 +306,12 @@ public class ConfigManager {
         config.set("hover-action-bar.default-description", defaultDescription);
         config.set("hover-action-bar.text", hoverActionBarText);
 
-        // Guardar descripciones
+        // Guardar descripciones y title-items
         for (Map.Entry<String, String> entry : npcDescriptions.entrySet()) {
             config.set("npcs." + entry.getKey() + ".description", entry.getValue());
+        }
+        for (Map.Entry<String, String> entry : npcTitleItems.entrySet()) {
+            config.set("npcs." + entry.getKey() + ".title-item", entry.getValue());
         }
 
         // Guardar sonidos
@@ -326,6 +368,15 @@ public class ConfigManager {
 
     public void setDefaultProfile(String defaultProfile) {
         this.defaultProfile = defaultProfile;
+        save();
+    }
+
+    public double getDefaultScale() {
+        return defaultScale;
+    }
+
+    public void setDefaultScale(double defaultScale) {
+        this.defaultScale = defaultScale;
         save();
     }
 
@@ -506,6 +557,41 @@ public class ConfigManager {
         npcDescriptions.remove(key);
         FileConfiguration config = plugin.getConfig();
         config.set("npcs." + key + ".description", null);
+        plugin.saveConfig();
+    }
+
+    public double getTitleItemHeightOffset() {
+        return titleItemHeightOffset;
+    }
+
+    public double getTitleItemScale() {
+        return titleItemScale;
+    }
+
+    public Map<String, String> getNpcTitleItems() {
+        return java.util.Collections.unmodifiableMap(npcTitleItems);
+    }
+
+    public String getNpcTitleItem(String npcNameOrId) {
+        if (npcNameOrId == null) return null;
+        return npcTitleItems.get(npcNameOrId.toLowerCase());
+    }
+
+    public void setNpcTitleItem(String npcNameOrId, String itemId) {
+        if (npcNameOrId == null) return;
+        String key = npcNameOrId.toLowerCase();
+        npcTitleItems.put(key, itemId);
+        FileConfiguration config = plugin.getConfig();
+        config.set("npcs." + key + ".title-item", itemId);
+        plugin.saveConfig();
+    }
+
+    public void removeNpcTitleItem(String npcNameOrId) {
+        if (npcNameOrId == null) return;
+        String key = npcNameOrId.toLowerCase();
+        npcTitleItems.remove(key);
+        FileConfiguration config = plugin.getConfig();
+        config.set("npcs." + key + ".title-item", null);
         plugin.saveConfig();
     }
 

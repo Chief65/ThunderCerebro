@@ -49,6 +49,15 @@ public class FancyNpcEventListener implements Listener {
         if (npc == null || npc.getData() == null) return;
 
         String name = npc.getData().getName();
+        String key = npc.getData().getId() != null ? npc.getData().getId() : name;
+
+        float defaultScale = (float) configManager.getDefaultScale();
+        npc.getData().setScale(defaultScale);
+        if (key != null) {
+            animationEngine.getDisplayNameManager().markScaleModified(key);
+        }
+        npc.updateForAll();
+
         if ("ambient".equalsIgnoreCase(configManager.getDefaultProfile())) {
             NpcAnimationProfile profile = configManager.getAmbientPreset().clone();
             configManager.setProfile(name, profile);
@@ -60,9 +69,10 @@ public class FancyNpcEventListener implements Listener {
         Npc npc = event.getNpc();
         if (npc == null || npc.getData() == null) return;
 
+        String key = npc.getData().getId() != null ? npc.getData().getId() : npc.getData().getName();
+
         if (event.getModification() == de.oliver.fancynpcs.api.events.NpcModifyEvent.NpcModification.DISPLAY_NAME) {
             String newDisplayName = String.valueOf(event.getNewValue());
-            String key = npc.getData().getId() != null ? npc.getData().getId() : npc.getData().getName();
             if (newDisplayName != null) {
                 if (newDisplayName.equalsIgnoreCase("@none") || newDisplayName.equalsIgnoreCase("<empty>")) {
                     animationEngine.getDisplayNameManager().setCachedName(key, npc.getData().getName());
@@ -71,6 +81,8 @@ public class FancyNpcEventListener implements Listener {
                 }
                 animationEngine.getDisplayNameManager().forceRefreshTitle(npc, key);
             }
+        } else if (event.getModification() == de.oliver.fancynpcs.api.events.NpcModifyEvent.NpcModification.SCALE) {
+            animationEngine.getDisplayNameManager().markScaleModified(key);
         }
     }
 
@@ -129,7 +141,6 @@ public class FancyNpcEventListener implements Listener {
             String rawWithoutSlash = message.substring(1).trim();
             String[] parts = rawWithoutSlash.split("\\s+");
             if (parts.length > 0) {
-                // Si invocó con /npcdesc ... el subcomando ya es directo; si invocó con /npcs desc ... quitamos 'npcs'
                 String[] subArgs;
                 if (parts[0].equalsIgnoreCase("npcdesc")) {
                     subArgs = parts;
@@ -137,6 +148,25 @@ public class FancyNpcEventListener implements Listener {
                     subArgs = Arrays.copyOfRange(parts, 1, parts.length);
                 }
                 cmdHandler.handleDescDirect(player, subArgs, parts[0]);
+            }
+        } else if (lower.startsWith("/npcs titleitem") || lower.startsWith("/npc titleitem") || lower.startsWith("/fanim titleitem") || lower.startsWith("/npctitleitem")) {
+            event.setCancelled(true);
+            Player player = event.getPlayer();
+            if (!player.hasPermission("fancyanimations.admin")) {
+                player.sendMessage(ChatColor.RED + "No tienes permiso para ejecutar este comando.");
+                return;
+            }
+
+            String rawWithoutSlash = message.substring(1).trim();
+            String[] parts = rawWithoutSlash.split("\\s+");
+            if (parts.length > 0) {
+                String[] subArgs;
+                if (parts[0].equalsIgnoreCase("npctitleitem")) {
+                    subArgs = parts;
+                } else {
+                    subArgs = Arrays.copyOfRange(parts, 1, parts.length);
+                }
+                cmdHandler.handleTitleItemDirect(player, subArgs, parts[0]);
             }
         }
     }
@@ -158,6 +188,57 @@ public class FancyNpcEventListener implements Listener {
                     subArgs = Arrays.copyOfRange(parts, 1, parts.length);
                 }
                 cmdHandler.handleDescDirect(event.getSender(), subArgs, parts[0]);
+            }
+        } else if (lower.startsWith("npcs titleitem") || lower.startsWith("npc titleitem") || lower.startsWith("fanim titleitem") || lower.startsWith("npctitleitem")) {
+            event.setCancelled(true);
+            String[] parts = message.split("\\s+");
+            if (parts.length > 0) {
+                String[] subArgs;
+                if (parts[0].equalsIgnoreCase("npctitleitem")) {
+                    subArgs = parts;
+                } else {
+                    subArgs = Arrays.copyOfRange(parts, 1, parts.length);
+                }
+                cmdHandler.handleTitleItemDirect(event.getSender(), subArgs, parts[0]);
+            }
+        }
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onTabComplete(org.bukkit.event.server.TabCompleteEvent event) {
+        if (cmdHandler == null) return;
+        if (!event.getSender().hasPermission("fancyanimations.admin")) return;
+
+        String buffer = event.getBuffer();
+        String lower = buffer.toLowerCase();
+
+        if (lower.startsWith("/npc ") && !lower.startsWith("/npc  ")) {
+            String rest = buffer.substring(5);
+            if (!rest.contains(" ")) {
+                java.util.List<String> current = new java.util.ArrayList<>(event.getCompletions());
+                if ("titleitem".startsWith(rest.toLowerCase()) && !current.contains("titleitem")) {
+                    current.add("titleitem");
+                }
+                if ("desc".startsWith(rest.toLowerCase()) && !current.contains("desc")) {
+                    current.add("desc");
+                }
+                event.setCompletions(current);
+            } else if (rest.toLowerCase().startsWith("titleitem ")) {
+                String afterSub = rest.substring(10);
+                String[] tokens = afterSub.split(" ", -1);
+                java.util.List<String> completions = new java.util.ArrayList<>();
+                if (tokens.length == 1) {
+                    java.util.List<String> options = new java.util.ArrayList<>(cmdHandler.getNpcNames());
+                    options.addAll(Arrays.asList("none", "remove", "hand"));
+                    options.addAll(cmdHandler.getMaterialNames(tokens[0]));
+                    org.bukkit.util.StringUtil.copyPartialMatches(tokens[0], options, completions);
+                } else if (tokens.length == 2) {
+                    java.util.List<String> options = new java.util.ArrayList<>(Arrays.asList("none", "remove", "hand"));
+                    options.addAll(cmdHandler.getMaterialNames(tokens[1]));
+                    org.bukkit.util.StringUtil.copyPartialMatches(tokens[1], options, completions);
+                }
+                java.util.Collections.sort(completions);
+                event.setCompletions(completions);
             }
         }
     }

@@ -31,20 +31,31 @@ public class DisplayNameManager {
     private final JavaPlugin plugin;
     private final ConfigManager configManager;
 
-    // Entity IDs virtuales duales para cada NPC
+    // Entity IDs virtuales triples para cada NPC (Título, Subtítulo, Ítem Flotante)
     private final AtomicInteger idCounter = new AtomicInteger(1_900_000_000);
     private final Map<String, Integer> npcTitleEntityIds = new ConcurrentHashMap<>();
     private final Map<String, Integer> npcSubtitleEntityIds = new ConcurrentHashMap<>();
+    private final Map<String, Integer> npcTitleItemEntityIds = new ConcurrentHashMap<>();
     private final Map<String, UUID> npcTitleUuids = new ConcurrentHashMap<>();
     private final Map<String, UUID> npcSubtitleUuids = new ConcurrentHashMap<>();
+    private final Map<String, UUID> npcTitleItemUuids = new ConcurrentHashMap<>();
 
-    // Jugadores que actualmente tienen los TextDisplays spawneados en su cliente
+    // Jugadores que actualmente tienen los TextDisplays e ItemDisplays spawneados en su cliente
     private final Map<String, Set<UUID>> trackingPlayers = new ConcurrentHashMap<>();
+    private final Map<String, Set<UUID>> trackingItemPlayers = new ConcurrentHashMap<>();
+    private final Map<String, org.bukkit.inventory.ItemStack> resolvedItemCache = new ConcurrentHashMap<>();
 
     // Caché de nombres limpios antes de ocultar el nametag nativo de FancyNpcs
     private final Map<String, String> cachedOriginalNames = new ConcurrentHashMap<>();
 
-    private static final LegacyComponentSerializer LEGACY_SECTION = LegacyComponentSerializer.legacySection();
+    // NPCs cuya escala por defecto (1.2) ya fue verificada/aplicada
+    private final Set<String> scaleInitializedNpcs = ConcurrentHashMap.newKeySet();
+
+    private static final LegacyComponentSerializer LEGACY_HEX_SERIALIZER = LegacyComponentSerializer.builder()
+            .character('§')
+            .hexCharacter('#')
+            .hexColors()
+            .build();
 
     public DisplayNameManager(JavaPlugin plugin, ConfigManager configManager) {
         this.plugin = plugin;
@@ -52,11 +63,15 @@ public class DisplayNameManager {
     }
 
     public int getOrCreateTitleEntityId(String npcKey) {
-        return npcTitleEntityIds.computeIfAbsent(npcKey.toLowerCase(), k -> idCounter.getAndAdd(2));
+        return npcTitleEntityIds.computeIfAbsent(npcKey.toLowerCase(), k -> idCounter.getAndAdd(3));
     }
 
     public int getOrCreateSubtitleEntityId(String npcKey) {
         return npcSubtitleEntityIds.computeIfAbsent(npcKey.toLowerCase(), k -> getOrCreateTitleEntityId(npcKey) + 1);
+    }
+
+    public int getOrCreateTitleItemEntityId(String npcKey) {
+        return npcTitleItemEntityIds.computeIfAbsent(npcKey.toLowerCase(), k -> getOrCreateTitleEntityId(npcKey) + 2);
     }
 
     public UUID getOrCreateTitleUuid(String npcKey) {
@@ -65,6 +80,10 @@ public class DisplayNameManager {
 
     public UUID getOrCreateSubtitleUuid(String npcKey) {
         return npcSubtitleUuids.computeIfAbsent(npcKey.toLowerCase(), k -> UUID.randomUUID());
+    }
+
+    public UUID getOrCreateTitleItemUuid(String npcKey) {
+        return npcTitleItemUuids.computeIfAbsent(npcKey.toLowerCase(), k -> UUID.randomUUID());
     }
 
     public void setCachedName(String npcKey, String newName) {
@@ -101,15 +120,29 @@ public class DisplayNameManager {
     }
 
     /**
-     * Oculta el nametag vanilla de FancyNpcs, asegura que el Glowing sea verde
+     * Oculta el nametag vanilla de FancyNpcs, asegura que el Glowing sea verde,
+     * aplica la escala por defecto (1.2) si el NPC está en la escala base (1.0),
      * y detecta cambios de nombre dinámicos realizados mediante comandos de FancyNpcs.
      */
     public void ensureNpcConfigured(Npc npc, String npcKey) {
         boolean dirty = false;
+        String lowerKey = npcKey.toLowerCase();
+
+        if (!scaleInitializedNpcs.contains(lowerKey)) {
+            scaleInitializedNpcs.add(lowerKey);
+            float currentScale = npc.getData().getScale();
+            float defaultScale = (float) configManager.getDefaultScale();
+            if (currentScale <= 0.0f || Math.abs(currentScale - 1.0f) < 0.001f) {
+                if (Math.abs(currentScale - defaultScale) > 0.001f) {
+                    npc.getData().setScale(defaultScale);
+                    dirty = true;
+                }
+            }
+        }
 
         String current = npc.getData().getDisplayName();
         if (current != null && !current.equalsIgnoreCase("<empty>")) {
-            String old = cachedOriginalNames.put(npcKey.toLowerCase(), current);
+            String old = cachedOriginalNames.put(lowerKey, current);
             npc.getData().setDisplayName("<empty>");
             dirty = true;
             if (old == null || !old.equals(current)) {
@@ -117,13 +150,94 @@ public class DisplayNameManager {
             }
         }
 
-        if (npc.getData().getGlowingColor() != NamedTextColor.GREEN) {
-            npc.getData().setGlowingColor(NamedTextColor.GREEN);
+        if (npc.getData().getGlowingColor() != NamedTextColor.YELLOW) {
+            npc.getData().setGlowingColor(NamedTextColor.YELLOW);
             dirty = true;
         }
 
         if (dirty) {
             npc.updateForAll();
+        }
+    }
+
+    public org.bukkit.inventory.ItemStack resolveTitleItemStack(Npc npc, String npcKey) {
+        String rawId = configManager.getNpcTitleItem(npcKey);
+        if (rawId == null && npc != null && npc.getData() != null) {
+            if (npc.getData().getName() != null) {
+                rawId = configManager.getNpcTitleItem(npc.getData().getName());
+            }
+            if (rawId == null && npc.getData().getId() != null) {
+                rawId = configManager.getNpcTitleItem(npc.getData().getId());
+            }
+        }
+        if (rawId == null || rawId.trim().isEmpty()) {
+            return null;
+        }
+        return parseItemIdentifier(rawId.trim());
+    }
+
+    public org.bukkit.inventory.ItemStack parseItemIdentifier(String rawId) {
+        if (rawId == null || rawId.trim().isEmpty()) return null;
+        String key = rawId.trim().toLowerCase();
+        if (resolvedItemCache.containsKey(key)) {
+            return resolvedItemCache.get(key);
+        }
+
+        org.bukkit.Material mat = org.bukkit.Material.matchMaterial(rawId.trim());
+        if (mat == null) {
+            mat = org.bukkit.Material.matchMaterial(rawId.trim().toUpperCase());
+        }
+        if (mat != null && mat.isItem() && !mat.isAir()) {
+            org.bukkit.inventory.ItemStack stack = new org.bukkit.inventory.ItemStack(mat, 1);
+            resolvedItemCache.put(key, stack);
+            return stack;
+        }
+
+        // Intentar resolver desde ItemEdit (server-database.yml)
+        try {
+            java.io.File ieFile = new java.io.File("plugins/ItemEdit/database/server-database.yml");
+            if (ieFile.exists()) {
+                org.bukkit.configuration.file.YamlConfiguration yaml = org.bukkit.configuration.file.YamlConfiguration.loadConfiguration(ieFile);
+                org.bukkit.inventory.ItemStack ieStack = yaml.getItemStack("items." + key);
+                if (ieStack != null && !ieStack.getType().isAir()) {
+                    org.bukkit.inventory.ItemStack clone = ieStack.clone();
+                    clone.setAmount(1);
+                    resolvedItemCache.put(key, clone);
+                    return clone;
+                }
+            }
+        } catch (Exception ignored) {
+        }
+
+        return null;
+    }
+
+    public void forceRefreshTitleItem(Npc npc) {
+        resolvedItemCache.clear();
+        if (npc == null || npc.getData() == null) return;
+        String idKey = npc.getData().getId();
+        String nameKey = npc.getData().getName();
+        if (idKey != null) destroyTitleItemForNpc(idKey);
+        if (nameKey != null) destroyTitleItemForNpc(nameKey);
+    }
+
+    private void destroyTitleItemForNpc(String key) {
+        String lower = key.toLowerCase();
+        Set<UUID> itemTrack = trackingItemPlayers.remove(lower);
+        Integer itemId = npcTitleItemEntityIds.get(lower);
+        if (itemTrack != null && itemId != null) {
+            for (UUID pUuid : itemTrack) {
+                Player p = Bukkit.getPlayer(pUuid);
+                if (p != null && p.isOnline()) {
+                    PacketUtil.destroyTextDisplay(p, itemId);
+                }
+            }
+        }
+    }
+
+    public void markScaleModified(String npcKey) {
+        if (npcKey != null) {
+            scaleInitializedNpcs.add(npcKey.toLowerCase());
         }
     }
 
@@ -154,27 +268,36 @@ public class DisplayNameManager {
 
         int titleId = getOrCreateTitleEntityId(npcKey);
         int subtitleId = getOrCreateSubtitleEntityId(npcKey);
+        int titleItemId = getOrCreateTitleItemEntityId(npcKey);
         UUID titleUuid = getOrCreateTitleUuid(npcKey);
         UUID subtitleUuid = getOrCreateSubtitleUuid(npcKey);
+        UUID titleItemUuid = getOrCreateTitleItemUuid(npcKey);
 
         String cleanName = resolveCleanName(npc, npcKey);
         String subtitleText = configManager.getNpcSubtitle(npcKey);
+        org.bukkit.inventory.ItemStack titleItemStack = resolveTitleItemStack(npc, npcKey);
 
         float npcScale = npc.getData().getScale();
         if (npcScale <= 0) npcScale = 1.0f;
 
         double titleOffset = configManager.getTitleHeightOffset() * npcScale;
         double subtitleOffset = configManager.getSubtitleHeightOffset() * npcScale;
+        double titleItemOffset = configManager.getTitleItemHeightOffset() * npcScale;
 
         Location titleLoc = animLoc.clone().add(0, titleOffset, 0);
         Location subtitleLoc = animLoc.clone().add(0, subtitleOffset, 0);
+        Location titleItemLoc = animLoc.clone().add(0, titleItemOffset, 0);
+        titleItemLoc.setYaw((Bukkit.getCurrentTick() * 4.5f) % 360.0f);
+        titleItemLoc.setPitch(0.0f);
 
         Set<UUID> tracking = trackingPlayers.computeIfAbsent(npcKey.toLowerCase(), k -> ConcurrentHashMap.newKeySet());
+        Set<UUID> trackingItem = trackingItemPlayers.computeIfAbsent(npcKey.toLowerCase(), k -> ConcurrentHashMap.newKeySet());
         Set<UUID> currentNearbyUuids = new HashSet<>();
 
         float normalTitleScale = (float) configManager.getTitleNormalScale();
         float hoverTitleScale = (float) configManager.getTitleHoverScale();
         float subScale = (float) configManager.getSubtitleScale();
+        float itemScale = (float) configManager.getTitleItemScale();
         int interpTicks = configManager.getTitleInterpolationTicks();
 
         Component subComponent = parseText(subtitleText);
@@ -202,9 +325,21 @@ public class DisplayNameManager {
                 PacketUtil.teleportTextDisplay(p, titleId, titleLoc);
                 PacketUtil.teleportTextDisplay(p, subtitleId, subtitleLoc);
             }
+
+            if (titleItemStack != null) {
+                if (!trackingItem.contains(pUuid)) {
+                    boolean isBedrock = isBedrockPlayer(p);
+                    PacketUtil.spawnTitleItem(p, titleItemId, titleItemUuid, titleItemLoc, titleItemStack, itemScale, isBedrock);
+                    trackingItem.add(pUuid);
+                } else {
+                    PacketUtil.teleportTitleItem(p, titleItemId, titleItemLoc);
+                }
+            } else if (trackingItem.remove(pUuid)) {
+                PacketUtil.destroyTextDisplay(p, titleItemId);
+            }
         }
 
-        // Jugadores que salieron del rango -> Destruir ambas capas
+        // Jugadores que salieron del rango -> Destruir todas las capas
         Iterator<UUID> it = tracking.iterator();
         while (it.hasNext()) {
             UUID trackedUuid = it.next();
@@ -215,6 +350,18 @@ public class DisplayNameManager {
                     PacketUtil.destroyTextDisplay(p, subtitleId);
                 }
                 it.remove();
+            }
+        }
+
+        Iterator<UUID> itemIt = trackingItem.iterator();
+        while (itemIt.hasNext()) {
+            UUID trackedUuid = itemIt.next();
+            if (!currentNearbyUuids.contains(trackedUuid)) {
+                Player p = Bukkit.getPlayer(trackedUuid);
+                if (p != null && p.isOnline()) {
+                    PacketUtil.destroyTextDisplay(p, titleItemId);
+                }
+                itemIt.remove();
             }
         }
     }
@@ -239,7 +386,8 @@ public class DisplayNameManager {
     }
 
     public Component createTitleComponent(Player player, String cleanName, boolean isAiming) {
-        String plain = ChatColor.stripColor(ChatColor.translateAlternateColorCodes('&', cleanName));
+        String strippedHex = cleanName.replaceAll("(?i)[&§]#[0-9a-f]{6}", "").replaceAll("<[^>]+>", "");
+        String plain = ChatColor.stripColor(ChatColor.translateAlternateColorCodes('&', strippedHex));
         String format;
         if (isAiming) {
             if (configManager.isBedrockAdaptationEnabled() && isBedrockPlayer(player)) {
@@ -283,22 +431,26 @@ public class DisplayNameManager {
     }
 
     /**
-     * Parser universal robusto: soporta MiniMessage (<...>) y códigos clásicos (&a, &f, §a, etc.).
+     * Parser universal robusto: soporta MiniMessage (<...>), códigos hex (&#RRGGBB / §#RRGGBB) y códigos clásicos (&a, &f, §a, etc.).
      */
     public static Component parseText(String raw) {
         if (raw == null || raw.isEmpty()) return Component.empty();
 
-        // Si contiene tags de MiniMessage (<green>, <white>, etc.)
-        if (raw.contains("<") && raw.contains(">")) {
+        // Si contiene tags de MiniMessage (<green>, <white>, <#FEEB00>, etc.) y no usa códigos hex legacy
+        if (raw.contains("<") && raw.contains(">") && !raw.contains("&") && !raw.contains("§")) {
             try {
                 return MiniMessage.miniMessage().deserialize(raw);
             } catch (Exception ignored) {
             }
         }
 
+        // Normalizar hex tags (<#RRGGBB> y &#RRGGBB) al formato §#RRGGBB soportado por LEGACY_HEX_SERIALIZER
+        String withHex = raw.replaceAll("(?i)<#([0-9a-f]{6})>", "§#$1")
+                            .replaceAll("(?i)&#([0-9a-f]{6})", "§#$1");
+
         // Códigos estándar ampersand y sección
-        String formatted = ChatColor.translateAlternateColorCodes('&', raw);
-        return LEGACY_SECTION.deserialize(formatted);
+        String formatted = ChatColor.translateAlternateColorCodes('&', withHex);
+        return LEGACY_HEX_SERIALIZER.deserialize(formatted);
     }
 
     public void removePlayer(UUID playerId) {
@@ -313,15 +465,27 @@ public class DisplayNameManager {
                 }
             }
         }
+        for (Map.Entry<String, Set<UUID>> entry : trackingItemPlayers.entrySet()) {
+            if (entry.getValue().remove(playerId)) {
+                if (p != null && p.isOnline()) {
+                    Integer itemId = npcTitleItemEntityIds.get(entry.getKey());
+                    if (itemId != null) PacketUtil.destroyTextDisplay(p, itemId);
+                }
+            }
+        }
     }
 
     public void removeNpc(String npcKey) {
         Integer titleId = npcTitleEntityIds.remove(npcKey.toLowerCase());
         Integer subtitleId = npcSubtitleEntityIds.remove(npcKey.toLowerCase());
+        Integer itemId = npcTitleItemEntityIds.remove(npcKey.toLowerCase());
         npcTitleUuids.remove(npcKey.toLowerCase());
         npcSubtitleUuids.remove(npcKey.toLowerCase());
+        npcTitleItemUuids.remove(npcKey.toLowerCase());
         cachedOriginalNames.remove(npcKey.toLowerCase());
+        scaleInitializedNpcs.remove(npcKey.toLowerCase());
         Set<UUID> tracking = trackingPlayers.remove(npcKey.toLowerCase());
+        Set<UUID> trackingItem = trackingItemPlayers.remove(npcKey.toLowerCase());
 
         if (tracking != null) {
             for (UUID pUuid : tracking) {
@@ -329,6 +493,14 @@ public class DisplayNameManager {
                 if (p != null && p.isOnline()) {
                     if (titleId != null) PacketUtil.destroyTextDisplay(p, titleId);
                     if (subtitleId != null) PacketUtil.destroyTextDisplay(p, subtitleId);
+                }
+            }
+        }
+        if (trackingItem != null) {
+            for (UUID pUuid : trackingItem) {
+                Player p = Bukkit.getPlayer(pUuid);
+                if (p != null && p.isOnline()) {
+                    if (itemId != null) PacketUtil.destroyTextDisplay(p, itemId);
                 }
             }
         }
@@ -346,11 +518,25 @@ public class DisplayNameManager {
                 }
             }
         }
+        for (Map.Entry<String, Set<UUID>> entry : trackingItemPlayers.entrySet()) {
+            Integer itemId = npcTitleItemEntityIds.get(entry.getKey());
+            for (UUID pUuid : entry.getValue()) {
+                Player p = Bukkit.getPlayer(pUuid);
+                if (p != null && p.isOnline()) {
+                    if (itemId != null) PacketUtil.destroyTextDisplay(p, itemId);
+                }
+            }
+        }
         trackingPlayers.clear();
+        trackingItemPlayers.clear();
         npcTitleEntityIds.clear();
         npcSubtitleEntityIds.clear();
+        npcTitleItemEntityIds.clear();
         npcTitleUuids.clear();
         npcSubtitleUuids.clear();
+        npcTitleItemUuids.clear();
         cachedOriginalNames.clear();
+        scaleInitializedNpcs.clear();
+        resolvedItemCache.clear();
     }
 }

@@ -78,8 +78,9 @@ public class AnimationEngine {
 
         // DESACTIVAR el turnToPlayer interno de FancyNpcs para evitar colisiones de paquetes de cabeza
         if (npc.getData().isTurnToPlayer()) {
+            boolean wasDirty = npc.getData().isDirty();
             npc.getData().setTurnToPlayer(false);
-            npc.getData().setDirty(false);
+            npc.getData().setDirty(wasDirty);
         }
 
         String npcName = npc.getData().getName();
@@ -206,7 +207,9 @@ public class AnimationEngine {
 
         // 6. Seguimiento de Mirada Custom (Turn-To-Player Desacoplado y Suave)
         if (profile.isLookAtPlayer() && targetPlayer != null) {
-            Location npcEye = baseLocation.clone().add(0, 1.62, 0);
+            float npcScale = npc.getData().getScale();
+            if (npcScale <= 0) npcScale = 1.0f;
+            Location npcEye = baseLocation.clone().add(0, 1.62 * npcScale, 0);
             Location playerEye = targetPlayer.getEyeLocation();
             Vector dir = playerEye.toVector().subtract(npcEye.toVector()).normalize();
 
@@ -254,6 +257,7 @@ public class AnimationEngine {
         displayNameManager.tickNpc(npc, stateKey, animLoc, nearbyPlayers, aimingPlayerIds);
 
         // 10. Aplicación de orientación al pipeline de red para todos los jugadores en rango
+        boolean wasDirty = npc.getData().isDirty();
         Location original = state.getBaseLocation();
         npc.getData().setLocation(animLoc);
 
@@ -263,7 +267,7 @@ public class AnimationEngine {
 
         // Restaurar anclaje inmutable para asegurar la persistencia en disco de FancyNpcs
         npc.getData().setLocation(original);
-        npc.getData().setDirty(false);
+        npc.getData().setDirty(wasDirty);
     }
 
     private void playAmbientSound(Location loc) {
@@ -287,14 +291,18 @@ public class AnimationEngine {
         Location baseLoc = npc.getData().getLocation();
         double maxGlowDist = configManager.getCursorGlowDistance();
 
-        // Hitbox AABB del NPC incluyendo pies, torso, cabeza y los hologramas flotantes superiores
+        // Hitbox AABB del NPC escalada según su tamaño (scale), incluyendo pies, torso, cabeza y los hologramas superiores
+        float npcScale = npc.getData().getScale();
+        if (npcScale <= 0) npcScale = 1.0f;
+        double halfWidth = 0.55 * npcScale;
+        double maxHeight = 2.65 * npcScale;
         BoundingBox box = new BoundingBox(
-                baseLoc.getX() - 0.55,
+                baseLoc.getX() - halfWidth,
                 baseLoc.getY() - 0.1,
-                baseLoc.getZ() - 0.55,
-                baseLoc.getX() + 0.55,
-                baseLoc.getY() + 2.65,
-                baseLoc.getZ() + 0.55
+                baseLoc.getZ() - halfWidth,
+                baseLoc.getX() + halfWidth,
+                baseLoc.getY() + maxHeight,
+                baseLoc.getZ() + halfWidth
         );
 
         RayTraceResult hit = box.rayTrace(eye.toVector(), eye.getDirection(), maxGlowDist);

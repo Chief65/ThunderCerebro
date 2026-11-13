@@ -1,0 +1,223 @@
+npcs:
+  430790bb-d1a0-46de-a285-9a78326acd14:
+    name: VentaCultivos
+    creator: cabb6f6f-4441-4fce-9641-5be36950ef7f
+    displayName: <empty>
+    type: VILLAGER
+    location:
+      world: Builds
+      x: 23.5
+      y: 74.0
+      z: 120.5
+      yaw: 88.65837
+      pitch: 2.1239958
+    showInTab: false
+    spawnEntity: true
+    collidable: true
+    glowing: false
+    glowingColor: green
+    turnToPlayer: false
+    turnToPlayerDistance: -1
+    interactionCooldown: 0.0
+    scale: 1.0
+    visibility_distance: -1
+    visibility: ALL
+    skin:
+      mirrorSkin: false
+    equipment:
+      MAINHAND:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:wheat
+        count: 64
+        schema_version: 1
+    attributes:
+      profession: farmer
+  f40e8864-d827-404c-810f-7a58135545fe:
+    name: Top2
+    creator: cabb6f6f-4441-4fce-9641-5be36950ef7f
+    displayName: <empty>
+    type: PLAYER
+    location:
+      world: Builds
+      x: -9.65174211113137
+      y: 75.0
+      z: 153.0345650632081
+      yaw: -88.76648
+      pitch: 5.205147
+    showInTab: false
+    spawnEntity: true
+    collidable: true
+    glowing: false
+    glowingColor: green
+    turnToPlayer: false
+    turnToPlayerDistance: -1
+    interactionCooldown: 0.0
+    scale: 1.5
+    visibility_distance: -1
+    visibility: ALL
+    skin:
+      mirrorSkin: false
+  92aebc3f-8392-42f0-be06-dd68c03101b9:
+    name: Top3
+    creator: cabb6f6f-4441-4fce-9641-5be36950ef7f
+    displayName: <empty>
+    type: PLAYER
+    location:
+      world: Builds
+      x: -9.9465811044509
+      y: 74.0
+      z: 158.79480379745604
+      yaw: -98.13336
+      pitch: 1.6309556
+    showInTab: false
+    spawnEntity: true
+    collidable: true
+    glowing: false
+    glowingColor: green
+    turnToPlayer: false
+    turnToPlayerDistance: -1
+    interactionCooldown: 0.0
+    scale: 1.5
+    visibility_distance: -1
+    visibility: ALL
+    skin:
+      mirrorSkin: false
+  85d33f87-06b6-4655-8afe-ec562bd221e8:
+    name: Top1
+    creator: cabb6f6f-4441-4fce-9641-5be36950ef7f
+    displayName: <empty>
+    type: PLAYER
+    location:
+      world: Builds
+      x: -10.005204630989153
+      y: 76.0
+      z: 155.93996862771655
+      yaw: -91.3548
+      pitch: 8.409604
+    showInTab: false
+    spawnEntity: true
+    collidable: true
+    glowing: false
+    glowingColor: green
+    turnToPlayer: false
+    turnToPlayerDistance: -1
+    interactionCooldown: 0.0
+    scale: 1.5
+    visibility_distance: -1
+    visibility: ALL
+    skin:
+      mirrorSkin: false
+  9bc2a2ae-455a-44ef-a3f6-e83ce9c6beda:
+    name: Maestrodellaves
+    creator: cabb6f6f-4441-4fce-9641-5be36950ef7f
+    displayName: <empty>
+    type: PLAYER
+    location:
+      world: Builds
+      x: -19.5
+      y: 74.0
+      z: 126.5
+      yaw: -179.8777
+      pitch: -2.3702416
+    showInTab: false
+    spawnEntity: true
+    collidable: true
+    glowing: false
+    glowingColor: green
+    turnToPlayer: false
+    turnToPlayerDistance: -1
+    interactionCooldown: 0.0
+    scale: 1.2
+    visibility_distance: -1
+    visibility: ALL
+    skin:
+      identifier: https://www.minecraftskins.com/uploads/skins/2024/12/09/fanyc-guy-in-trader-cloak-22923742.png?v977
+      variant: AUTO
+      mirrorSkin: false
+    equipment:
+      MAINHAND:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:yellow_candle
+        count: 1
+        components:
+          minecraft:enchantments: '{"minecraft:unbreaking":1}'
+        schema_version: 1
+  4f65a923-d450-4446-ba9f-2b806faa7fa7:
+    name: Dashboard
+    creator: cabb6f6f-4441-4fce-9641-5be36950ef7f
+    displayName: <empty>
+    type: PLAYER
+    location:
+      world: Builds
+      x: -4.5
+      y: 77.0
+      z: 96.5
+      yaw: -145.31158
+      pitch: -0.46443027
+    showInTab: false
+    spawnEntity: true
+    collidable: true
+    glowing: false
+    glowingColor: green
+    turnToPlayer: false
+    turnToPlayerDistance: -1
+    interactionCooldown: 0.0
+    scale: 1.0
+    visibility_distance: -1
+    visibility: ALL
+    skin:
+      mirrorSkin: false
+      identifier: https://www.minecraftskins.com/uploads/skins/2026/08/29/computer-24307230.png?v977
+      variant: AUTO
+  ff28444b-61cf-474d-a4de-6007fc655e40:
+    name: Rangos
+    creator: cabb6f6f-4441-4fce-9641-5be36950ef7f
+    displayName: <empty>
+    type: PLAYER
+    location:
+      world: Builds
+      x: 5.5
+      y: 77.0
+      z: 96.5
+      yaw: 134.56857
+      pitch: 1.0145524
+    showInTab: false
+    spawnEntity: true
+    collidable: true
+    glowing: false
+    glowingColor: green
+    turnToPlayer: false
+    turnToPlayerDistance: -1
+    interactionCooldown: 0.0
+    scale: 1.0
+    visibility_distance: -1
+    visibility: ALL
+    skin:
+      mirrorSkin: false
+  345491a1-e9f7-43e2-85ed-27a36e99ab36:
+    name: BlackMarket
+    creator: cabb6f6f-4441-4fce-9641-5be36950ef7f
+    displayName: <empty>
+    type: PLAYER
+    location:
+      world: Builds
+      x: 6.5
+      y: 75.0
+      z: 154.5
+      yaw: -91.96195
+      pitch: 4.0957484
+    showInTab: false
+    spawnEntity: true
+    collidable: true
+    glowing: false
+    glowingColor: green
+    turnToPlayer: false
+    turnToPlayerDistance: -1
+    interactionCooldown: 0.0
+    scale: 1.0
+    visibility_distance: -1
+    visibility: ALL
+    skin:
+      mirrorSkin: false

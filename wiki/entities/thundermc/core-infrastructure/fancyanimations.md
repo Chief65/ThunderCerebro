@@ -25,14 +25,19 @@ Es **100% visible tanto en clientes Java como en Bedrock (Geyser)** mediante el 
 5. **Micro-Rotation (Mirada Viva)**: Desplazamientos aleatorios de la orientación ($-20^\circ$ a $+20^\circ$) con interpolación exponencial (Lerp) cada 100-260 ticks cuando no hay jugadores cerca.
 6. **Custom Look-At Player (Seguimiento Desacoplado)**: Motor propio de seguimiento angular suave en Yaw y Pitch con interpolación Lerp sin saltos. Desactiva forzosamente el `turnToPlayer` interno de FancyNpcs para erradicar cualquier conflicto de paquetes.
 7. **Cursor Hover vía BoundingBox RayTrace**:
-   - Hitbox tridimensional precisa ($X \pm 0.55, Y \text{ de } -0.1 \text{ a } +2.65, Z \pm 0.55$) evaluada con `BoundingBox.rayTrace()`. Detecta la mira del jugador sin importar si apunta a los pies, pecho, cabeza o a los textos flotantes superiores.
-   - Dispara Glowing verde per-player (`0x40`) en el Scoreboard Team verde asignado en FancyNpcs.
-8. **Arquitectura Bicapa de Display Names (Dual Virtual TextDisplays)**:
-   - **Capa 1: Título / Nombre ($Y + 2.32$)**:
+   - Hitbox tridimensional precisa ($X \pm 0.55 \times \text{scale}, Y \text{ de } -0.1 \text{ a } +2.65 \times \text{scale}, Z \pm 0.55 \times \text{scale}$) evaluada con `BoundingBox.rayTrace()`. Detecta la mira del jugador sin importar si apunta a los pies, pecho, cabeza o a los textos flotantes superiores.
+   - Dispara Glowing **amarillo** per-player (`0x40`) en el Scoreboard Team amarillo (`NamedTextColor.YELLOW`) asignado en FancyNpcs.
+8. **Arquitectura Tricapa de Display Names e Ítem Flotante (Virtual TextDisplays + ItemDisplay)**:
+   - **Escala por Defecto de NPCs (`default-scale: 1.2`)**: Al crearse cualquier NPC (`NpcCreateEvent`) o inicializarse en arranque (`ensureNpcConfigured`), si su escala es la de fábrica de FancyNpcs (`1.0`), se eleva automáticamente a **`1.2`** (preservando escalas personalizadas superiores como `1.5` en podios de Tops). La hitbox de RayTrace y la altura de los ojos se escalan proporcionalmente.
+   - **Capa Superior (Opcional): Ítem Flotante estilo HolographicDisplays ($Y + 2.78 \times \text{scale}$)**:
+     - Asignable en tiempo real mediante `/npc titleitem <ID_DEL_OBJETO|hand|none>` (apuntando al NPC) o `/npc titleitem <npc> <ID_DEL_OBJETO|hand|none>`.
+     - Soporta materiales de Minecraft (`DIAMOND`, `WHEAT`, `GOLD_INGOT`, etc.), el objeto en la mano (`hand`) o IDs personalizados de `ItemEdit` (`server-database.yml`).
+     - En clientes Java se renderiza como `ITEM_DISPLAY` con contexto `GROUND` (`7`), escala `1.25` y rotación continua suave de 360° en el eje Y sincronizada con la respiración; en clientes Bedrock se envía como `ITEM` virtual sin gravedad para compatibilidad con Geyser.
+   - **Capa 1: Título / Nombre ($Y + 2.34 \times \text{scale}$)**:
      - Background: `0x40000000` (**recubierto con la caja negra translúcida** tanto en reposo como en selección).
-     - Escala: `1.40` en reposo (tamaño visiblemente más grande), ampliándose fluidamente a `1.65` al apuntar con la mira (`interpolation-ticks: 3`).
-     - Formato Reposo: `&f%name%` (blanco limpio).
-     - Formato Selección (Hover): `&a&l%name%` (verde negrita limpio, sin flechas).
+     - Escala: **`1.45`** en reposo (tamaño aumentado respecto al `1.20` previo), ampliándose fluidamente a **`1.65`** al apuntar con la mira (`interpolation-ticks: 3`).
+     - Formato Reposo (Pasivo): `&#FEEB00%name%` (dorado oficial ThunderMC `#FEEB00`).
+     - Formato Selección (Hover): `&#FEEB00&l%name%` (el mismo dorado oficial `#FEEB00` en **negrita**).
    - **Capa 2: Subtítulo ($Y + 2.02$)**:
      - Background: `0` (**100% transparente en ambas situaciones**, sin caja negra).
      - Escala: `1.0` constante (tamaño estándar en reposo y en selección).
@@ -64,15 +69,20 @@ Es **100% visible tanto en clientes Java como en Bedrock (Geyser)** mediante el 
 ## ⚙️ 3. Configuración (`config.yml`)
 
 ```yaml
+default-profile: "ambient"
+default-scale: 1.2
+
 display-names:
   enabled: true
-  title-normal-format: "&f%name%"
-  title-hover-format: "&a&l%name%"
-  bedrock-title-hover-format: "&a▶ &a&l%name% &a◀"
-  title-height-offset: 2.32
-  title-normal-scale: 1.40
+  title-normal-format: "&#FEEB00%name%"
+  title-hover-format: "&#FEEB00&l%name%"
+  bedrock-title-hover-format: "&#FEEB00▶ &#FEEB00&l%name% &#FEEB00◀"
+  title-height-offset: 2.34
+  title-normal-scale: 1.45
   title-hover-scale: 1.65
   title-interpolation-ticks: 3
+  title-item-height-offset: 2.78
+  title-item-scale: 1.25
   subtitle-format: "&7ᴄʟɪᴄᴋ ᴘᴀʀᴀ ᴠᴇʀ"
   subtitle-height-offset: 2.02
   subtitle-scale: 1.0
@@ -111,6 +121,7 @@ npcs:
 
 | Comando | Alias | Descripción |
 |---|---|---|
+| `/npc titleitem [npc] <ID_OBJETO\|hand\|none>` | `/npcs titleitem`, `/fanim titleitem` | Asigna o elimina un ítem 3D flotante giratorio encima del título del NPC (apuntando o por nombre) |
 | `/npcs desc add [npc] <texto...>` | `/npc desc add`, `/fanim desc add` | Asigna descripción al Action Bar (detecta automáticamente el NPC al que miras o por nombre) |
 | `/npcs desc remove [npc]` | `/npc desc remove`, `/fanim desc remove` | Elimina la descripción personalizada (vuelve al valor por defecto) |
 | `/npcs desc list` | `/fanim desc list` | Lista los NPCs con descripción personalizada asignada y el texto por defecto |

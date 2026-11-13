@@ -31,7 +31,7 @@ public class FancyAnimCommand implements CommandExecutor, TabCompleter {
     private final AnimationEngine animationEngine;
 
     private static final List<String> ROOT_SUBCOMMANDS = Arrays.asList(
-            "desc", "ambient", "animate", "play", "preset", "list", "info", "default", "reload"
+            "titleitem", "desc", "ambient", "animate", "play", "preset", "list", "info", "default", "reload"
     );
 
     private static final List<String> DESC_SUBCOMMANDS = Arrays.asList(
@@ -73,6 +73,7 @@ public class FancyAnimCommand implements CommandExecutor, TabCompleter {
 
         String sub = args[0].toLowerCase();
         switch (sub) {
+            case "titleitem", "item" -> handleTitleItem(sender, args, label);
             case "desc", "descripcion", "description" -> handleDesc(sender, args, label);
             case "ambient", "ambiental" -> handleAmbient(sender, args, label);
             case "animate", "animar" -> handleAnimate(sender, args, label);
@@ -96,6 +97,119 @@ public class FancyAnimCommand implements CommandExecutor, TabCompleter {
             return;
         }
         handleDesc(sender, args, label);
+    }
+
+    /**
+     * Intercepta y despacha comandos directos como /npc titleitem ... o /npcs titleitem ...
+     */
+    public void handleTitleItemDirect(CommandSender sender, String[] args, String label) {
+        if (!sender.hasPermission("fancyanimations.admin")) {
+            sender.sendMessage(ChatColor.RED + "No tienes permiso para ejecutar este comando.");
+            return;
+        }
+        handleTitleItem(sender, args, label);
+    }
+
+    public void handleTitleItem(CommandSender sender, String[] args, String label) {
+        String[] cleanArgs;
+        if (args.length > 0 && (args[0].equalsIgnoreCase("titleitem") || args[0].equalsIgnoreCase("item") || args[0].equalsIgnoreCase("npctitleitem"))) {
+            cleanArgs = Arrays.copyOfRange(args, 1, args.length);
+        } else {
+            cleanArgs = args;
+        }
+
+        if (cleanArgs.length == 0) {
+            sender.sendMessage(ChatColor.GOLD + "=== Ítem Flotante sobre Título de NPC ===");
+            sender.sendMessage(ChatColor.YELLOW + "/" + label + " titleitem <ID_DEL_OBJETO|hand|none> " + ChatColor.GRAY + "- Asigna o quita el ítem flotante al NPC que miras");
+            sender.sendMessage(ChatColor.YELLOW + "/" + label + " titleitem <npc> <ID_DEL_OBJETO|hand|none> " + ChatColor.GRAY + "- Asigna o quita el ítem flotante indicando el NPC");
+            return;
+        }
+
+        Npc targetNpc = null;
+        String itemArg = null;
+
+        if (cleanArgs.length == 1) {
+            if (sender instanceof Player player) {
+                targetNpc = getTargetNpc(player, 10.0);
+                if (targetNpc == null) {
+                    sender.sendMessage(ChatColor.RED + "No estás apuntando a ningún NPC.");
+                    sender.sendMessage(ChatColor.YELLOW + "Apunta a un NPC con la mira o indica su nombre: /" + label + " titleitem <npc> <ID_DEL_OBJETO>");
+                    return;
+                }
+                itemArg = cleanArgs[0];
+            } else {
+                sender.sendMessage(ChatColor.YELLOW + "Uso desde consola: /" + label + " titleitem <npc> <ID_DEL_OBJETO|none>");
+                return;
+            }
+        } else {
+            Npc firstAsNpc = findNpc(cleanArgs[0]);
+            if (firstAsNpc != null) {
+                targetNpc = firstAsNpc;
+                itemArg = cleanArgs[1];
+            } else if (Arrays.asList("remove", "clear", "none", "off", "quitar", "borrar").contains(cleanArgs[0].toLowerCase())) {
+                Npc secondAsNpc = findNpc(cleanArgs[1]);
+                if (secondAsNpc != null) {
+                    targetNpc = secondAsNpc;
+                    itemArg = "none";
+                }
+            } else if (Arrays.asList("set", "add", "poner").contains(cleanArgs[0].toLowerCase())) {
+                if (cleanArgs.length >= 3 && findNpc(cleanArgs[1]) != null) {
+                    targetNpc = findNpc(cleanArgs[1]);
+                    itemArg = cleanArgs[2];
+                } else if (sender instanceof Player player) {
+                    targetNpc = getTargetNpc(player, 10.0);
+                    itemArg = cleanArgs[1];
+                }
+            }
+
+            if (targetNpc == null) {
+                sender.sendMessage(ChatColor.RED + "NPC no encontrado: " + cleanArgs[0]);
+                return;
+            }
+        }
+
+        String npcName = targetNpc.getData().getName();
+        String npcId = targetNpc.getData().getId();
+
+        if (itemArg == null || Arrays.asList("none", "remove", "clear", "off", "quitar", "borrar", "null").contains(itemArg.toLowerCase())) {
+            configManager.removeNpcTitleItem(npcName);
+            if (npcId != null) {
+                configManager.removeNpcTitleItem(npcId);
+            }
+            animationEngine.getDisplayNameManager().forceRefreshTitleItem(targetNpc);
+            sender.sendMessage(ChatColor.GREEN + "Ítem flotante eliminado del NPC " + ChatColor.AQUA + npcName + ChatColor.GREEN + ".");
+            return;
+        }
+
+        if ((itemArg.equalsIgnoreCase("hand") || itemArg.equalsIgnoreCase("mano")) && sender instanceof Player player) {
+            org.bukkit.inventory.ItemStack inHand = player.getInventory().getItemInMainHand();
+            if (inHand == null || inHand.getType().isAir()) {
+                sender.sendMessage(ChatColor.RED + "Debes sostener un objeto en tu mano principal o especificar el ID del objeto.");
+                return;
+            }
+            itemArg = inHand.getType().name();
+        }
+
+        org.bukkit.inventory.ItemStack resolved = animationEngine.getDisplayNameManager().parseItemIdentifier(itemArg);
+        if (resolved == null) {
+            sender.sendMessage(ChatColor.RED + "ID de objeto no válido: '" + itemArg + "'.");
+            sender.sendMessage(ChatColor.YELLOW + "Usa un Material de Minecraft (ej. DIAMOND, WHEAT, GOLD_INGOT), un ID de ItemEdit, 'hand' o 'none'.");
+            return;
+        }
+
+        String normalizedId = resolved.getType().name();
+        // Si es un ítem de ItemEdit distinto al nombre del material, conservamos el identificador original
+        if (org.bukkit.Material.matchMaterial(itemArg) == null) {
+            normalizedId = itemArg;
+        }
+
+        configManager.setNpcTitleItem(npcName, normalizedId);
+        if (npcId != null) {
+            configManager.setNpcTitleItem(npcId, normalizedId);
+        }
+        animationEngine.getDisplayNameManager().forceRefreshTitleItem(targetNpc);
+
+        sender.sendMessage(ChatColor.GREEN + "Ítem flotante " + ChatColor.GOLD + normalizedId + ChatColor.GREEN + " asignado encima del título del NPC " + ChatColor.AQUA + npcName + ChatColor.GREEN + ".");
     }
 
     public void handleDesc(CommandSender sender, String[] args, String label) {
@@ -431,6 +545,7 @@ public class FancyAnimCommand implements CommandExecutor, TabCompleter {
 
     private void handleReload(CommandSender sender) {
         configManager.load();
+        animationEngine.clearAll();
         sender.sendMessage(ChatColor.GREEN + "[FancyAnimations] Configuración recargada correctamente.");
     }
 
@@ -466,13 +581,15 @@ public class FancyAnimCommand implements CommandExecutor, TabCompleter {
             double d = loc.distance(eye);
             if (d > maxDist) continue;
 
+            float npcScale = npc.getData().getScale();
+            if (npcScale <= 0) npcScale = 1.0f;
             BoundingBox box = new BoundingBox(
-                    loc.getX() - 0.6,
+                    loc.getX() - 0.6 * npcScale,
                     loc.getY() - 0.2,
-                    loc.getZ() - 0.6,
-                    loc.getX() + 0.6,
-                    loc.getY() + 2.7,
-                    loc.getZ() + 0.6
+                    loc.getZ() - 0.6 * npcScale,
+                    loc.getX() + 0.6 * npcScale,
+                    loc.getY() + 2.7 * npcScale,
+                    loc.getZ() + 0.6 * npcScale
             );
 
             RayTraceResult hit = box.rayTrace(eye.toVector(), dir, maxDist);
@@ -510,6 +627,7 @@ public class FancyAnimCommand implements CommandExecutor, TabCompleter {
 
     private void sendHelp(CommandSender sender, String label) {
         sender.sendMessage(ChatColor.GOLD + "=== FancyAnimations (Addon Oficial ThunderMC) ===");
+        sender.sendMessage(ChatColor.YELLOW + "/npc titleitem [npc] <ID_OBJETO|hand|none> " + ChatColor.GRAY + "- Asigna un ítem flotante encima del título del NPC");
         sender.sendMessage(ChatColor.YELLOW + "/" + label + " desc add [npc] <texto...> " + ChatColor.GRAY + "- Asigna una descripción interactiva al Action Bar");
         sender.sendMessage(ChatColor.YELLOW + "/" + label + " desc remove [npc] " + ChatColor.GRAY + "- Elimina la descripción personalizada del NPC");
         sender.sendMessage(ChatColor.YELLOW + "/" + label + " desc list " + ChatColor.GRAY + "- Lista los NPCs con descripción personalizada");
@@ -534,7 +652,14 @@ public class FancyAnimCommand implements CommandExecutor, TabCompleter {
 
         if (args.length == 2) {
             String sub = args[0].toLowerCase();
-            if ("desc".equals(sub)) {
+            if ("titleitem".equals(sub) || "item".equals(sub)) {
+                List<String> options = new ArrayList<>(getNpcNames());
+                options.addAll(Arrays.asList("none", "remove", "hand"));
+                options.addAll(getMaterialNames(args[1]));
+                StringUtil.copyPartialMatches(args[1], options, completions);
+                Collections.sort(completions);
+                return completions;
+            } else if ("desc".equals(sub)) {
                 StringUtil.copyPartialMatches(args[1], DESC_SUBCOMMANDS, completions);
                 Collections.sort(completions);
                 return completions;
@@ -551,7 +676,13 @@ public class FancyAnimCommand implements CommandExecutor, TabCompleter {
 
         if (args.length == 3) {
             String sub = args[0].toLowerCase();
-            if ("desc".equals(sub)) {
+            if ("titleitem".equals(sub) || "item".equals(sub)) {
+                List<String> options = new ArrayList<>(Arrays.asList("none", "remove", "hand"));
+                options.addAll(getMaterialNames(args[2]));
+                StringUtil.copyPartialMatches(args[2], options, completions);
+                Collections.sort(completions);
+                return completions;
+            } else if ("desc".equals(sub)) {
                 String descSub = args[1].toLowerCase();
                 if (Arrays.asList("add", "set", "remove", "clear", "info").contains(descSub)) {
                     List<String> npcNames = getNpcNames();
@@ -583,7 +714,7 @@ public class FancyAnimCommand implements CommandExecutor, TabCompleter {
         return Collections.emptyList();
     }
 
-    private List<String> getNpcNames() {
+    public List<String> getNpcNames() {
         if (FancyNpcsPlugin.get() == null || FancyNpcsPlugin.get().getNpcManager() == null) {
             return Collections.emptyList();
         }
@@ -594,5 +725,18 @@ public class FancyAnimCommand implements CommandExecutor, TabCompleter {
             }
         }
         return names;
+    }
+
+    public List<String> getMaterialNames(String prefix) {
+        String upperPrefix = prefix != null ? prefix.toUpperCase() : "";
+        List<String> mats = new ArrayList<>();
+        int count = 0;
+        for (org.bukkit.Material mat : org.bukkit.Material.values()) {
+            if (mat.isItem() && !mat.isAir() && mat.name().startsWith(upperPrefix)) {
+                mats.add(mat.name());
+                if (++count >= 60) break;
+            }
+        }
+        return mats;
     }
 }

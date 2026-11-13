@@ -2,6 +2,44 @@
 
 Registro cronológico e incremental de todas las operaciones realizadas en **ThunderCerebro**.
 
+## [2026-11-13] ingest & mythicmobs | Ingesta del Pack Custom MythicMobs de Lerfing (`Lerfing_Essential_Mobs`, `Lerfing_Skills_ES`, `Bullets`) desde Survival
+- **Archivos Fuente Descargados (`raw/`)**:
+  - [`raw/thunderia/MythicMobs_Lerfing_Pack/Lerfing_Essential_Mobs.yml`](file:///C:/Users/PC/Desktop/ThunderCerebro/raw/thunderia/MythicMobs_Lerfing_Pack/Lerfing_Essential_Mobs.yml) (`165.630 bytes`, `8.089 líneas`, **255 Mobs**)
+  - [`raw/thunderia/MythicMobs_Lerfing_Pack/Lerfing_Skills_ES.yml`](file:///C:/Users/PC/Desktop/ThunderCerebro/raw/thunderia/MythicMobs_Lerfing_Pack/Lerfing_Skills_ES.yml) (`127.282 bytes`, `3.328 líneas`, **165 Skills**)
+  - [`raw/thunderia/MythicMobs_Lerfing_Pack/Bullets.yml`](file:///C:/Users/PC/Desktop/ThunderCerebro/raw/thunderia/MythicMobs_Lerfing_Pack/Bullets.yml) (`30.941 bytes`, `977 líneas`, **29 Proyectiles-Entidad**)
+- **Archivos de Memoria Creados / Actualizados (`wiki/`)**:
+  - [`wiki/sources/lerfing-essential-mobs-pack.md`](file:///C:/Users/PC/Desktop/ThunderCerebro/wiki/sources/lerfing-essential-mobs-pack.md)
+  - [`wiki/entities/thundermc/lerfing-essential-mobs-pack.md`](file:///C:/Users/PC/Desktop/ThunderCerebro/wiki/entities/thundermc/lerfing-essential-mobs-pack.md)
+  - [`wiki/entities/thundermc/mobs-mazmorras.md`](file:///C:/Users/PC/Desktop/ThunderCerebro/wiki/entities/thundermc/mobs-mazmorras.md)
+  - [`index.md`](file:///C:/Users/PC/Desktop/ThunderCerebro/index.md)
+- **Síntesis y Auditoría Técnica**:
+  1. Extraídos desde el servidor Survival (`ymykh9qy.575c7473`) en `/plugins/MythicMobs/mobs/AAPRUEBAS/` y `/plugins/MythicMobs/skills/`.
+  2. Catalogados los 29 proyectiles-entidad (`Bullets.yml`), las 165 habilidades traducidas al español (`Lerfing_Skills_ES.yml`) y los 255 mobs/jefes (`Lerfing_Essential_Mobs.yml`).
+  3. **Auditoría Red Teaming**: Detectados 4 proyectiles inexistentes invocados por skills de `MegaBoss6` (`super_blue_fire_bullet`, `final_boss_hurricane`, `explosion_bullet_final_boss`, `demon_sword_bullet_highdmg`), 7 skills faltantes referenciadas por mobs secundarios (`smasher_attack`, `Mercenary_*`, `feed_bush`, `torch_man_runaway`, `getstar7-2`), ítems custom no definidos en `/items/` y coordenadas hardcodeadas en `reaper_clouds` (`-22,-20,-227`).
+
+## [2026-11-13] fancyanimations & sandbox | Comando `/npc titleitem`, Glow Amarillo, Título Hover Dorado en Bold, Escala de Título Aumentada y `scale: 1.2`
+- **Archivos Modificados**:
+  - [`creator/lab/FancyAnimations/src/main/resources/config.yml`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/FancyAnimations/src/main/resources/config.yml)
+  - [`creator/lab/FancyAnimations/src/main/java/com/thundermc/fancyanimations/config/ConfigManager.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/FancyAnimations/src/main/java/com/thundermc/fancyanimations/config/ConfigManager.java)
+  - [`creator/lab/FancyAnimations/src/main/java/com/thundermc/fancyanimations/display/DisplayNameManager.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/FancyAnimations/src/main/java/com/thundermc/fancyanimations/display/DisplayNameManager.java)
+  - [`creator/lab/FancyAnimations/src/main/java/com/thundermc/fancyanimations/network/PacketUtil.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/FancyAnimations/src/main/java/com/thundermc/fancyanimations/network/PacketUtil.java)
+  - [`creator/lab/FancyAnimations/src/main/java/com/thundermc/fancyanimations/listener/FancyNpcEventListener.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/FancyAnimations/src/main/java/com/thundermc/fancyanimations/listener/FancyNpcEventListener.java)
+  - [`creator/lab/FancyAnimations/src/main/java/com/thundermc/fancyanimations/engine/AnimationEngine.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/FancyAnimations/src/main/java/com/thundermc/fancyanimations/engine/AnimationEngine.java)
+  - [`creator/lab/FancyAnimations/src/main/java/com/thundermc/fancyanimations/command/FancyAnimCommand.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/FancyAnimations/src/main/java/com/thundermc/fancyanimations/command/FancyAnimCommand.java)
+  - [`creator/output/plugins/FancyAnimations-1.0.0.jar`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/output/plugins/FancyAnimations-1.0.0.jar)
+  - [`wiki/entities/thundermc/core-infrastructure/fancyanimations.md`](file:///C:/Users/PC/Desktop/ThunderCerebro/wiki/entities/thundermc/core-infrastructure/fancyanimations.md)
+- **Implementación Técnica**:
+  1. **Ítem Flotante Estilo HolographicDisplays (`/npc titleitem <ID_DEL_OBJETO>`)**:
+     - Añadido comando `/npc titleitem [npc] <ID_DEL_OBJETO|hand|none>` (con soporte para RayTrace al apuntar, nombre explícito, materiales vanilla, objeto en mano `hand` e IDs de `ItemEdit`, además de autocompletado en `/npc titleitem <TAB>`).
+     - Renderizado sobre el título ($Y + 2.78 \times \text{scale}$, escala `1.25`) mediante `ITEM_DISPLAY` (`ItemDisplayContext.GROUND = 7`) con rotación 360° fluida en eje Y en clientes Java y `ITEM` virtual sin gravedad en clientes Bedrock.
+  2. **Brillo Amarillo y Formato Dorado Bold en Selección (Hover)**:
+     - Cambiado el color de Glowing de `NamedTextColor.GREEN` a `NamedTextColor.YELLOW` en `DisplayNameManager.ensureNpcConfigured()`.
+     - Actualizado `title-normal-format` a `"&#FEEB00%name%"`, `title-hover-format` a `"&#FEEB00&l%name%"` y `bedrock-title-hover-format` a `"&#FEEB00▶ &#FEEB00&l%name% &#FEEB00◀"`.
+  3. **Aumento de Escala del Texto de Título**:
+     - Incrementada la escala del texto de título en el servidor de pruebas de `1.20` (reposo) / `1.38` (hover) a **`1.45`** (reposo) y **`1.65`** (hover), con `title-height-offset: 2.34`.
+  4. **Escala por Defecto de NPCs (`default-scale: 1.2`)**:
+     - Aplicación automática de `scale: 1.2` en creación (`NpcCreateEvent`) e inicialización de NPCs con escala base `1.0`, preservando escalas especiales como `1.5` en Tops.
+
 ## [2026-11-11] core | Actualización de Identidad del Agente a Jordan
 - **Archivos Modificados**:
   - [`AGENTS.md`](file:///C:/Users/PC/Desktop/ThunderCerebro/AGENTS.md)
