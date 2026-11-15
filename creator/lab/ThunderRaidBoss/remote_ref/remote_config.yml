@@ -1,0 +1,41 @@
+# Configuracion de ThunderRaidBoss
+boss:
+  display-name: <gradient:#ff3300:#ffaa00><b>IGNIS, COLOSO DEL ABISMO</b></gradient>
+  max-health: 3000.0
+  # Si se configura un ID de MythicMobs (ej. "ReyForjaFase1"), se invocara via API de MythicMobs.
+  # Si se deja vacio "", usara el motor nativo de entidades 1.21.11 con mutacion fisica por fase.
+  mythic-mobs:
+    phase-1: ''
+    phase-2: ''
+    phase-3: ''
+    minion: ''
+  damage:
+    # Multiplicador de dano directo cuando el jefe tiene el escudo de fase activo (0.15 = 85% reduccion)
+    shielded-direct-multiplier: 0.15
+    # Multiplicador de dano directo cuando los jugadores rompen todos los Puntos Debiles (vulnerable)
+    vulnerable-direct-multiplier: 2.0
+    # Dano verdadero que recibe el jefe cada vez que muere un mob de sus rondas
+    damage-per-minion-kill: 45.0
+    # Dano verdadero que recibe el jefe cada vez que un jugador destruye un Punto Debil
+    damage-per-weak-point: 90.0
+  lava-event:
+    # Cuantas capas de altura sube la lava desde el suelo de la arena (minY)
+    lava-layers: 2
+    # Si es true, genera pilares temporales de obsidiana para que los jugadores puedan subirse
+    spawn-safety-pillars: true
+arena:
+  world: Builds
+  pos1:
+    x: -32
+    y: 60
+    z: 343
+  pos2:
+    x: 33
+    y: 126
+    z: 408
+  spawn:
+    x: 0.5
+    y: 86.0
+    z: 376.5
+    yaw: -100.04917
+    pitch: 78.110916
