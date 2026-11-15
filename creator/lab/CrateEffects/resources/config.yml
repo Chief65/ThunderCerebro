@@ -85,8 +85,10 @@ preview_animation:
 #                 Hologramas Custom de Cajas (Diseño ThunderMC)
 #  - Control total línea por línea por cada caja
 #  - Etiquetas inline por línea soportadas en cualquier posición de la línea:
-#      * !scale:2   (o !scale:1.5, !escala:2) -> Define el tamaño de esa línea específica
-#      * !fondo     (o !fondo:80)             -> Activa background oscuro de baja opacidad en esa línea
+#      * !preview         (o !preview!scale:1.25) -> Objeto flotante 3D con el contenido de la caja en carrusel
+#      * !scale:2         (o !scale:1.5, !escala:2) -> Define el tamaño de esa línea específica
+#      * !fondo           (o !fondo:80)             -> Activa background oscuro de baja opacidad en esa línea
+#      * !brillo          (o !brillo:#RRGGBB)       -> Activa onda de brillante (automático según colores de la caja)
 # ==============================================================================
 holograms:
   enabled: true
@@ -95,8 +97,11 @@ holograms:
 
   # Altura respecto a la base del bloque de la caja (bajado a ras para reposar sobre la caja)
   y_offset: 1.35
-  # Escala por defecto para las líneas que no especifiquen !scale:X
+  # Escala por defecto para las líneas de texto que no especifiquen !scale:X
   scale: 0.90
+  # Escala por defecto del objeto flotante !preview y ticks por objeto en el carrusel
+  preview_scale: 1.25
+  preview_interval_ticks: 32
   # Separación vertical base entre líneas (se multiplica dinámicamente por el scale de cada línea)
   line_spacing: 0.26
   # Opacidad (0-255) y color RGB cuando una línea incluye la etiqueta !fondo (90 = opacidad baja ~35%)
@@ -107,91 +112,48 @@ holograms:
   crates:
     gadgets:
       lines:
-        - "&6&lCAJA"
-        - "&e&lGADGETS"
-        - "&f&lCONSIGUE LLAVES"
-        - "&7/almas &8- &7/tienda"
-        - "&e★★★★&7★"
-        - "&7▲ &fClick-Izq: &7Preview ▲"
-        - "&a▲ &aClick-Der: &aAbrir &a▲"
+        - "&#A84EDE&lE&#9B45DF&lP&#8E3CE0&lI&#8033E1&lC&#732AE2&lA!scale:2!fondo"
+        - "&7ᴄʟɪᴄᴋ ᴘᴀʀᴀ ᴀʙʀɪʀ!fondo"
 
     mitica:
       lines:
-        - "&c&lCAJA"
-        - "&4&lMITICA"
-        - "&f&lCONSIGUE LLAVES"
-        - "&7/almas &8- &7/tienda"
-        - "&e★★★★★"
-        - "&7▲ &fClick-Izq: &7Preview ▲"
-        - "&a▲ &aClick-Der: &aAbrir &a▲"
+        - "&#B01111&lM&#B61515&lI&#BD1919&lT&#C31E1E&lI&#CA2222&lC&#D02626&lA!scale:2!fondo!brillo"
+        - "&7ᴄʟɪᴄᴋ ᴘᴀʀᴀ ᴀʙʀɪʀ!fondo"
 
     limitada:
       lines:
-        - "&c&lCAJA"
-        - "&#FF55FF&l¡&#00FFFF&lL&#FFFF55&lI&#55FF55&lM&#FF5555&lI&#FFAA00&lT&#55FFFF&lE&#FF55FF&lD&#FFFF55&l!"
-        - "&f&lCONSIGUE LLAVES"
-        - "&7/almas &8- &7/tienda"
-        - "&e★★★★★"
-        - "&7▲ &fClick-Izq: &7Preview ▲"
-        - "&a▲ &aClick-Der: &aAbrir &a▲"
+        - "!preview"
+        - "&#FF8B2D&lL&#FFD031&lI&#DCFF39&lM&#A5FF3F&lI&#6DFF45&lT&#3BFFC7&lE&#58D0FF&lD&#5489FF&l!scale:2!fondo!brillo"
+        - "&7ᴄʟɪᴄᴋ ᴘᴀʀᴀ ᴀʙʀɪʀ!fondo"
 
     limited:
       lines:
-        - "&c&lCAJA"
-        - "&#FF55FF&l¡&#00FFFF&lL&#FFFF55&lI&#55FF55&lM&#FF5555&lI&#FFAA00&lT&#55FFFF&lE&#FF55FF&lD&#FFFF55&l!"
-        - "&f&lCONSIGUE LLAVES"
-        - "&7/almas &8- &7/tienda"
-        - "&e★★★★★"
-        - "&7▲ &fClick-Izq: &7Preview ▲"
-        - "&a▲ &aClick-Der: &aAbrir &a▲"
+        - "!preview"
+        - "&#FF8B2D&lL&#FFD031&lI&#DCFF39&lM&#A5FF3F&lI&#6DFF45&lT&#3BFFC7&lE&#58D0FF&lD&#5489FF&l!scale:2!fondo!brillo"
+        - "&7ᴄʟɪᴄᴋ ᴘᴀʀᴀ ᴀʙʀɪʀ!fondo"
 
     rara:
       lines:
-        - "&9&lCAJA"
-        - "&b&lRARA"
-        - "&f&lCONSIGUE LLAVES"
-        - "&7/almas &8- &7/tienda"
-        - "&e★★★&7★★"
-        - "&7▲ &fClick-Izq: &7Preview ▲"
-        - "&a▲ &aClick-Der: &aAbrir &a▲"
+        - "&#008DFF&lR&#0AA1FF&lA&#13B4FF&lR&#1DC8FF&lA!scale:2!fondo"
+        - "&7ᴄʟɪᴄᴋ ᴘᴀʀᴀ ᴀʙʀɪʀ!fondo"
 
     super:
       lines:
-        - "&2&lCAJA"
-        - "&a&lSUPER"
-        - "&f&lCONSIGUE LLAVES"
-        - "&7/almas &8- &7/tienda"
-        - "&e★★&7★★★"
-        - "&7▲ &fClick-Izq: &7Preview ▲"
-        - "&a▲ &aClick-Der: &aAbrir &a▲"
+        - "&#00D202&lS&#00E102&lU&#00F002&lP&#00FF02&lER!scale:2!fondo"
+        - "&7ᴄʟɪᴄᴋ ᴘᴀʀᴀ ᴀʙʀɪʀ!fondo"
 
     consumibles:
       lines:
-        - "&2&lCAJA"
-        - "&a&lCONSUMIBLES"
-        - "&f&lCONSIGUE LLAVES"
-        - "&7/almas &8- &7/tienda"
-        - "&e★★&7★★★"
-        - "&7▲ &fClick-Izq: &7Preview ▲"
-        - "&a▲ &aClick-Der: &aAbrir &a▲"
+        - "&#A84EDE&lE&#9B45DF&lP&#8E3CE0&lI&#8033E1&lC&#732AE2&lA!scale:2!fondo"
+        - "&7ᴄʟɪᴄᴋ ᴘᴀʀᴀ ᴀʙʀɪʀ!fondo"
 
     halloween:
       lines:
-        - "&#FF5500&lCAJA"
-        - "&#FFAA00&lHALLOWEEN"
-        - "&f&lCONSIGUE LLAVES"
-        - "&7/almas &8- &7/tienda"
-        - "&6★★★★★"
-        - "&7▲ &fClick-Izq: &7Preview ▲"
-        - "&a▲ &aClick-Der: &aAbrir &a▲"
+        - "!preview"
+        - "&#FF6A00&lH&#FF7600&lA&#FF8200&lL&#FF8E00&lL&#FF9A00&lO&#FFA600&lW&#FFB200&lE&#FFBE00&lE&#FFCA00&lN!scale:2!fondo!brillo"
+        - "&7ᴄʟɪᴄᴋ ᴘᴀʀᴀ ᴀʙʀɪʀ!fondo"
 
     vote:
       lines:
-        - "&3&lCAJA"
-        - "&b&lVOTE"
-        - "&f&lCONSIGUE LLAVES"
-        - "&7/vote"
-        - "&e★★★&7★★"
-        - "&7▲ &fClick-Izq: &7Preview ▲"
-        - "&a▲ &aClick-Der: &aAbrir &a▲"
-
+        - "&#00D202&lS&#00E102&lU&#00F002&lP&#00FF02&lER!scale:2!fondo"
+        - "&7ᴄʟɪᴄᴋ ᴘᴀʀᴀ ᴀʙʀɪʀ!fondo"

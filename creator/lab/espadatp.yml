@@ -1,0 +1,27 @@
+material: NETHERITE_SWORD
+name: '&5&lFilo del Asesino'
+lore:
+- '&7Al golpear, te teletransportas'
+- '&7detrás de tu objetivo.'
+- '&6Libera llamas sobre el enemigo.'
+- '&8Enfriamiento: 5s'
+
+activators:
+  tp_detras:
+    option: PLAYER_HIT_PLAYER
+    detailedSlots:
+    - -1
+
+    playerCommands:
+    - CUSTOMDASH1 %math_(2*(%target_x%))-({player_x})% %math_(%target_y%)+0.3% %math_(2*(%target_z%))-({player_z})% false
+
+    targetCommands:
+    - execute at %target% run particle minecraft:flame ~ ~1 ~ 0.45 0.8 0.45 0.02 35 force
+
+    cooldownFeatures:
+      cooldown: 5
+      isCooldownInTicks: false
+      cooldownMsg: '&cEspera &e%time_S%s&c para volver a usar la habilidad.'
+      displayCooldownMessage: true
+      cancelEventIfInCooldown: false
+      pauseWhenOffline: false

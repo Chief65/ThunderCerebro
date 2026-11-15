@@ -2,6 +2,67 @@
 
 Registro cronológico e incremental de todas las operaciones realizadas en **ThunderCerebro**.
 
+## [2026-11-15] thunderhalloweencore & sandbox | Desarrollo y Despliegue del Core Unificado del Evento de Halloween (`ThunderHalloweenCore-1.0.0.jar`)
+- **Archivos Creados**:
+  - [`creator/lab/ThunderHalloweenCore/resources/plugin.yml`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderHalloweenCore/resources/plugin.yml)
+  - [`creator/lab/ThunderHalloweenCore/resources/config.yml`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderHalloweenCore/resources/config.yml)
+  - [`creator/lab/ThunderHalloweenCore/src/com/thunderstudios/halloweencore/ThunderHalloweenCorePlugin.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderHalloweenCore/src/com/thunderstudios/halloweencore/ThunderHalloweenCorePlugin.java)
+  - [`creator/lab/ThunderHalloweenCore/src/com/thunderstudios/halloweencore/database/HalloweenDatabase.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderHalloweenCore/src/com/thunderstudios/halloweencore/database/HalloweenDatabase.java)
+  - [`creator/lab/ThunderHalloweenCore/src/com/thunderstudios/halloweencore/integration/IntegrationBridge.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderHalloweenCore/src/com/thunderstudios/halloweencore/integration/IntegrationBridge.java)
+  - [`creator/lab/ThunderHalloweenCore/src/com/thunderstudios/halloweencore/cinematic/ValeriaCinematicManager.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderHalloweenCore/src/com/thunderstudios/halloweencore/cinematic/ValeriaCinematicManager.java)
+  - [`creator/lab/ThunderHalloweenCore/src/com/thunderstudios/halloweencore/gui/HalloweenGuiManager.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderHalloweenCore/src/com/thunderstudios/halloweencore/gui/HalloweenGuiManager.java)
+  - [`creator/lab/ThunderHalloweenCore/src/com/thunderstudios/halloweencore/manager/EventGameplayManager.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderHalloweenCore/src/com/thunderstudios/halloweencore/manager/EventGameplayManager.java)
+  - [`creator/lab/ThunderHalloweenCore/src/com/thunderstudios/halloweencore/listener/HalloweenEventListener.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderHalloweenCore/src/com/thunderstudios/halloweencore/listener/HalloweenEventListener.java)
+  - [`creator/lab/ThunderHalloweenCore/src/com/thunderstudios/halloweencore/command/HalloweenCommand.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderHalloweenCore/src/com/thunderstudios/halloweencore/command/HalloweenCommand.java)
+  - [`creator/output/plugins/ThunderHalloweenCore-1.0.0.jar`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/output/plugins/ThunderHalloweenCore-1.0.0.jar)
+  - [`creator/output/executableitems/halloween_tags/fragmento_boss.yml`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/output/executableitems/halloween_tags/fragmento_boss.yml)
+- **Implementación Técnica**:
+  1. **Menú Principal de Valeria (36 Slots basado en `panel_2.yml`)**:
+     - Slot 10: Tradeo de `🎃 Llave Halloween 🎃` (`Esencias de Boss` + Dinero + Almas).
+     - Slot 11: Tradeo de `🎃 Esencia de Boss` (`64x Fragmentos de Boss` + Dinero + Almas).
+     - Slot 13: Guía interactiva del evento (Clic Izq: `/warp halloween`, Clic Der: Cinemática de Valeria).
+     - Slot 15: Submenú interactivo de `Tops del Evento` (Top 10 contribuidores en SQLite WAL + recompensas).
+     - Slot 16: Submenú comunitario `El Rescate de Boss` (7 niveles globales reclamables individualmente + botones para donar Dinero y Almas).
+  2. **NPC Valeria + Cinemática Guiada de Primera Vez**:
+     - Enlace nativo con `FancyNpcs` (`NpcInteractEvent`) que detecta el primer clic en `Valeria`, reproduce un recorrido suave de 4 planos explicando las zonas de mobs, los cofres, el Jefe horario y la forja de llaves, y abre el menú al terminar.
+  3. **Mobs de Zonas (1-3 Fragmentos), Cofres de Halloween y Jefe Cada Hora**:
+     - Drops automáticos de `1-3x fragmentoboss` al eliminar MythicMobs del evento, sistema de cofres regenerables y coordinador horario del `Jinete Calabaza` con reparto de `Esencias de Boss`, `Pack de Recursos` y `Fragmentos` según el Top de Daño.
+
+## [2026-11-15] alonsotags & executableitems | Creación y Despliegue de 4 Etiquetas Halloween + ChatColor Naranja en Pruebas y Survival
+- **Archivos Creados / Actualizados**:
+  - [`creator/output/executableitems/halloween_tags/etiqueta_calabaza.yml`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/output/executableitems/halloween_tags/etiqueta_calabaza.yml)
+  - [`creator/output/executableitems/halloween_tags/etiqueta_murcielago.yml`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/output/executableitems/halloween_tags/etiqueta_murcielago.yml)
+  - [`creator/output/executableitems/halloween_tags/etiqueta_jack.yml`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/output/executableitems/halloween_tags/etiqueta_jack.yml)
+  - [`creator/output/executableitems/halloween_tags/etiqueta_boss.yml`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/output/executableitems/halloween_tags/etiqueta_boss.yml)
+  - [`creator/output/executableitems/halloween_tags/chatcolor_naranja.yml`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/output/executableitems/halloween_tags/chatcolor_naranja.yml)
+  - [`creator/output/executableitems/halloween_tags/esencia_boss.yml`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/output/executableitems/halloween_tags/esencia_boss.yml)
+  - [`creator/output/alonsotags/survival_halloween_tags_snippet.yml`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/output/alonsotags/survival_halloween_tags_snippet.yml)
+  - [`creator/output/alonsotags/backup_survival_tags_20261115.yml`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/output/alonsotags/backup_survival_tags_20261115.yml)
+  - [`creator/output/alonsotags/survival_tags_updated.yml`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/output/alonsotags/survival_tags_updated.yml)
+- **Implementación Técnica**:
+  1. **Ítems de `ExecutableItems` (Estilo Set Halloween 2026)**:
+     - Creadas las 4 etiquetas permanentes (`etiqueta_calabaza`, `etiqueta_murcielago`, `etiqueta_jack`, `etiqueta_boss`) y el color de chat temporal (`chatcolor_naranja` por 3 días con acceso a `&6`) con subtítulo `&8ꜱᴇᴛ ʜᴀʟʟᴏᴡᴇᴇɴ 2026`, rareza `DIVINA ⭐⭐⭐⭐⭐` y animación de desbloqueo de 5 segundos.
+  2. **Adaptación e Inyección en `AlonsoTags/tags.yml`**:
+     - Adaptados los 4 tags (`pincalabaza`, `pinmurcielago`, `tagjack`, `tagboss`) al estándar de producción de Survival (`Colección: &6🎃 Halloween 2026`, calidad `DIVINA`, permisos `alonsotags.halloween.<id>`, `Dyeable: true` en los 3 monocromáticos y `false` en el gradiente `tagboss`).
+  3. **Despliegue en Pruebas (`274758bd`) y Survival (`575c7473`)**:
+     - Desplegados primero en Pruebas y, tras confirmación expresa del Sr Ramos, añadidos al final de `/plugins/AlonsoTags/tags.yml` (de 3.303 a 3.521 líneas preservando copia de seguridad previa) y en `/plugins/ExecutableItems/items/ThunderMC/` en Survival sin ejecutar reinicios ni recargas automáticas.
+
+## [2026-11-15] crateeffects & sandbox | Holograma de Objeto Flotante en Carrusel (`!preview`) y Animación de Brillante por Color de Caja (`!brillo`)
+- **Archivos Modificados**:
+  - [`creator/lab/CrateEffects/src/com/thundermc/crateeffects/hologram/CrateHologramManager.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/CrateEffects/src/com/thundermc/crateeffects/hologram/CrateHologramManager.java)
+  - [`creator/lab/CrateEffects/resources/config.yml`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/CrateEffects/resources/config.yml)
+  - [`creator/output/plugins/CrateEffects-1.0.0.jar`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/output/plugins/CrateEffects-1.0.0.jar)
+  - [`wiki/entities/thundermc/core-infrastructure/crateeffects.md`](file:///C:/Users/PC/Desktop/ThunderCerebro/wiki/entities/thundermc/core-infrastructure/crateeffects.md)
+- **Implementación Técnica**:
+  1. **Código `!preview` (Objeto Flotante en Carrusel con Contenido de la Caja)**:
+     - Añadido soporte para la etiqueta `!preview` (como línea propia `- "!preview"`, con escala `- "!preview!scale:1.25"`, o inline en una línea de texto).
+     - Extrae todas las recompensas reales de cada caja (`crate.getRewards()` + resolución profunda de `ItemReward.getItems()`) y las muestra en un `ItemDisplay` 3D flotante (`ItemDisplayTransform.GROUND`, `Billboard.FIXED`, rotación continua 360° en eje Y y flotación senoidal) que cicla por el contenido de la caja estilo carrusel con interpolación suave cada `32 ticks`.
+     - Ocultación y restauración sincronizadas automáticamente durante la apertura de la caja (`hideHologram` / `showHologram`).
+  2. **Animación de Brillante por Color de Caja (`!brillo`)**:
+     - Añadido motor de shimmer letra a letra (`tickShimmerLine`, cada 2 ticks) que descompone los colores hexadecimales `&#RRGGBB` de cada carácter y calcula su propio destello cromático en espacio HSL conservando el matiz de cada caja (`EPICA` lavanda-cristal, `MITICA` rubí-coral, `LIMITED` nacarado arcoíris por letra, `RARA` cian-hielo, `SUPER` menta-neón, `HALLOWEEN` oro-solar), o mediante color explícito `!brillo:#RRGGBB`.
+- **Despliegue Operativo**:
+  - Compilado y desplegado en el servidor de pruebas (`274758bd`) junto con el `config.yml` actualizado.
+
 ## [2026-11-13] thunderloginscreen & sandbox | Prototipo de Pantalla de Inicio de Sesión Estilo COD (`/probariniciodesesion`) con Personaje Ambiental y Portal
 - **Archivos Creados**:
   - [`creator/lab/ThunderLoginScreen/src/main/java/com/thunderstudios/loginscreen/ThunderLoginScreenPlugin.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderLoginScreen/src/main/java/com/thunderstudios/loginscreen/ThunderLoginScreenPlugin.java)

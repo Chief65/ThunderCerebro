@@ -1,0 +1,16 @@
+material: ELYTRA
+name: '&6&lElytra de &5&lSamhain'
+lore:
+- '&7Dicen que las almas perdidas'
+- '&7siguen a quien la lleva puesta.'
+
+activators:
+  aura_halloween:
+    option: LOOP
+    detailedSlots:
+    - CHEST
+    playerCommands:
+    # Llamas de calabaza (naranja)
+    - PARTICLE FLAME 6 0.35 0.01
+    # Magia de bruja (morado)
+    - PARTICLE WITCH 10 0.5 0.1

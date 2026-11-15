@@ -121,10 +121,16 @@ sequenceDiagram
 
 ---
 
-## 3. Comandos de Administración
+## 3. Comandos de Administración y Etiquetas de Holograma (`CrateHologramManager`)
 - `/crateeffects test [rareza]`: Prueba la fanfarria de fuegos artificiales sutiles en la posición del jugador.
 - `/crateeffects testshulker [crate_id]`: Ejecuta la animación completa de Shulker Box CS:GO sin gastar llaves (ej: `/crateeffects testshulker mitica`).
 - `/crateeffects reload`: Recarga caliente de `config.yml`.
+
+### 3.1 Etiquetas Inline en `holograms.crates.<id>.lines`
+- **`!preview`** (o `!preview!scale:1.25`): Genera un objeto flotante 3D (`ItemDisplay` con `ItemDisplayTransform.GROUND` y `Billboard.FIXED`) encima del título del holograma que rota 360° de forma continua en el eje Y y muestra el contenido real de la caja (`crate.getRewards()`) pasando uno tras otro estilo carrusel con transición suave de escala y traslación cada `preview_interval_ticks` (`32 ticks`).
+- **`!brillo`** (o `!brillo:#RRGGBB`): Activa una animación de onda brillante (shimmer) letra a letra a 10 FPS sobre el nombre de la caja. Cada caja calcula dinámicamente su propio color de destello a partir del matiz HSL de cada letra (`EPICA` lavanda-cristal, `MITICA` rubí-coral, `LIMITED` nacarado multicolor arcoíris, `RARA` cian-hielo, `SUPER` menta-neón, `HALLOWEEN` oro-solar).
+- **`!scale:X`**: Define la escala individual de esa línea (ej. `!scale:2`).
+- **`!fondo`** (o `!fondo:90`): Activa el recuadro de fondo negro translúcido en esa línea.
 
 ---
 

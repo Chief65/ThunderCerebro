@@ -1,0 +1,16 @@
+name: ThunderLivingArmor
+version: 1.0.0
+main: com.thundermc.livingarmor.ThunderLivingArmor
+api-version: '1.21'
+folia-supported: true
+author: ThunderStudios
+description: Pechera de Netherite viva con trims naranjas animados.
+commands:
+  livingarmor:
+    description: Entrega la pechera de netherite viva.
+    permission: thunderlivingarmor.admin
+    aliases: [pecheraviva, livingchestplate]
+permissions:
+  thunderlivingarmor.admin:
+    description: Permiso para obtener la pechera viva.
+    default: op

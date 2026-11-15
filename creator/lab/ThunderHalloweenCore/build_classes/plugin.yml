@@ -1,0 +1,30 @@
+name: ThunderHalloweenCore
+main: com.thunderstudios.halloweencore.ThunderHalloweenCorePlugin
+version: 1.0.0
+api-version: '1.21'
+author: ThunderStudios
+description: Core unificado del Evento de Halloween 2026 (Valeria, Tradeos, Tops, Rescate de Boss 7 Niveles, Cinematica, Zonas de Mobs, Cofres y Jefe Horario)
+softdepend:
+  - Vault
+  - PlaceholderAPI
+  - ItemEdit
+  - ExecutableItems
+  - MythicMobs
+  - FancyNpcs
+  - ThunderCurrencys
+  - ThunderRaidBoss
+  - ExcellentCrates
+
+commands:
+  halloween:
+    description: Menu principal y administracion del Evento de Halloween
+    aliases:
+      - halloweenevent
+      - eventohalloween
+      - valeria
+    usage: /halloween [menu|tops|rescate|cinematic|npcclick|spawnboss|chest|zone|giveitem|resetintro|reload]
+
+permissions:
+  thunderhalloween.admin:
+    description: Permiso de administracion del Evento de Halloween
+    default: op

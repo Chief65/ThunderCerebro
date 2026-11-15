@@ -1,0 +1,622 @@
+# ==============================================================================
+# THUNDERHALLOWEENCORE v1.0.0 — CONFIGURACIÓN MAESTRA DEL EVENTO HALLOWEEN 2026
+# ==============================================================================
+# Todo el evento está centralizado aquí:
+#   - IDs de ServerItem (/si / ItemEdit) para Fragmento, Esencia y Pack de Recursos
+#   - Tradeos del Panel Principal (Slot 11: Esencia de Boss | Slot 10: Llave Halloween)
+#   - NPC Valeria + Diálogo de Primera Vez + Cinemática de 4 Planos
+#   - Submenú de Tops de Contribución y Puntuaciones
+#   - Submenú Comunitario "El Rescate de Boss" (7 Niveles Globales Reclamables)
+#   - Mobs de Zonas (1-3 Fragmentos), Cofres de Halloween y Jefe Cada Hora
+# ==============================================================================
+
+settings:
+  prefix: "&#FF6A00🎃 &8┃ &r"
+  warp-command: "warp halloween"
+  store-url: "https://tienda.thundermc.es"
+  main-menu-title: "&8🎃 Evento Halloween ▶ Valeria"
+  shop-menu-title: "&8🎃 Evento ▶ Tienda de Halloween"
+  tops-menu-title: "&8🎃 Evento ▶ Top Contribuidores"
+  rescue-menu-title: "&8🎃 Evento ▶ El Rescate de Boss"
+
+# ------------------------------------------------------------------------------
+# 0. NOMBRES Y LORES EDITABLES DE TODOS LOS MENÚS (Recargables con /halloween reload)
+# ------------------------------------------------------------------------------
+menus:
+  main:
+    # SLOT 10: Tienda de Halloween (Muestra ORANGE_BUNDLE y abre el submenú de tradeos)
+    shop-button:
+      name: "&#FF6A00🎃 &6&lTienda de Halloween"
+      lore:
+        - "&8ɪɴᴛᴇʀᴄᴀᴍʙɪᴏ ᴅᴇ ꜰʀᴀɢᴍᴇɴᴛᴏꜱ"
+        - ""
+        - " &7Canjea aquí tus &6Fragmentos de Boss&7,"
+        - " &aDinero &7y &3Almas &7para forjar:"
+        - "  &8▪ &61x 🎃 Esencia de Boss"
+        - "  &8▪ &61x 🎃 Llave Halloween 🎃"
+        - ""
+        - " &8● &fTus Fragmentos: &6%have_fragments%"
+        - " &8● &fTus Esencias: &e%have_essences%"
+        - ""
+        - "&a▶ ᴄʟɪᴄᴋ ᴘᴀʀᴀ ᴀʙʀɪʀ ʟᴀ ᴛɪᴇɴᴅᴀ"
+
+    # SLOT 11: Truco o Trato Diario (1 Esencia de Boss o Screamer)
+    trick-or-treat:
+      name: "&#FF6A00🍬 &e&lTruco o Trato &8(&7Diario&8)"
+      lore:
+        - "&8ʀᴇɢᴀʟᴏ ᴏ ꜱᴜꜱᴛᴏ ᴅɪᴀʀɪᴏ"
+        - ""
+        - " &7¿Te atreves a probar suerte hoy"
+        - " &7con la bolsa maldita de Valeria?"
+        - ""
+        - " &8● &aTrato: &61x 🎃 Esencia de Boss"
+        - " &8● &cTruco: &4¡Un Screamer terrorífico!"
+        - ""
+        - " &8● &fCooldown: &e24 Horas"
+        - ""
+        - "%status_line%"
+      status-ready: "&a▶ ¡ᴄʟɪᴄᴋ ᴘᴀʀᴀ ᴘʀᴏʙᴀʀ ꜱᴜᴇʀᴛᴇ!"
+      status-cooldown: "&c⏳ ᴅɪꜱᴘᴏɴɪʙʟᴇ ᴇɴ &e%cooldown%"
+
+  shop:
+    # SLOT 11 de Tienda de Halloween: Fabricar Esencia de Boss
+    craft-essence:
+      name: "&#FF6A00🎃 &e&lFabricar Esencia de Boss"
+      lore:
+        - "&8ᴛᴏᴋᴇɴ • ꜱᴇᴛ ʜᴀʟʟᴏᴡᴇᴇɴ 2026"
+        - ""
+        - " &7Condensa los fragmentos obtenidos"
+        - " &7de las criaturas en una Esencia pura."
+        - ""
+        - " &8● &fRequisitos de Forja:"
+        - "  %check_items% &6Fragmentos de Boss: &f%have_items%&7/&e%req_items%"
+        - "  %check_money% &aDinero: &f$%have_money%&7/&a$%req_money%"
+        - "  %check_souls% &3Almas: &f%have_souls%&7/&3%req_souls%"
+        - ""
+        - " &8● &fResultado: &61x 🎃 Esencia de Boss"
+        - " &8● &fAporte al Top: &e+%points% Puntos"
+        - ""
+        - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+        - ""
+        - "%status_line%"
+      status-ready: "&a▶ ᴄʟɪᴄᴋ ᴘᴀʀᴀ ꜰᴀʙʀɪᴄᴀʀ ᴇꜱᴇɴᴄɪᴀ"
+      status-missing: "&c✘ ᴛᴇ ꜰᴀʟᴛᴀɴ ʀᴇǫᴜɪꜱɪᴛᴏꜱ"
+
+    # SLOT 15 de Tienda de Halloween: Canjear Llave Halloween
+    craft-key:
+      name: "&#FF6A00🎃 &#FF7400&lL&#FF7900&ll&#FF7D00&la&#FF8200&lv&#FF8700&le &#FF8600&lH&#FF8100&la&#FF7B00&ll&#FF7500&ll&#FF7000&lo&#FF6A00&lw&#FF6F00&le&#FF7400&le&#FF7900&ln &#FF8200🎃"
+      lore:
+        - "&8ʟʟᴀᴠᴇ ᴇxᴄʟᴜꜱɪᴠᴀ • ʜᴀʟʟᴏᴡᴇᴇɴ 2026"
+        - ""
+        - " &7El objetivo definitivo del evento."
+        - " &7Úsala en &6/cajas &7para obtener piezas"
+        - " &7del &6Set de Jack &7y cosméticos únicos."
+        - ""
+        - " &8● &fRequisitos de Forja:"
+        - "  %check_items% &6Esencia de Boss: &f%have_items%&7/&e%req_items%"
+        - "  %check_money% &aDinero: &f$%have_money%&7/&a$%req_money%"
+        - "  %check_souls% &3Almas: &f%have_souls%&7/&3%req_souls%"
+        - ""
+        - " &8● &fAporte al Top: &e+%points% Puntos"
+        - ""
+        - " &8⁂ &#FF4B4B&l¡&#FF8B2D&lL&#FFD031&lI&#DCFF39&lM&#A5FF3F&lI&#6DFF45&lT&#3BFFC7&lE&#58D0FF&lD&#5489FF&l! &e⭐⭐⭐⭐⭐"
+        - ""
+        - "%status_line%"
+      status-ready: "&a▶ ᴄʟɪᴄᴋ ᴘᴀʀᴀ ᴄᴀɴᴊᴇᴀʀ ʟʟᴀᴠᴇ"
+      status-missing: "&c✘ ᴛᴇ ꜰᴀʟᴛᴀɴ ʀᴇǫᴜɪꜱɪᴛᴏꜱ"
+
+    # SLOT 13: Libro Sobre el Evento
+    about-event:
+      name: "&6📖 &lSobre el Evento"
+      lore:
+        - "&8ɢᴜɪᴀ ᴏꜰɪᴄɪᴀʟ ᴅᴇʟ ᴇᴠᴇɴᴛᴏ"
+        - ""
+        - " &61. &f&lZonas Malditas &8(&e/warp halloween&8)"
+        - "  &7Elimina criaturas de MythicMobs en las"
+        - "  &7zonas para ganar &61-3 Fragmentos de Boss&7."
+        - ""
+        - " &62. &f&lCofres de Halloween"
+        - "  &7Busca cofres ocultos por el mapa que se"
+        - "  &7regeneran con Fragmentos, Dinero y Almas."
+        - ""
+        - " &63. &f&lEl Jinete Calabaza &8(Cada 1 Hora)"
+        - "  &7Otorga &aPack de Recursos &7y &6Fragmentos&7."
+        - "  &7¡El &eTop Daño &7recibe &6Esencias de Boss&7!"
+        - "  &8▪ &7Próximo Jefe: %boss_timer%"
+        - ""
+        - " &64. &f&lObjetivo Final"
+        - "  &7Tradea tus Fragmentos y Esencias por la"
+        - "  &6🎃 Llave Halloween &7para abrir la caja."
+        - ""
+        - "&a▶ ᴄʟɪᴄᴋ ɪᴢǫ - ɪʀ ᴀ /ᴡᴀʀᴘ ʜᴀʟʟᴏᴡᴇᴇɴ"
+        - "&e▶ ᴄʟɪᴄᴋ ᴅᴇʀ - ᴠᴇʀ ᴄɪɴᴇᴍᴀᴛɪᴄᴀ ᴅᴇ ᴠᴀʟᴇʀɪᴀ"
+
+    # SLOT 15: Campana de Tops
+    tops-button:
+      name: "&e🔔 &lTops del Evento"
+      lore:
+        - "&8ᴄʟᴀꜱɪꜰɪᴄᴀᴄɪᴏɴ ᴅᴇ ᴄᴀᴢᴀᴅᴏʀᴇꜱ"
+        - ""
+        - " &7Los jugadores que más contribuyan"
+        - " &7en el evento recibirán recompensas"
+        - " &7exclusivas al finalizar."
+        - ""
+        - " &8● &fPodio Actual:"
+        - "  &6🏆 #1 &f%top1_name% &8- &e%top1_points% pts"
+        - "  &f🥈 #2 &f%top2_name% &8- &e%top2_points% pts"
+        - "  &c🥉 #3 &f%top3_name% &8- &e%top3_points% pts"
+        - ""
+        - " &8● &fTu Posición: &6#%my_rank% &8(&e%my_points% pts&8)"
+        - ""
+        - "&e▶ ᴄʟɪᴄᴋ ᴘᴀʀᴀ ᴠᴇʀ ᴇʟ ᴛᴏᴘ 10 ʏ ᴘʀᴇᴍɪᴏꜱ"
+
+    # SLOT 16: Barrotes de El Rescate de Boss
+    rescue-button:
+      name: "&e⛓ &lRescate de Boss &8(&6%unlocked_tiers%/7&8)"
+      lore:
+        - "&8ᴇᴠᴇɴᴛᴏ ᴄᴏᴍᴜɴɪᴛᴀʀɪᴏ • 7 ɴɪᴠᴇʟᴇꜱ"
+        - ""
+        - " &7Todo el servidor colabora eliminando"
+        - " &7mobs, derrotando al Jinete Calabaza"
+        - " &7y donando Almas y Dinero para liberar"
+        - " &7recompensas para todos."
+        - ""
+        - " &8● &fProgreso Global del Servidor:"
+        - "  &8▪ &7Niveles Desbloqueados: &6%unlocked_tiers%&7/&e7"
+        - "  &8▪ &7Mobs Eliminados: &c%global_mobs%"
+        - "  &8▪ &7Jefes Derrotados: &4%global_bosses%"
+        - "  &8▪ &7Dinero Donado: &a$%global_money%"
+        - "  &8▪ &7Almas Donadas: &3%global_souls%"
+        - ""
+        - "&e▶ ᴄʟɪᴄᴋ ᴘᴀʀᴀ ᴀʙʀɪʀ ᴇʟ ʀᴇꜱᴄᴀᴛᴇ ᴅᴇ ʙᴏꜱꜱ"
+
+    # SLOT 31: Puerta Cerrar Menú
+    close-button:
+      name: "&c🚪 Cerrar Menú"
+      lore:
+        - "&7Haz clic para salir del panel."
+
+    # SLOT 35: Esmeralda Tienda Oficial
+    store-button:
+      name: "&a💎 &lTienda Oficial"
+      lore:
+        - "&8ᴛɪᴇɴᴅᴀ ᴛʜᴜɴᴅᴇʀᴍᴄ"
+        - ""
+        - " &7Consigue Llaves Halloween, rangos"
+        - " &7y paquetes exclusivos en nuestra web:"
+        - " &e%store_url%"
+        - ""
+        - "&a▶ ᴄʟɪᴄᴋ ᴘᴀʀᴀ ᴀʙʀɪʀ ᴇɴʟᴀᴄᴇ"
+
+# ------------------------------------------------------------------------------
+# 1. DEFINICIÓN DE OBJETOS (IDs de ItemEdit /si en server-database.yml)
+# ------------------------------------------------------------------------------
+items:
+  # ID en ItemEdit (/si give <id>) para el Fragmento de Alma de Boss
+  fragment-serveritem-id: "fragmentoboss"
+  fragment-display-name: "&#FF6A00🎃 Fragmento de Boss"
+
+  # ID en ItemEdit (/si give <id>) para la Esencia de Boss
+  essence-serveritem-id: "esenciadeboss"
+  essence-display-name: "&#FF6A00🎃 Esencia de Boss"
+
+  # ID en ItemEdit (/si give <id>) para el Paquete de Recursos del Jefe
+  resource-pack-serveritem-id: "packrecursos"
+  resource-pack-display-name: "&aPack de Recursos"
+
+  # Nombre de la economia de Almas en ThunderCurrencys
+  souls-currency-name: "almas"
+  souls-command-give: "playerpoints:p give %player% %amount%"
+  souls-command-take: "playerpoints:p take %player% %amount%"
+
+# ------------------------------------------------------------------------------
+# 2. TRADEOS DEL PANEL PRINCIPAL (Basado en panel_2.yml)
+# ------------------------------------------------------------------------------
+trades:
+  # SLOT 11: Fabricar Esencia de Boss (Pide 64 Fragmentos + Dinero + Almas)
+  craft-essence:
+    slot: 11
+    material: "OMINOUS_BOTTLE"
+    required-serveritem-id: "fragmentoboss"
+    required-item-amount: 64
+    required-money: 10000.0
+    required-souls: 100
+    output-serveritem-id: "esenciadeboss"
+    output-amount: 1
+    points-reward: 25
+
+  # SLOT 10: Canjear Llave Halloween (Pide Esencias de Boss + Dinero + Almas)
+  craft-key:
+    slot: 10
+    material: "ORANGE_CANDLE"
+    required-serveritem-id: "esenciadeboss"
+    required-item-amount: 3
+    required-money: 25000.0
+    required-souls: 250
+    reward-command: "excellentcrates key give %player% halloween 1"
+    points-reward: 100
+
+trick-or-treat:
+  cooldown-seconds: 86400
+  treat-chance: 0.45
+  reward-serveritem-id: "esenciadeboss"
+  reward-amount: 1
+  points-reward: 15
+
+# ------------------------------------------------------------------------------
+# 3. NPC VALERIA, DIÁLOGO ACTIONBAR (TICK-TICK) Y CINEMÁTICA DE PRIMERA VEZ
+# ------------------------------------------------------------------------------
+valeria:
+  npc-name: "Valeria"
+
+  # Diálogo inicial mirando únicamente a Valeria con efecto máquina de escribir (tick-tick) en ActionBar
+  dialogue:
+    chars-per-tick: 1
+    parts:
+      part1:
+        text: "&#FF6A00🎃 &6&lValeria: &c¡Ayuda, ayuda! &f¡Oh, hola &e%player%&f!"
+        sound: "ENTITY_VILLAGER_HURT"
+        volume: 0.9
+        pitch: 1.35
+        secondary-sound: "BLOCK_BELL_USE"
+        secondary-volume: 0.55
+        secondary-pitch: 1.4
+        hold-ticks: 45
+      part2:
+        text: "&#FF6A00🎃 &6&lValeria: &e¡Rápido, necesito ayuda!"
+        sound: "ENTITY_VILLAGER_NO"
+        volume: 0.9
+        pitch: 1.45
+        secondary-sound: "ENTITY_ALLAY_AMBIENT_WITHOUT_ITEM"
+        secondary-volume: 0.75
+        secondary-pitch: 1.25
+        hold-ticks: 40
+      part3:
+        text: "&#FF6A00🎃 &6&lValeria: &fUna malvada calabaza ha secuestrado a mi amigo &6&lBoss&f..."
+        sound: "ENTITY_WITHER_AMBIENT"
+        volume: 0.45
+        pitch: 1.55
+        secondary-sound: "ENTITY_ILLUSIONER_PREPARE_BLINDNESS"
+        secondary-volume: 0.65
+        secondary-pitch: 0.95
+        hold-ticks: 45
+      part4:
+        text: "&#FF6A00🎃 &6&lValeria: &f...¡y ha &cfragmentado su alma &fen decenas de pedazos!"
+        sound: "BLOCK_RESPAWN_ANCHOR_DEPLETE"
+        volume: 0.85
+        pitch: 1.25
+        secondary-sound: "PARTICLE_SOUL_ESCAPE"
+        secondary-volume: 1.0
+        secondary-pitch: 0.85
+        hold-ticks: 45
+      part5:
+        text: "&#FF6A00🎃 &6&lValeria: &fAyúdame a reunir sus &6trocitos de almas &fpara poder reconstruirlo..."
+        sound: "BLOCK_ENCHANTMENT_TABLE_USE"
+        volume: 0.85
+        pitch: 1.2
+        secondary-sound: "BLOCK_AMETHYST_BLOCK_CHIME"
+        secondary-volume: 1.0
+        secondary-pitch: 1.15
+        hold-ticks: 45
+      part6:
+        text: "&#FF6A00🎃 &6&lValeria: &f¡y traerlo de vuelta para quitarle el poder a &c&lJack Calabaza&f!"
+        sound: "ENTITY_ENDER_DRAGON_GROWL"
+        volume: 0.35
+        pitch: 1.3
+        secondary-sound: "ITEM_TOTEM_USE"
+        secondary-volume: 0.35
+        secondary-pitch: 1.35
+        hold-ticks: 55
+
+  cinematic:
+    enabled: true
+    # Si tour-enabled es true, tras terminar el diálogo mirando a Valeria muestra los planos (zonas, boss, caja)
+    tour-enabled: true
+    world: "Builds"
+    use-custom-return-location: false
+
+    # Punto de vista fijo mirando únicamente a Valeria durante el diálogo inicial (/halloween setnpc)
+    npc-view:
+      world: "Builds"
+      x: -1026.5
+      y: 130.2
+      z: 1009.5
+      yaw: 90.0
+      pitch: 4.0
+
+    # Punto de retorno opcional al terminar la cinemática (/halloween setretorno)
+    return-location:
+      world: "Builds"
+      x: -1026.5
+      y: 130.0
+      z: 1009.5
+      yaw: 90.0
+      pitch: 0.0
+
+    # Planos de cinemática configurables in-game con /halloween setzonas, /halloween setboss y /halloween setcaja
+    shots:
+      zonas:
+        enabled: true
+        world: "Builds"
+        duration-ticks: 95
+        start:
+          x: -1020.0
+          y: 136.0
+          z: 1012.0
+          yaw: 120.0
+          pitch: 18.0
+        end:
+          x: -1026.0
+          y: 134.0
+          z: 1018.0
+          yaw: 145.0
+          pitch: 15.0
+        title: "&c⚔ &lZONAS Y COFRES &c⚔"
+        subtitle: "&7Caza criaturas (1-3 Fragmentos) y abre Cofres de Halloween"
+        actionbar: "&#FF6A00🎃 &6&lValeria: &fEn las zonas cazarás criaturas que sueltan &61-3 Fragmentos de Alma &fy cofres ocultos."
+        sound: "ENTITY_WITHER_AMBIENT"
+        pitch: 1.2
+      boss:
+        enabled: true
+        world: "Builds"
+        duration-ticks: 95
+        start:
+          x: 12.5
+          y: 92.0
+          z: 376.5
+          yaw: 90.0
+          pitch: 16.0
+        end:
+          x: 5.5
+          y: 88.5
+          z: 376.5
+          yaw: 90.0
+          pitch: 10.0
+        title: "&4🎃 &lJACK CALABAZA &4🎃"
+        subtitle: "&eAparece cada hora · Da Packs, Fragmentos y Esencias de Boss"
+        actionbar: "&#FF6A00🎃 &6&lValeria: &fCada hora aparece &cJack Calabaza&f. ¡Derrótalo para obtener &6Esencias &fy &aPacks de Recursos&f!"
+        sound: "ENTITY_SKELETON_HORSE_AMBIENT"
+        pitch: 0.9
+      caja:
+        enabled: true
+        world: "Builds"
+        duration-ticks: 90
+        start:
+          x: -1025.5
+          y: 132.5
+          z: 1016.0
+          yaw: 90.0
+          pitch: 12.0
+        end:
+          x: -1026.5
+          y: 131.5
+          z: 1012.5
+          yaw: 65.0
+          pitch: 8.0
+        title: "&#FF6A00🔑 &lCAJA DE HALLOWEEN &6🔑"
+        subtitle: "&fReconstruye la Esencia de Boss y canjea la Llave Halloween"
+        actionbar: "&#FF6A00🎃 &6&lValeria: &fTrae los fragmentos a mi menú para &6El Rescate de Boss &fy abrir la &6Caja de Halloween&f."
+        sound: "BLOCK_BELL_RESONATE"
+        pitch: 1.1
+
+# ------------------------------------------------------------------------------
+# 4. PUNTOS DE CONTRIBUCIÓN Y TOPS DEL EVENTO (Slot 15)
+# ------------------------------------------------------------------------------
+points:
+  mob-kill: 2
+  chest-open: 5
+  craft-essence: 25
+  craft-key: 100
+  boss-participation: 40
+  boss-top1: 150
+  boss-top2: 100
+  boss-top3: 75
+  donate-money-unit: 5000.0
+  donate-money-points: 10
+  donate-souls-unit: 25
+  donate-souls-points: 15
+
+top-rewards-lore:
+  top1:
+    - " &6🏆 &lTOP 1 CONTRIBUIDOR:"
+    - "  &8▪ &63x 🎃 Llave Halloween"
+    - "  &8▪ &e1x Etiqueta Exclusiva ʙᴏꜱꜱ"
+    - "  &8▪ &a$100,000 &7+ &31,000 Almas"
+  top2:
+    - " &f🥈 &lTOP 2 CONTRIBUIDOR:"
+    - "  &8▪ &62x 🎃 Llave Halloween"
+    - "  &8▪ &e1x Etiqueta Exclusiva ᴊᴀᴄᴋ"
+    - "  &8▪ &a$50,000 &7+ &3500 Almas"
+  top3:
+    - " &c🥉 &lTOP 3 CONTRIBUIDOR:"
+    - "  &8▪ &61x 🎃 Llave Halloween"
+    - "  &8▪ &e1x Etiqueta Exclusiva 🎃"
+    - "  &8▪ &a$25,000 &7+ &3250 Almas"
+  top10:
+    - " &e🎖 &lTOP 4 - 10 CONTRIBUIDORES:"
+    - "  &8▪ &61x Esencia de Boss"
+    - "  &8▪ &a$10,000 &7+ &3100 Almas"
+
+# ------------------------------------------------------------------------------
+# 5. EVENTO COMUNITARIO: "EL RESCATE DE BOSS" (7 NIVELES GLOBALES)
+# ------------------------------------------------------------------------------
+# Metas acumuladas entre TODOS los jugadores del servidor.
+# Al alcanzarse cada nivel, cada jugador puede reclamar su recompensa en el menú.
+community-rescue:
+  # Cantidades por clic en los botones de donación del submenú Rescate de Boss
+  donation:
+    money-small: 5000.0
+    money-large: 25000.0
+    souls-small: 25
+    souls-large: 100
+
+  levels:
+    1:
+      name: "&#FF6A00Nivel I &8▶ &fEl Despertar"
+      req-mobs: 200
+      req-bosses: 1
+      req-money: 50000.0
+      req-souls: 250
+      reward-description:
+        - " &8▪ &68x 🎃 Fragmento de Boss"
+        - " &8▪ &a$2,500 de Dinero"
+      reward-commands:
+        - "halloween giveitem %player% fragmentoboss 8"
+        - "eco give %player% 2500"
+    2:
+      name: "&#FF6A00Nivel II &8▶ &fCazadores de Criptas"
+      req-mobs: 500
+      req-bosses: 3
+      req-money: 150000.0
+      req-souls: 750
+      reward-description:
+        - " &8▪ &616x 🎃 Fragmento de Boss"
+        - " &8▪ &350 Almas"
+        - " &8▪ &a$5,000 de Dinero"
+      reward-commands:
+        - "halloween giveitem %player% fragmentoboss 16"
+        - "playerpoints:p give %player% 50"
+        - "eco give %player% 5000"
+    3:
+      name: "&#FF6A00Nivel III &8▶ &fRompiendo el Sello"
+      req-mobs: 1000
+      req-bosses: 6
+      req-money: 300000.0
+      req-souls: 1500
+      reward-description:
+        - " &8▪ &a1x Pack de Recursos"
+        - " &8▪ &624x 🎃 Fragmento de Boss"
+        - " &8▪ &a$10,000 de Dinero"
+      reward-commands:
+        - "halloween giveitem %player% packrecursos 1"
+        - "halloween giveitem %player% fragmentoboss 24"
+        - "eco give %player% 10000"
+    4:
+      name: "&#FF6A00Nivel IV &8▶ &fFuria de la Cosecha"
+      req-mobs: 1800
+      req-bosses: 10
+      req-money: 600000.0
+      req-souls: 3000
+      reward-description:
+        - " &8▪ &61x 🎃 Esencia de Boss"
+        - " &8▪ &3100 Almas"
+        - " &8▪ &a$15,000 de Dinero"
+      reward-commands:
+        - "halloween giveitem %player% esenciadeboss 1"
+        - "playerpoints:p give %player% 100"
+        - "eco give %player% 15000"
+    5:
+      name: "&#FF6A00Nivel V &8▶ &fAsedio Espectral"
+      req-mobs: 3000
+      req-bosses: 15
+      req-money: 1000000.0
+      req-souls: 5000
+      reward-description:
+        - " &8▪ &61x 🎃 Esencia de Boss"
+        - " &8▪ &a1x Pack de Recursos"
+        - " &8▪ &632x 🎃 Fragmento de Boss"
+      reward-commands:
+        - "halloween giveitem %player% esenciadeboss 1"
+        - "halloween giveitem %player% packrecursos 1"
+        - "halloween giveitem %player% fragmentoboss 32"
+    6:
+      name: "&#FF6A00Nivel VI &8▶ &fEl Último Bastión"
+      req-mobs: 4500
+      req-bosses: 22
+      req-money: 1750000.0
+      req-souls: 8000
+      reward-description:
+        - " &8▪ &62x 🎃 Esencia de Boss"
+        - " &8▪ &3200 Almas"
+        - " &8▪ &a$25,000 de Dinero"
+      reward-commands:
+        - "halloween giveitem %player% esenciadeboss 2"
+        - "playerpoints:p give %player% 200"
+        - "eco give %player% 25000"
+    7:
+      name: "&#FF6A00Nivel VII &8▶ &6&l¡RESCATE COMPLETADO!"
+      req-mobs: 6500
+      req-bosses: 30
+      req-money: 2500000.0
+      req-souls: 12000
+      reward-description:
+        - " &8▪ &61x 🎃 Llave Halloween 🎃"
+        - " &8▪ &61x 🎃 Esencia de Boss"
+        - " &8▪ &a$50,000 &7+ &3300 Almas"
+      reward-commands:
+        - "excellentcrates key give %player% halloween 1"
+        - "halloween giveitem %player% esenciadeboss 1"
+        - "playerpoints:p give %player% 300"
+        - "eco give %player% 50000"
+
+# ------------------------------------------------------------------------------
+# 6. MOBS DE ZONAS (Drops de 1 a 3 Fragmentos de Boss) Y SPAWNERS DE ZONA
+# ------------------------------------------------------------------------------
+mobs:
+  fragment-drop-min: 1
+  fragment-drop-max: 3
+  fragment-drop-chance: 1.0
+  # Lista de IDs de MythicMobs que cuentan como mobs del evento y dan 1-3 fragmentos
+  event-mythicmob-ids:
+    - "ZombieCripta1"
+    - "ZombieCripta2"
+    - "ZombieCripta3"
+    - "EsqueletoCripta1"
+    - "EsqueletoCripta2"
+    - "EsqueletoCripta3"
+    - "CaballeroErrante1"
+    - "CaballeroErrante2"
+    - "MinionCalabaza"
+    - "MurcielagoExplosivo"
+    - "Fantasma"
+
+# ------------------------------------------------------------------------------
+# 7. COFRES DE HALLOWEEN EN ZONAS
+# ------------------------------------------------------------------------------
+chests:
+  cooldown-seconds: 600
+  fragment-min: 2
+  fragment-max: 5
+  money-min: 250
+  money-max: 1000
+  souls-chance: 0.35
+  souls-min: 5
+  souls-max: 20
+
+# ------------------------------------------------------------------------------
+# 8. JEFE DE HALLOWEEN CADA HORA (Jinete Calabaza) Y RECOMPENSAS POR APORTE
+# ------------------------------------------------------------------------------
+hourly-boss:
+  enabled: true
+  interval-seconds: 3600
+  # Usa ThunderRaidBoss ("raidboss start") si está activo, o invoca JineteCalabaza de MythicMobs
+  use-raidboss-plugin: true
+  mythicmob-boss-id: "JineteCalabaza"
+  boss-display-keyword: "ᴊɪɴᴇᴛᴇ ᴄᴀʟᴀʙᴀᴢᴀ"
+  min-damage-for-reward: 25.0
+  rewards:
+    top1:
+      essences: 2
+      resource-packs: 1
+      fragments: 16
+      money: 15000.0
+      souls: 75
+    top2:
+      essences: 1
+      resource-packs: 1
+      fragments: 12
+      money: 10000.0
+      souls: 50
+    top3:
+      essences: 1
+      resource-packs: 1
+      fragments: 8
+      money: 5000.0
+      souls: 30
+    participant:
+      essences: 0
+      resource-packs: 1
+      fragments-min: 3
+      fragments-max: 6
+      money: 2000.0
+      souls: 10

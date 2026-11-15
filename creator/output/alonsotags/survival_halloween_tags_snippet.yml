@@ -1,0 +1,216 @@
+  # ================= HALLOWEEN 2026 =================
+  pincalabaza:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: true
+    Default-color: "&6"
+    Hide-flags: true
+    Tag: "{COLOR}🎃"
+    Displayname: "&7✎ &fPin &8▶ &6🎃"
+    Recognition-title: "&f"
+    Permission: "alonsotags.halloween.calabaza"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta exclusiva de Halloween 2026."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🎃 Halloween 2026"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🎃 Halloween 2026"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🎃 Halloween 2026"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &6🎃 &aequipada correctamente!"
+
+  pinmurcielago:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: true
+    Default-color: "&6"
+    Hide-flags: true
+    Tag: "{COLOR}🦇"
+    Displayname: "&7✎ &fPin &8▶ &6🦇"
+    Recognition-title: "&f"
+    Permission: "alonsotags.halloween.murcielago"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta exclusiva de Halloween 2026."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🎃 Halloween 2026"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🎃 Halloween 2026"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🎃 Halloween 2026"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &6🦇 &aequipada correctamente!"
+
+  tagjack:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: true
+    Default-color: "&6"
+    Hide-flags: true
+    Tag: "{COLOR}ᴊᴀᴄᴋ"
+    Displayname: "&7✎ &fEtiqueta &8▶ &6ᴊᴀᴄᴋ"
+    Recognition-title: "&f"
+    Permission: "alonsotags.halloween.jack"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta exclusiva de Halloween 2026."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🎃 Halloween 2026"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🎃 Halloween 2026"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🎃 Halloween 2026"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &6ᴊᴀᴄᴋ &aequipada correctamente!"
+
+  tagboss:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&6"
+    Hide-flags: true
+    Tag: "&#FEBA17ʙ&#FECC3Cᴏ&#FFDE60ꜱ&#FFF085ꜱ"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#FEBA17ʙ&#FECC3Cᴏ&#FFDE60ꜱ&#FFF085ꜱ"
+    Recognition-title: "&f"
+    Permission: "alonsotags.halloween.boss"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta exclusiva de Halloween 2026."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🎃 Halloween 2026"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🎃 Halloween 2026"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🎃 Halloween 2026"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &#FEBA17ʙ&#FECC3Cᴏ&#FFDE60ꜱ&#FFF085ꜱ &aequipada correctamente!"

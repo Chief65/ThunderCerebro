@@ -1,0 +1,23 @@
+material: GOLDEN_SWORD
+name: '&6&lEspada del Calabazo'
+lore:
+- '&7Al golpear, el objetivo se queda'
+- '&7con una calabaza en la cabeza.'
+amount: 1
+
+activators:
+  calabaza:
+    option: PLAYER_HIT_PLAYER
+    detailedSlots:
+    - -1
+    playerCommands:
+    - execute as %target% unless items entity @s armor.head * run item replace entity @s armor.head with minecraft:carved_pumpkin
+    - DELAY 10
+    - execute as %target% if items entity @s armor.head minecraft:carved_pumpkin run item replace entity @s armor.head with minecraft:air
+    cooldownFeatures:
+      cooldown: 15
+      isCooldownInTicks: false
+      cooldownMsg: '&cEspera &e%time_S%s&c.'
+      displayCooldownMessage: true
+      cancelEventIfInCooldown: false
+      pauseWhenOffline: false

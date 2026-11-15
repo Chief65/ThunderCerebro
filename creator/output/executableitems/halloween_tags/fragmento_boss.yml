@@ -1,0 +1,105 @@
+name: '&#FF6A00🎃 &#FF6A00&lE&#FF7000&ls&#FF7600&le&#FF7C00&ln&#FF8200&lc&#FF8700&li&#FF8C00&la &#FF8400&ld&#FF7800&le &#FF7100&lB&#FF7A00&lo&#FF8300&ls&#FF8C00&ls &aꜰʀᴀɢ'
+lore:
+- '&8ʜᴀʟʟᴏᴡᴇᴇɴ 2026'
+- ''
+- ' &7Moneda de cambio'
+- ' &7obtenida en combate.'
+- ''
+- ' &7ᴛʀᴀᴅᴇᴀʟᴏ'
+- ' &e/halloween2026'
+- ''
+- ' &#A84EDE&lE&#9B45DF&lP&#8E3CE0&lI&#8033E1&lC&#732AE2&lA &e⭐⭐⭐&7⭐⭐'
+material: ORANGE_DYE
+glow: true
+disableStack: false
+keepItemOnDeath: false
+canBeUsedOnlyByTheOwner: false
+storeItemInfo: false
+unbreakable: false
+usage: 0
+usageLimit: -1
+cancelEventIfNoPerm: false
+cancelEventIfNotOwner: false
+disabledWorlds: []
+config_5: true
+disableEnchantGlide: false
+onlyOwnerBlackListedActivators: []
+isDurabilityBasedOnUsage: false
+cancelEventIfNoPermission: false
+whitelistedWorlds: []
+glider: false
+keepDefaultAttributes: false
+hiders:
+  hideEnchantments: true
+  hideUnbreakable: true
+  hideAttributes: true
+  hidePotionEffects: true
+  hideAdditionalTooltip: true
+  hideTooltip: false
+  hideToolTip: false
+  hideUsage: true
+  hideDestroys: false
+  hidePlacedOn: false
+  hideDye: false
+  hideArmorTrim: false
+giveFirstJoinFeatures:
+  giveFirstJoin: false
+  giveFirstJoinAmount: 1
+  giveFirstJoinSlot: 0
+restrictions:
+  cancel-item-place: true
+  cancel-item-craft: true
+  cancel-anvil: true
+  locked-in-inventory: false
+variables: {}
+activators:
+  activator1:
+    name: '&eInfo Uso'
+    option: PLAYER_RIGHT_CLICK
+    typeTarget: NO_TYPE_TARGET
+    usageModification: 0
+    cancelEvent: true
+    noActivatorRunIfTheEventIsCancelled: false
+    autoUpdateItem: false
+    cooldownFeatures:
+      cooldown: 3
+      displayCooldownMessage: false
+      cancelEventIfInCooldown: true
+      pausePlaceholdersConditions: {}
+    globalCooldownFeatures:
+      cooldown: 0
+      displayCooldownMessage: false
+    otherEICooldowns: {}
+    requiredItems: {}
+    requiredExecutableItems: {}
+    requiredMagics: {}
+    detailedSlots:
+    - -1
+    - 40
+    playerCommands:
+    - 'execute at %player% run playsound minecraft:block.note_block.pling master %player% ~ ~ ~ 0.9 1.6'
+    - 'title %player% actionbar {"text":"","extra":[{"text":"🎃 ","color":"gold"},{"text":"Usa este objeto en ","color":"gold"},{"text":"/halloween2026","color":"yellow","bold":true}]}'
+displayConditions:
+  playerConditions: {}
+  worldConditions: {}
+  itemConditions: {}
+  placeholdersConditions: {}
+  enableFeature: false
+foodFeatures:
+  isMeat: false
+  nutrition: 1
+  saturation: 1
+  canAlwaysEat: false
+consumableFeatures:
+  isConsumable: false
+  animation: EAT
+  hasConsumableParticles: true
+  consumeSeconds: 3
+weaponFeatures:
+  cancelDefaultDamage: false
+  damagePerHit: 1
+  canUseOnlyDuringBlocking: false
+  cancelSwordBlockingDamage: false
+  swordBlockingDamageMultiplier: 1.0
+  customSwordBlockingTime: 0
+recognitions: []

@@ -1,0 +1,3303 @@
+#Create as many tags as you want here.
+#Just make sure you FOLLOW the format.
+#Tags will appear in the same order.
+#Read more about commands on https://alonsoaliaga.com/AlonsoTags/command-modifiers
+Tags: 
+  Spain:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#F52727&nᴇ&#F5F527&nꜱ&#F52727&nᴘ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#F52727&nᴇ&#F5F527&nꜱ&#F52727&nᴘ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.spain"
+    Price: 0
+    Cost:
+      #Type? Available types: LEVEL,VAULT,TOKEN_MANAGER,PLAYER_POINTS,MATERIAL
+      Type: "VAULT"
+      #Material if type is MATERIAL?
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Tag for beginners."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(1/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(1/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(1/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&cYou don't have permission to use this tag!"
+    Not-enough-money-message: "&cYou don't have enough money to purchase this tag!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post: []
+      
+#Create as many tags as you want here.
+#Just make sure you FOLLOW the format.
+#Tags will appear in the same order.
+#Read more about commands on https://alonsoaliaga.com/AlonsoTags/command-modifiers
+# ================= PUESTO 2 - ARGENTINA (Subcampeón) =================
+  Argentina:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#6CACE4&nᴀ&#FFFFFF&nʀ&#6CACE4&nɢ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#6CACE4&nᴀ&#FFFFFF&nʀ&#6CACE4&nɢ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.argentina"
+    Price: 0
+    Cost:
+      #Type? Available types: LEVEL,VAULT,TOKEN_MANAGER,PLAYER_POINTS,MATERIAL
+      Type: "VAULT"
+      #Material if type is MATERIAL?
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(2/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(2/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(2/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lARG &aequipada correctamente!"
+
+  # ================= PUESTO 3 - INGLATERRA (Tercer puesto) =================
+  Inglaterra:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#CF142B&nɪ&#FFFFFF&nɴ&#CF142B&nɢ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#CF142B&nɪ&#FFFFFF&nɴ&#CF142B&nɢ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.inglaterra"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(3/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(3/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(3/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lING &aequipada correctamente!"
+
+  # ================= PUESTO 4 - FRANCIA (Cuarto puesto) =================
+  Francia:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#0055A4&nꜰ&#FFFFFF&nʀ&#EF4135&nᴀ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#0055A4&nꜰ&#FFFFFF&nʀ&#EF4135&nᴀ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.francia"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(4/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(4/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(4/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lFRA &aequipada correctamente!"
+
+  # ================= PUESTO 5 - MARRUECOS (Cuartofinalista) =================
+  Marruecos:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#C1272D&nᴍ&#006233&nᴀ&#C1272D&nʀ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#C1272D&nᴍ&#006233&nᴀ&#C1272D&nʀ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.marruecos"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(5/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(5/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(5/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lMAR &aequipada correctamente!"
+
+  # ================= PUESTO 6 - BÉLGICA (Cuartofinalista) =================
+  Belgica:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#000000&nʙ&#FAE042&nᴇ&#ED2939&nʟ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#000000&nʙ&#FAE042&nᴇ&#ED2939&nʟ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.belgica"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(6/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(6/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(6/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lBEL &aequipada correctamente!"
+
+  # ================= PUESTO 7 - NORUEGA (Cuartofinalista) =================
+  Noruega:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#BA0C2F&nɴ&#00205B&nᴏ&#BA0C2F&nʀ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#BA0C2F&nɴ&#00205B&nᴏ&#BA0C2F&nʀ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.noruega"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(7/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(7/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(7/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lNOR &aequipada correctamente!"
+
+  # ================= PUESTO 8 - SUIZA (Cuartofinalista) =================
+  Suiza:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#FF0000&nꜱ&#FFFFFF&nᴜ&#FF0000&nɪ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#FF0000&nꜱ&#FFFFFF&nᴜ&#FF0000&nɪ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.suiza"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(8/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(8/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(8/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lSUI &aequipada correctamente!"
+
+  # ================= PUESTO 9 - BRASIL (Eliminado en Octavos) =================
+  Brasil:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#009739&nʙ&#FEDD00&nʀ&#002776&nᴀ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#009739&nʙ&#FEDD00&nʀ&#002776&nᴀ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.brasil"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(9/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(9/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(9/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lBRA &aequipada correctamente!"
+
+  # ================= PUESTO 10 - PORTUGAL (Eliminado en Octavos) =================
+  Portugal:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#046A38&nᴘ&#DA291C&nᴏ&#046A38&nʀ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#046A38&nᴘ&#DA291C&nᴏ&#046A38&nʀ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.portugal"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(10/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(10/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(10/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lPOR &aequipada correctamente!"
+      
+# ================= PUESTO 11 - ESTADOS UNIDOS (Eliminado en Octavos) =================
+  EstadosUnidos:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#B22234&nᴜ&#FFFFFF&nꜱ&#3C3B6E&nᴀ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#B22234&nᴜ&#FFFFFF&nꜱ&#3C3B6E&nᴀ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.estadosunidos"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(11/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(11/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(11/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lUSA &aequipada correctamente!"
+
+  # ================= PUESTO 12 - MÉXICO (Eliminado en Octavos) =================
+  Mexico:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#006341&nᴍ&#FFFFFF&nᴇ&#CE1126&nx&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#006341&nᴍ&#FFFFFF&nᴇ&#CE1126&nx&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.mexico"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(12/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(12/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(12/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lMEX &aequipada correctamente!"
+
+  # ================= PUESTO 13 - SUIZA (Eliminado en Octavos) =================
+  Suiza2:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#FF0000&nꜱ&#FFFFFF&nᴜ&#FF0000&nɪ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#FF0000&nꜱ&#FFFFFF&nᴜ&#FF0000&nɪ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.suiza"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(13/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(13/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(13/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lSUI &aequipada correctamente!"
+
+  # ================= PUESTO 14 - EGIPTO (Eliminado en Octavos) =================
+  Egipto:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#CE1126&nᴇ&#FFFFFF&nɢ&#000000&nɪ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#CE1126&nᴇ&#FFFFFF&nɢ&#000000&nɪ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.egipto"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(14/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(14/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(14/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lEGI &aequipada correctamente!"
+
+  # ================= PUESTO 15 - CANADÁ (Eliminado en Octavos) =================
+  Canada:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#FF0000&nᴄ&#FFFFFF&nᴀ&#FF0000&nɴ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#FF0000&nᴄ&#FFFFFF&nᴀ&#FF0000&nɴ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.canada"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(15/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(15/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(15/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lCAN &aequipada correctamente!"
+
+  # ================= PUESTO 16 - PARAGUAY (Eliminado en Octavos) =================
+  Paraguay:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#D52B1E&nᴘ&#FFFFFF&nᴀ&#0038A8&nʀ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#D52B1E&nᴘ&#FFFFFF&nᴀ&#0038A8&nʀ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.paraguay"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(16/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(16/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(16/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lPAR &aequipada correctamente!"
+
+  # ================= PUESTO 17 - AUSTRIA (Eliminado en Octavos) =================
+  Austria:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#ED2939&nᴀ&#FFFFFF&nᴜ&#ED2939&nᴛ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#ED2939&nᴀ&#FFFFFF&nᴜ&#ED2939&nᴛ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.austria"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(17/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(17/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(17/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lAUT &aequipada correctamente!"
+
+  # ================= PUESTO 18 - CROACIA (Eliminado en Dieciseisavos) =================
+  Croacia:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#FF0000&nᴄ&#FFFFFF&nʀ&#171796&nᴏ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#FF0000&nᴄ&#FFFFFF&nʀ&#171796&nᴏ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.croacia"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(18/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(18/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(18/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lCRO &aequipada correctamente!"
+
+  # ================= PUESTO 19 - ARGELIA (Eliminado en Dieciseisavos) =================
+  Argelia:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#006233&nᴀ&#FFFFFF&nʟ&#006233&nɢ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#006233&nᴀ&#FFFFFF&nʟ&#006233&nɢ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.argelia"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(19/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(19/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(19/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lALG &aequipada correctamente!"
+
+  # ================= PUESTO 20 - ALEMANIA (Eliminado en Dieciseisavos) =================
+  Alemania:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#000000&nᴀ&#DD0000&nʟ&#FFCE00&nᴇ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#000000&nᴀ&#DD0000&nʟ&#FFCE00&nᴇ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.alemania"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(20/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(20/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(20/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lALE &aequipada correctamente!"
+      
+# ================= PUESTO 21 - PAÍSES BAJOS (Eliminado en Dieciseisavos) =================
+  PaisesBajos:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#AE1C28&nɴ&#FFFFFF&nᴇ&#21468B&nᴅ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#AE1C28&nɴ&#FFFFFF&nᴇ&#21468B&nᴅ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.paisesbajos"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(21/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(21/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(21/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lNED &aequipada correctamente!"
+
+  # ================= PUESTO 22 - SUECIA (Eliminado en Dieciseisavos) =================
+  Suecia:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#006AA7&nꜱ&#FECC02&nᴜ&#006AA7&nᴇ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#006AA7&nꜱ&#FECC02&nᴜ&#006AA7&nᴇ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.suecia"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(22/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(22/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(22/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lSUE &aequipada correctamente!"
+
+  # ================= PUESTO 23 - JAPÓN (Eliminado en Dieciseisavos) =================
+  Japon:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#FFFFFF&nᴊ&#BC002D&nᴀ&#FFFFFF&nᴘ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#FFFFFF&nᴊ&#BC002D&nᴀ&#FFFFFF&nᴘ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.japon"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(23/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(23/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(23/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lJAP &aequipada correctamente!"
+
+  # ================= PUESTO 24 - COSTA DE MARFIL (Eliminado en Dieciseisavos) =================
+  CostaDeMarfil:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#FF8200&nᴄ&#FFFFFF&nᴅ&#009E60&nᴍ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#FF8200&nᴄ&#FFFFFF&nᴅ&#009E60&nᴍ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.costademarfil"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(24/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(24/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(24/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lCDM &aequipada correctamente!"
+
+  # ================= PUESTO 25 - BOSNIA Y HERZEGOVINA (Eliminado en Dieciseisavos) =================
+  Bosnia:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#002395&nʙ&#FECB00&nɪ&#FFFFFF&nʜ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#002395&nʙ&#FECB00&nɪ&#FFFFFF&nʜ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.bosnia"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(25/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(25/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(25/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lBIH &aequipada correctamente!"
+
+  # ================= PUESTO 26 - SENEGAL (Eliminado en Dieciseisavos) =================
+  Senegal:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#00853F&nꜱ&#FDEF42&nᴇ&#E31B23&nɴ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#00853F&nꜱ&#FDEF42&nᴇ&#E31B23&nɴ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.senegal"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(26/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(26/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(26/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lSEN &aequipada correctamente!"
+
+  # ================= PUESTO 27 - RD CONGO (Eliminado en Dieciseisavos) =================
+  RDCongo:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#007FFF&nʀ&#F7D618&nᴅ&#CE1021&nᴄ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#007FFF&nʀ&#F7D618&nᴅ&#CE1021&nᴄ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.rdcongo"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(27/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(27/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(27/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lRDC &aequipada correctamente!"
+
+  # ================= PUESTO 28 - GHANA (Eliminado en Dieciseisavos) =================
+  Ghana:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#CE1126&nɢ&#FCD116&nʜ&#006B3F&nᴀ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#CE1126&nɢ&#FCD116&nʜ&#006B3F&nᴀ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.ghana"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(28/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(28/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(28/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lGHA &aequipada correctamente!"
+
+  # ================= PUESTO 29 - ECUADOR (Eliminado en Dieciseisavos) =================
+  Ecuador:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#FFDD00&nᴇ&#034EA2&nᴄ&#ED1C24&nᴜ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#FFDD00&nᴇ&#034EA2&nᴄ&#ED1C24&nᴜ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.ecuador"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(29/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(29/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(29/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lECU &aequipada correctamente!"
+
+  # ================= PUESTO 30 - AUSTRALIA (Eliminado en Dieciseisavos) =================
+  Australia:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#00008B&nᴀ&#FFFFFF&nᴜ&#FF0000&nꜱ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#00008B&nᴀ&#FFFFFF&nᴜ&#FF0000&nꜱ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.australia"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(30/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(30/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(30/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lAUS &aequipada correctamente!"
+      
+# ================= PUESTO 31 - CABO VERDE (Eliminado en Dieciseisavos) =================
+  CaboVerde:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#003893&nᴄ&#FFFFFF&nʙ&#CF2027&nᴠ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#003893&nᴄ&#FFFFFF&nʙ&#CF2027&nᴠ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.caboverde"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(31/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(31/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(31/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lCBV &aequipada correctamente!"
+
+  # ================= PUESTO 32 - SUDÁFRICA (Eliminado en Dieciseisavos) =================
+  Sudafrica:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#000000&nʀ&#FFB612&nꜱ&#007A4D&nᴀ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#000000&nʀ&#FFB612&nꜱ&#007A4D&nᴀ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.sudafrica"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(32/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(32/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(32/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lRSA &aequipada correctamente!"
+
+  # ================= PUESTO 33 - URUGUAY (Fase de Grupos) =================
+  Uruguay:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#FFFFFF&nᴜ&#75AADB&nʀ&#FCD116&nᴜ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#FFFFFF&nᴜ&#75AADB&nʀ&#FCD116&nᴜ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.uruguay"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(33/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(33/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(33/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lURU &aequipada correctamente!"
+
+  # ================= PUESTO 34 - ARABIA SAUDÍ (Fase de Grupos) =================
+  ArabiaSaudi:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#006C35&nᴋ&#FFFFFF&nꜱ&#006C35&nᴀ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#006C35&nᴋ&#FFFFFF&nꜱ&#006C35&nᴀ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.arabiasaudi"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(34/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(34/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(34/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lKSA &aequipada correctamente!"
+
+  # ================= PUESTO 35 - COREA DEL SUR (Fase de Grupos) =================
+  CoreaDelSur:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#FFFFFF&nᴋ&#CD2E3A&nᴏ&#0047A0&nʀ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#FFFFFF&nᴋ&#CD2E3A&nᴏ&#0047A0&nʀ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.coreadelsur"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(35/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(35/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(35/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lKOR &aequipada correctamente!"
+
+  # ================= PUESTO 36 - CHEQUIA (Fase de Grupos) =================
+  Chequia:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#FFFFFF&nᴄ&#D7141A&nᴢ&#11457E&nᴇ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#FFFFFF&nᴄ&#D7141A&nᴢ&#11457E&nᴇ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.chequia"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(36/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(36/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(36/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lCZE &aequipada correctamente!"
+
+  # ================= PUESTO 37 - CATAR (Fase de Grupos) =================
+  Catar:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#8D1B3D&nǫ&#FFFFFF&nᴀ&#8D1B3D&nᴛ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#8D1B3D&nǫ&#FFFFFF&nᴀ&#8D1B3D&nᴛ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.catar"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(37/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(37/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(37/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lQAT &aequipada correctamente!"
+
+  # ================= PUESTO 38 - TURQUÍA (Fase de Grupos) =================
+  Turquia:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#E30A17&nᴛ&#FFFFFF&nᴜ&#E30A17&nʀ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#E30A17&nᴛ&#FFFFFF&nᴜ&#E30A17&nʀ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.turquia"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(38/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(38/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(38/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lTUR &aequipada correctamente!"
+
+  # ================= PUESTO 39 - CURAZAO (Fase de Grupos) =================
+  Curazao:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#002B7F&nᴄ&#F9E814&nᴜ&#FFFFFF&nᴡ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#002B7F&nᴄ&#F9E814&nᴜ&#FFFFFF&nᴡ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.curazao"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(39/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(39/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(39/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lCUW &aequipada correctamente!"
+
+  # ================= PUESTO 40 - HAITÍ (Fase de Grupos) =================
+  Haiti:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#00209F&nʜ&#D21034&nᴀ&#00209F&nɪ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#00209F&nʜ&#D21034&nᴀ&#00209F&nɪ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.haiti"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(40/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(40/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(40/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lHAI &aequipada correctamente!"
+      
+# ================= PUESTO 41 - TÚNEZ (Fase de Grupos) =================
+  Tunez:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#E70013&nᴛ&#FFFFFF&nᴜ&#E70013&nɴ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#E70013&nᴛ&#FFFFFF&nᴜ&#E70013&nɴ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.tunez"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(41/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(41/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(41/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lTUN &aequipada correctamente!"
+
+  # ================= PUESTO 42 - NUEVA ZELANDA (Fase de Grupos) =================
+  NuevaZelanda:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#00247D&nɴ&#CC142B&nᴢ&#FFFFFF&nʟ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#00247D&nɴ&#CC142B&nᴢ&#FFFFFF&nʟ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.nuevazelanda"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(42/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(42/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(42/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lNZL &aequipada correctamente!"
+
+  # ================= PUESTO 43 - IRÁN (Fase de Grupos) =================
+  Iran:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#239F40&nɪ&#FFFFFF&nʀ&#DA0000&nɴ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#239F40&nɪ&#FFFFFF&nʀ&#DA0000&nɴ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.iran"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(43/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(43/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(43/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lIRN &aequipada correctamente!"
+
+  # ================= PUESTO 44 - IRAK (Fase de Grupos) =================
+  Irak:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#CE1126&nɪ&#FFFFFF&nʀ&#000000&nǫ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#CE1126&nɪ&#FFFFFF&nʀ&#000000&nǫ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.irak"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(44/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(44/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(44/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lIRQ &aequipada correctamente!"
+
+  # ================= PUESTO 45 - JORDANIA (Fase de Grupos) =================
+  Jordania:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#000000&nᴊ&#FFFFFF&nᴏ&#007A3D&nʀ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#000000&nᴊ&#FFFFFF&nᴏ&#007A3D&nʀ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.jordania"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(45/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(45/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(45/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lJOR &aequipada correctamente!"
+
+  # ================= PUESTO 46 - UZBEKISTÁN (Fase de Grupos) =================
+  Uzbekistan:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#0099B5&nᴜ&#FFFFFF&nᴢ&#1EB53A&nʙ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#0099B5&nᴜ&#FFFFFF&nᴢ&#1EB53A&nʙ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.uzbekistan"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(46/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(46/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(46/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lUZB &aequipada correctamente!"
+
+  # ================= PUESTO 47 - PANAMÁ (Fase de Grupos) =================
+  Panama:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#005293&nᴘ&#FFFFFF&nᴀ&#DA121A&nɴ&r"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#005293&nᴘ&#FFFFFF&nᴀ&#DA121A&nɴ&r"
+    Recognition-title: "&f"
+    Permission: "alonsotags.mundial.panama"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(47/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(47/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6🏆 Mundial 2026 &7(47/48)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lPAN &aequipada correctamente!"
+      
+      
+      
+  # ================= OG =================
+  og:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "&#27C2F5ᴏ&#27C2F5ɢ"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#27C2F5ᴏ&#27C2F5ɢ"
+    Recognition-title: "&f"
+    Permission: "alonsotags.leyendas.og"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6⌛ Leyendas &7(1/1)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6⌛ Leyendas &7(1/1)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6⌛ Leyendas &7(1/1)"
+      - ""
+      - " &8⁂ &#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA &e⭐⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&lOG &aequipada correctamente!"
+      
+      
+  # ================= PINS =================
+  67:
+    Material: PURPLE_CANDLE
+    Custom-model-data: 0
+    Dyeable: true
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "{COLOR}₆⁷"
+    Displayname: "&7✎ &fPin &8▶ &7₆⁷"
+    Recognition-title: "&f"
+    Permission: "alonsotags.pins.67"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6☺ Pins"
+      - ""
+      - " &8⁂ &#A84EDE&lE&#9B45DF&lP&#8E3CE0&lI&#8033E1&lC&#732AE2&lA &e⭐⭐⭐&7⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6☺ Pins"
+      - ""
+      - " &8⁂ &#A84EDE&lE&#9B45DF&lP&#8E3CE0&lI&#8033E1&lC&#732AE2&lA &e⭐⭐⭐&7⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6☺ Pins"
+      - ""
+      - " &8⁂ &#A84EDE&lE&#9B45DF&lP&#8E3CE0&lI&#8033E1&lC&#732AE2&lA &e⭐⭐⭐&7⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&l₆⁷ &aequipada correctamente!"
+      
+  feliz:
+    Material: PURPLE_CANDLE
+    Custom-model-data: 0
+    Dyeable: true
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "{COLOR}☺"
+    Displayname: "&7✎ &fPin &8▶ &7☺"
+    Recognition-title: "&f"
+    Permission: "alonsotags.pins.feliz"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6☺ Pins"
+      - ""
+      - " &8⁂ &#A84EDE&lE&#9B45DF&lP&#8E3CE0&lI&#8033E1&lC&#732AE2&lA &e⭐⭐⭐&7⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6☺ Pins"
+      - ""
+      - " &8⁂ &#A84EDE&lE&#9B45DF&lP&#8E3CE0&lI&#8033E1&lC&#732AE2&lA &e⭐⭐⭐&7⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6☺ Pins"
+      - ""
+      - " &8⁂ &#A84EDE&lE&#9B45DF&lP&#8E3CE0&lI&#8033E1&lC&#732AE2&lA &e⭐⭐⭐&7⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&l☺ &aequipada correctamente!"
+      
+  calavera:
+    Material: PURPLE_CANDLE
+    Custom-model-data: 0
+    Dyeable: true
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "{COLOR}☠"
+    Displayname: "&7✎ &fPin &8▶ &7☠"
+    Recognition-title: "&f"
+    Permission: "alonsotags.pins.calavera"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6☺ Pins"
+      - ""
+      - " &8⁂ &#A84EDE&lE&#9B45DF&lP&#8E3CE0&lI&#8033E1&lC&#732AE2&lA &e⭐⭐⭐&7⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6☺ Pins"
+      - ""
+      - " &8⁂ &#A84EDE&lE&#9B45DF&lP&#8E3CE0&lI&#8033E1&lC&#732AE2&lA &e⭐⭐⭐&7⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6☺ Pins"
+      - ""
+      - " &8⁂ &#A84EDE&lE&#9B45DF&lP&#8E3CE0&lI&#8033E1&lC&#732AE2&lA &e⭐⭐⭐&7⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&l☠ &aequipada correctamente!"
+      
+  Minero:
+    Material: LIME_CANDLE
+    Custom-model-data: 0
+    Dyeable: true
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "{COLOR}⛏"
+    Displayname: "&7✎ &fPin &8▶ &7⛏"
+    Recognition-title: "&f"
+    Permission: "alonsotags.pins.minero"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6☺ Pins "
+      - ""
+      - " &8⁂ &#4BFD00&lS&#47F504&lU&#44EC08&lP&#40E40C&lE&#3CDB10&lR &e⭐&7⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6☺ Pins "
+      - ""
+      - " &8⁂ &#4BFD00&lS&#47F504&lU&#44EC08&lP&#40E40C&lE&#3CDB10&lR &e⭐&7⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6☺ Pins "
+      - ""
+      - " &8⁂ &#4BFD00&lS&#47F504&lU&#44EC08&lP&#40E40C&lE&#3CDB10&lR &e⭐&7⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&l⛏ &aequipada correctamente!"
+      
+  Cazador:
+    Material: LIME_CANDLE
+    Custom-model-data: 0
+    Dyeable: true
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "{COLOR}🗡"
+    Displayname: "&7✎ &fPin &8▶ &7🗡"
+    Recognition-title: "&f"
+    Permission: "alonsotags.pins.cazador"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6☺ Pins "
+      - ""
+      - " &8⁂ &#4BFD00&lS&#47F504&lU&#44EC08&lP&#40E40C&lE&#3CDB10&lR &e⭐&7⭐⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6☺ Pins "
+      - ""
+      - " &8⁂ &#4BFD00&lS&#47F504&lU&#44EC08&lP&#40E40C&lE&#3CDB10&lR &e⭐&7⭐⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6☺ Pins "
+      - ""
+      - " &8⁂ &#4BFD00&lS&#47F504&lU&#44EC08&lP&#40E40C&lE&#3CDB10&lR &e⭐&7⭐⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&l🗡 &aequipada correctamente!"
+      
+  campeon:
+    Material: LIGHT_BLUE_CANDLE
+    Custom-model-data: 0
+    Dyeable: true
+    Default-color: "&7"
+    Hide-flags: true
+    Tag: "{COLOR}🏹"
+    Displayname: "&7✎ &fPin &8▶ &7🏹"
+    Recognition-title: "&f"
+    Permission: "alonsotags.pins.campeon"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6☺ Pins "
+      - ""
+      - " &8⁂ &#008DFF&lR&#0AA1FF&lA&#13B4FF&lR&#1DC8FF&lA &e⭐⭐&7⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6☺ Pins "
+      - ""
+      - " &8⁂ &#008DFF&lR&#0AA1FF&lA&#13B4FF&lR&#1DC8FF&lA &e⭐⭐&7⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6☺ Pins "
+      - ""
+      - " &8⁂ &#008DFF&lR&#0AA1FF&lA&#13B4FF&lR&#1DC8FF&lA &e⭐⭐&7⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &f&l🏹 &aequipada correctamente!"
+      
+  hack:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: true
+    Default-color: "&a"
+    Hide-flags: true
+    Tag: "{COLOR}ʜᴀᴄᴋ"
+    Displayname: "&7✎ &fEtiqueta &8▶ &aʜᴀᴄᴋ"
+    Recognition-title: "&f"
+    Permission: "alonsotags.random.hack"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6☺ Random "
+      - ""
+      - " &8⁂ &#008DFF&lR&#0AA1FF&lA&#13B4FF&lR&#1DC8FF&lA &e⭐⭐&7⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6☺ Random "
+      - ""
+      - " &8⁂ &#008DFF&lR&#0AA1FF&lA&#13B4FF&lR&#1DC8FF&lA &e⭐⭐&7⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6☺ Random "
+      - ""
+      - " &8⁂ &#008DFF&lR&#0AA1FF&lA&#13B4FF&lR&#1DC8FF&lA &e⭐⭐&7⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &aʜᴀᴄᴋ &aequipada correctamente!"
+      
+  op:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: false
+    Default-color: "&f"
+    Hide-flags: true
+    Tag: "&#FF4B4B&k||&#FC1616ᴏᴘ&#FF4B4B&k||"
+    Displayname: "&7✎ &fEtiqueta &8▶ &#FF4B4B&k||&#FC1616ᴏᴘ&#FF4B4B&k||"
+    Recognition-title: "&f"
+    Permission: "alonsotags.exclusivos.op"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6☺ Exlusivos "
+      - ""
+      - " &8⁂ &#FF4B4B&l¡&#FF8B2D&lL&#FFD031&lI&#DCFF39&lM&#A5FF3F&lI&#6DFF45&lT&#3BFFC7&lE&#58D0FF&lD&#5489FF&l! &#FD9A00&m⭐&#FAB300&m⭐&#F6CD00&m⭐&#F3E600&m⭐&#EFFF00&m⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6☺ Exlusivos "
+      - ""
+      - " &8⁂ &#FF4B4B&l¡&#FF8B2D&lL&#FFD031&lI&#DCFF39&lM&#A5FF3F&lI&#6DFF45&lT&#3BFFC7&lE&#58D0FF&lD&#5489FF&l! &#FD9A00&m⭐&#FAB300&m⭐&#F6CD00&m⭐&#F3E600&m⭐&#EFFF00&m⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6☺ Exlusivos "
+      - ""
+      - " &8⁂ &#FF4B4B&l¡&#FF8B2D&lL&#FFD031&lI&#DCFF39&lM&#A5FF3F&lI&#6DFF45&lT&#3BFFC7&lE&#58D0FF&lD&#5489FF&l! &#FD9A00&m⭐&#FAB300&m⭐&#F6CD00&m⭐&#F3E600&m⭐&#EFFF00&m⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &aʜᴀᴄᴋ &aequipada correctamente!"
+      
+  luna:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: true
+    Default-color: "&d☽"
+    Hide-flags: true
+    Tag: "{COLOR}☽"
+    Displayname: "&7✎ &fEtiqueta &8▶ &d☽"
+    Recognition-title: "&f"
+    Permission: "alonsotags.random.luna"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6Afk "
+      - ""
+      - " &8⁂ &#008DFF&lR&#0AA1FF&lA&#13B4FF&lR&#1DC8FF&lA &e⭐⭐&7⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6Afk "
+      - ""
+      - " &8⁂ &#008DFF&lR&#0AA1FF&lA&#13B4FF&lR&#1DC8FF&lA &e⭐⭐&7⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6Afk "
+      - ""
+      - " &8⁂ &#008DFF&lR&#0AA1FF&lA&#13B4FF&lR&#1DC8FF&lA &e⭐⭐&7⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &d☽ &aequipada correctamente!"
+      
+      
+      
+  zzz:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: true
+    Default-color: "&d"
+    Hide-flags: true
+    Tag: "{COLOR}ZzZ"
+    Displayname: "&7✎ &fEtiqueta &8▶ &dZzZ"
+    Recognition-title: "&f"
+    Permission: "alonsotags.random.zzz"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6Afk "
+      - ""
+      - " &8⁂ &#008DFF&lR&#0AA1FF&lA&#13B4FF&lR&#1DC8FF&lA &e⭐⭐&7⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6Afk "
+      - ""
+      - " &8⁂ &#008DFF&lR&#0AA1FF&lA&#13B4FF&lR&#1DC8FF&lA &e⭐⭐&7⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6Afk "
+      - ""
+      - " &8⁂ &#008DFF&lR&#0AA1FF&lA&#13B4FF&lR&#1DC8FF&lA &e⭐⭐&7⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &bZzZ &aequipada correctamente!"
+      
+  zzz:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: true
+    Default-color: "&d"
+    Hide-flags: true
+    Tag: "{COLOR}ZzZ"
+    Displayname: "&7✎ &fEtiqueta &8▶ &dZzZ"
+    Recognition-title: "&f"
+    Permission: "alonsotags.random.zzz"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6Afk "
+      - ""
+      - " &8⁂ &#008DFF&lR&#0AA1FF&lA&#13B4FF&lR&#1DC8FF&lA &e⭐⭐&7⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6Afk "
+      - ""
+      - " &8⁂ &#008DFF&lR&#0AA1FF&lA&#13B4FF&lR&#1DC8FF&lA &e⭐⭐&7⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6Afk "
+      - ""
+      - " &8⁂ &#008DFF&lR&#0AA1FF&lA&#13B4FF&lR&#1DC8FF&lA &e⭐⭐&7⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &dZzZ &aequipada correctamente!"
+ 
+  off:
+    Material: NAME_TAG
+    Custom-model-data: 0
+    Dyeable: true
+    Default-color: "&d"
+    Hide-flags: true
+    Tag: "{COLOR}ᴏꜰꜰ"
+    Displayname: "&7✎ &fEtiqueta &8▶ &dᴏꜰꜰ"
+    Recognition-title: "&f"
+    Permission: "alonsotags.random.off"
+    Price: 0
+    Cost:
+      Type: "VAULT"
+      Material: "DIAMOND"
+    Unbreakable: false
+    Description:
+    - "&7Etiqueta para principiantes."
+    Lore:
+      Locked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6Afk "
+      - ""
+      - " &8⁂ &#008DFF&lR&#0AA1FF&lA&#13B4FF&lR&#1DC8FF&lA &e⭐⭐&7⭐⭐⭐"
+      - " "
+      - " &c🔒 Bloqueado"
+      Unlocked:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6Afk "
+      - ""
+      - " &8⁂ &#008DFF&lR&#0AA1FF&lA&#13B4FF&lR&#1DC8FF&lA &e⭐⭐&7⭐⭐⭐"
+      - " "
+      - "&7▶ Click: Seleccionar"
+      Selected:
+      - "&8Cosmetico"
+      - ""
+      - " &8&l| &7Colección:"
+      - " &6Afk "
+      - ""
+      - " &8⁂ &#008DFF&lR&#0AA1FF&lA&#13B4FF&lR&#1DC8FF&lA &e⭐⭐&7⭐⭐⭐"
+      - " "
+      - "&a✔ Seleccionado"
+    No-permission-message: "&c¡No tienes permiso para usar esta etiqueta!"
+    Not-enough-money-message: "&c¡No tienes suficiente dinero para comprar esta etiqueta!"
+    Purchase-commands: []
+    Select-commands:
+      Pre: []
+      Post:
+      - "[SOUND]LEVEL_UP,1,1"
+      - "[ACTION_BAR]&a¡Etiqueta &dᴏꜰꜰ &aequipada correctamente!"

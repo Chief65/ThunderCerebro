@@ -1,18 +1,450 @@
-# Configuracion de ThunderRaidBoss — Ambientacion: El Jinete Calabaza + Pack Lerfing
+# ==============================================================================
+# CONFIGURACIÓN MAESTRA — ThunderRaidBoss (Jefe Estático en Región + 3 Fases)
+# Compatible con boss_skills.yml y Lerfing_Skills_ES.yml + Bullets.yml
+# Usa códigos de color con '&' o '§' en todos los textos, mensajes y títulos.
+# ==============================================================================
+
 boss:
-  display-name: "§6🎃 §c§lEL JINETE CALABAZA §6🎃"
-  max-health: 1500.0
-  # En Fase 1 y 2 permanece sentado y tranquilo en su trono invocando hechizos de Lerfing y eventos.
-  # En Fase 3 (33% HP) se levanta y spawnea el mob real de MythicMobs (JineteCalabaza) para cazar jugadores.
+  # Nombre principal del Jefe (usado en hologramas y barras)
+  display-name: "&6🎃 &c&lEL JINETE CALABAZA &6🎃"
+  # Nombre que se inyecta en <caster.name> cuando MythicMobs ejecuta skills de boss_skills.yml o Lerfing_Skills_ES.yml
+  caster-name: "&6🎃 &c&lJinete Calabaza&r"
+  # Vida total unificada del encuentro (suma de las 3 fases)
+  max-health: 3000.0
+
+  # Porcentaje de vida (0.0 a 1.0) en el que pasa a Fase 2 y Fase 3
+  phase-2-threshold: 0.666
+  phase-3-threshold: 0.333
+
+  # Segundos de vulnerabilidad (Daño x2) al destruir todas las Calabazas de Ritual
+  vulnerable-duration-seconds: 8
+  # Bono máximo de agresividad a medida que baja la vida (acelera rotación orbital y frecuencia de eventos)
+  aggressiveness-max-bonus: 1.5
+
+  # Apariencia del Jefe en Fases 1 y 2 (cuando está sentado estático en su trono)
+  appearance:
+    skull-texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzk1YWZkMDE5OGJjM2ExODNlYzlkYjZmOGRjODY1Y2RkNDExMDQ5MmM3NGY4OWU1OWQ1MGIxMTA4YzhmYTBlYSJ9fX0="
+    phase-1-scale: 1.25
+    phase-2-scale: 1.40
+    phase-3-scale: 1.15
+    main-hand: "NETHERITE_AXE"
+    phase-2-offhand: "SOUL_LANTERN"
+
+  # Integración de entidades MythicMobs
   mythic-mobs:
+    # En Fase 1 y 2 vacío ("") usa el Jinete sentado en su trono sin IA.
+    phase-1: ""
+    phase-2: ""
+    # En Fase 3 se levanta y spawnea al JineteCalabaza de MythicMobs sobre su Corcel Esquelético
     phase-3: "JineteCalabaza"
     minion-primary: "MinionCalabaza"
     minion-secondary: "MurcielagoExplosivo"
+
+  # Configuración de Daño y Escudos
   damage:
+    # Multiplicador de daño directo cuando el escudo está activo (0.15 = 85% de reducción)
     shielded-direct-multiplier: 0.15
+    # Multiplicador de daño directo cuando se rompe el escudo (2.0 = Doble daño)
     vulnerable-direct-multiplier: 2.0
+    # Daño verdadero que sufre el Jefe cada vez que un jugador mata un Minion vinculado
     damage-per-minion-kill: 45.0
+    # Daño verdadero que sufre el Jefe cada vez que un jugador rompe una Calabaza de Ritual (Punto Débil)
     damage-per-weak-point: 90.0
-  lava-event:
+
+# ==============================================================================
+# DISPARADORES POR PORCENTAJE DE VIDA (Fiel a Invocar90Jinete..Invocar50Jinete)
+# Cuando la vida del Jefe baja de cada porcentaje (90%, 80%, 70%, 60%, 50%),
+# ejecuta automáticamente la skill configurada de boss_skills.yml / Lerfing_Skills_ES.yml.
+# ==============================================================================
+health-triggers:
+  enabled: true
+  purge-previous-minions: true
+  thresholds:
+    90:
+      mythic-skill: "Invocar90Jinete"
+      event: ""
+      activate-shield: false
+      message: "&8[&6🎃&8] &6&l🔥 ¡90% HP! &7El Jinete Calabaza desata su primera oleada (&eInvocar90Jinete&7)."
+    80:
+      mythic-skill: "Invocar80Jinete"
+      event: ""
+      activate-shield: false
+      message: "&8[&6🎃&8] &6&l🔥 ¡80% HP! &7El Jinete Calabaza refuerza la cosecha (&eInvocar80Jinete&7)."
+    70:
+      mythic-skill: "Invocar70Jinete"
+      event: ""
+      activate-shield: false
+      message: "&8[&6🎃&8] &6&l🔥 ¡70% HP! &7El Jinete Calabaza invoca más esbirros (&eInvocar70Jinete&7)."
+    60:
+      mythic-skill: "Invocar60Jinete"
+      event: ""
+      activate-shield: false
+      message: "&8[&6🎃&8] &c&l🔥 ¡60% HP! &7La cosecha maldita se intensifica (&eInvocar60Jinete&7)."
+    50:
+      mythic-skill: "Invocar50Jinete"
+      event: ""
+      activate-shield: false
+      message: "&8[&6🎃&8] &4&l🔥 ¡50% HP! &7El Jinete Calabaza desata su guardia personal (&eInvocar50Jinete&7)."
+
+# ==============================================================================
+# SECUENCIA Y FRECUENCIA DE EVENTOS POR FASE
+# mode:
+#   - "SEQUENCE": Ejecuta los eventos en el orden exacto de la lista (en bucle).
+#   - "RANDOM": Elige un evento al azar de la lista correspondiente a la fase actual.
+# ==============================================================================
+event-schedule:
+  mode: "SEQUENCE"
+  # Ticks base entre cada evento (20 ticks = 1 segundo). Se divide entre la agresividad actual.
+  base-interval-ticks: 220
+  min-interval-ticks: 90
+
+  phase-1-sequence:
+    - "swords"
+    - "minions"
+    - "storm"
+    - "weakpoints"
+    - "lava"
+    - "shockwave"
+
+  phase-2-sequence:
+    - "swords"
+    - "storm"
+    - "tornado"
+    - "bats"
+    - "weakpoints"
+    - "lava"
+    - "minions"
+    - "shockwave"
+
+  phase-3-sequence:
+    - "swords"
+    - "bats"
+    - "storm"
+    - "tornado"
+    - "weakpoints"
+    - "lava"
+    - "shockwave"
+
+# ==============================================================================
+# CONFIGURACIÓN DETALLADA DE CADA EVENTO Y SU SKILL DE MYTHICMOBS
+# En 'mythic-skill' (o 'mythic-skill-phase-1/2/3') puedes poner CUALQUIER skill de:
+#   - boss_skills.yml: lluviaespadasJinete, lluviatruenosJinete, Invocar90Jinete..Invocar50Jinete, InvocarMurcielagos, etc.
+#   - Lerfing_Skills_ES.yml: holy_sword_rain, defensive_sword_rain, demon_sword_summon_nokb, demon_sword_assault_nokb,
+#     demon_sword_encirclement_nokb, giant_sword_rain, lightning_strike_mob, lightning_storm_mob, targeted_lightning,
+#     lightning_line_mob, lightning_chase, tornado_bullets, skyking_tornado_bullets, tornado_circle, tornado_waves,
+#     hurricane_wave, fire_ground_slam, dripstone_smasher, corrupted_nebula, ice_explode2, etc.
+# ==============================================================================
+events:
+  swords:
+    enabled: true
+    # Skill principal a ejecutar en MythicMobs (boss_skills.yml / Lerfing_Skills_ES.yml)
+    mythic-skill: "lluviaespadasJinete"
+    mythic-skill-phase-1: "lluviaespadasJinete"
+    mythic-skill-phase-2: "lluviaespadasJinete"
+    mythic-skill-phase-3: "lluviaespadasJinete"
+    # Además de la skill en el boss, proyecta espadas sobre la posición de los jugadores en la arena
+    also-target-players: true
+    waves: 3
+    wave-interval-ticks: 15
+    bullets-per-player: 2
+    primary-bullet: "sword_bullet"
+    phase-2-bullet: "demon_sword_bullet"
+    spawn-giant-sword-in-phase-2: true
+    giant-sword-bullet: "giant_sword_bullet"
+
+  storm:
+    enabled: true
+    mythic-skill: "lluviatruenosJinete"
+    mythic-skill-phase-1: "lluviatruenosJinete"
+    mythic-skill-phase-2: "lluviatruenosJinete"
+    mythic-skill-phase-3: "lluviatruenosJinete"
+    also-target-players: true
+    random-surface-strikes: 4
+    primary-bullet: "lightning_bullet"
+    secondary-bullet: "blue_fire_bullet"
+    phase-2-cloud-bullet: "dark_cloud_bullet"
+
+  tornado:
+    enabled: true
+    mythic-skill: "skyking_tornado_bullets"
+    mythic-skill-phase-1: "tornado_bullets"
+    mythic-skill-phase-2: "skyking_tornado_bullets"
+    mythic-skill-phase-3: "hurricane_wave"
+    also-target-players: true
+    surface-spawns: 3
+    primary-bullet: "tornado_bullet"
+    secondary-bullet: "fire_dirt_wave"
+    mist-bullet: "ghost_mist"
+
+  minions:
+    enabled: true
+    # Usa directamente la skill de boss_skills.yml (Invocar90Jinete, Invocar80Jinete, etc.)
+    mythic-skill: "Invocar90Jinete"
+    mythic-skill-phase-1: "Invocar90Jinete"
+    mythic-skill-phase-2: "Invocar70Jinete"
+    mythic-skill-phase-3: "Invocar50Jinete"
+    purge-previous-minions: true
+    activate-shield: true
+    snap-to-walkable-surfaces: true
+    custom-name-format: "&6&l🎃 Minion Calabaza &c[-{damage} ❤ al Jinete]"
+    # Cantidad de respaldo si la skill no generase entidades
+    fallback-base-count: 4
+
+  bats:
+    enabled: true
+    # Usa directamente InvocarMurcielagos de boss_skills.yml
+    mythic-skill: "InvocarMurcielagos"
+    purge-previous-bats: true
+    activate-shield: false
+    snap-to-walkable-surfaces: true
+    fallback-count: 8
+
+  weakpoints:
+    enabled: true
+    mythic-skill: ""
+    activate-shield: true
+    base-count: 2
+    # Vida que cura cada Calabaza de Ritual viva al Jefe por segundo (0 = sin curación)
+    heal-per-second-per-crystal: 15.0
+    block-material: "JACK_O_LANTERN"
+    crystal-name: "&6&l🎃 CALABAZA DE RITUAL 🎃 &e[¡Rómpeme!]"
+
+  lava:
+    enabled: true
+    mythic-skill: ""
     lava-layers: 2
     spawn-safety-pillars: true
+    warning-ticks: 60
+    active-ticks: 120
+    damage-per-tick: 2.5
+    pillar-top-center-material: "JACK_O_LANTERN"
+    pillar-top-border-material: "CRYING_OBSIDIAN"
+    pillar-body-material: "OBSIDIAN"
+
+  shockwave:
+    enabled: true
+    mythic-skill: ""
+    charge-ticks: 30
+    horizontal-power: 1.35
+    vertical-power: 1.05
+    sneak-multiplier: 0.55
+    fall-immunity-ms: 6000
+
+# ==============================================================================
+# HOLOGRAMA FLOTANTE SOBRE EL JEFE
+# Placeholders: {display_name}, {phase_line}, {hp}, {max_hp}, {health_bar}, {status_line}, {aggr}, {weakpoints}, {minions}
+# ==============================================================================
+hologram:
+  enabled: true
+  scale: 1.15
+  y-offset-seated: 3.1
+  y-offset-mounted: 3.3
+  health-bar-segments: 20
+  phase-1-line: "&e🪑 Fase I: Sentado en su Trono (Tranquilo)"
+  phase-2-line: "&6🔥 Fase II: Sentado en su Trono (Canalizando)"
+  phase-3-line: "&4🐎 Fase III: ¡Desatado en su Corcel Cazando!"
+  status-vulnerable: "&a&l⚡ VULNERABLE (DAÑO x2.0) ⚡"
+  status-shielded: "&d&l🛡 ESCUDO MALDITO (Rompe Calabazas / Mata Mobs)"
+  status-normal: "&6🎃 Agresividad x{aggr}"
+  lines:
+    - "{display_name} &8┃ &c❤ {hp}/{max_hp}"
+
+# ==============================================================================
+# BARRA DE JEFE SUPERIOR (BOSSBAR)
+# Placeholders: {phase_tag}, {display_name}, {hp}, {max_hp}, {state_tag}, {aggr}, {weakpoints}, {minions}
+# ==============================================================================
+bossbar:
+  title-format: "{display_name} &8┃ {phase_tag}"
+  color: "YELLOW"
+  style: "SEGMENTED_12"
+  create-fog: true
+  phase-1-color: "YELLOW"
+  phase-2-color: "YELLOW"
+  phase-3-color: "YELLOW"
+  phase-1-tag: "&e&lFASE 1/3 (EN TRONO)"
+  phase-2-tag: "&6&lFASE 2/3 (IRA LERFING)"
+  phase-3-tag: "&5&lFASE 3/3 (CAZADOR)"
+  state-vulnerable: "&a&l⚡ VULNERABLE (x2) ⚡"
+  state-shield-weakpoints: "&d&l🛡 ESCUDO ({weakpoints} CALABAZAS)"
+  state-shield-minions: "&c&l🛡 ESCUDO ({minions} ESBIRROS)"
+  state-normal: "&6🎃 FURIA x{aggr}"
+
+# ==============================================================================
+# TÍTULOS EN PANTALLA (TITLES & SUBTITLES)
+# Tiempos en ticks (20 ticks = 1 segundo)
+# ==============================================================================
+titles:
+  start:
+    enabled: true
+    title: "&6&l🎃 EL JINETE CALABAZA 🎃"
+    subtitle: "&eFase I · El Señor de la Cosecha Observa en Calma"
+    fade-in: 5
+    stay: 45
+    fade-out: 10
+  phase-2:
+    enabled: true
+    title: "&c&l🎃 FASE 2 / 3 🎃"
+    subtitle: "&6El Jinete canaliza los hechizos de Lerfing y Boss Skills"
+    fade-in: 5
+    stay: 50
+    fade-out: 10
+  phase-3:
+    enabled: true
+    title: "&5&l🐎 ¡FASE FINAL: A LA CAZA! 🐎"
+    subtitle: "&6¡El Jinete Calabaza ha abandonado su trono!"
+    fade-in: 5
+    stay: 55
+    fade-out: 10
+  lava:
+    enabled: true
+    title: "&6&l🎃 ¡MAR DE LAVA MALDITA! 🎃"
+    subtitle: "&e¡Sube a los Altares de Obsidiana y Calabaza!"
+    fade-in: 5
+    stay: 45
+    fade-out: 10
+  shield-broken:
+    enabled: true
+    title: "&a&l⚡ ¡ESCUDO ROTO! ⚡"
+    subtitle: "&e¡El Jinete Calabaza recibe el DOBLE de daño durante {seconds}s!"
+    fade-in: 5
+    stay: 35
+    fade-out: 10
+  victory:
+    enabled: true
+    title: "&6&l🏆 ¡VICTORIA! 🏆"
+    subtitle: "&aEl Jinete Calabaza ha sido derrotado por {killer}"
+    fade-in: 5
+    stay: 70
+    fade-out: 20
+  shockwave-subtitle: "&6🎃 ¡Explosión de Calabazas Malditas!"
+
+# ==============================================================================
+# MENSAJES DE CHAT Y ANUNCIOS DE COMBATE
+# Si dejas un mensaje vacío (""), no se enviará por chat.
+# ==============================================================================
+messages:
+  prefix: "&8[&6🎃&8] "
+  start-banner:
+    - "&8&m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    - "&6&l🎃 ¡EL JINETE CALABAZA OBSERVA DESDE SU TRONO! 🎃"
+    - "&7Fase Inicial: &eFase 1/3 (En reposo) &8| &7Vida Total: &c{max_hp} ❤"
+    - "&7En las Fases 1 y 2 te pondrá a prueba desde su trono con &6skills &7y &ccalabazas rituales&7."
+    - "&7¡En la &4Fase 3 &7montará su &fCorcel Esquelético &7y saldrá a cazarte personalmente!"
+    - "&8&m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+  phase-2-banner:
+    - "&8&m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    - "&6&l🎃 ¡FASE 2 DE 3: LA IRA DE LA COSECHA! 🎃"
+    - "&7El Jinete sigue en su trono, pero desata su arsenal de &eSkills Malditas&7."
+    - "&8&m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+  phase-3-banner:
+    - "&8&m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    - "&4&l🐎 ¡FASE FINAL (3 DE 3): EL JINETE CALABAZA SE LEVANTA A CAZAR! 🐎"
+    - "&7¡Ha abandonado su trono y cabalga sobre su &fCorcel Esquelético &7para daros caza!"
+    - "&8&m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+  victory-banner:
+    - "&8&m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    - "&6&l🏆 ¡EL JINETE CALABAZA HA SIDO DERROTADO! 🏆"
+    - "&7Golpe de gracia ejecutado por: &a&l{killer}"
+    - "&8&m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+
+  # Anuncios de eventos (puedes poner "" si ya usas el message{} interno de boss_skills.yml)
+  event-swords: "&8[&6🎃&8] &c&l🗡 ¡El Jinete Calabaza convoca la Lluvia de Espadas (&f{skill}&c&l)!"
+  event-storm: "&8[&6🎃&8] &b&l⚡ ¡El Jinete Calabaza desata la Tormenta Eléctrica (&f{skill}&b&l)!"
+  event-tornado: "&8[&6🎃&8] &6&l🌪 ¡El Jinete Calabaza invoca Vórtices y Tornados (&f{skill}&6&l)!"
+  event-minions: "&8[&6🎃&8] &6&l🎃 ¡LA COSECHA VIVIENTE DESPIERTA (&f{skill}&6&l)! &7Abate a los &eMinionCalabaza &7para drenar vida al Jinete."
+  event-bats: "&8[&6🎃&8] &4&l🦇 ¡BANDADA EXPLOSIVA (&f{skill}&4&l)! &7¡Cuidado con los &cMurciélagos Explosivos&7!"
+  event-weakpoints: "&8[&6🎃&8] &6&l🎃 ¡EL JINETE HA INVOCADO {count} CALABAZAS DE RITUAL! &7Destrúyelas para romper su escudo."
+  event-lava-start: "&8[&6🎃&8] &6&l🌋 ¡EL SUELO HIERVE! &e¡Sube a los Altares de Obsidiana y Calabaza en {seconds}s!"
+  event-lava-end: "&8[&6🎃&8] &7El mar de lava se ha retirado de las superficies."
+  event-shockwave: "&8[&6🎃&8] &6&l🎃 ¡RELINCHO ESPECTRAL DEL JINETE! &7(Agáchate con &fShift &7para resistir el empuje)"
+
+  weakpoint-destroyed: "&8[&6🎃&8] &6💥 &f{player} &7ha destrozado una &6Calabaza de Ritual &8(&c-{damage} ❤ al Jinete&8)"
+  shield-broken: "&8[&6🎃&8] &a&l⚡ ¡MALDICIÓN ROTA! &fEl Jinete Calabaza queda &aVULNERABLE (Daño x2) &fdurante {seconds} segundos."
+  minion-killed: "&8[&6🎃&8] &6👻 &f{player} &7abatió un esbirro vinculado &8(&c-{damage} ❤ al Jinete&8)"
+  shield-blocked-actionbar: "&6🛡 ¡Escudo Activo! Rompe las Calabazas de Ritual o mata esbirros (Daño reducido)"
+  stop: "&8[&6🎃&8] &eEncuentro finalizado: &f{reason}"
+
+# ==============================================================================
+# MÚSICA AMBIENTAL DE LA ZONA (Sonido continuo mientras el Boss está activo)
+# ==============================================================================
+music:
+  enabled: true
+  # Misma música que MiniBoss1 (The Immured Shaman): minecraft:music_disc.pigstep
+  sound: "minecraft:music_disc.pigstep"
+  volume: 10.0
+  pitch: 1.0
+  # Duración en segundos antes de reiniciar el bucle (Pigstep dura ~148s)
+  loop-seconds: 148
+  # Radio adicional alrededor del boss/arena para escuchar la música
+  extra-radius: 64.0
+
+# ==============================================================================
+# ACTIONBAR DINÁMICO (INSTRUCCIONES DE FASE + FURIA)
+# ==============================================================================
+actionbar:
+  enabled: true
+  format: "{task} &8┃ {fury}"
+  fury-format: "&6🔥 Furia: &e{fury_pct}% &7(x{aggr})"
+  task-lava: "&6🌋 ¡EL SUELO HIERVE! &eSube a los pilares de obsidiana"
+  task-vulnerable: "&a⚡ ¡ESCUDO ROTO! &f¡Ataca al Jinete ahora (Daño x2)!"
+  task-shield-weakpoints: "&d🛡 ¡Rompe las &f{weakpoints} &dcalabazas de ritual para quitar el escudo!"
+  task-shield-minions: "&c🛡 ¡Derrota a los &f{minions} &cguardianes para romper el escudo!"
+  task-phase-1: "&e⚔ Fase 1: Ataca al Jinete en su trono y esquiva sus habilidades"
+  task-phase-2: "&6🔥 Fase 2: ¡La ira despierta! Ataca al Jinete y rompe sus rituales"
+  task-phase-3: "&4🐎 Fase 3: ¡Cacería! Persigue y acaba con el Jinete"
+
+# ==============================================================================
+# BOSSBAR SECUNDARIA DE EVENTOS (SE REDUCE HASTA QUE TERMINA EL EVENTO)
+# ==============================================================================
+event-bossbar:
+  enabled: true
+  style: "SOLID"
+  storm-seconds: 5.0
+  tornado-seconds: 6.0
+  swords-title: "&c🗡 Lluvia de Espadas &8┃ &f{seconds}s"
+  storm-title: "&b⚡ Tormenta Eléctrica &8┃ &f{seconds}s"
+  tornado-title: "&6🌪 Tornados y Vórtices &8┃ &f{seconds}s"
+  lava-title: "&6🌋 El Suelo Hierve &8┃ &f{seconds}s"
+  shockwave-title: "&e🎃 Relincho Espectral &8┃ &f{seconds}s"
+  vulnerable-title: "&a⚡ Jinete Vulnerable (Daño x2) &8┃ &f{seconds}s"
+
+# ==============================================================================
+# CINEMÁTICAS DE SPAWN Y MUERTE (SOLO PARA JUGADORES EN LA ZONA DEL EVENTO)
+# ==============================================================================
+cinematics:
+  speaker-prefix: '&6🎃 &c&lᴊᴀᴄᴋ ᴄᴀʟᴀʙᴀᴢᴀ &8» &f'
+  phase-1-taunts:
+    - '¿Creéis que podéis bajarme de mi trono, pequeños mortales?'
+    - '¡Ja, ja, ja! Mis calabazas se alimentarán de vuestros huesos...'
+    - 'Soy Jack Calabaza, el Rey de la Cosecha... ¡y os voy a aplastar!'
+    - 'Corred si queréis, cabezas de carne... ¡de aquí no sale nadie entero!'
+    - '¿Eso es todo lo que tenéis? ¡Mi corcel tiene más fuerza en una pezuña!'
+  spawn:
+    enabled: true
+    dialog-1: '¿Osáis enfrentaros a vuestro nuevo rey?'
+    dialog-2: 'No sabéis lo que hacéis...'
+    dialog-3: 'Si he podido con Dragonmil65, podré con cualquier aventurero de baja clase...'
+    dialog-4: '¡Ahora veréis...!'
+  death:
+    enabled: true
+    dialog: 'Esta vez habéis tenido suerte... pero iré a recuperar fuerzas y volveré, cabezas de carne.'
+
+# ==============================================================================
+# COORDENADAS GUARDADAS DE LA ARENA
+# ==============================================================================
+arena:
+  world: Builds
+  pos1:
+    x: -32
+    y: 60
+    z: 343
+  pos2:
+    x: 33
+    y: 126
+    z: 408
+  spawn:
+    x: 0.5
+    y: 86.0
+    z: 376.5
+    yaw: -100.04917
+    pitch: 0.0
