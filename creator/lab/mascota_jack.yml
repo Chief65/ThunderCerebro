@@ -1,0 +1,162 @@
+name: '&#FF6A00✔ &fMascota &8▶ &#FF6A00🎃 &lJack'
+lore:
+- '&8ᴄᴏꜱᴍᴇᴛɪᴄᴏ'
+- ''
+- ' &7Cosmético listo'
+- ' &7para reclamar.'
+- ''
+- ' &8● &fMascota: &#FF6A00🎃 Jack'
+- ' &8● &fPasivas: &c+1.5 Daño &8| &b+15% Vel. &8| &7+5% Res. KB'
+- ' &7(ᴘᴇʀᴍᴀɴᴇɴᴛᴇ)'
+- ''
+- ' &8⁂ &#FF6A00&lL&#FF7700&lI&#FF8400&lM&#FF9100&lI&#FF9E00&lT&#FFAB00&lA&#FFB800&lD&#FFC500&lA &e⭐⭐⭐⭐⭐'
+- ''
+- '&7▶ ᴄʟɪᴄᴋ ᴅᴇʀ - ʀᴇᴄʟᴀᴍᴀʀ'
+material: PLAYER_HEAD
+headValue: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDNjMDAxNTRjNTYxZjNkNjZhYzY5YjM3ZDA1NmE2MTBmMzcwMGY0MWVhOTMyM2NkZDQwZWViYTVlNmYzZGY5MSJ9fX0=
+glow: false
+disableStack: true
+keepItemOnDeath: false
+canBeUsedOnlyByTheOwner: false
+storeItemInfo: false
+unbreakable: false
+usage: 1
+usageLimit: -1
+cancelEventIfNoPerm: false
+cancelEventIfNotOwner: false
+disabledWorlds: []
+config_5: true
+disableEnchantGlide: false
+onlyOwnerBlackListedActivators: []
+isDurabilityBasedOnUsage: false
+cancelEventIfNoPermission: false
+whitelistedWorlds: []
+glider: false
+keepDefaultAttributes: false
+hiders:
+  hideEnchantments: true
+  hideUnbreakable: true
+  hideAttributes: true
+  hidePotionEffects: true
+  hideAdditionalTooltip: true
+  hideTooltip: false
+  hideToolTip: false
+  hideUsage: true
+  hideDestroys: false
+  hidePlacedOn: false
+  hideDye: false
+  hideArmorTrim: false
+giveFirstJoinFeatures:
+  giveFirstJoin: false
+  giveFirstJoinAmount: 1
+  giveFirstJoinSlot: 0
+restrictions:
+  cancel-item-place: true
+  cancel-item-craft: true
+  cancel-anvil: true
+  locked-in-inventory: false
+variables: {}
+activators:
+  activator1:
+    name: '&6Reclamar Mascota Jack'
+    option: PLAYER_RIGHT_CLICK
+    typeTarget: NO_TYPE_TARGET
+    usageModification: -1
+    cancelEvent: true
+    noActivatorRunIfTheEventIsCancelled: false
+    autoUpdateItem: false
+    cooldownFeatures:
+      cooldown: 6
+      cooldownMsg: '&cEspera &f%time_S%s &cpara reclamar otra mascota.'
+      cancelEventIfInCooldown: true
+      pausePlaceholdersConditions: {}
+    globalCooldownFeatures:
+      cooldown: 0
+      displayCooldownMessage: false
+    otherEICooldowns: {}
+    requiredItems: {}
+    requiredExecutableItems: {}
+    requiredMagics: {}
+    detailedSlots:
+    - -1
+    - 40
+    playerCommands:
+    - 'effect give %player% minecraft:darkness 4 0 true'
+    - 'title %player% times 0 20 5'
+    - 'title %player% title "&#FF6A00🎃 Mascota Jack"'
+    - 'title %player% subtitle "&8▪ &fᴅᴇꜱʙʟᴏǫᴜᴇᴀɴᴅᴏ &8[&#FF6A00&m &8&m &8&m &8&m &8&m &r&8] &75s"'
+    - 'execute at %player% run playsound minecraft:block.pumpkin.carve master %player% ~ ~ ~ 0.9 1.0'
+    - 'execute at %player% run playsound minecraft:block.note_block.hat master %player% ~ ~ ~ 0.8 1.0'
+    - 'DELAY_TICK 10'
+    - 'title %player% title "&#FF6A00🎃 Mascota Jack"'
+    - 'title %player% subtitle "&8▪ &fᴅᴇꜱʙʟᴏǫᴜᴇᴀɴᴅᴏ &8[&#FF6A00&m &m &8&m &8&m &8&m &r&8] &74s"'
+    - 'execute at %player% run playsound minecraft:block.pumpkin.carve master %player% ~ ~ ~ 0.9 1.15'
+    - 'execute at %player% run playsound minecraft:block.note_block.hat master %player% ~ ~ ~ 0.8 1.1'
+    - 'DELAY_TICK 10'
+    - 'title %player% title "&#FF6A00🎃 Mascota Jack"'
+    - 'title %player% subtitle "&8▪ &fᴅᴇꜱʙʟᴏǫᴜᴇᴀɴᴅᴏ &8[&#FF6A00&m &m &m &8&m &8&m &r&8] &73s"'
+    - 'execute at %player% run playsound minecraft:block.pumpkin.carve master %player% ~ ~ ~ 0.9 1.3'
+    - 'execute at %player% run playsound minecraft:block.note_block.hat master %player% ~ ~ ~ 0.8 1.2'
+    - 'DELAY_TICK 10'
+    - 'title %player% title "&#FF6A00🎃 Mascota Jack"'
+    - 'title %player% subtitle "&8▪ &fᴅᴇꜱʙʟᴏǫᴜᴇᴀɴᴅᴏ &8[&#FF6A00&m &m &m &m &8&m &r&8] &72s"'
+    - 'execute at %player% run playsound minecraft:block.pumpkin.carve master %player% ~ ~ ~ 0.9 1.45'
+    - 'execute at %player% run playsound minecraft:block.note_block.hat master %player% ~ ~ ~ 0.8 1.3'
+    - 'DELAY_TICK 10'
+    - 'title %player% title "&#FF6A00🎃 Mascota Jack"'
+    - 'title %player% subtitle "&8▪ &fᴅᴇꜱʙʟᴏǫᴜᴇᴀɴᴅᴏ &8[&#FF6A00&m &m &m &m &m &r&8] &71s"'
+    - 'execute at %player% run playsound minecraft:block.pumpkin.carve master %player% ~ ~ ~ 0.9 1.6'
+    - 'execute at %player% run playsound minecraft:block.note_block.hat master %player% ~ ~ ~ 0.8 1.4'
+    - 'DELAY_TICK 10'
+    - 'execute at %player% run playsound minecraft:ui.toast.challenge_complete master %player% ~ ~ ~ 1 1.0'
+    - 'execute at %player% run playsound minecraft:entity.player.levelup master %player% ~ ~ ~ 1 1.4'
+    - 'execute at %player% run playsound minecraft:entity.firework_rocket.blast master %player% ~ ~ ~ 1 1.1'
+    - 'execute at %player% run playsound minecraft:entity.firework_rocket.twinkle master %player% ~ ~ ~ 1 1.0'
+    - 'PARTICLE FLAME 40 0.5 0.5'
+    - 'PARTICLE TOTEM 35 0.4 0.4'
+    - 'PARTICLE FIREWORK 30 0.4 0.4'
+    - 'title %player% times 0 35 10'
+    - 'title %player% title "&#FF6A00¡Mascota Desbloqueada!"'
+    - 'title %player% subtitle "&fᴍᴀꜱᴄᴏᴛᴀ ᴏʙᴛᴇɴɪᴅᴀ: &#FF6A00🎃 Jack"'
+    - 'lp user %player% permission set thunderpets.pet.jack true'
+    - 'pets equip calabaza_flotante %player%'
+    - 'title %player% actionbar "&a✔ &fᴍᴀꜱᴄᴏᴛᴀ ᴅᴇꜱʙʟᴏǫᴜᴇᴀᴅᴀ: &#FF6A00🎃 Jack"'
+    - 'SEND_MESSAGE &r'
+    - 'SEND_MESSAGE &8[&#FEEB00ThunderMc&8] &#FF6A00🎃 &lMASCOTA DESBLOQUEADA &8| &fHas desbloqueado a &#FF6A00Jack &7(para siempre)&f.'
+    - 'SEND_MESSAGE &r  &8• &fEstado: &aInvocada a tu lado'
+    - 'SEND_MESSAGE &r  &8• &fMenú: &7Usa &#FF6A00/pets &7para equiparla o guardarla cuando quieras.'
+    - 'SEND_MESSAGE &r'
+    playerConditions:
+      ifNotHasPermission:
+      - thunderpets.pet.jack
+      ifNotHasPermissionMsg: '&c&lERROR &8| &7Ya tienes desbloqueada la mascota &#FF6A00Jack&7.'
+    worldConditions: {}
+    itemConditions: {}
+    customConditions: {}
+    placeholdersConditions: {}
+    variablesModification: {}
+displayConditions:
+  playerConditions: {}
+  worldConditions: {}
+  itemConditions: {}
+  placeholdersConditions: {}
+  enableFeature: false
+foodFeatures:
+  isMeat: false
+  nutrition: 1
+  saturation: 0.5
+  canAlwaysEat: false
+consumableFeatures:
+  isConsumable: false
+  animation: EAT
+  hasConsumableParticles: true
+  consumeSeconds: 3
+weaponFeatures:
+  cancelDefaultDamage: false
+  damagePerHit: 1
+  canUseOnlyDuringBlocking: false
+  cancelSwordBlockingDamage: false
+  swordBlockingDamageMultiplier: 1.0
+  customSwordBlockingTime: 0
+whitelistedWorlds: []
+recognitions: []

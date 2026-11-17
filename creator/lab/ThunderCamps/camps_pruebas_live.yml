@@ -1,0 +1,81 @@
+camps:
+  '1':
+    display-name: '1'
+    spawn:
+      world: Builds
+      x: -1003.4894303209016
+      y: 123.0
+      z: 1028.4171144612205
+      yaw: 177.33563
+      pitch: 84.33059
+    chest:
+      world: Builds
+      x: -1004.0
+      y: 124.0
+      z: 1029.0
+      yaw: 0.0
+      pitch: 0.0
+  '2':
+    display-name: '2'
+    spawn:
+      world: Builds
+      x: -989.6575527078733
+      y: 124.0
+      z: 985.4231013635368
+      yaw: -79.764206
+      pitch: 80.69997
+    chest:
+      world: Builds
+      x: -990.0
+      y: 124.0
+      z: 985.0
+      yaw: 0.0
+      pitch: 0.0
+  '3':
+    display-name: '3'
+    spawn:
+      world: Builds
+      x: -918.1223028735426
+      y: 125.5
+      z: 983.4001822444868
+      yaw: -84.71442
+      pitch: 36.299896
+    chest:
+      world: Builds
+      x: -917.0
+      y: 126.0
+      z: 983.0
+      yaw: 0.0
+      pitch: 0.0
+  '4':
+    display-name: '4'
+    spawn:
+      world: Builds
+      x: -886.4725924831549
+      y: 130.875
+      z: 1018.5450165517304
+      yaw: -98.06436
+      pitch: 77.100006
+    chest:
+      world: Builds
+      x: -887.0
+      y: 130.0
+      z: 1018.0
+      yaw: 0.0
+      pitch: 0.0
+  '5':
+    display-name: '5'
+    spawn:
+      world: Builds
+      x: -922.7265564221733
+      y: 124.0
+      z: 1060.4395245535854
+      yaw: -102.86443
+      pitch: 64.35001
+    chest:
+      world: Builds
+      x: -923.0
+      y: 124.0
+      z: 1060.0
+      yaw: 0.0
+      pitch: 0.0
