@@ -29,6 +29,7 @@ Catálogo unificado y centralizado de la base de conocimiento de **ThunderCerebr
 - **[[wiki/concepts/monetizacion-modelo-negocio|Modelo de Negocio & Monetización]]**: Estrategia de monetización en 4 pilares (VIPs, Zafiros, Pase de Batalla, Bundles).
 - **[[wiki/concepts/deluxemenus_standards|Estándares DeluxeMenus]]**: Reglas de diseño UX/UI, slots, paletas y ergonomía en inventarios de cofres.
 - **[[wiki/concepts/estandar_embeds_discord|Estándar de Embeds Discord]]**: Especificación de diseño UI, paleta #FEEB00, tipografía Small Caps, 1-click copy y menú interactivo.
+- **[[wiki/concepts/estandar_dialogos_npcs|Estándar de Diálogos de NPCs]]**: Especificación oficial de diálogos ActionBar (cabeza `ObjectContents.playerHead`, color `#FEEB00`, cursor `&7▌`, typewriter y sonidos).
 - **[[wiki/concepts/framework-cognitivo-operativo|Framework Cognitivo Operativo]]**: Primeros principios, active recall y sesiones con cierre riguroso.
 
 ## 🏢 Entidades, Herramientas & Sistemas

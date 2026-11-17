@@ -97,6 +97,10 @@ public class HalloweenCommand implements CommandExecutor, TabCompleter {
                 plugin.reloadCore();
                 sender.sendMessage(ColorUtil.color(prefix + "&aConfiguración y caché de ItemEdit recargadas correctamente."));
             }
+            case "nightmarket", "reroll" -> {
+                plugin.getNightMarketManager().rerollNow();
+                sender.sendMessage(ColorUtil.color(prefix + "&aNight Market de Halloween rotado manualmente (nuevos 5 ítems para las próximas 12h)."));
+            }
             case "reset", "resetintro", "resetanimacion", "resetcinematica" -> {
                 Player target = (args.length >= 2) ? Bukkit.getPlayerExact(args[1]) : (sender instanceof Player p ? p : null);
                 if (target == null) {

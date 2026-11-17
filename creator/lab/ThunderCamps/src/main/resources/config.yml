@@ -1,0 +1,167 @@
+# =========================================================
+# ThunderCamps - Configuracion de Campamentos por Hordas
+# =========================================================
+
+scheduler:
+  # Si esta en true, cada cierto tiempo aparecera cada campamento segun su intervalo
+  enabled: true
+  # Intervalo global por defecto (minutos) si un campamento no define su propio interval-minutes en camps.yml
+  interval-minutes: 30
+  # Minimo de jugadores conectados para activar un campamento automatico
+  min-players: 1
+  # Maximo de campamentos activos al mismo tiempo (0 o menor = sin limite)
+  max-active-camps: 0
+  # Tiempo maximo (minutos) que un campamento permanece activo antes de desaparecer si nadie lo completa
+  timeout-minutes: 15
+
+holograms:
+  # Etiquetas soportadas en cualquier linea: !fondo (o !fondo:140), !scale:1.3, !sombra
+  # Placeholders disponibles: %camp%, %time%, %countdown%, %bar%, %percent%, %state%, %remaining%
+  idle-lines:
+    - "&7Campamento: %camp%"
+    - "&e⌛ %bar% &8| &e%time%!scale:2"
+  # Holograma cuando el cofre ya salio y espera que se acerque un jugador
+  waiting-lines:
+    - "&6⚔ &lCAMPAMENTO: &f%camp%"
+    - "&c🔒 Cofre Sellado"
+    - "&7Acércate o haz clic para iniciar"
+  # Holograma durante Horda 1 y Horda 2 (%state%, %remaining%)
+  wave-lines:
+    - "&6⚔ &lCAMPAMENTO: &f%camp%"
+    - "&c🔒 Cofre Sellado &8| &e%state%"
+    - "&fEnemigos restantes: &c%remaining%"
+  # Holograma durante la Horda 3 (Mini Jefe)
+  miniboss-lines:
+    - "&6⚔ &lCAMPAMENTO: &f%camp%"
+    - "&c🔒 Cofre Sellado"
+    - "&4☠ MINI JEFE ACTIVO &8(&c%remaining%&8)"
+  # Holograma entre hordas
+  transition-lines:
+    - "&6⚔ &lCAMPAMENTO: &f%camp%"
+    - "&e⏳ Siguiente horda en camino..."
+  # Holograma cuando el cofre se desbloquea
+  unlocked-lines:
+    - "&a🔓 &l¡COFRE DESBLOQUEADO!"
+    - "&eHaz clic derecho para reclamar"
+
+combat:
+  # Radio (bloques) al que debe acercarse un jugador para despertar la Horda 1 si el campamento esta esperando
+  activation-radius: 24.0
+  # Radio (bloques) alrededor del punto de spawn donde aparecen los mobs de las hordas
+  spawn-radius: 6.0
+  # Radio maximo (bloques) antes de teletransportar de vuelta a un mob que se alejo demasiado
+  leash-radius: 35.0
+  # Radio (bloques) para mostrar la BossBar de progreso
+  bossbar-radius: 48.0
+  # Segundos de pausa entre horda y horda
+  wave-transition-seconds: 3
+  # Aplicar brillo (Glowing) cuando queden pocos mobs (0 = desactivado)
+  glow-remaining-threshold: 0
+
+chest:
+  # Material del bloque del cofre que aparece en el campamento (CHEST o BARREL)
+  material: CHEST
+  # Segundos que permanece el cofre desbloqueado antes de desaparecer
+  despawn-after-unlock-seconds: 90
+  # Segundos tras vaciar el cofre para que desaparezca mas rapido
+  despawn-after-empty-seconds: 5
+
+messages:
+  prefix: "<gold><bold>[Campamentos]</bold></gold> "
+  camp-spawned: ""
+  wave-start: ""
+  miniboss-start: ""
+  wave-cleared: ""
+  chest-locked: ""
+  chest-unlocked: ""
+  camp-timeout: ""
+
+# Dialogo de Valeria en el ActionBar con efecto escritura letra por letra (estilo Valeria Intro)
+valeria-dialogue:
+  head-tag: "<head:Valeria> "
+  chars-per-tick: 1
+  parts:
+    - text: "&#FEEB00&lValeria &8» &f¡Cuidado, &e%player%&f!"
+      sound: "ENTITY_ILLUSIONER_CAST_SPELL"
+      volume: 0.85
+      pitch: 1.25
+      hold-ticks: 30
+    - text: "&#FEEB00&lValeria &8» &fEstos campamentos pertenecen al malvado &4&lJack&f."
+      sound: "ENTITY_VILLAGER_AMBIENT"
+      volume: 0.9
+      pitch: 1.25
+      hold-ticks: 40
+    - text: "&#FEEB00&lValeria &8» &fDerrota sus &c3 hordas &fpara abrir el &6cofre de recompensas&f."
+      sound: "BLOCK_AMETHYST_BLOCK_CHIME"
+      volume: 0.95
+      pitch: 1.15
+      hold-ticks: 45
+
+# Configuracion por defecto de las 3 hordas (se usa si el campamento no define hordas propias)
+# En 'type' puedes usar cualquier EntityType de Minecraft (ej: ZOMBIE, SKELETON, VINDICATOR, PILLAGER, WITHER_SKELETON)
+# o un mob de MythicMobs usando el prefijo 'mythic:NombreDelMob'
+waves:
+  wave1:
+    - type: ZOMBIE
+      amount: 4
+      name: "&cSaqueador del Campamento"
+      health: 26.0
+      speed-amplifier: 0
+    - type: SKELETON
+      amount: 2
+      name: "&cArquero del Campamento"
+      health: 20.0
+  wave2:
+    - type: VINDICATOR
+      amount: 3
+      name: "&6Guardia del Campamento"
+      health: 32.0
+    - type: PILLAGER
+      amount: 2
+      name: "&6Ballestero del Campamento"
+      health: 24.0
+    - type: WITCH
+      amount: 1
+      name: "&5Bruja del Campamento"
+      health: 30.0
+  wave3:
+    - type: WITHER_SKELETON
+      amount: 1
+      name: "&4&l☠ Comandante del Campamento ☠"
+      health: 120.0
+      damage-amplifier: 1
+      resistance-amplifier: 0
+      glowing: false
+      is-miniboss: true
+
+# Tabla de recompensas por defecto del cofre (GUI Click-to-Claim)
+# Puedes añadir items in-game con: /camp addreward default <prob> <min> <max>
+# O vincular un item de ItemEdit con: /camp additemedit default <id_itemedit> <prob> <min> <max>
+# En cada entrada puedes usar:
+#   - itemedit: <id_de_server-database>   (saca el item exacto de ItemEdit)
+#   - material: <MATERIAL>                 (item vanilla)
+#   - command: "eco give %player% 500"     (opcional: ejecuta comando al hacer clic en vez de dar el item)
+default-rewards:
+  title: "&6✦ Botín del Campamento ✦"
+  items:
+    - material: DIAMOND
+      min: 2
+      max: 5
+      chance: 0.85
+    - material: EMERALD
+      min: 4
+      max: 10
+      chance: 0.90
+    - material: GOLD_INGOT
+      min: 6
+      max: 14
+      chance: 0.95
+    - material: GOLDEN_APPLE
+      min: 1
+      max: 3
+      chance: 0.65
+    - material: EXPERIENCE_BOTTLE
+      min: 8
+      max: 16
+      chance: 0.80
+  commands: []

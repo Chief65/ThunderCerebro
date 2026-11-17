@@ -100,8 +100,8 @@ public final class ThunderLivingArmor extends JavaPlugin implements Listener, Co
             visual.setItemMeta(leatherMeta);
         }
 
-        // Solo paquete visual de equipo: nunca toca el slot real del inventario (cero parpadeo)
-        player.sendEquipmentChange(player, EquipmentSlot.CHEST, visual);
+        // Solo paquete visual de equipo a otros jugadores: enviar sendEquipmentChange al propio
+        // jugador cada 2 ticks sobrescribe su LocalPlayer armor slot e impide quitarse la pechera.
         for (Player viewer : player.getTrackedBy()) {
             viewer.sendEquipmentChange(player, EquipmentSlot.CHEST, visual);
         }

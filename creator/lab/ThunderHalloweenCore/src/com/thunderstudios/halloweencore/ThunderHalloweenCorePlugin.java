@@ -7,6 +7,7 @@ import com.thunderstudios.halloweencore.gui.HalloweenGuiManager;
 import com.thunderstudios.halloweencore.integration.IntegrationBridge;
 import com.thunderstudios.halloweencore.listener.HalloweenEventListener;
 import com.thunderstudios.halloweencore.manager.EventGameplayManager;
+import com.thunderstudios.halloweencore.manager.NightMarketManager;
 import org.bukkit.Bukkit;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.entity.Player;
@@ -24,6 +25,7 @@ public class ThunderHalloweenCorePlugin extends JavaPlugin {
     private ValeriaCinematicManager cinematicManager;
     private HalloweenGuiManager guiManager;
     private EventGameplayManager gameplayManager;
+    private NightMarketManager nightMarketManager;
 
     @Override
     public void onEnable() {
@@ -34,6 +36,7 @@ public class ThunderHalloweenCorePlugin extends JavaPlugin {
         this.cinematicManager = new ValeriaCinematicManager(this);
         this.guiManager = new HalloweenGuiManager(this);
         this.gameplayManager = new EventGameplayManager(this);
+        this.nightMarketManager = new NightMarketManager(this);
 
         HalloweenCommand cmd = new HalloweenCommand(this);
         PluginCommand pCmd = getCommand("halloween");
@@ -73,6 +76,7 @@ public class ThunderHalloweenCorePlugin extends JavaPlugin {
         reloadConfig();
         bridge.setupVault();
         bridge.reloadServerItemsCache();
+        nightMarketManager.reloadCatalogAndState();
         gameplayManager.startTasks();
     }
 
@@ -136,5 +140,9 @@ public class ThunderHalloweenCorePlugin extends JavaPlugin {
 
     public EventGameplayManager getGameplayManager() {
         return gameplayManager;
+    }
+
+    public NightMarketManager getNightMarketManager() {
+        return nightMarketManager;
     }
 }

@@ -5,6 +5,7 @@ import com.thunderstudios.pets.egg.EggIncubationTask;
 import com.thunderstudios.pets.egg.EggManager;
 import com.thunderstudios.pets.listener.EggListener;
 import com.thunderstudios.pets.listener.PetEventListener;
+import com.thunderstudios.pets.listener.PvPManagerListener;
 import com.thunderstudios.pets.pet.PetManager;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -28,6 +29,10 @@ public class ThunderPetsPlugin extends JavaPlugin {
 
         getServer().getPluginManager().registerEvents(new PetEventListener(this), this);
         getServer().getPluginManager().registerEvents(new EggListener(this), this);
+        if (getServer().getPluginManager().isPluginEnabled("PvPManager")) {
+            getServer().getPluginManager().registerEvents(new PvPManagerListener(this), this);
+            getLogger().info("Hook con PvPManager activado.");
+        }
 
         PetCommand petCommand = new PetCommand(this);
         PluginCommand cmd = getCommand("pets");

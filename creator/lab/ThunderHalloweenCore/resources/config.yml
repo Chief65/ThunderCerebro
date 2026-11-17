@@ -254,7 +254,7 @@ valeria:
     chars-per-tick: 1
     parts:
       part1:
-        text: "&#FF6A00🎃 &6&lValeria: &c¡Ayuda, ayuda! &f¡Oh, hola &e%player%&f!"
+        text: "&#FEEB00&lValeria &8» &c¡Ayuda, ayuda! &f¡Oh, hola &e%player%&f!"
         sound: "ENTITY_VILLAGER_HURT"
         volume: 0.9
         pitch: 1.35
@@ -263,7 +263,7 @@ valeria:
         secondary-pitch: 1.4
         hold-ticks: 45
       part2:
-        text: "&#FF6A00🎃 &6&lValeria: &e¡Rápido, necesito ayuda!"
+        text: "&#FEEB00&lValeria &8» &e¡Rápido, necesito ayuda!"
         sound: "ENTITY_VILLAGER_NO"
         volume: 0.9
         pitch: 1.45
@@ -272,7 +272,7 @@ valeria:
         secondary-pitch: 1.25
         hold-ticks: 40
       part3:
-        text: "&#FF6A00🎃 &6&lValeria: &fUna malvada calabaza ha secuestrado a mi amigo &6&lBoss&f..."
+        text: "&#FEEB00&lValeria &8» &fUna malvada calabaza ha secuestrado a mi amigo &6&lBoss&f..."
         sound: "ENTITY_WITHER_AMBIENT"
         volume: 0.45
         pitch: 1.55
@@ -281,7 +281,7 @@ valeria:
         secondary-pitch: 0.95
         hold-ticks: 45
       part4:
-        text: "&#FF6A00🎃 &6&lValeria: &f...¡y ha &cfragmentado su alma &fen decenas de pedazos!"
+        text: "&#FEEB00&lValeria &8» &f...¡y ha &cfragmentado su alma &fen decenas de pedazos!"
         sound: "BLOCK_RESPAWN_ANCHOR_DEPLETE"
         volume: 0.85
         pitch: 1.25
@@ -290,7 +290,7 @@ valeria:
         secondary-pitch: 0.85
         hold-ticks: 45
       part5:
-        text: "&#FF6A00🎃 &6&lValeria: &fAyúdame a reunir sus &6trocitos de almas &fpara poder reconstruirlo..."
+        text: "&#FEEB00&lValeria &8» &fAyúdame a reunir sus &6trocitos de almas &fpara poder reconstruirlo..."
         sound: "BLOCK_ENCHANTMENT_TABLE_USE"
         volume: 0.85
         pitch: 1.2
@@ -299,7 +299,7 @@ valeria:
         secondary-pitch: 1.15
         hold-ticks: 45
       part6:
-        text: "&#FF6A00🎃 &6&lValeria: &f¡y traerlo de vuelta para quitarle el poder a &c&lJack Calabaza&f!"
+        text: "&#FEEB00&lValeria &8» &f¡y traerlo de vuelta para quitarle el poder a &c&lJack Calabaza&f!"
         sound: "ENTITY_ENDER_DRAGON_GROWL"
         volume: 0.35
         pitch: 1.3
@@ -353,7 +353,7 @@ valeria:
           pitch: 15.0
         title: "&c⚔ &lZONAS Y COFRES &c⚔"
         subtitle: "&7Caza criaturas (1-3 Fragmentos) y abre Cofres de Halloween"
-        actionbar: "&#FF6A00🎃 &6&lValeria: &fEn las zonas cazarás criaturas que sueltan &61-3 Fragmentos de Alma &fy cofres ocultos."
+        actionbar: "&#FEEB00&lValeria &8» &fEn las zonas cazarás criaturas que sueltan &61-3 Fragmentos de Alma &fy cofres ocultos."
         sound: "ENTITY_WITHER_AMBIENT"
         pitch: 1.2
       boss:
@@ -374,7 +374,7 @@ valeria:
           pitch: 10.0
         title: "&4🎃 &lJACK CALABAZA &4🎃"
         subtitle: "&eAparece cada hora · Da Packs, Fragmentos y Esencias de Boss"
-        actionbar: "&#FF6A00🎃 &6&lValeria: &fCada hora aparece &cJack Calabaza&f. ¡Derrótalo para obtener &6Esencias &fy &aPacks de Recursos&f!"
+        actionbar: "&#FEEB00&lValeria &8» &fCada hora aparece &cJack Calabaza&f. ¡Derrótalo para obtener &6Esencias &fy &aPacks de Recursos&f!"
         sound: "ENTITY_SKELETON_HORSE_AMBIENT"
         pitch: 0.9
       caja:
@@ -395,7 +395,7 @@ valeria:
           pitch: 8.0
         title: "&#FF6A00🔑 &lCAJA DE HALLOWEEN &6🔑"
         subtitle: "&fReconstruye la Esencia de Boss y canjea la Llave Halloween"
-        actionbar: "&#FF6A00🎃 &6&lValeria: &fTrae los fragmentos a mi menú para &6El Rescate de Boss &fy abrir la &6Caja de Halloween&f."
+        actionbar: "&#FEEB00&lValeria &8» &fTrae los fragmentos a mi menú para &6El Rescate de Boss &fy abrir la &6Caja de Halloween&f."
         sound: "BLOCK_BELL_RESONATE"
         pitch: 1.1
 

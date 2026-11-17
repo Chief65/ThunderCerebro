@@ -34,6 +34,43 @@ public class PetCommand implements CommandExecutor, TabCompleter {
         if (args.length > 0) {
             String sub = args[0].toLowerCase();
 
+            if (sub.equals("equip") || sub.equals("toggle")) {
+                if (args.length < 2) {
+                    sender.sendMessage(TextUtil.color(prefix + "&cUso: /pets equip <id> [jugador]"));
+                    return true;
+                }
+                String petId = args[1];
+                Player target;
+                if (args.length >= 3) {
+                    if (!sender.hasPermission("thunderpets.admin")) {
+                        sender.sendMessage(TextUtil.color(prefix + "&cNo tienes permisos para equipar a otros."));
+                        return true;
+                    }
+                    target = Bukkit.getPlayerExact(args[2]);
+                } else if (sender instanceof Player p) {
+                    target = p;
+                } else {
+                    sender.sendMessage(TextUtil.color(prefix + "&cEspecifica un jugador."));
+                    return true;
+                }
+                if (target == null || !target.isOnline()) {
+                    sender.sendMessage(TextUtil.color(prefix + "&cJugador no encontrado."));
+                    return true;
+                }
+                plugin.getPetManager().togglePet(target, petId);
+                return true;
+            }
+
+            if (sub.equals("off") || sub.equals("despawn")) {
+                Player target = (args.length >= 2 && sender.hasPermission("thunderpets.admin"))
+                        ? Bukkit.getPlayerExact(args[1])
+                        : (sender instanceof Player p ? p : null);
+                if (target != null && target.isOnline()) {
+                    plugin.getPetManager().despawnPet(target);
+                }
+                return true;
+            }
+
             if (sub.equals("reload")) {
                 if (!sender.hasPermission("thunderpets.admin")) {
                     sender.sendMessage(TextUtil.color(prefix + "&cNo tienes permisos para ejecutar este comando."));
@@ -109,7 +146,9 @@ public class PetCommand implements CommandExecutor, TabCompleter {
             return true;
         }
 
-        petMenu.open(player);
+        if (!Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "pa open panel_4 " + player.getName())) {
+            petMenu.open(player);
+        }
         return true;
     }
 

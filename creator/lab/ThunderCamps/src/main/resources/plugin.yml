@@ -1,0 +1,21 @@
+name: ThunderCamps
+version: 1.0.0
+main: com.thunderstudios.camps.ThunderCampsPlugin
+api-version: '1.21'
+author: ThunderStudios
+description: Sistema de Campamentos por Hordas (3 oleadas + Mini Jefe) con Cofre de Recompensas sellado.
+softdepend:
+  - MythicMobs
+  - PlaceholderAPI
+  - FancyNpcs
+
+commands:
+  camp:
+    description: Gestiona los campamentos de hordas y cofres de recompensa
+    aliases: [campamento, camps, thundercamps]
+    permission: thundercamps.admin
+
+permissions:
+  thundercamps.admin:
+    description: Permiso para crear, configurar y controlar campamentos
+    default: op

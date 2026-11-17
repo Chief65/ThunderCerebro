@@ -45,7 +45,17 @@ public class PetMenu {
         for (PetModel model : plugin.getPetManager().getModels().values()) {
             boolean isEquipped = model.getId().equals(activePetId);
 
-            ItemStack item = TextUtil.createCustomHead(model.getHeadTexture());
+            ItemStack item;
+            String tex = model.getHeadTexture();
+            if (tex != null && (tex.equalsIgnoreCase("PLAYER_SKIN") || tex.equalsIgnoreCase("SELF"))) {
+                item = new ItemStack(Material.PLAYER_HEAD);
+                if (item.getItemMeta() instanceof org.bukkit.inventory.meta.SkullMeta sm) {
+                    sm.setOwningPlayer(player);
+                    item.setItemMeta(sm);
+                }
+            } else {
+                item = TextUtil.createCustomHead(tex);
+            }
             ItemMeta meta = item.getItemMeta();
             if (meta != null) {
                 meta.setDisplayName(TextUtil.color(model.getName()));

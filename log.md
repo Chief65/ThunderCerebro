@@ -2,6 +2,24 @@
 
 Registro cronológico e incremental de todas las operaciones realizadas en **ThunderCerebro**.
 
+## [2026-11-16] thundercamps & sandbox | Desarrollo y Despliegue de Sistema de Campamentos por Hordas (`ThunderCamps-1.0.0.jar`) + Estándar de Diálogos de NPCs
+- **Archivos Creados / Actualizados**:
+  - [`creator/lab/ThunderCamps/src/main/java/com/thunderstudios/camps/ThunderCampsPlugin.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderCamps/src/main/java/com/thunderstudios/camps/ThunderCampsPlugin.java)
+  - [`creator/lab/ThunderCamps/src/main/java/com/thunderstudios/camps/manager/CampManager.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderCamps/src/main/java/com/thunderstudios/camps/manager/CampManager.java)
+  - [`creator/lab/ThunderCamps/src/main/java/com/thunderstudios/camps/listener/CampListener.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderCamps/src/main/java/com/thunderstudios/camps/listener/CampListener.java)
+  - [`creator/lab/ThunderCamps/src/main/java/com/thunderstudios/camps/command/CampCommand.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderCamps/src/main/java/com/thunderstudios/camps/command/CampCommand.java)
+  - [`creator/lab/ThunderCamps/src/main/java/com/thunderstudios/camps/config/CampConfig.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderCamps/src/main/java/com/thunderstudios/camps/config/CampConfig.java)
+  - [`creator/lab/ThunderCamps/src/main/java/com/thunderstudios/camps/model/CampModels.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderCamps/src/main/java/com/thunderstudios/camps/model/CampModels.java)
+  - [`creator/lab/ThunderCamps/src/main/java/com/thunderstudios/camps/util/MobSpawnerHelper.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderCamps/src/main/java/com/thunderstudios/camps/util/MobSpawnerHelper.java)
+  - [`creator/lab/ThunderCamps/src/main/java/com/thunderstudios/camps/util/TextUtil.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderCamps/src/main/java/com/thunderstudios/camps/util/TextUtil.java)
+  - [`creator/lab/ThunderCamps/src/main/java/com/thunderstudios/camps/hook/CampPlaceholderExpansion.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderCamps/src/main/java/com/thunderstudios/camps/hook/CampPlaceholderExpansion.java)
+  - [`creator/output/plugins/ThunderCamps-1.0.0.jar`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/output/plugins/ThunderCamps-1.0.0.jar)
+  - [`wiki/concepts/estandar_dialogos_npcs.md`](file:///C:/Users/PC/Desktop/ThunderCerebro/wiki/concepts/estandar_dialogos_npcs.md)
+- **Implementación Técnica**:
+  1. **Campamentos por 3 Hordas + Mini Jefe**: Ciclo automático por intervalo independiente por punto (`/camp setinterval`), animación de emergencia desde el suelo para mobs, intro en Horda 1 con rayo, sonidos tenebrosos y música de acción, BossBar amarilla de recarga entre hordas y BossBar de vida real para el Mini Jefe en Horda 3.
+  2. **Cofre Sellado + GUI Click-to-Claim Anti-Dupeo**: Al derrotar las 3 hordas, el cofre se desbloquea abriendo un GUI virtual protegido con soporte nativo para ítems de `ItemEdit` (`/camp additemedit`) y comandos.
+  3. **Holograma `TextDisplay` Deduplicado + Estándar de Diálogos NPC**: Holograma configurable con cuenta atrás en estado `IDLE` (y PlaceholderAPI `%thundercamps_countdown_<id>%`) y diálogo de Valeria en ActionBar con cabeza real (`ObjectContents.playerHead` desde `FancyNpcs`), nombre `#FEEB00`, cursor `&7▌` y efecto typewriter documentado como estándar oficial.
+
 ## [2026-11-15] thunderhalloweencore & sandbox | Desarrollo y Despliegue del Core Unificado del Evento de Halloween (`ThunderHalloweenCore-1.0.0.jar`)
 - **Archivos Creados**:
   - [`creator/lab/ThunderHalloweenCore/resources/plugin.yml`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderHalloweenCore/resources/plugin.yml)

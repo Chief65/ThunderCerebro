@@ -1,8 +1,11 @@
 package com.thunderstudios.halloweencore.gui;
 
+import com.destroystokyo.paper.profile.PlayerProfile;
+import com.destroystokyo.paper.profile.ProfileProperty;
 import com.thunderstudios.halloweencore.ThunderHalloweenCorePlugin;
 import com.thunderstudios.halloweencore.database.HalloweenDatabase;
 import com.thunderstudios.halloweencore.integration.IntegrationBridge;
+import com.thunderstudios.halloweencore.manager.NightMarketManager;
 import com.thunderstudios.halloweencore.util.ColorUtil;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
@@ -25,8 +28,11 @@ import org.bukkit.inventory.meta.SkullMeta;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.List;
+import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class HalloweenGuiManager {
@@ -34,20 +40,32 @@ public class HalloweenGuiManager {
     public enum MenuType {
         MAIN,
         SHOP,
+        NIGHT_MARKET_PREVIEW,
         TOPS,
-        RESCUE
+        RESCUE,
+        DONATE_SOULS
     }
 
     public static class HalloweenMenuHolder implements InventoryHolder {
         private final MenuType type;
+        private final int page;
         private Inventory inventory;
 
         public HalloweenMenuHolder(MenuType type) {
+            this(type, 0);
+        }
+
+        public HalloweenMenuHolder(MenuType type, int page) {
             this.type = type;
+            this.page = page;
         }
 
         public MenuType getType() {
             return type;
+        }
+
+        public int getPage() {
+            return page;
         }
 
         public void setInventory(Inventory inventory) {
@@ -64,6 +82,18 @@ public class HalloweenGuiManager {
 
     public HalloweenGuiManager(ThunderHalloweenCorePlugin plugin) {
         this.plugin = plugin;
+        startShopClockUpdater();
+    }
+
+    private void startShopClockUpdater() {
+        Bukkit.getScheduler().runTaskTimer(plugin, () -> {
+            for (Player p : Bukkit.getOnlinePlayers()) {
+                Inventory top = p.getOpenInventory().getTopInventory();
+                if (top.getHolder() instanceof HalloweenMenuHolder h && h.getType() == MenuType.SHOP) {
+                    top.setItem(27, buildNightMarketClockIcon(p));
+                }
+            }
+        }, 20L, 20L);
     }
 
     // =========================================================================
@@ -257,7 +287,7 @@ public class HalloweenGuiManager {
         double playerMoney = bridge.getMoney(player);
         int playerSouls = bridge.getSouls(player);
 
-        // --- SLOT 11: FABRICAR ESENCIA DE BOSS ---
+        // --- SLOT 10 (Fijo): FABRICAR ESENCIA DE BOSS ---
         String essReqId = plugin.getConfig().getString("trades.craft-essence.required-serveritem-id", "fragmentoboss");
         int essReqAmt = plugin.getConfig().getInt("trades.craft-essence.required-item-amount", 64);
         double essReqMoney = plugin.getConfig().getDouble("trades.craft-essence.required-money", 10000.0);
@@ -290,58 +320,41 @@ public class HalloweenGuiManager {
                     .replace("%status_line%", essStatus));
         }
 
-        inv.setItem(11, buildItem(
+        inv.setItem(10, buildItem(
                 Material.OMINOUS_BOTTLE,
                 plugin.getConfig().getString("menus.shop.craft-essence.name", "&#FF6A00🎃 &e&lFabricar Esencia de Boss"),
                 essLore,
                 true
         ));
 
-        // --- SLOT 15: CANJEAR LLAVE HALLOWEEN ---
-        String keyReqId = plugin.getConfig().getString("trades.craft-key.required-serveritem-id", "esenciadeboss");
-        int keyReqAmt = plugin.getConfig().getInt("trades.craft-key.required-item-amount", 3);
-        double keyReqMoney = plugin.getConfig().getDouble("trades.craft-key.required-money", 25000.0);
-        int keyReqSouls = plugin.getConfig().getInt("trades.craft-key.required-souls", 250);
-        int keyPts = plugin.getConfig().getInt("trades.craft-key.points-reward", 100);
-
-        int playerEssences = bridge.countServerItem(player, keyReqId);
-        boolean hasKeyItems = playerEssences >= keyReqAmt;
-        boolean hasKeyMoney = playerMoney >= keyReqMoney;
-        boolean hasKeySouls = playerSouls >= keyReqSouls;
-        boolean canCraftKey = hasKeyItems && hasKeyMoney && hasKeySouls;
-
-        String keyStatus = canCraftKey
-                ? plugin.getConfig().getString("menus.shop.craft-key.status-ready", "&a▶ ᴄʟɪᴄᴋ ᴘᴀʀᴀ ᴄᴀɴᴊᴇᴀʀ ʟʟᴀᴠᴇ")
-                : plugin.getConfig().getString("menus.shop.craft-key.status-missing", "&c✘ ᴛᴇ ꜰᴀʟᴛᴀɴ ʀᴇǫᴜɪꜱɪᴛᴏꜱ");
-        List<String> rawKeyLore = plugin.getConfig().getStringList("menus.shop.craft-key.lore");
-        List<String> keyLore = new ArrayList<>();
-        for (String line : rawKeyLore) {
-            keyLore.add(line
-                    .replace("%check_items%", hasKeyItems ? "&a✔" : "&c✘")
-                    .replace("%have_items%", String.valueOf(playerEssences))
-                    .replace("%req_items%", String.valueOf(keyReqAmt))
-                    .replace("%check_money%", hasKeyMoney ? "&a✔" : "&c✘")
-                    .replace("%have_money%", ColorUtil.formatMoney(playerMoney))
-                    .replace("%req_money%", ColorUtil.formatMoney(keyReqMoney))
-                    .replace("%check_souls%", hasKeySouls ? "&a✔" : "&c✘")
-                    .replace("%have_souls%", String.valueOf(playerSouls))
-                    .replace("%req_souls%", String.valueOf(keyReqSouls))
-                    .replace("%points%", String.valueOf(keyPts))
-                    .replace("%status_line%", keyStatus));
-        }
-
-        inv.setItem(15, buildItem(
-                Material.ORANGE_CANDLE,
-                plugin.getConfig().getString("menus.shop.craft-key.name", "&#FF6A00🎃 &6&lLlave Halloween 🎃"),
-                keyLore,
-                true
-        ));
-
-        // --- FILA INFERIOR (Slots 27..35) ---
         ItemStack orangePane = buildItem(Material.ORANGE_STAINED_GLASS_PANE, " ", List.of(), false);
         ItemStack blackPane = buildItem(Material.BLACK_STAINED_GLASS_PANE, " ", List.of(), false);
 
-        inv.setItem(27, orangePane);
+        // Slot 11 queda vacio sin cristal entre medias
+
+        // --- SLOTS 12..16: NIGHT MARKET (5 Ofertas cada 12h; Slot 12 = Slot de la Suerte) ---
+        NightMarketManager nm = plugin.getNightMarketManager();
+        String essenceId = plugin.getConfig().getString("items.essence-serveritem-id", "esenciadeboss");
+        int playerEssences = bridge.countServerItem(player, essenceId);
+        int playerXp = player.getLevel();
+        List<NightMarketManager.MarketOffer> offers = nm.getActiveOffers();
+
+        for (int i = 0; i < 5; i++) {
+            int slot = 12 + i;
+            int indicatorSlot = 3 + i; // Cristal indicador justo encima (fila 1)
+            if (i < offers.size()) {
+                NightMarketManager.MarketOffer offer = offers.get(i);
+                inv.setItem(indicatorSlot, nm.buildStatusGlassPane(offer, i, player, playerEssences, playerMoney, playerSouls, playerXp));
+                if (nm.isRevealed(player.getUniqueId(), i)) {
+                    inv.setItem(slot, nm.buildOfferIcon(offer, i, player, playerEssences, playerMoney, playerSouls, playerXp));
+                } else {
+                    inv.setItem(slot, nm.buildMysteryIcon(i));
+                }
+            }
+        }
+
+        // --- FILA INFERIOR (Slots 27..35) ---
+        inv.setItem(27, buildNightMarketClockIcon(player));
         inv.setItem(28, orangePane);
         inv.setItem(29, orangePane);
         inv.setItem(30, blackPane);
@@ -354,7 +367,86 @@ public class HalloweenGuiManager {
         inv.setItem(32, blackPane);
         inv.setItem(33, orangePane);
         inv.setItem(34, orangePane);
-        inv.setItem(35, orangePane);
+        inv.setItem(35, buildItem(
+                Material.SPYGLASS,
+                "&#FF6A00🔭 Catálogo del Night Market",
+                List.of(
+                        "&8ᴘʀᴇᴠɪᴇᴡ ᴅᴇ ᴘʀᴇᴍɪᴏꜱ",
+                        "",
+                        " &7Consulta todos los objetos que",
+                        " &7pueden salir en cada rotación,",
+                        " &7sus costes y su rareza.",
+                        "",
+                        "&7▶ ᴄʟɪᴄᴋ ᴘᴀʀᴀ ᴠᴇʀ"
+                ),
+                true
+        ));
+
+        player.openInventory(inv);
+    }
+
+    private ItemStack buildNightMarketClockIcon(Player player) {
+        NightMarketManager nm = plugin.getNightMarketManager();
+        String essenceId = plugin.getConfig().getString("items.essence-serveritem-id", "esenciadeboss");
+        int playerEssences = plugin.getBridge().countServerItem(player, essenceId);
+        return buildItem(
+                Material.CLOCK,
+                "&#FF6A00🌙 Night Market &8(&f12h&8)",
+                List.of(
+                        "&8ʀᴏᴛᴀᴄɪᴏɴ ᴀᴜᴛᴏᴍᴀᴛɪᴄᴀ",
+                        "",
+                        " &7Cada &e12 horas &7se descubren",
+                        " &75 ofertas aleatorias de Halloween.",
+                        " &7El primer slot tiene &#FEEB00🍀 25% DTO&7.",
+                        "",
+                        " &7ᴛᴜꜱ ᴇꜱᴇɴᴄɪᴀꜱ",
+                        " &#FF6A00♦ &fTienes: &#FF6A00" + playerEssences + " Esencias",
+                        "",
+                        " &7ᴘʀᴏxɪᴍᴀ ʀᴏᴛᴀᴄɪᴏɴ",
+                        " &e⌛ " + nm.getFormattedRemainingTime()
+                ),
+                false
+        );
+    }
+
+    public void openNightMarketPreview(Player player, int page) {
+        String title = ColorUtil.color("&8🎃 Night Market ▶ Catálogo");
+        List<NightMarketManager.MarketOffer> all = plugin.getNightMarketManager().getAllCatalogOffers();
+        int perPage = 45; // 5 filas completas (slots 0..44) sin huecos
+        int totalPages = Math.max(1, (int) Math.ceil((double) all.size() / perPage));
+        int safePage = Math.max(0, Math.min(page, totalPages - 1));
+
+        HalloweenMenuHolder holder = new HalloweenMenuHolder(MenuType.NIGHT_MARKET_PREVIEW, safePage);
+        Inventory inv = Bukkit.createInventory(holder, 54, title);
+        holder.setInventory(inv);
+
+        int start = safePage * perPage;
+        for (int slot = 0; slot < 45; slot++) {
+            int idx = start + slot;
+            if (idx >= all.size()) break;
+            inv.setItem(slot, plugin.getNightMarketManager().buildPreviewIcon(all.get(idx)));
+        }
+
+        ItemStack orangePane = buildItem(Material.ORANGE_STAINED_GLASS_PANE, " ", List.of(), false);
+        ItemStack blackPane = buildItem(Material.BLACK_STAINED_GLASS_PANE, " ", List.of(), false);
+        inv.setItem(45, orangePane);
+        inv.setItem(46, orangePane);
+        inv.setItem(47, safePage > 0
+                ? buildItem(Material.ARROW, "&e◀ Página Anterior", List.of("&7Página " + safePage + "/" + totalPages), false)
+                : blackPane);
+        inv.setItem(48, blackPane);
+        inv.setItem(49, buildItem(
+                Material.DARK_OAK_DOOR,
+                "&c⬅ Volver a la Tienda",
+                List.of("&7Regresa al Night Market."),
+                false
+        ));
+        inv.setItem(50, blackPane);
+        inv.setItem(51, (safePage + 1 < totalPages)
+                ? buildItem(Material.ARROW, "&ePágina Siguiente ▶", List.of("&7Página " + (safePage + 2) + "/" + totalPages), false)
+                : blackPane);
+        inv.setItem(52, orangePane);
+        inv.setItem(53, orangePane);
 
         player.openInventory(inv);
     }
@@ -362,10 +454,15 @@ public class HalloweenGuiManager {
     // =========================================================================
     // 2. SUBMENU DE TOPS DE CONTRIBUCION (54 Slots)
     // =========================================================================
+    private static final String UNCLAIMED_TOP_TEXTURE = Base64.getEncoder().encodeToString(
+            "{\"textures\":{\"SKIN\":{\"url\":\"http://textures.minecraft.net/texture/46ba63344f49dd1c4f5488e926bf3d9e2b29916a6c50d610bb40a5273dc8c82\"}}}"
+                    .getBytes(StandardCharsets.UTF_8)
+    );
+
     public void openTopsMenu(Player player) {
         String title = ColorUtil.color(plugin.getConfig().getString("settings.tops-menu-title", "&8🎃 Evento ▶ Top Contribuidores"));
         HalloweenMenuHolder holder = new HalloweenMenuHolder(MenuType.TOPS);
-        Inventory inv = Bukkit.createInventory(holder, 54, title);
+        Inventory inv = Bukkit.createInventory(holder, 36, title);
         holder.setInventory(inv);
 
         HalloweenDatabase db = plugin.getDatabase();
@@ -373,7 +470,32 @@ public class HalloweenGuiManager {
         HalloweenDatabase.PlayerStats myStats = db.getOrCreateStats(player.getUniqueId(), player.getName());
         int myRank = db.getPlayerRank(player.getUniqueId());
 
-        // Slot 4: Explicación de cómo ganar puntos y premios del Top
+        // Top 1 centrado en la primera fila (slot 4) y Top 2..10 en la segunda fila de izquierda a derecha (slots 9..17)
+        int[] rankSlots = {4, 9, 10, 11, 12, 13, 14, 15, 16, 17};
+        for (int i = 0; i < rankSlots.length; i++) {
+            int rank = i + 1;
+            int slot = rankSlots[i];
+            if (i < top10.size()) {
+                HalloweenDatabase.PlayerStats ps = top10.get(i);
+                inv.setItem(slot, buildLeaderboardSkull(rank, ps));
+            } else {
+                inv.setItem(slot, buildTexturedSkull(
+                        UNCLAIMED_TOP_TEXTURE,
+                        "&7#" + rank + " ▶ Sin Clasificar",
+                        List.of(
+                                "&8ᴘᴜᴇꜱᴛᴏ ᴅɪꜱᴘᴏɴɪʙʟᴇ",
+                                "",
+                                " &7Participa en el evento para",
+                                " &7reclamar esta posición."
+                        )
+                ));
+            }
+        }
+
+        // Slot 27 (abajo izquierda, fila 4): Perfil del jugador
+        inv.setItem(27, buildLeaderboardSkull(myRank, myStats));
+
+        // Slot 35 (abajo derecha, fila 4): Beacon con info de puntos y recompensas del Top
         List<String> infoLore = new ArrayList<>();
         infoLore.add("&8ꜱɪꜱᴛᴇᴍᴀ ᴅᴇ ᴘᴜɴᴛᴏꜱ ʏ ᴘʀᴇᴍɪᴏꜱ");
         infoLore.add("");
@@ -390,55 +512,41 @@ public class HalloweenGuiManager {
         infoLore.addAll(plugin.getConfig().getStringList("top-rewards-lore.top3"));
         infoLore.addAll(plugin.getConfig().getStringList("top-rewards-lore.top10"));
 
-        inv.setItem(4, buildItem(Material.BEACON, "&#FF6A00🏆 &lRecompensas y Puntuación del Top", infoLore, true));
+        inv.setItem(35, buildItem(Material.BEACON, "&#FF6A00🏆 &lRecompensas y Puntuación del Top", infoLore, true));
 
-        // Posiciones de la pirámide Top 10:
-        // Top 1: slot 13
-        // Top 2 y 3: slots 21, 23
-        // Top 4..10: slots 28, 29, 30, 31, 32, 33, 34
-        int[] rankSlots = {13, 21, 23, 28, 29, 30, 31, 32, 33, 34};
-        for (int i = 0; i < rankSlots.length; i++) {
-            int rank = i + 1;
-            int slot = rankSlots[i];
-            if (i < top10.size()) {
-                HalloweenDatabase.PlayerStats ps = top10.get(i);
-                inv.setItem(slot, buildLeaderboardSkull(rank, ps));
-            } else {
-                inv.setItem(slot, buildItem(
-                        Material.SKELETON_SKULL,
-                        "&7#" + rank + " ▶ Sin Clasificar",
-                        List.of(
-                                "&8ᴘᴜᴇꜱᴛᴏ ᴅɪꜱᴘᴏɴɪʙʟᴇ",
-                                "",
-                                " &7Participa en el evento para",
-                                " &7reclamar esta posición."
-                        ),
-                        false
-                ));
-            }
-        }
-
-        // Slot 48: Estadísticas del propio jugador
-        inv.setItem(48, buildLeaderboardSkull(myRank, myStats));
-
-        // Bordes inferiores (45..53)
+        // Bordes inferiores (28..34)
         ItemStack orangePane = buildItem(Material.ORANGE_STAINED_GLASS_PANE, " ", List.of(), false);
         ItemStack blackPane = buildItem(Material.BLACK_STAINED_GLASS_PANE, " ", List.of(), false);
-        inv.setItem(45, orangePane);
-        inv.setItem(46, orangePane);
-        inv.setItem(47, blackPane);
-        inv.setItem(49, buildItem(
+        inv.setItem(28, orangePane);
+        inv.setItem(29, orangePane);
+        inv.setItem(30, blackPane);
+        inv.setItem(31, buildItem(
                 Material.DARK_OAK_DOOR,
                 "&c⬅ Volver al Menú Principal",
                 List.of("&7Regresa al panel de Valeria."),
                 false
         ));
-        inv.setItem(50, blackPane);
-        inv.setItem(51, orangePane);
-        inv.setItem(52, orangePane);
-        inv.setItem(53, orangePane);
+        inv.setItem(32, blackPane);
+        inv.setItem(33, orangePane);
+        inv.setItem(34, orangePane);
 
         player.openInventory(inv);
+    }
+
+    private ItemStack buildTexturedSkull(String base64Texture, String name, List<String> lore) {
+        ItemStack skull = new ItemStack(Material.PLAYER_HEAD);
+        SkullMeta meta = (SkullMeta) skull.getItemMeta();
+        if (meta != null) {
+            try {
+                PlayerProfile profile = Bukkit.createProfile(UUID.randomUUID(), "TopEmpty");
+                profile.setProperty(new ProfileProperty("textures", base64Texture));
+                meta.setPlayerProfile(profile);
+            } catch (Throwable ignored) {}
+            meta.setDisplayName(ColorUtil.color(name));
+            meta.setLore(ColorUtil.colorList(lore));
+            skull.setItemMeta(meta);
+        }
+        return skull;
     }
 
     private ItemStack buildLeaderboardSkull(int rank, HalloweenDatabase.PlayerStats ps) {
@@ -484,7 +592,7 @@ public class HalloweenGuiManager {
     public void openRescueMenu(Player player) {
         String title = ColorUtil.color(plugin.getConfig().getString("settings.rescue-menu-title", "&8🎃 Evento ▶ El Rescate de Boss"));
         HalloweenMenuHolder holder = new HalloweenMenuHolder(MenuType.RESCUE);
-        Inventory inv = Bukkit.createInventory(holder, 54, title);
+        Inventory inv = Bukkit.createInventory(holder, 36, title);
         holder.setInventory(inv);
 
         plugin.getGameplayManager().recalculateCommunityTiers();
@@ -494,38 +602,18 @@ public class HalloweenGuiManager {
 
         long gMobs = db.getGlobalMobsKilled();
         long gBosses = db.getGlobalBossKills();
-        double gMoney = db.getGlobalMoneyDonated();
         long gSouls = db.getGlobalSoulsDonated();
         int unlockedTier = db.getUnlockedCommunityTier();
 
-        // Slot 4: Resumen Global Comunitario
-        List<String> overviewLore = new ArrayList<>();
-        overviewLore.add("&8ᴘʀᴏɢʀᴇꜱᴏ ɢʟᴏʙᴀʟ ᴅᴇʟ ꜱᴇʀᴠɪᴅᴏʀ");
-        overviewLore.add("");
-        overviewLore.add(" &7Toda la comunidad une fuerzas para");
-        overviewLore.add(" &7desbloquear los &67 Niveles del Rescate&7.");
-        overviewLore.add(" &7Cada nivel superado desbloquea una");
-        overviewLore.add(" &7recompensa reclamable por todos.");
-        overviewLore.add("");
-        overviewLore.add(" &8● &fMobs de MythicMobs Eliminados: &a" + ColorUtil.formatNum(gMobs));
-        overviewLore.add(" &8● &fJefes de Halloween Derrotados: &c" + ColorUtil.formatNum(gBosses));
-        overviewLore.add(" &8● &fDinero Total Donado: &a$" + ColorUtil.formatMoney(gMoney));
-        overviewLore.add(" &8● &fAlmas Totales Donadas: &3" + ColorUtil.formatNum(gSouls));
-        overviewLore.add("");
-        overviewLore.add(" &8● &fNivel Actual de la Comunidad: &6" + unlockedTier + "&7/&e7");
-
-        inv.setItem(4, buildItem(Material.NETHER_STAR, "&#FF6A00🎃 &lEl Rescate de Boss &8(&6Nivel " + unlockedTier + "/7&8)", overviewLore, true));
-
-        // Slots 19..25: Los 7 Niveles Comunitarios
+        // Slots 10..16: Los 7 Niveles Comunitarios (panel_3.yml)
         for (int level = 1; level <= 7; level++) {
-            int slot = 18 + level; // 19, 20, 21, 22, 23, 24, 25
+            int slot = 9 + level; // 10, 11, 12, 13, 14, 15, 16
             ConfigurationSection sec = plugin.getConfig().getConfigurationSection("community-rescue.levels." + level);
             if (sec == null) continue;
 
             String lvlName = sec.getString("name", "&#FF6A00Nivel " + level);
             long reqMobs = sec.getLong("req-mobs", 100L * level);
             long reqBosses = sec.getLong("req-bosses", level);
-            double reqMoney = sec.getDouble("req-money", 50000.0 * level);
             long reqSouls = sec.getLong("req-souls", 250L * level);
             List<String> rewardDesc = sec.getStringList("reward-description");
 
@@ -541,102 +629,174 @@ public class HalloweenGuiManager {
                 iconMat = Material.IRON_BARS;
             }
 
-            List<String> lore = new ArrayList<>();
-            lore.add("&8ᴍᴇᴛᴀ ᴄᴏᴍᴜɴɪᴛᴀʀɪᴀ #" + level);
-            lore.add("");
-            lore.add(" &8● &fObjetivos del Servidor:");
-            lore.add("  " + (gMobs >= reqMobs ? "&a✔" : "&c✘") + " &7Eliminar Mobs: &f" + ColorUtil.formatNum(Math.min(gMobs, reqMobs)) + "&7/&e" + ColorUtil.formatNum(reqMobs));
-            lore.add("  " + (gBosses >= reqBosses ? "&a✔" : "&c✘") + " &7Derrotar al Jefe: &f" + ColorUtil.formatNum(Math.min(gBosses, reqBosses)) + "&7/&e" + ColorUtil.formatNum(reqBosses));
-            lore.add("  " + (gMoney >= reqMoney ? "&a✔" : "&c✘") + " &7Donar Dinero: &a$" + ColorUtil.formatMoney(Math.min(gMoney, reqMoney)) + "&7/&a$" + ColorUtil.formatMoney(reqMoney));
-            lore.add("  " + (gSouls >= reqSouls ? "&a✔" : "&c✘") + " &7Donar Almas: &3" + ColorUtil.formatNum(Math.min(gSouls, reqSouls)) + "&7/&3" + ColorUtil.formatNum(reqSouls));
-            lore.add("");
+            String checkMobs = gMobs >= reqMobs ? "&a✔" : "&c✘";
+            String checkBosses = gBosses >= reqBosses ? "&a✔" : "&c✘";
+            String checkSouls = gSouls >= reqSouls ? "&a✔" : "&c✘";
             double avgRatio = (
                     Math.min(1.0, (double) gMobs / Math.max(1, reqMobs)) +
                     Math.min(1.0, (double) gBosses / Math.max(1, reqBosses)) +
-                    Math.min(1.0, gMoney / Math.max(1.0, reqMoney)) +
                     Math.min(1.0, (double) gSouls / Math.max(1, reqSouls))
-            ) / 4.0;
-            lore.add(" &8● &fProgreso Total: " + ColorUtil.progressBar(avgRatio, 1.0, 10));
-            lore.add("");
-            lore.add(" &8● &fRecompensa para cada jugador:");
-            lore.addAll(rewardDesc);
-            lore.add("");
+            ) / 3.0;
+            String progressBar = ColorUtil.progressBar(avgRatio, 1.0, 10);
+
+            String statusLine;
             if (isClaimed) {
-                lore.add("&a✔ ʏᴀ ʜᴀꜱ ʀᴇᴄʟᴀᴍᴀᴅᴏ ᴇꜱᴛᴇ ɴɪᴠᴇʟ");
+                statusLine = plugin.getConfig().getString("menus.rescue-level.status-claimed", "&a✔ ʏᴀ ʀᴇᴄʟᴀᴍᴀᴅᴏ");
             } else if (isUnlocked) {
-                lore.add("&6&l▶ ¡ᴄʟɪᴄᴋ ᴘᴀʀᴀ ʀᴇᴄʟᴀᴍᴀʀ ᴛᴜ ʀᴇᴄᴏᴍᴘᴇɴꜱᴀ!");
+                statusLine = plugin.getConfig().getString("menus.rescue-level.status-unlocked", "&6&l▶ ¡ᴄʟɪᴄᴋ ᴘᴀʀᴀ ʀᴇᴄʟᴀᴍᴀʀ!");
             } else {
-                lore.add("&c🔒 ɴɪᴠᴇʟ ᴇɴ ᴘʀᴏɢʀᴇꜱᴏ ᴄᴏᴍᴜɴɪᴛᴀʀɪᴏ");
+                statusLine = plugin.getConfig().getString("menus.rescue-level.status-locked", "&c🔒 ᴇɴ ᴘʀᴏɢʀᴇꜱᴏ ᴄᴏᴍᴜɴɪᴛᴀʀɪᴏ");
+            }
+
+            List<String> template = sec.getStringList("lore");
+            if (template.isEmpty()) {
+                template = plugin.getConfig().getStringList("menus.rescue-level.lore");
+            }
+            if (template.isEmpty()) {
+                template = List.of(
+                        "&8ᴍᴇᴛᴀ ᴄᴏᴍᴜɴɪᴛᴀʀɪᴀ #%level%",
+                        "",
+                        " &7ᴏʙᴊᴇᴛɪᴠᴏꜱ ᴅᴇʟ ꜱᴇʀᴠɪᴅᴏʀ",
+                        "  %mobs_check% &7Mobs: &f%have_mobs%&7/&e%req_mobs%",
+                        "  %bosses_check% &7Jefes: &f%have_bosses%&7/&e%req_bosses%",
+                        "  %souls_check% &7Almas: &3%have_souls%&7/&3%req_souls%",
+                        "",
+                        " &7ᴘʀᴏɢʀᴇꜱᴏ",
+                        "  %progress_bar%",
+                        "",
+                        " &7ʀᴇᴄᴏᴍᴘᴇɴꜱᴀ",
+                        "%reward_description%",
+                        "",
+                        "%status_line%"
+                );
+            }
+
+            List<String> lore = new ArrayList<>();
+            for (String line : template) {
+                if (line.contains("%reward_description%")) {
+                    lore.addAll(rewardDesc);
+                    continue;
+                }
+                lore.add(line
+                        .replace("%level%", String.valueOf(level))
+                        .replace("%mobs_check%", checkMobs)
+                        .replace("%bosses_check%", checkBosses)
+                        .replace("%souls_check%", checkSouls)
+                        .replace("%have_mobs%", ColorUtil.formatNum(Math.min(gMobs, reqMobs)))
+                        .replace("%req_mobs%", ColorUtil.formatNum(reqMobs))
+                        .replace("%have_bosses%", ColorUtil.formatNum(Math.min(gBosses, reqBosses)))
+                        .replace("%req_bosses%", ColorUtil.formatNum(reqBosses))
+                        .replace("%have_souls%", ColorUtil.formatNum(Math.min(gSouls, reqSouls)))
+                        .replace("%req_souls%", ColorUtil.formatNum(reqSouls))
+                        .replace("%progress_bar%", progressBar)
+                        .replace("%status_line%", statusLine));
             }
 
             inv.setItem(slot, buildItem(iconMat, lvlName, lore, isUnlocked && !isClaimed));
         }
 
-        // Slot 38: Botón para Donar Dinero
-        double smallMoney = plugin.getConfig().getDouble("community-rescue.donation.money-small", 5000.0);
-        double largeMoney = plugin.getConfig().getDouble("community-rescue.donation.money-large", 25000.0);
-        int moneyPts = plugin.getConfig().getInt("points.donate-money-points", 10);
+        // Slot 27 (abajo izquierda): Libro con explicación del evento y progreso global
+        List<String> bookLore = new ArrayList<>();
+        bookLore.add("&8ᴍɪꜱɪᴏɴ ᴄᴏᴍᴜɴɪᴛᴀʀɪᴀ");
+        bookLore.add("");
+        bookLore.add(" &7Toda la comunidad une fuerzas para");
+        bookLore.add(" &7desbloquear los &67 Niveles del Rescate&7.");
+        bookLore.add(" &7Elimina mobs, derrota al Jinete Calabaza");
+        bookLore.add(" &7y dona Almas usando la tolva.");
+        bookLore.add("");
+        bookLore.add(" &7ᴘʀᴏɢʀᴇꜱᴏ ɢʟᴏʙᴀʟ");
+        bookLore.add(" &#FF6A00♦ &fNiveles: &#FF6A00" + unlockedTier + "&8/&77");
+        bookLore.add(" &8▪ &fMobs: &#FF6A00" + ColorUtil.formatNum(gMobs));
+        bookLore.add(" &8▪ &fJefes: &#FF6A00" + ColorUtil.formatNum(gBosses));
+        bookLore.add(" &8▪ &fAlmas: &#FF6A00" + ColorUtil.formatNum(gSouls));
+        inv.setItem(27, buildItem(Material.KNOWLEDGE_BOOK, "&#FF6A00📖 Sobre el Rescate de Boss", bookLore, false));
 
-        inv.setItem(38, buildItem(
-                Material.GOLD_INGOT,
-                "&a💰 &lDonar Dinero al Rescate",
-                List.of(
-                        "&8ᴀᴘᴏʀᴛᴇ ᴄᴏᴍᴜɴɪᴛᴀʀɪᴏ",
-                        "",
-                        " &7Tu donación se suma a la meta global",
-                        " &7del servidor y te otorga puntos para",
-                        " &7escalar en el &eTop del Evento&7.",
-                        "",
-                        " &8● &fTu Balance: &a$" + ColorUtil.formatMoney(bridge.getMoney(player)),
-                        " &8● &fTu Total Donado: &a$" + ColorUtil.formatMoney(stats.moneyDonated),
-                        "",
-                        "&a▶ ᴄʟɪᴄᴋ ɪᴢǫ - ᴅᴏɴᴀʀ $" + ColorUtil.formatMoney(smallMoney) + " &8(&e+" + moneyPts + " pts&8)",
-                        "&e▶ ᴄʟɪᴄᴋ ᴅᴇʀ - ᴅᴏɴᴀʀ $" + ColorUtil.formatMoney(largeMoney) + " &8(&e+" + (moneyPts * 5) + " pts&8)"
-                ),
-                true
-        ));
-
-        // Slot 42: Botón para Donar Almas
-        int smallSouls = plugin.getConfig().getInt("community-rescue.donation.souls-small", 25);
-        int largeSouls = plugin.getConfig().getInt("community-rescue.donation.souls-large", 100);
-        int soulsPts = plugin.getConfig().getInt("points.donate-souls-points", 15);
-
-        inv.setItem(42, buildItem(
-                Material.SOUL_LANTERN,
-                "&3👻 &lDonar Almas al Rescate",
-                List.of(
-                        "&8ᴀᴘᴏʀᴛᴇ ᴄᴏᴍᴜɴɪᴛᴀʀɪᴏ",
-                        "",
-                        " &7Aporta tus Almas al ritual global",
-                        " &7para desbloquear los 7 niveles y",
-                        " &7ganar puntos en el &eTop del Evento&7.",
-                        "",
-                        " &8● &fTus Almas: &3" + ColorUtil.formatNum(bridge.getSouls(player)),
-                        " &8● &fTu Total Donado: &3" + ColorUtil.formatNum(stats.soulsDonated),
-                        "",
-                        "&3▶ ᴄʟɪᴄᴋ ɪᴢǫ - ᴅᴏɴᴀʀ " + smallSouls + " ᴀʟᴍᴀꜱ &8(&e+" + soulsPts + " pts&8)",
-                        "&b▶ ᴄʟɪᴄᴋ ᴅᴇʀ - ᴅᴏɴᴀʀ " + largeSouls + " ᴀʟᴍᴀꜱ &8(&e+" + (soulsPts * 4) + " pts&8)"
-                ),
-                true
-        ));
-
-        // Bordes inferiores (45..53)
+        // Cristales fila inferior (28..30, 32..34) y Puerta Volver (31)
         ItemStack orangePane = buildItem(Material.ORANGE_STAINED_GLASS_PANE, " ", List.of(), false);
         ItemStack blackPane = buildItem(Material.BLACK_STAINED_GLASS_PANE, " ", List.of(), false);
-        inv.setItem(45, orangePane);
-        inv.setItem(46, orangePane);
-        inv.setItem(47, blackPane);
-        inv.setItem(48, blackPane);
-        inv.setItem(49, buildItem(
+        inv.setItem(28, orangePane);
+        inv.setItem(29, orangePane);
+        inv.setItem(30, blackPane);
+        inv.setItem(31, buildItem(
                 Material.DARK_OAK_DOOR,
                 "&c⬅ Volver al Menú Principal",
                 List.of("&7Regresa al panel de Valeria."),
                 false
         ));
-        inv.setItem(50, blackPane);
-        inv.setItem(51, blackPane);
-        inv.setItem(52, orangePane);
-        inv.setItem(53, orangePane);
+        inv.setItem(32, blackPane);
+        inv.setItem(33, orangePane);
+        inv.setItem(34, orangePane);
+
+        // Slot 35 (abajo derecha): Tolva para abrir el selector de donación de Almas
+        inv.setItem(35, buildItem(
+                Material.HOPPER,
+                "&#FF6A00👻 Donar Almas",
+                List.of(
+                        "&8ᴀᴘᴏʀᴛᴇ ᴄᴏᴍᴜɴɪᴛᴀʀɪᴏ",
+                        "",
+                        " &7Tus Almas: &3" + ColorUtil.formatNum(bridge.getSouls(player)),
+                        " &7Donadas por ti: &3" + ColorUtil.formatNum(stats.soulsDonated),
+                        "",
+                        "&7▶ ᴄʟɪᴄᴋ ᴘᴀʀᴀ ᴇʟᴇɢɪʀ ᴄᴀɴᴛɪᴅᴀᴅ"
+                ),
+                true
+        ));
+
+        player.openInventory(inv);
+    }
+
+    public void openDonateSoulsMenu(Player player) {
+        String title = ColorUtil.color("&8🎃 Evento ▶ Donar Almas");
+        HalloweenMenuHolder holder = new HalloweenMenuHolder(MenuType.DONATE_SOULS);
+        Inventory inv = Bukkit.createInventory(holder, 36, title);
+        holder.setInventory(inv);
+
+        IntegrationBridge bridge = plugin.getBridge();
+        long playerSouls = bridge.getSouls(player);
+        int baseUnit = Math.max(1, plugin.getConfig().getInt("points.donate-souls-unit", 25));
+        int basePts = plugin.getConfig().getInt("points.donate-souls-points", 15);
+
+        int[] amounts = {1, 8, 16, 32, 64};
+        int[] slots = {11, 12, 13, 14, 15};
+
+        for (int i = 0; i < amounts.length; i++) {
+            int amount = amounts[i];
+            int earnedPts = Math.max(1, (int) Math.round(((double) amount / baseUnit) * basePts));
+            boolean canAfford = playerSouls >= amount;
+
+            ItemStack pane = buildItem(
+                    Material.BLUE_STAINED_GLASS_PANE,
+                    "&3👻 Donar &b&l" + amount + " Almas",
+                    List.of(
+                            "&8ᴅᴏɴᴀᴄɪᴏɴ ᴅɪʀᴇᴄᴛᴀ",
+                            "",
+                            " &7Tus Almas: &3" + ColorUtil.formatNum(playerSouls),
+                            " &7Aporte al Top: &e+" + earnedPts + " pts",
+                            "",
+                            canAfford ? "&a▶ ᴄʟɪᴄᴋ ᴘᴀʀᴀ ᴅᴏɴᴀʀ" : "&c✘ ɴᴏ ᴛɪᴇɴᴇꜱ ꜱᴜꜰɪᴄɪᴇɴᴛᴇꜱ ᴀʟᴍᴀꜱ"
+                    ),
+                    canAfford
+            );
+            pane.setAmount(amount);
+            inv.setItem(slots[i], pane);
+        }
+
+        ItemStack orangePane = buildItem(Material.ORANGE_STAINED_GLASS_PANE, " ", List.of(), false);
+        ItemStack blackPane = buildItem(Material.BLACK_STAINED_GLASS_PANE, " ", List.of(), false);
+        inv.setItem(27, orangePane);
+        inv.setItem(28, orangePane);
+        inv.setItem(29, orangePane);
+        inv.setItem(30, blackPane);
+        inv.setItem(31, buildItem(
+                Material.DARK_OAK_DOOR,
+                "&c⬅ Volver a Rescate de Boss",
+                List.of("&7Regresa al menú de niveles."),
+                false
+        ));
+        inv.setItem(32, blackPane);
+        inv.setItem(33, orangePane);
+        inv.setItem(34, orangePane);
+        inv.setItem(35, orangePane);
 
         player.openInventory(inv);
     }
@@ -695,108 +855,176 @@ public class HalloweenGuiManager {
         }
 
         if (holder.getType() == MenuType.SHOP) {
-            switch (slot) {
-                case 11 -> { // Fabricar Esencia de Boss
-                    String reqId = plugin.getConfig().getString("trades.craft-essence.required-serveritem-id", "fragmentoboss");
-                    int reqAmt = plugin.getConfig().getInt("trades.craft-essence.required-item-amount", 64);
-                    double reqMoney = plugin.getConfig().getDouble("trades.craft-essence.required-money", 10000.0);
-                    int reqSouls = plugin.getConfig().getInt("trades.craft-essence.required-souls", 100);
-                    String outId = plugin.getConfig().getString("trades.craft-essence.output-serveritem-id", "esenciadeboss");
-                    int outAmt = plugin.getConfig().getInt("trades.craft-essence.output-amount", 1);
-                    int pts = plugin.getConfig().getInt("trades.craft-essence.points-reward", 25);
+            if (slot == 10) { // Fabricar Esencia de Boss (único craft fijo)
+                String reqId = plugin.getConfig().getString("trades.craft-essence.required-serveritem-id", "fragmentoboss");
+                int reqAmt = plugin.getConfig().getInt("trades.craft-essence.required-item-amount", 64);
+                double reqMoney = plugin.getConfig().getDouble("trades.craft-essence.required-money", 10000.0);
+                int reqSouls = plugin.getConfig().getInt("trades.craft-essence.required-souls", 100);
+                String outId = plugin.getConfig().getString("trades.craft-essence.output-serveritem-id", "esenciadeboss");
+                int outAmt = plugin.getConfig().getInt("trades.craft-essence.output-amount", 1);
+                int pts = plugin.getConfig().getInt("trades.craft-essence.points-reward", 25);
 
-                    if (bridge.countServerItem(player, reqId) < reqAmt) {
-                        player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1.0f, 1.0f);
-                        player.sendMessage(ColorUtil.color(prefix + "&cNecesitas &6" + reqAmt + "x Fragmentos de Boss &cpara fabricar una Esencia de Boss."));
-                        return;
-                    }
-                    if (bridge.getMoney(player) < reqMoney) {
-                        player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1.0f, 1.0f);
-                        player.sendMessage(ColorUtil.color(prefix + "&cNecesitas &a$" + ColorUtil.formatMoney(reqMoney) + " &cde dinero."));
-                        return;
-                    }
-                    if (bridge.getSouls(player) < reqSouls) {
-                        player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1.0f, 1.0f);
-                        player.sendMessage(ColorUtil.color(prefix + "&cNecesitas &3" + reqSouls + " Almas &cpara fabricar la Esencia."));
-                        return;
-                    }
-
-                    if (!bridge.takeServerItem(player, reqId, reqAmt)) return;
-                    if (!bridge.takeMoney(player, reqMoney)) {
-                        bridge.giveServerItem(player, reqId, reqAmt);
-                        return;
-                    }
-                    if (!bridge.takeSouls(player, reqSouls)) {
-                        bridge.giveServerItem(player, reqId, reqAmt);
-                        bridge.giveMoney(player, reqMoney);
-                        return;
-                    }
-
-                    bridge.giveServerItem(player, outId, outAmt);
-                    stats.essencesCrafted += outAmt;
-                    stats.points += pts;
-                    db.savePlayerAsync(stats);
-
-                    player.playSound(player.getLocation(), Sound.BLOCK_BREWING_STAND_BREW, 1.0f, 0.9f);
-                    player.playSound(player.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 0.9f, 1.3f);
-                    player.sendMessage(ColorUtil.color(prefix + "&a¡Has fabricado &6" + outAmt + "x 🎃 Esencia de Boss&a! &8(&e+" + pts + " Puntos de Evento&8)"));
-                    openShopMenu(player);
+                if (bridge.countServerItem(player, reqId) < reqAmt) {
+                    player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1.0f, 1.0f);
+                    player.sendMessage(ColorUtil.color(prefix + "&cNecesitas &6" + reqAmt + "x Fragmentos de Boss &cpara fabricar una Esencia de Boss."));
+                    return;
                 }
-                case 15 -> { // Canjear Llave Halloween
-                    String reqId = plugin.getConfig().getString("trades.craft-key.required-serveritem-id", "esenciadeboss");
-                    int reqAmt = plugin.getConfig().getInt("trades.craft-key.required-item-amount", 3);
-                    double reqMoney = plugin.getConfig().getDouble("trades.craft-key.required-money", 25000.0);
-                    int reqSouls = plugin.getConfig().getInt("trades.craft-key.required-souls", 250);
-                    int pts = plugin.getConfig().getInt("trades.craft-key.points-reward", 100);
-                    String rewardCmd = plugin.getConfig().getString("trades.craft-key.reward-command", "excellentcrates key give %player% halloween 1");
-
-                    if (bridge.countServerItem(player, reqId) < reqAmt) {
-                        player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1.0f, 1.0f);
-                        player.sendMessage(ColorUtil.color(prefix + "&cNecesitas &6" + reqAmt + "x Esencia de Boss &cpara canjear la Llave Halloween."));
-                        return;
-                    }
-                    if (bridge.getMoney(player) < reqMoney) {
-                        player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1.0f, 1.0f);
-                        player.sendMessage(ColorUtil.color(prefix + "&cNecesitas &a$" + ColorUtil.formatMoney(reqMoney) + " &cde dinero."));
-                        return;
-                    }
-                    if (bridge.getSouls(player) < reqSouls) {
-                        player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1.0f, 1.0f);
-                        player.sendMessage(ColorUtil.color(prefix + "&cNecesitas &3" + reqSouls + " Almas &cpara este canje."));
-                        return;
-                    }
-
-                    if (!bridge.takeServerItem(player, reqId, reqAmt)) return;
-                    if (!bridge.takeMoney(player, reqMoney)) {
-                        bridge.giveServerItem(player, reqId, reqAmt);
-                        return;
-                    }
-                    if (!bridge.takeSouls(player, reqSouls)) {
-                        bridge.giveServerItem(player, reqId, reqAmt);
-                        bridge.giveMoney(player, reqMoney);
-                        return;
-                    }
-
-                    Bukkit.dispatchCommand(Bukkit.getConsoleSender(), rewardCmd.replace("%player%", player.getName()));
-                    stats.keysCrafted += 1;
-                    stats.points += pts;
-                    db.savePlayerAsync(stats);
-
-                    player.playSound(player.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 1.0f, 1.1f);
-                    player.playSound(player.getLocation(), Sound.BLOCK_ENCHANTMENT_TABLE_USE, 1.0f, 1.2f);
-                    player.sendMessage(ColorUtil.color(prefix + "&a¡Has forjado una &6🎃 Llave Halloween 🎃&a! &8(&e+" + pts + " Puntos de Evento&8)"));
-                    openShopMenu(player);
+                if (bridge.getMoney(player) < reqMoney) {
+                    player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1.0f, 1.0f);
+                    player.sendMessage(ColorUtil.color(prefix + "&cNecesitas &a$" + ColorUtil.formatMoney(reqMoney) + " &cde dinero."));
+                    return;
                 }
-                case 31 -> { // Volver al Menú Principal
-                    player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 0.8f, 1.0f);
-                    openMainMenu(player);
+                if (bridge.getSouls(player) < reqSouls) {
+                    player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1.0f, 1.0f);
+                    player.sendMessage(ColorUtil.color(prefix + "&cNecesitas &3" + reqSouls + " Almas &cpara fabricar la Esencia."));
+                    return;
+                }
+
+                if (!bridge.takeServerItem(player, reqId, reqAmt)) return;
+                if (!bridge.takeMoney(player, reqMoney)) {
+                    bridge.giveServerItem(player, reqId, reqAmt);
+                    return;
+                }
+                if (!bridge.takeSouls(player, reqSouls)) {
+                    bridge.giveServerItem(player, reqId, reqAmt);
+                    bridge.giveMoney(player, reqMoney);
+                    return;
+                }
+
+                bridge.giveServerItem(player, outId, outAmt);
+                stats.essencesCrafted += outAmt;
+                stats.points += pts;
+                db.savePlayerAsync(stats);
+
+                player.playSound(player.getLocation(), Sound.BLOCK_BREWING_STAND_BREW, 1.0f, 0.9f);
+                player.playSound(player.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 0.9f, 1.3f);
+                player.sendMessage(ColorUtil.color(prefix + "&a¡Has fabricado &6" + outAmt + "x 🎃 Esencia de Boss&a! &8(&e+" + pts + " Puntos de Evento&8)"));
+                openShopMenu(player);
+                return;
+            }
+
+            if (slot >= 12 && slot <= 16) { // Night Market (5 ofertas)
+                int idx = slot - 12;
+                NightMarketManager nm = plugin.getNightMarketManager();
+                List<NightMarketManager.MarketOffer> offers = nm.getActiveOffers();
+                if (idx >= offers.size()) return;
+
+                NightMarketManager.MarketOffer offer = offers.get(idx);
+
+                // Si aun no esta revelado, lanzar animacion estilo Valorant
+                if (!nm.isRevealed(player.getUniqueId(), idx)) {
+                    if (nm.isRevealing(player.getUniqueId(), idx)) return;
+                    Inventory top = player.getOpenInventory().getTopInventory();
+                    nm.startRevealAnimation(player, top, slot, idx, offer, () -> {
+                        if (player.isOnline() && player.getOpenInventory().getTopInventory().equals(top)) {
+                            String essId = plugin.getConfig().getString("items.essence-serveritem-id", "esenciadeboss");
+                            int ess = bridge.countServerItem(player, essId);
+                            double mon = bridge.getMoney(player);
+                            int sou = bridge.getSouls(player);
+                            int xp = player.getLevel();
+                            top.setItem(3 + idx, nm.buildStatusGlassPane(offer, idx, player, ess, mon, sou, xp));
+                            top.setItem(slot, nm.buildOfferIcon(offer, idx, player, ess, mon, sou, xp));
+                        }
+                    });
+                    return;
+                }
+
+                int purchased = nm.getPurchasedCount(player.getUniqueId(), offer.id);
+                if (purchased >= offer.maxStock) {
+                    player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1.0f, 1.0f);
+                    player.sendMessage(ColorUtil.color(prefix + "&cYa has agotado tu stock de este objeto en la rotación actual."));
+                    return;
+                }
+
+                String essenceId = plugin.getConfig().getString("items.essence-serveritem-id", "esenciadeboss");
+                int effEss = nm.getEffectiveEssences(offer, idx);
+                double effMoney = nm.getEffectiveMoney(offer, idx);
+                int effSouls = nm.getEffectiveSouls(offer, idx);
+                int effXp = nm.getEffectiveXp(offer, idx);
+
+                if (bridge.countServerItem(player, essenceId) < effEss) {
+                    player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1.0f, 1.0f);
+                    player.sendMessage(ColorUtil.color(prefix + "&cNecesitas &6" + effEss + " Esencias de Boss&c."));
+                    return;
+                }
+                if (effMoney > 0 && bridge.getMoney(player) < effMoney) {
+                    player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1.0f, 1.0f);
+                    player.sendMessage(ColorUtil.color(prefix + "&cNecesitas &a$" + ColorUtil.formatMoney(effMoney) + "&c."));
+                    return;
+                }
+                if (effSouls > 0 && bridge.getSouls(player) < effSouls) {
+                    player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1.0f, 1.0f);
+                    player.sendMessage(ColorUtil.color(prefix + "&cNecesitas &3" + effSouls + " Almas&c."));
+                    return;
+                }
+                if (effXp > 0 && player.getLevel() < effXp) {
+                    player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1.0f, 1.0f);
+                    player.sendMessage(ColorUtil.color(prefix + "&cNecesitas &e" + effXp + " Niveles de XP&c."));
+                    return;
+                }
+
+                // Cobro atomico con rollback
+                if (!bridge.takeServerItem(player, essenceId, effEss)) return;
+                if (effMoney > 0 && !bridge.takeMoney(player, effMoney)) {
+                    bridge.giveServerItem(player, essenceId, effEss);
+                    return;
+                }
+                if (effSouls > 0 && !bridge.takeSouls(player, effSouls)) {
+                    bridge.giveServerItem(player, essenceId, effEss);
+                    if (effMoney > 0) bridge.giveMoney(player, effMoney);
+                    return;
+                }
+                if (effXp > 0) {
+                    player.setLevel(Math.max(0, player.getLevel() - effXp));
+                }
+
+                nm.incrementPurchasedCount(player.getUniqueId(), offer.id);
+                nm.deliverOffer(player, offer);
+
+                player.playSound(player.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1.0f, 1.25f);
+                player.playSound(player.getLocation(), Sound.BLOCK_AMETHYST_BLOCK_CHIME, 1.0f, 1.4f);
+                player.sendMessage(ColorUtil.color(prefix + "&aHas comprado " + offer.displayName + "&a en el Night Market."));
+                openShopMenu(player);
+                return;
+            }
+
+            if (slot == 35) { // Boton Preview Catalogo Night Market
+                player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 0.8f, 1.15f);
+                openNightMarketPreview(player, 0);
+                return;
+            }
+
+            if (slot == 31) {
+                player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 0.8f, 1.0f);
+                openMainMenu(player);
+            }
+            return;
+        }
+
+        if (holder.getType() == MenuType.NIGHT_MARKET_PREVIEW) {
+            if (slot == 49) {
+                player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 0.8f, 1.0f);
+                openShopMenu(player);
+                return;
+            }
+            if (slot == 47 && holder.getPage() > 0) {
+                player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 0.8f, 1.1f);
+                openNightMarketPreview(player, holder.getPage() - 1);
+                return;
+            }
+            if (slot == 51) {
+                int total = plugin.getNightMarketManager().getAllCatalogOffers().size();
+                int totalPages = Math.max(1, (int) Math.ceil((double) total / 45));
+                if (holder.getPage() + 1 < totalPages) {
+                    player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 0.8f, 1.1f);
+                    openNightMarketPreview(player, holder.getPage() + 1);
                 }
             }
             return;
         }
 
         if (holder.getType() == MenuType.TOPS) {
-            if (slot == 49) {
+            if (slot == 31) {
                 player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 0.8f, 1.0f);
                 openMainMenu(player);
             }
@@ -804,15 +1032,15 @@ public class HalloweenGuiManager {
         }
 
         if (holder.getType() == MenuType.RESCUE) {
-            if (slot == 49) {
+            if (slot == 31) {
                 player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 0.8f, 1.0f);
                 openMainMenu(player);
                 return;
             }
 
-            // Reclamar recompensa de Nivel Comunitario (Slots 19..25 = Niveles 1..7)
-            if (slot >= 19 && slot <= 25) {
-                int level = slot - 18;
+            // Reclamar recompensa de Nivel Comunitario (Slots 10..16 = Niveles 1..7)
+            if (slot >= 10 && slot <= 16) {
+                int level = slot - 9;
                 plugin.getGameplayManager().recalculateCommunityTiers();
                 int unlocked = db.getUnlockedCommunityTier();
                 if (unlocked < level) {
@@ -837,63 +1065,51 @@ public class HalloweenGuiManager {
                 return;
             }
 
-            // Slot 38: Donar Dinero
-            if (slot == 38) {
-                boolean large = clickType.isRightClick();
-                double amount = plugin.getConfig().getDouble(
-                        large ? "community-rescue.donation.money-large" : "community-rescue.donation.money-small",
-                        large ? 25000.0 : 5000.0
-                );
-                double baseUnit = Math.max(1.0, plugin.getConfig().getDouble("points.donate-money-unit", 5000.0));
-                int basePts = plugin.getConfig().getInt("points.donate-money-points", 10);
-                int earnedPts = Math.max(1, (int) Math.round((amount / baseUnit) * basePts));
+            // Slot 35: Tolva -> abrir menú de donación de Almas (1, 8, 16, 32, 64)
+            if (slot == 35) {
+                player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 0.8f, 1.1f);
+                openDonateSoulsMenu(player);
+            }
+            return;
+        }
 
-                if (!bridge.takeMoney(player, amount)) {
-                    player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1.0f, 1.0f);
-                    player.sendMessage(ColorUtil.color(prefix + "&cNo tienes &a$" + ColorUtil.formatMoney(amount) + " &cpara donar."));
-                    return;
-                }
-
-                stats.moneyDonated += amount;
-                stats.points += earnedPts;
-                db.savePlayerAsync(stats);
-                db.addGlobalMoneyDonated(amount);
-                plugin.getGameplayManager().recalculateCommunityTiers();
-
-                player.playSound(player.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1.0f, 1.25f);
-                player.sendMessage(ColorUtil.color(prefix + "&aHas donado &e$" + ColorUtil.formatMoney(amount) + " &aal Rescate de Boss &8(&e+" + earnedPts + " Puntos&8)&a."));
+        if (holder.getType() == MenuType.DONATE_SOULS) {
+            if (slot == 31) {
+                player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 0.8f, 1.0f);
                 openRescueMenu(player);
                 return;
             }
 
-            // Slot 42: Donar Almas
-            if (slot == 42) {
-                boolean large = clickType.isRightClick();
-                int amount = plugin.getConfig().getInt(
-                        large ? "community-rescue.donation.souls-large" : "community-rescue.donation.souls-small",
-                        large ? 100 : 25
-                );
-                int baseUnit = Math.max(1, plugin.getConfig().getInt("points.donate-souls-unit", 25));
-                int basePts = plugin.getConfig().getInt("points.donate-souls-points", 15);
-                int earnedPts = Math.max(1, (amount / baseUnit) * basePts);
+            int amount = switch (slot) {
+                case 11 -> 1;
+                case 12 -> 8;
+                case 13 -> 16;
+                case 14 -> 32;
+                case 15 -> 64;
+                default -> 0;
+            };
+            if (amount <= 0) return;
 
-                if (!bridge.takeSouls(player, amount)) {
-                    player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1.0f, 1.0f);
-                    player.sendMessage(ColorUtil.color(prefix + "&cNo tienes &3" + amount + " Almas &cpara donar."));
-                    return;
-                }
+            int baseUnit = Math.max(1, plugin.getConfig().getInt("points.donate-souls-unit", 25));
+            int basePts = plugin.getConfig().getInt("points.donate-souls-points", 15);
+            int earnedPts = Math.max(1, (int) Math.round(((double) amount / baseUnit) * basePts));
 
-                stats.soulsDonated += amount;
-                stats.points += earnedPts;
-                db.savePlayerAsync(stats);
-                db.addGlobalSoulsDonated(amount);
-                plugin.getGameplayManager().recalculateCommunityTiers();
-
-                player.playSound(player.getLocation(), Sound.BLOCK_SOUL_SAND_PLACE, 1.0f, 1.2f);
-                player.playSound(player.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1.0f, 1.25f);
-                player.sendMessage(ColorUtil.color(prefix + "&aHas donado &3" + amount + " Almas &aal Rescate de Boss &8(&e+" + earnedPts + " Puntos&8)&a."));
-                openRescueMenu(player);
+            if (!bridge.takeSouls(player, amount)) {
+                player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1.0f, 1.0f);
+                player.sendMessage(ColorUtil.color(prefix + "&cNo tienes &3" + amount + " Almas &cpara donar."));
+                return;
             }
+
+            stats.soulsDonated += amount;
+            stats.points += earnedPts;
+            db.savePlayerAsync(stats);
+            db.addGlobalSoulsDonated(amount);
+            plugin.getGameplayManager().recalculateCommunityTiers();
+
+            player.playSound(player.getLocation(), Sound.BLOCK_SOUL_SAND_PLACE, 1.0f, 1.2f);
+            player.playSound(player.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1.0f, 1.25f);
+            player.sendMessage(ColorUtil.color(prefix + "&aHas donado &3" + amount + " Almas &aal Rescate de Boss &8(&e+" + earnedPts + " Puntos&8)&a."));
+            openDonateSoulsMenu(player);
         }
     }
 

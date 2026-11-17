@@ -85,7 +85,6 @@ public class EventGameplayManager {
         HalloweenDatabase db = plugin.getDatabase();
         long gMobs = db.getGlobalMobsKilled();
         long gBosses = db.getGlobalBossKills();
-        double gMoney = db.getGlobalMoneyDonated();
         long gSouls = db.getGlobalSoulsDonated();
         int currentUnlocked = db.getUnlockedCommunityTier();
 
@@ -95,10 +94,9 @@ public class EventGameplayManager {
             if (sec == null) continue;
             long reqMobs = sec.getLong("req-mobs", 100L * level);
             long reqBosses = sec.getLong("req-bosses", level);
-            double reqMoney = sec.getDouble("req-money", 50000.0 * level);
             long reqSouls = sec.getLong("req-souls", 250L * level);
 
-            if (gMobs >= reqMobs && gBosses >= reqBosses && gMoney >= reqMoney && gSouls >= reqSouls) {
+            if (gMobs >= reqMobs && gBosses >= reqBosses && gSouls >= reqSouls) {
                 if (level > highestUnlocked) {
                     highestUnlocked = level;
                 }

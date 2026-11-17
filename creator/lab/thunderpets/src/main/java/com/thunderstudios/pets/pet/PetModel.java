@@ -1,5 +1,6 @@
 package com.thunderstudios.pets.pet;
 
+import org.bukkit.Color;
 import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.inventory.meta.trim.TrimMaterial;
@@ -22,6 +23,7 @@ public class PetModel {
     private final String headTexture;
 
     private final Material chestplateMaterial;
+    private final Color chestplateColor;
     private final TrimPattern trimPattern;
     private final TrimMaterial trimMaterial;
 
@@ -39,15 +41,19 @@ public class PetModel {
     private final Particle particle;
     private final int particleCount;
     private final int particleInterval;
+    private final double particleYOffset;
+    private final Color particleColor;
+    private final String animationTheme;
 
     public PetModel(String id, String name, PetQuality quality, int phase, int requiredLevel,
                     String permission, int guiSlot, List<String> guiLore,
                     boolean halfBody, String headTexture,
-                    Material chestplateMaterial, TrimPattern trimPattern, TrimMaterial trimMaterial,
+                    Material chestplateMaterial, Color chestplateColor, TrimPattern trimPattern, TrimMaterial trimMaterial,
                     Material mainHandMaterial,
                     double offsetRight, double offsetBehind, double offsetHeight,
                     boolean bobbingEnabled, double bobbingAmplitude, double bobbingSpeed,
-                    boolean particlesEnabled, Particle particle, int particleCount, int particleInterval) {
+                    boolean particlesEnabled, Particle particle, int particleCount, int particleInterval,
+                    double particleYOffset, Color particleColor, String animationTheme) {
         this.id = id;
         this.name = name;
         this.quality = quality;
@@ -59,6 +65,7 @@ public class PetModel {
         this.halfBody = halfBody;
         this.headTexture = headTexture;
         this.chestplateMaterial = chestplateMaterial;
+        this.chestplateColor = chestplateColor;
         this.trimPattern = trimPattern;
         this.trimMaterial = trimMaterial;
         this.mainHandMaterial = mainHandMaterial;
@@ -72,6 +79,9 @@ public class PetModel {
         this.particle = particle;
         this.particleCount = particleCount;
         this.particleInterval = particleInterval;
+        this.particleYOffset = particleYOffset;
+        this.particleColor = particleColor;
+        this.animationTheme = animationTheme != null ? animationTheme.toUpperCase() : "DEFAULT";
     }
 
     public String getId() { return id; }
@@ -85,6 +95,7 @@ public class PetModel {
     public boolean isHalfBody() { return halfBody; }
     public String getHeadTexture() { return headTexture; }
     public Material getChestplateMaterial() { return chestplateMaterial; }
+    public Color getChestplateColor() { return chestplateColor; }
     public TrimPattern getTrimPattern() { return trimPattern; }
     public TrimMaterial getTrimMaterial() { return trimMaterial; }
     public Material getMainHandMaterial() { return mainHandMaterial; }
@@ -98,4 +109,7 @@ public class PetModel {
     public Particle getParticle() { return particle; }
     public int getParticleCount() { return particleCount; }
     public int getParticleInterval() { return particleInterval; }
+    public double getParticleYOffset() { return particleYOffset; }
+    public Color getParticleColor() { return particleColor; }
+    public String getAnimationTheme() { return animationTheme; }
 }

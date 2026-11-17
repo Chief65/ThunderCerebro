@@ -727,18 +727,7 @@ public class RaidBossManager {
                 huntingBoss = le;
                 unloadMythicBossBar(huntingBoss);
             } else {
-                SkeletonHorse horse = arenaWorld.spawn(bossSpawn, SkeletonHorse.class, h -> {
-                    h.setTamed(true);
-                    h.setPersistent(false);
-                    h.getInventory().setSaddle(new ItemStack(Material.SADDLE));
-                    AttributeInstance sc = h.getAttribute(Attribute.GENERIC_SCALE);
-                    if (sc != null) sc.setBaseValue(1.5);
-                    AttributeInstance spd = h.getAttribute(Attribute.GENERIC_MOVEMENT_SPEED);
-                    if (spd != null) spd.setBaseValue(0.36);
-                    h.getPersistentDataContainer().set(bossKey, PersistentDataType.BYTE, (byte) 1);
-                    h.getPersistentDataContainer().set(managedKey, PersistentDataType.BYTE, (byte) 1);
-                });
-                lockEntityMaxHealth(horse);
+                SkeletonHorse horse = spawnPhase3SkeletonHorse(bossSpawn);
                 this.bossMountOrSeat = horse;
 
                 Zombie rider = arenaWorld.spawn(bossSpawn, Zombie.class, z -> {
@@ -763,7 +752,7 @@ public class RaidBossManager {
 
             lockEntityMaxHealth(this.bossEntity);
 
-            // Etiquetar y blindar también al Corcel Esquelético (vehículo) tras el ~onSpawn mount de MythicMobs
+            // Etiquetar y asegurar que el Jefe vaya montado en su Corcel Esquelético en Fase 3
             for (long delay : new long[]{2L, 6L, 15L}) {
                 new BukkitRunnable() {
                     @Override
@@ -772,23 +761,48 @@ public class RaidBossManager {
                         unloadMythicBossBar(bossEntity);
                         lockEntityMaxHealth(bossEntity);
                         Entity vehicle = bossEntity.getVehicle();
-                        if (vehicle != null) {
-                            bossMountOrSeat = vehicle;
-                            vehicle.setPersistent(false);
-                            vehicle.getPersistentDataContainer().set(bossKey, PersistentDataType.BYTE, (byte) 1);
-                            vehicle.getPersistentDataContainer().set(managedKey, PersistentDataType.BYTE, (byte) 1);
-                            if (vehicle instanceof LivingEntity lv) {
-                                lv.setRemoveWhenFarAway(false);
-                                lockEntityMaxHealth(lv);
+                        if (vehicle == null || !vehicle.isValid()) {
+                            SkeletonHorse mount = (bossMountOrSeat instanceof SkeletonHorse existing && existing.isValid())
+                                    ? existing
+                                    : spawnPhase3SkeletonHorse(bossEntity.getLocation());
+                            bossMountOrSeat = mount;
+                            if (!mount.getPassengers().contains(bossEntity)) {
+                                mount.addPassenger(bossEntity);
                             }
+                            vehicle = mount;
+                        }
+                        bossMountOrSeat = vehicle;
+                        vehicle.setPersistent(false);
+                        vehicle.getPersistentDataContainer().set(bossKey, PersistentDataType.BYTE, (byte) 1);
+                        vehicle.getPersistentDataContainer().set(managedKey, PersistentDataType.BYTE, (byte) 1);
+                        if (vehicle instanceof LivingEntity lv) {
+                            lv.setRemoveWhenFarAway(false);
+                            lockEntityMaxHealth(lv);
                         }
                     }
                 }.runTaskLater(plugin, delay);
             }
         }
 
-        spawnOrbitalDisplaysForPhase(phase);
+        clearOrbitalDisplays();
         spawnOrUpdateOverheadHologram();
+    }
+
+    private SkeletonHorse spawnPhase3SkeletonHorse(Location loc) {
+        SkeletonHorse horse = arenaWorld.spawn(loc, SkeletonHorse.class, h -> {
+            h.setTamed(true);
+            h.setPersistent(false);
+            h.setRemoveWhenFarAway(false);
+            h.getInventory().setSaddle(new ItemStack(Material.SADDLE));
+            AttributeInstance sc = h.getAttribute(Attribute.GENERIC_SCALE);
+            if (sc != null) sc.setBaseValue(1.5);
+            AttributeInstance spd = h.getAttribute(Attribute.GENERIC_MOVEMENT_SPEED);
+            if (spd != null) spd.setBaseValue(0.36);
+            h.getPersistentDataContainer().set(bossKey, PersistentDataType.BYTE, (byte) 1);
+            h.getPersistentDataContainer().set(managedKey, PersistentDataType.BYTE, (byte) 1);
+        });
+        lockEntityMaxHealth(horse);
+        return horse;
     }
 
     public void lockEntityMaxHealth(LivingEntity entity) {
@@ -1358,6 +1372,14 @@ public class RaidBossManager {
                 spawnOrMorphBossForPhase(currentPhase);
             }
             return;
+        }
+        // En Fase 3, garantizar que el Jinete nunca quede desmontado a pie
+        if (currentPhase == 3 && bossEntity.getVehicle() == null) {
+            SkeletonHorse mount = (bossMountOrSeat instanceof SkeletonHorse existing && existing.isValid() && !existing.isDead())
+                    ? existing
+                    : spawnPhase3SkeletonHorse(bossEntity.getLocation());
+            bossMountOrSeat = mount;
+            mount.addPassenger(bossEntity);
         }
 
         lockEntityMaxHealth(bossEntity);
@@ -2383,22 +2405,8 @@ public class RaidBossManager {
         this.vulnerableUntilMillis = 0L;
         this.sequenceIndex = 0;
 
-        if (newPhase == 3) {
-            // Al pasar a Fase 3 limpiamos cristales y lava previos
-            for (UUID wpId : new ArrayList<>(activeWeakPoints)) {
-                Entity wp = Bukkit.getEntity(wpId);
-                if (wp != null && wp.isValid()) wp.remove();
-                Entity disp = weakPointPumpkinDisplays.remove(wpId);
-                if (disp != null && disp.isValid()) disp.remove();
-            }
-            activeWeakPoints.clear();
-            shieldActive = false;
-            if (lavaActive) {
-                restoreTemporaryArenaBlocks();
-                safetyPillarColumns.clear();
-                lavaActive = false;
-            }
-        }
+        // Limpiar automáticamente todos los residuos de la ronda/fase anterior
+        cleanupRoundResiduals();
 
         Location loc = getClampedArenaLocation(getBossCurrentLocation());
         arenaWorld.strikeLightningEffect(loc);
@@ -2462,8 +2470,8 @@ public class RaidBossManager {
 
         playPhaseRoar(newPhase);
         String msg = newPhase == 2
-                ? cfg.getString("cinematics.phase-2-dialog", "¡Me habéis hecho enfadar... ahora conoceréis mi CÓLERA!")
-                : cfg.getString("cinematics.phase-3-dialog", "¡BASTA DE JUEGOS! ¡DESATARÉ EL CATACLISMO!");
+                ? cfg.getString("cinematics.phase-2-dialog", "¡Me habeis hecho enfadar... ahora conocereis mi COLERA!")
+                : cfg.getString("cinematics.phase-3-dialog", "¡BASTA DE JUEGOS! ¡DESATARE EL CATACLISMO!");
         playActionBarDialog(msg, 2400L, Sound.ENTITY_RAVAGER_ROAR, 0.52f);
 
         phaseCinematicTask = new BukkitRunnable() {
@@ -2540,6 +2548,65 @@ public class RaidBossManager {
         stopEncounter(null);
         if (plugin.getConfig().getBoolean("cinematics.death.enabled", true)) {
             playDeathCinematic(deathLoc);
+        }
+    }
+
+    private void cleanupRoundResiduals() {
+        if (eventSubTask != null) {
+            eventSubTask.cancel();
+            eventSubTask = null;
+        }
+        ticksSinceLastEvent = 0;
+        bossBarOverrideProgress = -1.0;
+        shieldActive = false;
+
+        clearOrbitalDisplays();
+
+        for (UUID id : new ArrayList<>(activeMinions)) {
+            Entity e = Bukkit.getEntity(id);
+            if (e != null && e.isValid()) {
+                if (e.getVehicle() != null && !(e.getVehicle() instanceof Player)) e.getVehicle().remove();
+                e.remove();
+            }
+        }
+        activeMinions.clear();
+
+        for (UUID id : new ArrayList<>(activeWeakPoints)) {
+            Entity wp = Bukkit.getEntity(id);
+            if (wp != null && wp.isValid()) wp.remove();
+            Entity disp = weakPointPumpkinDisplays.remove(id);
+            if (disp != null && disp.isValid()) disp.remove();
+        }
+        activeWeakPoints.clear();
+        for (Entity cover : weakPointPumpkinDisplays.values()) {
+            if (cover != null && cover.isValid()) cover.remove();
+        }
+        weakPointPumpkinDisplays.clear();
+
+        for (UUID id : new ArrayList<>(spawnedLerfingBullets)) {
+            Entity e = Bukkit.getEntity(id);
+            if (e != null && e.isValid()) e.remove();
+        }
+        spawnedLerfingBullets.clear();
+
+        if (lavaActive || !modifiedArenaBlocks.isEmpty()) {
+            restoreTemporaryArenaBlocks();
+            safetyPillarColumns.clear();
+            lavaActive = false;
+        }
+
+        if (arenaWorld != null) {
+            for (Entity e : arenaWorld.getEntities()) {
+                if (e instanceof Player) continue;
+                var pdc = e.getPersistentDataContainer();
+                if (pdc.has(minionKey, PersistentDataType.BYTE) || pdc.has(weakPointKey, PersistentDataType.BYTE)) {
+                    Location el = e.getLocation();
+                    if (el.getX() >= minX - 12 && el.getX() <= maxX + 12 && el.getZ() >= minZ - 12 && el.getZ() <= maxZ + 12) {
+                        if (e.getVehicle() != null && !(e.getVehicle() instanceof Player)) e.getVehicle().remove();
+                        e.remove();
+                    }
+                }
+            }
         }
     }
 
@@ -3091,50 +3158,154 @@ public class RaidBossManager {
         }
     }
 
+    private Component resolveBossHeadPrefix() {
+        String texVal = plugin.getConfig().getString("boss.appearance.skull-texture", DEFAULT_JINETE_SKULL_B64);
+        if (texVal == null || texVal.isBlank()) texVal = DEFAULT_JINETE_SKULL_B64;
+        try {
+            Class<?> objContentsCls = Class.forName("net.kyori.adventure.text.object.ObjectContents");
+            Class<?> headCls = Class.forName("net.kyori.adventure.text.object.PlayerHeadObjectContents");
+            Class<?> propCls = Class.forName("net.kyori.adventure.text.object.PlayerHeadObjectContents$ProfileProperty");
+            Object prop = headCls.getMethod("property", String.class, String.class).invoke(null, "textures", texVal);
+            Object builder = objContentsCls.getMethod("playerHead").invoke(null);
+            Class<?> builderCls = Class.forName("net.kyori.adventure.text.object.PlayerHeadObjectContents$Builder");
+            builderCls.getMethod("profileProperty", propCls).invoke(builder, prop);
+            builderCls.getMethod("hat", boolean.class).invoke(builder, true);
+            Object builtHead = builderCls.getMethod("build").invoke(builder);
+            Component headComp = (Component) Component.class.getMethod("object", objContentsCls).invoke(null, builtHead);
+            return headComp.append(Component.text(" "));
+        } catch (Throwable t) {
+            return Component.empty();
+        }
+    }
+
+    private static List<String> splitDialogParts(String text, int maxLen) {
+        List<String> parts = new ArrayList<>();
+        if (text == null || text.isBlank()) {
+            parts.add("");
+            return parts;
+        }
+        String remaining = text.trim();
+        while (remaining.length() > maxLen) {
+            int splitAt = remaining.lastIndexOf(' ', maxLen);
+            if (splitAt <= 12) splitAt = maxLen;
+            parts.add(remaining.substring(0, splitAt).trim());
+            remaining = remaining.substring(splitAt).trim();
+        }
+        if (!remaining.isEmpty()) parts.add(remaining);
+        return parts;
+    }
+
+    private static int countVisibleChars(String legacy) {
+        int count = 0;
+        for (int i = 0; i < legacy.length(); i++) {
+            if (legacy.charAt(i) == '§' && i + 1 < legacy.length()) {
+                i++;
+                continue;
+            }
+            count++;
+        }
+        return count;
+    }
+
+    private static String typewriterSlice(String legacy, int visibleChars) {
+        if (visibleChars <= 0) return "";
+        StringBuilder out = new StringBuilder(legacy.length());
+        int seen = 0;
+        for (int i = 0; i < legacy.length(); i++) {
+            char c = legacy.charAt(i);
+            if (c == '§' && i + 1 < legacy.length()) {
+                out.append(c).append(legacy.charAt(i + 1));
+                i++;
+                continue;
+            }
+            if (seen >= visibleChars) break;
+            out.append(c);
+            seen++;
+        }
+        return out.toString();
+    }
+
     private void playActionBarDialog(String text, long holdMillis, Sound voiceSound, float pitch) {
+        playActionBarDialogParts(splitDialogParts(text, 56), holdMillis, voiceSound, pitch);
+    }
+
+    private void playActionBarDialogParts(List<String> rawParts, long holdMillis, Sound voiceSound, float pitch) {
         if (actionBarDialogTask != null) {
             actionBarDialogTask.cancel();
             actionBarDialogTask = null;
         }
-        String cleanText = text == null ? "" : text;
-        String speaker = plugin.getConfig().getString("cinematics.speaker-prefix", "&6🎃 &c&lᴊᴀᴄᴋ ᴄᴀʟᴀʙᴀᴢᴀ &8» &f");
-        int len = cleanText.length();
-        long typewriterMs = Math.max(200L, (len / 2L) * 50L);
-        this.actionBarDialogUntilMillis = System.currentTimeMillis() + typewriterMs + holdMillis;
-
-        if (voiceSound != null) {
-            for (Player p : getPlayersInEventZone()) {
-                p.playSound(p.getLocation(), voiceSound, SoundCategory.HOSTILE, 1.3f, pitch);
+        List<String> parts = new ArrayList<>();
+        if (rawParts != null) {
+            for (String line : rawParts) {
+                if (line != null && !line.isBlank()) {
+                    parts.addAll(splitDialogParts(line, 56));
+                }
             }
         }
+        if (parts.isEmpty()) return;
+
+        String speakerRaw = plugin.getConfig().getString("cinematics.speaker-prefix", "&#FEEB00&lJack Calabaza &8» &f");
+        // Forzar estándar #FEEB00 sin font custom
+        if (speakerRaw.contains("&c&lᴊᴀᴄᴋ") || speakerRaw.contains("ᴊᴀᴄᴋ") || speakerRaw.contains("🎃")) {
+            speakerRaw = "&#FEEB00&lJack Calabaza &8» &f";
+        }
+        final String speakerColored = color(speakerRaw);
+        final Component headPrefix = resolveBossHeadPrefix();
+        final int holdTicks = (int) Math.max(20L, Math.min(80L, holdMillis / 50L));
+
+        int totalTypingTicks = 0;
+        for (String p : parts) {
+            totalTypingTicks += Math.max(1, countVisibleChars(color(p))) + holdTicks;
+        }
+        this.actionBarDialogUntilMillis = System.currentTimeMillis() + (totalTypingTicks * 50L);
 
         actionBarDialogTask = new BukkitRunnable() {
-            int idx = 0;
+            int partIndex = 0;
+            int tickInPart = 0;
 
             @Override
             public void run() {
-                if (idx >= len) {
-                    Component finalComp = LegacyComponentSerializer.legacySection().deserialize(color(speaker + cleanText));
-                    for (Player p : getPlayersInEventZone()) {
-                        p.sendActionBar(finalComp);
-                    }
-                    if (System.currentTimeMillis() >= actionBarDialogUntilMillis) {
-                        cancel();
-                        actionBarDialogTask = null;
-                    }
+                if (partIndex >= parts.size()) {
+                    actionBarDialogUntilMillis = 0L;
+                    cancel();
+                    actionBarDialogTask = null;
                     return;
                 }
-                idx = Math.min(len, idx + 2);
-                String slice = cleanText.substring(0, idx);
-                Component comp = LegacyComponentSerializer.legacySection().deserialize(color(speaker + slice));
-                for (Player p : getPlayersInEventZone()) {
-                    p.sendActionBar(comp);
-                    if (idx % 6 == 0) {
-                        p.playSound(p.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, SoundCategory.HOSTILE, 0.35f, 0.55f);
+
+                String partColored = color(parts.get(partIndex));
+                int partVisible = countVisibleChars(partColored);
+                int totalPartTicks = partVisible + holdTicks;
+
+                if (tickInPart == 0 && voiceSound != null) {
+                    for (Player p : getPlayersInEventZone()) {
+                        p.playSound(p.getLocation(), voiceSound, SoundCategory.HOSTILE, 0.95f, pitch);
                     }
                 }
+
+                int revealed = Math.min(partVisible, tickInPart + 1);
+                boolean stillTyping = revealed < partVisible;
+                String sliced = typewriterSlice(partColored, revealed);
+                String cursor = stillTyping ? color("&7▌") : "";
+                Component lineComp = headPrefix.append(
+                        LegacyComponentSerializer.legacySection().deserialize(speakerColored + sliced + cursor)
+                );
+
+                for (Player p : getPlayersInEventZone()) {
+                    p.sendActionBar(lineComp);
+                    if (stillTyping && (tickInPart % 2 == 0)) {
+                        float jitter = (random.nextFloat() - 0.5f) * 0.14f;
+                        p.playSound(p.getLocation(), Sound.BLOCK_WOODEN_BUTTON_CLICK_ON, SoundCategory.PLAYERS, 0.45f, 1.75f + jitter);
+                        p.playSound(p.getLocation(), Sound.UI_BUTTON_CLICK, SoundCategory.PLAYERS, 0.25f, 1.90f + jitter);
+                    }
+                }
+
+                tickInPart++;
+                if (tickInPart >= totalPartTicks) {
+                    partIndex++;
+                    tickInPart = 0;
+                }
             }
-        }.runTaskTimer(plugin, 0L, 1L);
+        }.runTaskTimer(plugin, 1L, 1L);
     }
 
     public void triggerBossTauntDialog() {
@@ -3142,11 +3313,11 @@ public class RaidBossManager {
         List<String> taunts = plugin.getConfig().getStringList("cinematics.phase-1-taunts");
         if (taunts.isEmpty()) {
             taunts = Arrays.asList(
-                    "¿Creéis que podéis bajarme de mi trono, pequeños mortales?",
-                    "¡Ja, ja, ja! Mis calabazas se alimentarán de vuestros huesos...",
-                    "Soy Jack Calabaza, el Rey de la Cosecha... ¡y os voy a aplastar!",
-                    "Corred si queréis, cabezas de carne... ¡de aquí no sale nadie entero!",
-                    "¿Eso es todo lo que tenéis? ¡Mi corcel tiene más fuerza en una pezuña!"
+                    "¿Creeis que podeis bajarme de mi trono, pequenos mortales?",
+                    "¡Ja, ja, ja! Mis calabazas se alimentaran de vuestros huesos...",
+                    "Soy Jack Calabaza, el Rey de la Cosecha... ¡Y os voy a aplastar!",
+                    "Corred si quereis, cabezas de carne... ¡De aqui no sale nadie entero!",
+                    "¿Eso es todo lo que teneis? ¡Mi corcel tiene mas fuerza en una pezuna!"
             );
         }
         String chosen = taunts.get(random.nextInt(taunts.size()));
@@ -3350,7 +3521,7 @@ public class RaidBossManager {
                     spawnOrMorphBossForPhase(1);
                 }
 
-                // 4) Fin de la cinemática: ya está sentado y empieza el combate con frases en batalla
+                // 4) Fin de la cinemática: ya está sentado y empieza el combate con diálogo oficial de entrada
                 if (tick >= 96) {
                     introCinematicRunning = false;
                     restoreCinematicPlayers();
@@ -3359,6 +3530,13 @@ public class RaidBossManager {
                     updateArenaMusic();
                     showConfigTitle("titles.start", null);
                     playSoundToArena(Sound.BLOCK_BELL_RESONATE, 1.2f, 0.5f);
+                    List<String> introLines = Arrays.asList(
+                            cfg.getString("cinematics.spawn.dialog-1", "¿Osais enfrentaros a vuestro nuevo rey?"),
+                            cfg.getString("cinematics.spawn.dialog-2", "No sabeis lo que haceis..."),
+                            cfg.getString("cinematics.spawn.dialog-3", "Si he podido con Dragonmil65, podre con cualquier aventurero..."),
+                            cfg.getString("cinematics.spawn.dialog-4", "¡Ahora vereis...!")
+                    );
+                    playActionBarDialogParts(introLines, 1600L, Sound.ENTITY_ILLUSIONER_CAST_SPELL, 0.65f);
                     cancel();
                     return;
                 }
@@ -3372,7 +3550,7 @@ public class RaidBossManager {
         if (arenaWorld == null || deathLoc == null) return;
         FileConfiguration cfg = plugin.getConfig();
         String line = cfg.getString("cinematics.death.dialog",
-                "Esta vez habéis tenido suerte... pero iré a recuperar fuerzas y volveré, cabezas de carne.");
+                "Esta vez habeis tenido suerte... Pero ire a recuperar fuerzas y volvere, cabezas de carne.");
 
         if (deathCinematicTask != null) {
             deathCinematicTask.cancel();

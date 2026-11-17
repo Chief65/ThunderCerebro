@@ -1,0 +1,215 @@
+# ==============================================================
+#                 THUNDERPETS - CONFIGURACIÓN
+#             ThunderStudios Network (MC 1.21.11)
+# ==============================================================
+
+settings:
+  # Intervalo de actualización de movimiento (en ticks, 1 = máxima fluidez)
+  tick-interval: 1
+  # Distancia máxima antes de teletransportar a la mascota directamente al jugador
+  max-follow-distance: 20.0
+  # Suavizado de seguimiento (lerp factor: 0.1 a 1.0, 0.25 da un follow sedoso)
+  smooth-factor: 0.25
+  # Ocultar mascota si el jugador está en modo espectador
+  hide-in-spectator: true
+
+# ==============================================================
+#                 CONFIGURACIÓN DE HUEVOS Y MISIONES
+# ==============================================================
+eggs:
+  default-kills:
+    SUPER: 10
+    RARA: 20
+    EPICA: 35
+    MITICA: 50
+    DIVINA: 75
+    LIMITED: 100
+  default-minutes:
+    SUPER: 5
+    RARA: 10
+    EPICA: 20
+    MITICA: 30
+    DIVINA: 45
+    LIMITED: 60
+
+messages:
+  prefix: "&6&lMASCOTAS &8▸ "
+  pet-summoned: "&aHas invocado a tu compañero %pet%&a."
+  pet-despawned: "&eHas guardado a tu mascota."
+  already-active: "&eYa tienes a esta mascota equipada. Guardándola..."
+  no-permission: "&cNo tienes permiso para equipar esta mascota."
+  menu-title: "&8&lCOSMÉTICOS &8▸ &eMascotas"
+  reload-success: "&aConfiguración recargada correctamente."
+
+pets:
+  # ============================================================
+  # 1. JACK (CALABAZA FLOTANTE - LIMITED)
+  # ============================================================
+  calabaza_flotante:
+    name: "&#FF6A00Jack &7[Mascota]"
+    quality: "LIMITED"
+    phase: 3
+    required-level: 1
+    permission: "thunderpets.pet.limited"
+    animation-theme: "JACK"
+    gui:
+      slot: 11
+      lore:
+        - "&7El espíritu de calabaza flotante de Jack"
+        - "&7armado con su guadaña de inframundita."
+        - ""
+        - "&8▸ &ePasivas: &c+1.5 Daño &8| &b+15% Vel. &8| &7+5% Res. KB"
+        - "&8▸ &eEfectos: &6Levitación &7+ &6Resina tenue"
+        - ""
+        - "&a▶ Clic para invocar/desequipar"
+    type: "HALF_BODY"
+    head-texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDNjMDAxNTRjNTYxZjNkNjZhYzY5YjM3ZDA1NmE2MTBmMzcwMGY0MWVhOTMyM2NkZDQwZWViYTVlNmYzZGY5MSJ9fX0="
+    chestplate:
+      material: "LEATHER_CHESTPLATE"
+      color: "#FF6600"
+      trim-pattern: "SILENCE"
+      trim-material: "COPPER"
+    main-hand: "NETHERITE_HOE"
+    offset:
+      right: 1.05
+      behind: -0.45
+      height: 0.70
+    bobbing:
+      enabled: true
+      amplitude: 0.12
+      speed: 0.08
+    particles:
+      enabled: true
+      type: "DUST"
+      color: "#FF6600"
+      count: 1
+      interval-ticks: 4
+      y-offset: 0.15
+
+  # ============================================================
+  # 2. MINI GUERRERO (SKIN DEL JUGADOR - LIMITED)
+  # ============================================================
+  mini_guerrero:
+    name: "&#5489FFMini Guerrero &7[Mascota]"
+    quality: "LIMITED"
+    phase: 3
+    required-level: 1
+    permission: "thunderpets.pet.limited"
+    animation-theme: "WARRIOR"
+    gui:
+      slot: 13
+      lore:
+        - "&7Un pequeño guardián con tu propio rostro,"
+        - "&7armadura de oro y espada lista para luchar."
+        - ""
+        - "&8▸ &ePasivas: &c+1.5 Daño &8| &b+15% Vel. &8| &7+5% Res. KB"
+        - "&8▸ &eEfectos: &eLevitación &7+ &eDestellos diminutos"
+        - ""
+        - "&a▶ Clic para invocar/desequipar"
+    type: "HALF_BODY"
+    head-texture: "PLAYER_SKIN"
+    chestplate:
+      material: "GOLDEN_CHESTPLATE"
+    main-hand: "GOLDEN_SWORD"
+    offset:
+      right: 1.05
+      behind: -0.45
+      height: 0.70
+    bobbing:
+      enabled: true
+      amplitude: 0.10
+      speed: 0.07
+    particles:
+      enabled: true
+      type: "DUST"
+      color: "#FFF099"
+      count: 1
+      interval-ticks: 10
+      y-offset: 0.15
+
+  # ============================================================
+  # 3. GHOSTFACE (LIMITED)
+  # ============================================================
+  ghostface:
+    name: "&#D02626Ghostface &7[Mascota]"
+    quality: "LIMITED"
+    phase: 3
+    required-level: 1
+    permission: "thunderpets.pet.limited"
+    animation-theme: "GHOSTFACE"
+    gui:
+      slot: 15
+      lore:
+        - "&7Una sombra silenciosa con túnica negra,"
+        - "&7trim Vex de carbón y máscara de Ghostface."
+        - ""
+        - "&8▸ &ePasivas: &c+1.5 Daño &8| &b+15% Vel. &8| &7+5% Res. KB"
+        - "&8▸ &eEfectos: &8Levitación &7+ &8Humo sombrío"
+        - ""
+        - "&a▶ Clic para invocar/desequipar"
+    type: "HALF_BODY"
+    head-texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzRhYmI3MjdmMjgyMzUwZDEwYjkwMGE2OWNhYTQxYjk0MzI4MTI5ZWVjNDBiZTc3NzJhN2I3NDQ3OTU5NmM5MSJ9fX0="
+    chestplate:
+      material: "LEATHER_CHESTPLATE"
+      color: "#111111"
+      trim-pattern: "VEX"
+      trim-material: "NETHERITE"
+    main-hand: "IRON_SWORD"
+    offset:
+      right: 1.05
+      behind: -0.45
+      height: 0.70
+    bobbing:
+      enabled: true
+      amplitude: 0.11
+      speed: 0.07
+    particles:
+      enabled: true
+      type: "SMOKE"
+      count: 1
+      interval-ticks: 4
+      y-offset: 0.15
+
+  # ============================================================
+  # 4. MICHAEL MYERS (LIMITED)
+  # ============================================================
+  michael_myers:
+    name: "&#7A99ACMichael Myers &7[Mascota]"
+    quality: "LIMITED"
+    phase: 3
+    required-level: 1
+    permission: "thunderpets.pet.limited"
+    animation-theme: "MICHAEL_MYERS"
+    gui:
+      slot: 16
+      lore:
+        - "&7Acechador silencioso con mono azul"
+        - "&7oscuro, trim Silence de hierro y cuchillo."
+        - ""
+        - "&8▸ &ePasivas: &c+1.5 Daño &8| &b+15% Vel. &8| &7+5% Res. KB"
+        - "&8▸ &eEfectos: &bLevitación &7+ &bBruma fría"
+        - ""
+        - "&a▶ Clic para invocar/desequipar"
+    type: "HALF_BODY"
+    head-texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTNiZDgyNThlZDA5OTk4ZWI5NTUxZjA0MmY5OGFmNTQ1MTJmYmYxNTBlYjk5NjAyYzQxYTcwZjVkNTlkN2VlMyJ9fX0="
+    chestplate:
+      material: "LEATHER_CHESTPLATE"
+      color: "#1B263B"
+      trim-pattern: "SILENCE"
+      trim-material: "IRON"
+    main-hand: "IRON_SWORD"
+    offset:
+      right: 1.05
+      behind: -0.45
+      height: 0.70
+    bobbing:
+      enabled: true
+      amplitude: 0.10
+      speed: 0.06
+    particles:
+      enabled: true
+      type: "DUST"
+      color: "#7A99AC"
+      count: 1
+      interval-ticks: 8
+      y-offset: 0.15

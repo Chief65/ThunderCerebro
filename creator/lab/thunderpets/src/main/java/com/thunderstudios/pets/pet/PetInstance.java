@@ -1,15 +1,24 @@
 package com.thunderstudios.pets.pet;
 
 import com.thunderstudios.pets.util.TextUtil;
+import org.bukkit.Bukkit;
+import org.bukkit.Color;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.Particle;
+import org.bukkit.Sound;
 import org.bukkit.World;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.EntityEquipment;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ArmorMeta;
+import org.bukkit.inventory.meta.LeatherArmorMeta;
+import org.bukkit.inventory.meta.SkullMeta;
 import org.bukkit.inventory.meta.trim.ArmorTrim;
+import org.bukkit.plugin.Plugin;
+import org.bukkit.scheduler.BukkitRunnable;
 
 public class PetInstance {
 
@@ -34,7 +43,7 @@ public class PetInstance {
     }
 
     private void spawn() {
-        Location spawnLoc = calculateTargetLocation(player.getLocation(), 0.0);
+        Location spawnLoc = calculateTargetLocation(player.getLocation(), -0.65);
         World world = player.getWorld();
 
         armorStand = world.spawn(spawnLoc, ArmorStand.class, entity -> {
@@ -53,20 +62,13 @@ public class PetInstance {
 
             EntityEquipment eq = entity.getEquipment();
             if (eq != null) {
-                eq.setHelmet(TextUtil.createCustomHead(model.getHeadTexture()));
+                eq.setHelmet(buildHeadItem());
 
                 if (model.isHalfBody()) {
                     entity.setArms(true);
 
                     if (model.getChestplateMaterial() != null) {
-                        ItemStack chest = new ItemStack(model.getChestplateMaterial());
-                        if (model.getTrimPattern() != null && model.getTrimMaterial() != null) {
-                            if (chest.getItemMeta() instanceof ArmorMeta armorMeta) {
-                                armorMeta.setTrim(new ArmorTrim(model.getTrimMaterial(), model.getTrimPattern()));
-                                chest.setItemMeta(armorMeta);
-                            }
-                        }
-                        eq.setChestplate(chest);
+                        eq.setChestplate(buildChestplate());
                     }
 
                     if (model.getMainHandMaterial() != null) {
@@ -77,6 +79,7 @@ public class PetInstance {
                 }
             }
         });
+        playThemeEffect(spawnLoc.clone().add(0, 0.5, 0), true);
     }
 
     private boolean hiddenInSpectator = false;
@@ -112,17 +115,10 @@ public class PetInstance {
             hiddenInSpectator = false;
             EntityEquipment eq = armorStand.getEquipment();
             if (eq != null) {
-                eq.setHelmet(TextUtil.createCustomHead(model.getHeadTexture()));
+                eq.setHelmet(buildHeadItem());
                 if (model.isHalfBody()) {
                     if (model.getChestplateMaterial() != null) {
-                        ItemStack chest = new ItemStack(model.getChestplateMaterial());
-                        if (model.getTrimPattern() != null && model.getTrimMaterial() != null) {
-                            if (chest.getItemMeta() instanceof ArmorMeta armorMeta) {
-                                armorMeta.setTrim(new ArmorTrim(model.getTrimMaterial(), model.getTrimPattern()));
-                                chest.setItemMeta(armorMeta);
-                            }
-                        }
-                        eq.setChestplate(chest);
+                        eq.setChestplate(buildChestplate());
                     }
                     if (model.getMainHandMaterial() != null) {
                         eq.setItemInMainHand(new ItemStack(model.getMainHandMaterial()));
@@ -147,7 +143,10 @@ public class PetInstance {
                 || Math.abs(lastPlayerLoc.getYaw() - playerLoc.getYaw()) > 1.0f;
 
         double bobOffset = 0.0;
-        if (model.isBobbingEnabled()) {
+        if (tickCount <= 8) {
+            double progress = tickCount / 8.0;
+            bobOffset = -0.65 * (1.0 - progress);
+        } else if (model.isBobbingEnabled()) {
             bobOffset = Math.sin(tickCount * model.getBobbingSpeed()) * model.getBobbingAmplitude();
         }
 
@@ -155,7 +154,7 @@ public class PetInstance {
         double distSq = currentLoc.distanceSquared(targetLoc);
 
         // DIRTY CHECKING: Si el jugador no se ha movido y la mascota ya está en posición
-        if (!playerMoved && distSq < 0.002 && Math.abs(currentLoc.getYaw() - playerLoc.getYaw()) < 1.5f) {
+        if (tickCount > 8 && !playerMoved && distSq < 0.002 && Math.abs(currentLoc.getYaw() - playerLoc.getYaw()) < 1.5f) {
             // No teletransportar si no hay oscilación o si ya está perfectamente sincronizada
             if (!model.isBobbingEnabled()) {
                 // Totalmente quieto, omitir paquete de red
@@ -186,16 +185,41 @@ public class PetInstance {
         // Partículas sutiles
         if (model.isParticlesEnabled() && model.getParticle() != null) {
             if (tickCount % Math.max(1, model.getParticleInterval()) == 0) {
-                Location partLoc = armorStand.getLocation().clone().add(0, model.isHalfBody() ? 0.6 : 0.75, 0);
-                armorStand.getWorld().spawnParticle(
-                        model.getParticle(),
-                        partLoc,
-                        model.getParticleCount(),
-                        0.1, 0.08, 0.1,
-                        0.01
-                );
+                Location partLoc = armorStand.getLocation().clone().add(0, model.getParticleYOffset(), 0);
+                if (model.getParticle() == Particle.DUST) {
+                    Color col = model.getParticleColor() != null ? model.getParticleColor() : Color.fromRGB(255, 102, 0);
+                    armorStand.getWorld().spawnParticle(
+                            Particle.DUST,
+                            partLoc,
+                            model.getParticleCount(),
+                            0.1, 0.06, 0.1,
+                            0.01,
+                            new Particle.DustOptions(col, 0.50f)
+                    );
+                } else {
+                    armorStand.getWorld().spawnParticle(
+                            model.getParticle(),
+                            partLoc,
+                            model.getParticleCount(),
+                            0.1, 0.08, 0.1,
+                            0.01
+                    );
+                }
             }
         }
+    }
+
+    private ItemStack buildChestplate() {
+        ItemStack chest = new ItemStack(model.getChestplateMaterial());
+        if (model.getChestplateColor() != null && chest.getItemMeta() instanceof LeatherArmorMeta leatherMeta) {
+            leatherMeta.setColor(model.getChestplateColor());
+            chest.setItemMeta(leatherMeta);
+        }
+        if (model.getTrimPattern() != null && model.getTrimMaterial() != null && chest.getItemMeta() instanceof ArmorMeta armorMeta) {
+            armorMeta.setTrim(new ArmorTrim(model.getTrimMaterial(), model.getTrimPattern()));
+            chest.setItemMeta(armorMeta);
+        }
+        return chest;
     }
 
     private Location calculateTargetLocation(Location pLoc, double bobOffset) {
@@ -212,6 +236,75 @@ public class PetInstance {
         double tz = pLoc.getZ() + rightZ + behindZ;
 
         return new Location(pLoc.getWorld(), tx, ty, tz, pLoc.getYaw(), 0);
+    }
+
+    public void despawnAnimated(Plugin plugin) {
+        valid = false;
+        if (armorStand == null || !armorStand.isValid()) {
+            armorStand = null;
+            return;
+        }
+        ArmorStand stand = armorStand;
+        armorStand = null;
+        playThemeEffect(stand.getLocation().clone().add(0, 0.45, 0), false);
+        new BukkitRunnable() {
+            int step = 0;
+            @Override
+            public void run() {
+                step++;
+                if (!stand.isValid() || step >= 4) {
+                    if (stand.isValid()) stand.remove();
+                    cancel();
+                    return;
+                }
+                Location loc = stand.getLocation();
+                loc.setY(loc.getY() - 0.14);
+                stand.teleport(loc);
+            }
+        }.runTaskTimer(plugin, 1L, 1L);
+    }
+
+    private ItemStack buildHeadItem() {
+        String tex = model.getHeadTexture();
+        if (tex != null && (tex.equalsIgnoreCase("PLAYER_SKIN") || tex.equalsIgnoreCase("SELF"))) {
+            ItemStack head = new ItemStack(Material.PLAYER_HEAD);
+            if (head.getItemMeta() instanceof SkullMeta skullMeta) {
+                skullMeta.setOwningPlayer(player);
+                head.setItemMeta(skullMeta);
+            }
+            return head;
+        }
+        return TextUtil.createCustomHead(tex);
+    }
+
+    private void playThemeEffect(Location loc, boolean entering) {
+        World w = loc.getWorld();
+        if (w == null) return;
+        String theme = model.getAnimationTheme();
+        switch (theme) {
+            case "JACK" -> {
+                w.spawnParticle(Particle.DUST, loc, 14, 0.22, 0.22, 0.22, 0.02,
+                        new Particle.DustOptions(Color.fromRGB(255, 102, 0), 1.0f));
+                w.spawnParticle(Particle.FLAME, loc, 5, 0.15, 0.15, 0.15, 0.02);
+                w.playSound(loc, entering ? Sound.BLOCK_PUMPKIN_CARVE : Sound.ENTITY_BLAZE_SHOOT, 0.45f, entering ? 1.4f : 0.8f);
+            }
+            case "GHOSTFACE" -> {
+                w.spawnParticle(Particle.LARGE_SMOKE, loc, 12, 0.2, 0.25, 0.2, 0.02);
+                w.spawnParticle(Particle.ASH, loc, 10, 0.25, 0.25, 0.25, 0.01);
+                w.playSound(loc, entering ? Sound.ENTITY_PHANTOM_AMBIENT : Sound.ENTITY_ENDERMAN_TELEPORT, 0.45f, entering ? 0.65f : 0.55f);
+            }
+            case "MICHAEL_MYERS" -> {
+                w.spawnParticle(Particle.DUST, loc, 12, 0.2, 0.22, 0.2, 0.01,
+                        new Particle.DustOptions(Color.fromRGB(122, 153, 172), 0.75f));
+                w.spawnParticle(Particle.WHITE_ASH, loc, 8, 0.22, 0.22, 0.22, 0.01);
+                w.playSound(loc, entering ? Sound.ITEM_TRIDENT_THROW : Sound.BLOCK_ANVIL_LAND, 0.35f, entering ? 0.60f : 0.50f);
+            }
+            default -> {
+                w.spawnParticle(Particle.CRIT, loc, 12, 0.2, 0.2, 0.2, 0.05);
+                w.spawnParticle(Particle.CLOUD, loc, 6, 0.15, 0.15, 0.15, 0.02);
+                w.playSound(loc, entering ? Sound.ITEM_ARMOR_EQUIP_IRON : Sound.ENTITY_ITEM_PICKUP, 0.55f, entering ? 1.25f : 0.85f);
+            }
+        }
     }
 
     public void despawn() {

@@ -1,0 +1,182 @@
+title: '&#FEEB00ᴍᴀꜱᴄᴏᴛᴀꜱ &8▶ &fʟɪᴍɪᴛᴇᴅ'
+type: inventory
+rows: 6
+layout:
+  '0':
+  - pet_jack
+  '1':
+  - pet_mini_guerrero
+  '2':
+  - pet_ghostface
+  '3':
+  - pet_michael_myers
+  '45':
+  - item_knowledge_book_45
+  '46':
+  - item_gray_stained_glass_pane_46
+  '47':
+  - item_gray_stained_glass_pane_47
+  '48':
+  - item_black_stained_glass_pane_48
+  '49':
+  - item_dark_oak_door_49
+  '50':
+  - item_black_stained_glass_pane_50
+  '51':
+  - item_gray_stained_glass_pane_51
+  '52':
+  - item_gray_stained_glass_pane_52
+  '53':
+  - item_emerald_53
+items:
+  pet_jack:
+    material: '[head] eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDNjMDAxNTRjNTYxZjNkNjZhYzY5YjM3ZDA1NmE2MTBmMzcwMGY0MWVhOTMyM2NkZDQwZWViYTVlNmYzZGY5MSJ9fX0='
+    stack: 1
+    name: '&#FF6A00✦ &fMascota &8▶ &#FF6A00Jack'
+    lore:
+    - '&8ᴍᴀꜱᴄᴏᴛᴀ'
+    - ''
+    - ' &7Espíritu de calabaza flotante'
+    - ' &7con su guadaña de inframundita.'
+    - ''
+    - ' &8● &fDaño: &c+1.5'
+    - ' &8● &fVelocidad: &b+15%'
+    - ' &8● &fRes. KB: &7+5%'
+    - ' &8● &fEfecto: &#FF6A00Levitación & Resina'
+    - ''
+    - ' &8⁂ &#FF4B4B&l¡&#FF8B2D&lL&#FFD031&lI&#DCFF39&lM&#A5FF3F&lI&#6DFF45&lT&#3BFFC7&lE&#58D0FF&lD&#5489FF&l! &#FD9A00&m⭐&#FAB300&m⭐&#F6CD00&m⭐&#F3E600&m⭐&#EFFF00&m⭐'
+    - ''
+    - '&7▶ ᴄʟɪᴄᴋ - ɪɴᴠᴏᴄᴀʀ / ɢᴜᴀʀᴅᴀʀ'
+    actions:
+      commands:
+      - '[console] pets equip calabaza_flotante %player_name%'
+      - '[close]'
+  pet_mini_guerrero:
+    material: '[head] %player_name%'
+    stack: 1
+    name: '&#5489FF✦ &fMascota &8▶ &#5489FFMini Guerrero'
+    lore:
+    - '&8ᴍᴀꜱᴄᴏᴛᴀ'
+    - ''
+    - ' &7Pequeño guardián con tu skin,'
+    - ' &7peto y espada de oro.'
+    - ''
+    - ' &8● &fDaño: &c+1.5'
+    - ' &8● &fVelocidad: &b+15%'
+    - ' &8● &fRes. KB: &7+5%'
+    - ' &8● &fEfecto: &eDestellos diminutos'
+    - ''
+    - ' &8⁂ &#FF4B4B&l¡&#FF8B2D&lL&#FFD031&lI&#DCFF39&lM&#A5FF3F&lI&#6DFF45&lT&#3BFFC7&lE&#58D0FF&lD&#5489FF&l! &#FD9A00&m⭐&#FAB300&m⭐&#F6CD00&m⭐&#F3E600&m⭐&#EFFF00&m⭐'
+    - ''
+    - '&7▶ ᴄʟɪᴄᴋ - ɪɴᴠᴏᴄᴀʀ / ɢᴜᴀʀᴅᴀʀ'
+    actions:
+      commands:
+      - '[console] pets equip mini_guerrero %player_name%'
+      - '[close]'
+  pet_ghostface:
+    material: '[head] eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzRhYmI3MjdmMjgyMzUwZDEwYjkwMGE2OWNhYTQxYjk0MzI4MTI5ZWVjNDBiZTc3NzJhN2I3NDQ3OTU5NmM5MSJ9fX0='
+    stack: 1
+    name: '&#D02626✦ &fMascota &8▶ &#D02626Ghostface'
+    lore:
+    - '&8ᴍᴀꜱᴄᴏᴛᴀ'
+    - ''
+    - ' &7Sombra silenciosa con peto negro'
+    - ' &7y máscara de Ghostface.'
+    - ''
+    - ' &8● &fDaño: &c+1.5'
+    - ' &8● &fVelocidad: &b+15%'
+    - ' &8● &fRes. KB: &7+5%'
+    - ' &8● &fEfecto: &8Humo sombrío'
+    - ''
+    - ' &8⁂ &#FF4B4B&l¡&#FF8B2D&lL&#FFD031&lI&#DCFF39&lM&#A5FF3F&lI&#6DFF45&lT&#3BFFC7&lE&#58D0FF&lD&#5489FF&l! &#FD9A00&m⭐&#FAB300&m⭐&#F6CD00&m⭐&#F3E600&m⭐&#EFFF00&m⭐'
+    - ''
+    - '&7▶ ᴄʟɪᴄᴋ - ɪɴᴠᴏᴄᴀʀ / ɢᴜᴀʀᴅᴀʀ'
+    actions:
+      commands:
+      - '[console] pets equip ghostface %player_name%'
+      - '[close]'
+  pet_michael_myers:
+    material: '[head] eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTNiZDgyNThlZDA5OTk4ZWI5NTUxZjA0MmY5OGFmNTQ1MTJmYmYxNTBlYjk5NjAyYzQxYTcwZjVkNTlkN2VlMyJ9fX0='
+    stack: 1
+    name: '&#7A99AC✦ &fMascota &8▶ &#7A99ACMichael Myers'
+    lore:
+    - '&8ᴍᴀꜱᴄᴏᴛᴀ'
+    - ''
+    - ' &7Acechador silencioso con mono azul'
+    - ' &7oscuro, trim Silence de hierro y espada.'
+    - ''
+    - ' &8● &fDaño: &c+1.5'
+    - ' &8● &fVelocidad: &b+15%'
+    - ' &8● &fRes. KB: &7+5%'
+    - ' &8● &fEfecto: &#7A99ACBruma fría'
+    - ''
+    - ' &8⁂ &#FF4B4B&l¡&#FF8B2D&lL&#FFD031&lI&#DCFF39&lM&#A5FF3F&lI&#6DFF45&lT&#3BFFC7&lE&#58D0FF&lD&#5489FF&l! &#FD9A00&m⭐&#FAB300&m⭐&#F6CD00&m⭐&#F3E600&m⭐&#EFFF00&m⭐'
+    - ''
+    - '&7▶ ᴄʟɪᴄᴋ - ɪɴᴠᴏᴄᴀʀ / ɢᴜᴀʀᴅᴀʀ'
+    actions:
+      commands:
+      - '[console] pets equip michael_myers %player_name%'
+      - '[close]'
+  item_knowledge_book_45:
+    material: KNOWLEDGE_BOOK
+    stack: 1
+    name: '&#FEEB00✦ &fInformación &8▶ &ePasivas'
+    lore:
+    - '&8ɪɴꜰᴏʀᴍᴀᴄɪóɴ'
+    - ''
+    - ' &7Bonos activos al equipar'
+    - ' &7cualquier mascota:'
+    - ''
+    - ' &8● &fDaño extra: &c+1.5'
+    - ' &8● &fVelocidad: &b+15%'
+    - ' &8● &fRes. Knockback: &7+5%'
+  item_gray_stained_glass_pane_46:
+    material: GRAY_STAINED_GLASS_PANE
+    stack: 1
+    name: ' '
+  item_gray_stained_glass_pane_47:
+    material: GRAY_STAINED_GLASS_PANE
+    stack: 1
+    name: ' '
+  item_black_stained_glass_pane_48:
+    material: BLACK_STAINED_GLASS_PANE
+    stack: 1
+    name: ' '
+  item_dark_oak_door_49:
+    material: DARK_OAK_DOOR
+    stack: 1
+    name: '&c✖ &fCerrar Menú'
+    lore:
+    - '&8ɴᴀᴠᴇɢᴀᴄɪóɴ'
+    - ''
+    - '&7▶ ᴄʟɪᴄᴋ - ᴄᴇʀʀᴀʀ'
+    actions:
+      commands:
+      - '[close]'
+  item_black_stained_glass_pane_50:
+    material: BLACK_STAINED_GLASS_PANE
+    stack: 1
+    name: ' '
+  item_gray_stained_glass_pane_51:
+    material: GRAY_STAINED_GLASS_PANE
+    stack: 1
+    name: ' '
+  item_gray_stained_glass_pane_52:
+    material: GRAY_STAINED_GLASS_PANE
+    stack: 1
+    name: ' '
+  item_emerald_53:
+    material: EMERALD
+    stack: 1
+    name: '&c✦ &fMascota &8▶ &cGuardar'
+    lore:
+    - '&8ᴀᴄᴄɪóɴ'
+    - ''
+    - ' &7Retira tu mascota activa'
+    - ' &7y sus bonos pasivos.'
+    - ''
+    - '&7▶ ᴄʟɪᴄᴋ - ɢᴜᴀʀᴅᴀʀ'
+    actions:
+      commands:
+      - '[console] pets off %player_name%'
+      - '[close]'

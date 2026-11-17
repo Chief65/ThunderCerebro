@@ -1,6 +1,7 @@
 package com.thunderstudios.halloweencore.util;
 
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.ChatColor;
 
 import java.text.DecimalFormat;
@@ -43,7 +44,9 @@ public final class ColorUtil {
     }
 
     public static Component component(String input) {
-        return Component.text(color(input));
+        String colored = color(input);
+        if (colored.isEmpty()) return Component.empty();
+        return LegacyComponentSerializer.legacySection().deserialize(colored);
     }
 
     public static String formatNum(long n) {

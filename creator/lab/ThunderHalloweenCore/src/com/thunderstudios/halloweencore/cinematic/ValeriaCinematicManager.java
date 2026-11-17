@@ -3,6 +3,7 @@ package com.thunderstudios.halloweencore.cinematic;
 import com.thunderstudios.halloweencore.ThunderHalloweenCorePlugin;
 import com.thunderstudios.halloweencore.database.HalloweenDatabase;
 import com.thunderstudios.halloweencore.util.ColorUtil;
+import net.kyori.adventure.text.Component;
 import net.kyori.adventure.title.Title;
 import org.bukkit.*;
 import org.bukkit.configuration.ConfigurationSection;
@@ -154,6 +155,7 @@ public class ValeriaCinematicManager {
         final boolean tourEnabled = plugin.getConfig().getBoolean("valeria.cinematic.tour-enabled", true);
         final List<ShotDef> tourShots = tourEnabled ? loadTourShots() : Collections.emptyList();
         final int charsPerTick = Math.max(1, plugin.getConfig().getInt("valeria.dialogue.chars-per-tick", 1));
+        final Component headPrefix = resolveValeriaHeadPrefix();
 
         ActiveCinematic session = new ActiveCinematic(player, openMenuOnFinish);
         activeSessions.put(player.getUniqueId(), session);
@@ -232,8 +234,8 @@ public class ValeriaCinematicManager {
                     boolean stillTyping = revealedChars < totalChars;
 
                     String sliced = ColorUtil.typewriterSlice(fullColored, revealedChars);
-                    String cursor = stillTyping ? ColorUtil.color("&6▌") : "";
-                    player.sendActionBar(ColorUtil.component(sliced + cursor));
+                    String cursor = stillTyping ? ColorUtil.color("&7▌") : "";
+                    player.sendActionBar(headPrefix.append(ColorUtil.component(sliced + cursor)));
 
                     // Sonido tick-tick mientras aparecen las letras en el ActionBar
                     if (stillTyping && (tickInPart % 2 == 0)) {
@@ -305,8 +307,8 @@ public class ValeriaCinematicManager {
                     int revealed = Math.min(currentShotVisibleLen, (tickInShot + 1) * charsPerTick);
                     boolean typing = revealed < currentShotVisibleLen;
                     String slice = ColorUtil.typewriterSlice(currentShotColoredActionbar, revealed);
-                    String cursor = typing ? ColorUtil.color("&6▌") : "";
-                    player.sendActionBar(ColorUtil.component(slice + cursor));
+                    String cursor = typing ? ColorUtil.color("&7▌") : "";
+                    player.sendActionBar(headPrefix.append(ColorUtil.component(slice + cursor)));
                     if (typing && (tickInShot % 2 == 0)) {
                         playTickSound(player);
                     }
@@ -319,6 +321,39 @@ public class ValeriaCinematicManager {
                 }
             }
         }.runTaskTimer(plugin, 1L, 1L);
+    }
+
+    private Component resolveValeriaHeadPrefix() {
+        if (Bukkit.getPluginManager().isPluginEnabled("FancyNpcs")) {
+            try {
+                var npc = de.oliver.fancynpcs.api.FancyNpcsPlugin.get().getNpcManager().getNpc("Valeria");
+                if (npc != null && npc.getData() != null && npc.getData().getSkinData() != null) {
+                    String texVal = npc.getData().getSkinData().getTextureValue();
+                    String texSig = npc.getData().getSkinData().getTextureSignature();
+                    if (texVal != null && !texVal.isEmpty()) {
+                        Class<?> objContentsCls = Class.forName("net.kyori.adventure.text.object.ObjectContents");
+                        Class<?> headCls = Class.forName("net.kyori.adventure.text.object.PlayerHeadObjectContents");
+                        Class<?> propCls = Class.forName("net.kyori.adventure.text.object.PlayerHeadObjectContents$ProfileProperty");
+
+                        Object prop = (texSig != null && !texSig.isEmpty())
+                                ? headCls.getMethod("property", String.class, String.class, String.class).invoke(null, "textures", texVal, texSig)
+                                : headCls.getMethod("property", String.class, String.class).invoke(null, "textures", texVal);
+
+                        Object builder = objContentsCls.getMethod("playerHead").invoke(null);
+                        Class<?> builderCls = Class.forName("net.kyori.adventure.text.object.PlayerHeadObjectContents$Builder");
+                        builderCls.getMethod("profileProperty", propCls).invoke(builder, prop);
+                        builderCls.getMethod("hat", boolean.class).invoke(builder, true);
+                        Object builtHead = builderCls.getMethod("build").invoke(builder);
+
+                        Component headComp = (Component) Component.class.getMethod("object", objContentsCls).invoke(null, builtHead);
+                        return headComp.append(Component.text(" "));
+                    }
+                }
+            } catch (Throwable t) {
+                plugin.getLogger().warning("[ThunderHalloweenCore] No se pudo construir cabeza de Valeria: " + t.getMessage());
+            }
+        }
+        return Component.empty();
     }
 
     private void playTickSound(Player player) {
