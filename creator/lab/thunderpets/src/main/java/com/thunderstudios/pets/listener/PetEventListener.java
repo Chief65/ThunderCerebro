@@ -35,7 +35,7 @@ public class PetEventListener implements Listener {
             int rawSlot = event.getRawSlot();
             if (rawSlot < 0 || rawSlot >= event.getInventory().getSize()) return;
 
-            if (rawSlot == 22) {
+            if (rawSlot == 31) {
                 // Desactivar mascota
                 plugin.getPetManager().despawnPet(player);
                 player.playSound(player.getLocation(), Sound.ENTITY_ENDERMAN_TELEPORT, 0.7f, 1.5f);
@@ -45,9 +45,12 @@ public class PetEventListener implements Listener {
 
             for (PetModel model : plugin.getPetManager().getModels().values()) {
                 if (model.getGuiSlot() == rawSlot) {
-                    plugin.getPetManager().togglePet(player, model.getId());
-                    player.playSound(player.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 0.7f, 1.8f);
-                    player.closeInventory();
+                    if (plugin.getPetManager().togglePet(player, model.getId())) {
+                        player.playSound(player.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 0.7f, 1.8f);
+                        player.closeInventory();
+                    } else {
+                        player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.7f, 1.0f);
+                    }
                     return;
                 }
             }

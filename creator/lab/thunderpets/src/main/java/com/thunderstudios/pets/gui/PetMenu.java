@@ -29,14 +29,20 @@ public class PetMenu {
         String title = TextUtil.color(titleRaw);
 
         PetMenuHolder holder = new PetMenuHolder();
-        Inventory inv = Bukkit.createInventory(holder, 27, title);
+        Inventory inv = Bukkit.createInventory(holder, 36, title);
         holder.setInventory(inv);
 
-        // Decoración de fondo
-        ItemStack filler = createItem(Material.GRAY_STAINED_GLASS_PANE, " ", null, false);
-        for (int i = 0; i < 27; i++) {
-            inv.setItem(i, filler);
-        }
+        // Navbar inferior (slots 27..35), dejando fila 0 y fila 2 como respirador visual
+        ItemStack blackPane = createItem(Material.BLACK_STAINED_GLASS_PANE, " ", null, false);
+        ItemStack orangePane = createItem(Material.ORANGE_STAINED_GLASS_PANE, " ", null, false);
+        inv.setItem(27, orangePane);
+        inv.setItem(28, orangePane);
+        inv.setItem(29, blackPane);
+        inv.setItem(30, blackPane);
+        inv.setItem(32, blackPane);
+        inv.setItem(33, blackPane);
+        inv.setItem(34, orangePane);
+        inv.setItem(35, orangePane);
 
         PetInstance activePet = plugin.getPetManager().getActivePet(player);
         String activePetId = (activePet != null) ? activePet.getModel().getId() : null;
@@ -44,6 +50,7 @@ public class PetMenu {
         // Cargar mascotas
         for (PetModel model : plugin.getPetManager().getModels().values()) {
             boolean isEquipped = model.getId().equals(activePetId);
+            boolean hasPerm = player.hasPermission(model.getPermission());
 
             ItemStack item;
             String tex = model.getHeadTexture();
@@ -67,9 +74,16 @@ public class PetMenu {
                 if (isEquipped) {
                     lore.add(TextUtil.color("&a✔ &lEQUIPADA ACTUALMENTE"));
                     lore.add(TextUtil.color("&7"));
+                } else if (!hasPerm) {
+                    lore.add(TextUtil.color("&c🔒 &lBLOQUEADA &8(&7Sin permiso&8)"));
+                    lore.add(TextUtil.color("&7"));
                 }
 
                 for (String line : model.getGuiLore()) {
+                    String lower = line.toLowerCase();
+                    if (!hasPerm && lower.contains("clic para")) {
+                        continue;
+                    }
                     lore.add(TextUtil.color(line));
                 }
 
@@ -77,6 +91,8 @@ public class PetMenu {
                     lore.add(TextUtil.color("&7"));
                     lore.add(TextUtil.color("&c✖ Clic para desequipar"));
                     meta.setEnchantmentGlintOverride(true);
+                } else if (!hasPerm) {
+                    lore.add(TextUtil.color("&c✘ No tienes esta mascota desbloqueada"));
                 }
 
                 meta.setLore(lore);
@@ -90,7 +106,7 @@ public class PetMenu {
             }
         }
 
-        // Botón de deselección / cerrar mascota
+        // Botón de deselección / guardar mascota en el centro de la navbar (slot 31)
         List<String> closeLore = new ArrayList<>();
         closeLore.add(TextUtil.color("&7Guarda tu mascota activa"));
         closeLore.add(TextUtil.color("&8(Te quedarás sin cosmético visible)"));
@@ -102,8 +118,8 @@ public class PetMenu {
             closeLore.add(TextUtil.color("&7"));
             closeLore.add(TextUtil.color("&8No tienes ninguna mascota activa."));
         }
-        ItemStack deselectItem = createItem(Material.BARRIER, "&c&lDesactivar Mascota", closeLore, false);
-        inv.setItem(22, deselectItem);
+        ItemStack deselectItem = createItem(Material.BARRIER, "&c&lGuardar Mascota", closeLore, false);
+        inv.setItem(31, deselectItem);
 
         player.openInventory(inv);
         player.playSound(player.getLocation(), Sound.BLOCK_CHEST_OPEN, 0.6f, 1.2f);

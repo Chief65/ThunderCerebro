@@ -23,6 +23,7 @@ import org.bukkit.boss.BarColor;
 import org.bukkit.boss.BarFlag;
 import org.bukkit.boss.BarStyle;
 import org.bukkit.boss.BossBar;
+import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.enchantments.Enchantment;
@@ -174,6 +175,10 @@ public class RaidBossManager {
         return ChatColor.translateAlternateColorCodes('&', sb.toString());
     }
 
+    private static double validMaxHealth(double value) {
+        return Double.isFinite(value) && value > 0.0 ? value : 3000.0;
+    }
+
     private static long packXZ(int x, int z) {
         return (((long) x) << 32) | (z & 0xffffffffL);
     }
@@ -192,7 +197,7 @@ public class RaidBossManager {
 
     private void loadFromConfig() {
         FileConfiguration cfg = plugin.getConfig();
-        this.maxHealth = cfg.getDouble("boss.max-health", 3000.0);
+        this.maxHealth = validMaxHealth(cfg.getDouble("boss.max-health", 3000.0));
 
         if (cfg.contains("arena.world")) {
             World w = Bukkit.getWorld(cfg.getString("arena.world", ""));
@@ -588,7 +593,7 @@ public class RaidBossManager {
         }
     }
 
-    public boolean startEncounter(Player starter) {
+    public boolean startEncounter(CommandSender starter) {
         if (active) {
             starter.sendMessage(getPrefix() + "§cYa hay un encuentro en curso. Usa §e/raidboss stop §cpara detenerlo.");
             return false;
@@ -606,17 +611,25 @@ public class RaidBossManager {
         this.minZ = Math.min(pos1.getBlockZ(), pos2.getBlockZ());
         this.maxZ = Math.max(pos1.getBlockZ(), pos2.getBlockZ());
 
-        if (bossSpawn == null || !Objects.equals(bossSpawn.getWorld(), arenaWorld) || bossSpawn.getBlockY() <= minY + 1) {
-            this.bossSpawn = starter.getLocation().clone();
+        if (bossSpawn == null || !Objects.equals(bossSpawn.getWorld(), arenaWorld)) {
+            if (starter instanceof Player p) {
+                this.bossSpawn = p.getLocation().clone();
+            } else {
+                this.bossSpawn = new Location(arenaWorld, (minX + maxX) / 2.0 + 0.5, minY + 2.0, (minZ + maxZ) / 2.0 + 0.5);
+            }
             this.bossSpawn.setPitch(0.0f);
             saveToConfig();
+        }
+
+        if (bossSpawn != null && bossSpawn.getWorld() != null) {
+            bossSpawn.getChunk().load(true);
         }
 
         // Limpiar cualquier entidad huérfana previa antes de iniciar
         purgeAllArenaOrphans();
         scanArenaSurfaces();
 
-        this.maxHealth = plugin.getConfig().getDouble("boss.max-health", 3000.0);
+        this.maxHealth = validMaxHealth(plugin.getConfig().getDouble("boss.max-health", 3000.0));
         this.currentHealth = this.maxHealth;
         this.currentPhase = 1;
         this.shieldActive = false;
@@ -657,6 +670,9 @@ public class RaidBossManager {
      * En Fase 3: Se levanta y spawnea al verdadero JineteCalabaza de MythicMobs sobre su Corcel Esquelético para cazar jugadores.
      */
     private void spawnOrMorphBossForPhase(int phase) {
+        if (bossSpawn != null && bossSpawn.getWorld() != null) {
+            bossSpawn.getChunk().load(true);
+        }
         cleanupBossEntitiesOnly();
         clearOrbitalDisplays();
 
@@ -1247,8 +1263,11 @@ public class RaidBossManager {
 
         bukkitBossBar.setTitle(title);
 
+        // getPlayers() puede copiar toda la lista; evitar hacerlo N veces por tick.
+        Set<UUID> alreadyShown = new HashSet<>();
+        for (Player shown : bukkitBossBar.getPlayers()) alreadyShown.add(shown.getUniqueId());
         for (Player p : Bukkit.getOnlinePlayers()) {
-            if (!bukkitBossBar.getPlayers().contains(p)) {
+            if (!alreadyShown.contains(p.getUniqueId())) {
                 bukkitBossBar.addPlayer(p);
             }
         }
@@ -2303,6 +2322,10 @@ public class RaidBossManager {
     private void applyDamageToBoss(double amount, Player source) {
         if (!active || amount <= 0) return;
 
+        if (source != null) {
+            notifyHalloweenCoreDamage(source, amount);
+        }
+
         this.currentHealth = Math.max(0.0, this.currentHealth - amount);
         double hpRatio = this.currentHealth / this.maxHealth;
 
@@ -2545,9 +2568,37 @@ public class RaidBossManager {
         sendConfigBanner("messages.victory-banner", placeholders);
         showConfigTitle("titles.victory", placeholders);
 
+        notifyHalloweenCoreVictory(finalBlow);
+
         stopEncounter(null);
         if (plugin.getConfig().getBoolean("cinematics.death.enabled", true)) {
             playDeathCinematic(deathLoc);
+        }
+    }
+
+    private void notifyHalloweenCoreDamage(Player attacker, double damage) {
+        try {
+            org.bukkit.plugin.Plugin hc = Bukkit.getPluginManager().getPlugin("ThunderHalloweenCore");
+            if (hc == null || !hc.isEnabled()) return;
+            Object gm = hc.getClass().getMethod("getGameplayManager").invoke(hc);
+            if (gm != null) {
+                gm.getClass().getMethod("recordBossDamage", Player.class, double.class).invoke(gm, attacker, damage);
+            }
+        } catch (Throwable t) {
+            plugin.getLogger().warning("No se pudo registrar daño en ThunderHalloweenCore: " + t.getMessage());
+        }
+    }
+
+    private void notifyHalloweenCoreVictory(Player finalBlow) {
+        try {
+            org.bukkit.plugin.Plugin hc = Bukkit.getPluginManager().getPlugin("ThunderHalloweenCore");
+            if (hc == null || !hc.isEnabled()) return;
+            Object gm = hc.getClass().getMethod("getGameplayManager").invoke(hc);
+            if (gm != null) {
+                gm.getClass().getMethod("handleBossVictory", Player.class).invoke(gm, finalBlow);
+            }
+        } catch (Throwable t) {
+            plugin.getLogger().warning("No se pudo notificar victoria a ThunderHalloweenCore: " + t.getMessage());
         }
     }
 

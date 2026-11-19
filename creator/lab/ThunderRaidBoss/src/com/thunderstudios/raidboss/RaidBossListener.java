@@ -13,6 +13,8 @@ import org.bukkit.event.entity.*;
 import org.bukkit.event.player.PlayerCommandPreprocessEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
 
 import java.util.Locale;
 
@@ -72,12 +74,12 @@ public class RaidBossListener implements Listener {
         }
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    @EventHandler(priority = EventPriority.HIGHEST)
     public void onEntityDamageByEntity(EntityDamageByEntityEvent event) {
         Entity victim = event.getEntity();
         Player attacker = resolveAttacker(event.getDamager());
 
-        // 1. Golpe a un Punto Débil (Calabaza de Ritual)
+        // 1. Golpe a un Punto Débil (Calabaza de Ritual) — funciona incluso en regiones protegidas por WorldGuard
         if (manager.isWeakPointEntity(victim)) {
             event.setCancelled(true);
             if (attacker != null) {
@@ -93,8 +95,16 @@ public class RaidBossListener implements Listener {
                 event.setCancelled(true);
                 return;
             }
+            if (!manager.isActive()) {
+                event.setCancelled(true);
+                return;
+            }
+            event.setCancelled(false);
 
-            double rawDamage = Math.max(4.0, event.getOriginalDamage(EntityDamageEvent.DamageModifier.BASE));
+            double rawDamage = Math.max(0.0, event.getFinalDamage());
+            if (rawDamage <= 0.0) {
+                rawDamage = Math.max(0.0, event.getDamage());
+            }
             event.setDamage(0.0);
 
             if (victim instanceof LivingEntity le) {
@@ -106,6 +116,7 @@ public class RaidBossListener implements Listener {
             }
 
             manager.handleDirectHitOnBoss(attacker, rawDamage);
+            attacker.addPotionEffect(new PotionEffect(PotionEffectType.SLOW_FALLING, 60, 0, true, false, true));
 
             if (!manager.isActive()) {
                 event.setCancelled(true);

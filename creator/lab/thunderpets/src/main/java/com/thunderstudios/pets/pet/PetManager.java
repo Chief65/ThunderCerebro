@@ -56,7 +56,7 @@ public class PetManager {
                 if (sec == null) continue;
 
                 String name = sec.getString("name", "&eMascota");
-                String permission = sec.getString("permission", "thunderpets.use");
+                String permission = sec.getString("permission", "thunderpets.pet." + key.toLowerCase(Locale.ROOT));
                 int slot = sec.getInt("gui.slot", 10);
                 List<String> lore = sec.getStringList("gui.lore");
 
@@ -182,15 +182,15 @@ public class PetManager {
         };
     }
 
-    public void togglePet(Player player, String petId) {
+    public boolean togglePet(Player player, String petId) {
         PetModel model = models.get(petId);
-        if (model == null) return;
+        if (model == null) return false;
 
-        if (!player.hasPermission(model.getPermission()) && !player.hasPermission("thunderpets.pet.*")) {
+        if (!player.hasPermission(model.getPermission())) {
             String prefix = plugin.getConfig().getString("messages.prefix", "&6&lMASCOTAS &8▸ ");
             String noPerm = plugin.getConfig().getString("messages.no-permission", "&cNo tienes permiso.");
             player.sendMessage(TextUtil.color(prefix + noPerm));
-            return;
+            return false;
         }
 
         UUID uuid = player.getUniqueId();
@@ -208,7 +208,7 @@ public class PetManager {
             String prefix = plugin.getConfig().getString("messages.prefix", "&6&lMASCOTAS &8▸ ");
             String msg = plugin.getConfig().getString("messages.pet-despawned", "&eHas guardado a tu mascota.");
             player.sendMessage(TextUtil.color(prefix + msg));
-            return;
+            return true;
         }
 
         equippedModels.put(uuid, model);
@@ -224,6 +224,7 @@ public class PetManager {
         String msg = plugin.getConfig().getString("messages.pet-summoned", "&aHas invocado a tu mascota %pet%&a.")
                 .replace("%pet%", model.getName());
         player.sendMessage(TextUtil.color(prefix + msg));
+        return true;
     }
 
     public void despawnPet(Player player) {

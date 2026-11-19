@@ -157,6 +157,7 @@ public final class MobSpawnerHelper {
 
     public static void playEmergeAnimation(Plugin plugin, Entity entity, Location targetLoc, boolean isMiniboss) {
         if (entity == null || !entity.isValid() || targetLoc.getWorld() == null) return;
+        if (!targetLoc.getChunk().isLoaded()) return;
 
         Block groundBlock = targetLoc.clone().add(0, -1, 0).getBlock();
         BlockData groundData = groundBlock.getType().isSolid()
@@ -177,9 +178,22 @@ public final class MobSpawnerHelper {
         new BukkitRunnable() {
             int step = 0;
 
+            private void restoreEntityState() {
+                entity.setGravity(true);
+                entity.setInvulnerable(false);
+                entity.setSilent(false);
+                if (entity instanceof Mob mob) {
+                    mob.setAI(true);
+                }
+            }
+
             @Override
             public void run() {
                 if (!entity.isValid() || entity.isDead()) {
+                    restoreEntityState();
+                    if (entity.isValid() && !entity.isDead()) {
+                        entity.teleport(targetLoc);
+                    }
                     cancel();
                     return;
                 }

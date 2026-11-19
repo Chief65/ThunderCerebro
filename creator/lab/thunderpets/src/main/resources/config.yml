@@ -1,4 +1,4 @@
-# ==============================================================
+﻿# ==============================================================
 #                 THUNDERPETS - CONFIGURACIÓN
 #             ThunderStudios Network (MC 1.21.11)
 # ==============================================================
@@ -50,10 +50,10 @@ pets:
     quality: "LIMITED"
     phase: 3
     required-level: 1
-    permission: "thunderpets.pet.limited"
+    permission: "thunderpets.pet.calabaza_flotante"
     animation-theme: "JACK"
     gui:
-      slot: 11
+      slot: 10
       lore:
         - "&7El espíritu de calabaza flotante de Jack"
         - "&7armado con su guadaña de inframundita."
@@ -94,10 +94,10 @@ pets:
     quality: "LIMITED"
     phase: 3
     required-level: 1
-    permission: "thunderpets.pet.limited"
+    permission: "thunderpets.pet.mini_guerrero"
     animation-theme: "WARRIOR"
     gui:
-      slot: 13
+      slot: 12
       lore:
         - "&7Un pequeño guardián con tu propio rostro,"
         - "&7armadura de oro y espada lista para luchar."
@@ -135,10 +135,10 @@ pets:
     quality: "LIMITED"
     phase: 3
     required-level: 1
-    permission: "thunderpets.pet.limited"
+    permission: "thunderpets.pet.ghostface"
     animation-theme: "GHOSTFACE"
     gui:
-      slot: 15
+      slot: 14
       lore:
         - "&7Una sombra silenciosa con túnica negra,"
         - "&7trim Vex de carbón y máscara de Ghostface."
@@ -178,7 +178,7 @@ pets:
     quality: "LIMITED"
     phase: 3
     required-level: 1
-    permission: "thunderpets.pet.limited"
+    permission: "thunderpets.pet.michael_myers"
     animation-theme: "MICHAEL_MYERS"
     gui:
       slot: 16

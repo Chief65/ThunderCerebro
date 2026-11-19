@@ -644,9 +644,7 @@ public class CampManager {
             for (RewardEntry entry : table) {
                 if (slotIdx >= slots.size()) break;
                 if (rng.nextDouble() <= entry.chance) {
-                    int amount = (entry.minAmount == entry.maxAmount)
-                            ? entry.minAmount
-                            : rng.nextInt(entry.minAmount, entry.maxAmount + 1);
+                    int amount = rollWeightedAmount(entry, rng);
                     ItemStack display = entry.item.clone();
                     display.setAmount(Math.min(display.getMaxStackSize(), amount));
                     int slot = slots.get(slotIdx++);
@@ -666,9 +664,54 @@ public class CampManager {
             }
         }
 
+        if (camp.openedByPlayers.add(opener.getUniqueId())) {
+            notifyHalloweenCoreChestOpened(opener);
+        }
+
         if (camp.rewardInventory != null) {
             opener.openInventory(camp.rewardInventory);
             opener.playSound(opener.getLocation(), Sound.BLOCK_CHEST_OPEN, 0.9f, 1.1f);
+        }
+    }
+
+    private int rollWeightedAmount(RewardEntry entry, ThreadLocalRandom rng) {
+        if (entry.minAmount >= entry.maxAmount) {
+            return entry.minAmount;
+        }
+        if (entry.weightedDecay >= 0.9999) {
+            return rng.nextInt(entry.minAmount, entry.maxAmount + 1);
+        }
+        int span = entry.maxAmount - entry.minAmount + 1;
+        double[] weights = new double[span];
+        double total = 0.0;
+        double w = 1.0;
+        for (int i = 0; i < span; i++) {
+            weights[i] = w;
+            total += w;
+            w *= entry.weightedDecay;
+        }
+        double r = rng.nextDouble() * total;
+        double acc = 0.0;
+        for (int i = 0; i < span; i++) {
+            acc += weights[i];
+            if (r <= acc) {
+                return entry.minAmount + i;
+            }
+        }
+        return entry.maxAmount;
+    }
+
+    private void notifyHalloweenCoreChestOpened(Player player) {
+        if (player == null) return;
+        try {
+            org.bukkit.plugin.Plugin hc = Bukkit.getPluginManager().getPlugin("ThunderHalloweenCore");
+            if (hc == null || !hc.isEnabled()) return;
+            Object gm = hc.getClass().getMethod("getGameplayManager").invoke(hc);
+            if (gm != null) {
+                gm.getClass().getMethod("recordCampChestOpened", Player.class).invoke(gm, player);
+            }
+        } catch (Throwable t) {
+            plugin.getLogger().warning("[ThunderCamps] No se pudo registrar cofre en ThunderHalloweenCore: " + t.getMessage());
         }
     }
 
@@ -743,11 +786,21 @@ public class CampManager {
 
         stopCampMusic(camp);
 
+        if (camp.spawnLocation != null && camp.spawnLocation.getWorld() != null) {
+            camp.spawnLocation.getChunk().load();
+            for (Entity ent : camp.spawnLocation.getWorld().getEntities()) {
+                String tag = ent.getPersistentDataContainer().get(campIdKey, PersistentDataType.STRING);
+                if (camp.id.equalsIgnoreCase(tag)) {
+                    ent.remove();
+                }
+            }
+        }
         for (UUID uuid : camp.activeEntities) {
             Entity ent = Bukkit.getEntity(uuid);
             if (ent != null) ent.remove();
         }
         camp.activeEntities.clear();
+        camp.minibossUuid = null;
 
         if (!keepIdleHologram) {
             removeAllCampHolograms(camp);

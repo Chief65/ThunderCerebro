@@ -26,6 +26,7 @@ import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.event.inventory.InventoryMoveItemEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.world.ChunkLoadEvent;
 import org.bukkit.persistence.PersistentDataType;
 
 import java.util.Iterator;
@@ -156,6 +157,18 @@ public class CampListener implements Listener {
         if (event.getSource().getHolder() instanceof Container container) {
             if (manager.getCampByChestBlock(container.getBlock()) != null) {
                 event.setCancelled(true);
+            }
+        }
+    }
+
+    @EventHandler
+    public void onChunkLoad(ChunkLoadEvent event) {
+        for (Entity entity : event.getChunk().getEntities()) {
+            String campId = entity.getPersistentDataContainer().get(manager.campIdKey, PersistentDataType.STRING);
+            if (campId == null) continue;
+            CampData camp = config.camps.get(campId);
+            if (camp == null || !camp.state.isActive() || !camp.activeEntities.contains(entity.getUniqueId())) {
+                entity.remove();
             }
         }
     }
