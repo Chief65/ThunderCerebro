@@ -22,9 +22,7 @@ public class ChatListener implements Listener {
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onAsyncChat(AsyncChatEvent event) {
         Player player = event.getPlayer();
-        String activeColor = plugin.getChatColorManager().getActiveColorRaw(player.getUniqueId());
-
-        if (activeColor == null || activeColor.isEmpty()) {
+        if (!plugin.getChatColorManager().hasAnyChatCustomization(player.getUniqueId())) {
             return;
         }
 

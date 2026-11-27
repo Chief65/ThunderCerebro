@@ -1,0 +1,123 @@
+# ==============================================================
+#                 THUNDERCOSMETICS - AURAS DE ENERGIA (QUIETO)
+#             ThunderStudios Network (MC 1.21.11)
+# ==============================================================
+
+auras:
+  blanco:
+    name: "Aura Ki Blanca"
+    color: "#FFFFFF"
+    size: 0.85
+    quality: "SUPER"
+    permission: "thundercosmetics.aura.blanco"
+    description:
+      - "&7Energia blanca sutil que asciende"
+      - "&7desde el suelo al estar quieto."
+  amarillo:
+    name: "Aura Sayayin"
+    color: "#FFFF55"
+    size: 0.90
+    quality: "RARA"
+    permission: "thundercosmetics.aura.amarillo"
+    description:
+      - "&7Particulas doradas que suben en"
+      - "&7espiral alrededor de tu cuerpo."
+  dorado:
+    name: "Aura Dorada"
+    color: "#FFAA00"
+    size: 0.90
+    quality: "EPICA"
+    permission: "thundercosmetics.aura.dorado"
+    description:
+      - "&7Flujo constante de polvo aureo"
+      - "&7elevandose desde tus pies."
+  rojo:
+    name: "Aura Kaioken"
+    color: "#FF5555"
+    size: 0.90
+    quality: "EPICA"
+    permission: "thundercosmetics.aura.rojo"
+    description:
+      - "&7Energia carmesi ascendente"
+      - "&7al permanecer inmovil."
+  azul:
+    name: "Aura Azul"
+    color: "#5555FF"
+    size: 0.85
+    quality: "RARA"
+    permission: "thundercosmetics.aura.azul"
+    description:
+      - "&7Espiral electrica azulada que"
+      - "&7brota suavemente del suelo."
+  celeste:
+    name: "Aura Divina Celeste"
+    color: "#55FFFF"
+    size: 0.90
+    quality: "MITICA"
+    permission: "thundercosmetics.aura.celeste"
+    description:
+      - "&7Aura celestial de tonos cian"
+      - "&7ascendiendo en calma."
+  verde:
+    name: "Aura Esmeralda"
+    color: "#55FF55"
+    size: 0.85
+    quality: "SUPER"
+    permission: "thundercosmetics.aura.verde"
+    description:
+      - "&7Corriente de energia verde"
+      - "&7subiendo a tu alrededor."
+  morado:
+    name: "Aura Ultra Morada"
+    color: "#AA00AA"
+    size: 0.90
+    quality: "DIVINA"
+    permission: "thundercosmetics.aura.morado"
+    description:
+      - "&7Particulas amatista de poder"
+      - "&7oscuro elevandose en espiral."
+  rosa:
+    name: "Aura Rose"
+    color: "#FF55FF"
+    size: 0.90
+    quality: "MITICA"
+    permission: "thundercosmetics.aura.rosa"
+    description:
+      - "&7Elegante energia magenta que"
+      - "&7asciende cuando te detienes."
+  gris_oscuro:
+    name: "Aura Sombra"
+    color: "#555555"
+    size: 0.85
+    quality: "RARA"
+    permission: "thundercosmetics.aura.gris_oscuro"
+    description:
+      - "&7Bruma oscura sutil que sube"
+      - "&7lentamente desde el suelo."
+  calaveras:
+    name: "Aura de Calaveras"
+    particle: "SCULK_SOUL"
+    color: "#00AAAA"
+    quality: "LIMITED"
+    permission: "thundercosmetics.aura.calaveras"
+    description:
+      - "&7Calaveras espectrales que emergen"
+      - "&7del suelo y ascienden hacia el cielo."
+  hw_trial:
+    name: "Aura Caldero Trial"
+    particle: "TRIAL_SPAWNER_DETECTION"
+    color: "#FF5500"
+    quality: "LIMITED"
+    permission: "thundercosmetics.aura.hw_trial"
+    description:
+      - "&7Llamas naranjas arcanas de caldero"
+      - "&7que brotan desde el suelo."
+  hw_shriek:
+    name: "Aura Grito Sculk"
+    particle: "SHRIEK"
+    color: "#0099AA"
+    quality: "LIMITED"
+    permission: "thundercosmetics.aura.hw_shriek"
+    description:
+      - "&7Anillos sonicos de Sculk que"
+      - "&7emergen ritmicamente desde tus pies."

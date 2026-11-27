@@ -2,6 +2,7 @@ package com.thunderstudios.cosmetics.modules.pet;
 
 import com.thunderstudios.cosmetics.ThunderCosmeticsPlugin;
 import com.thunderstudios.cosmetics.model.PlayerCosmetics;
+import org.bukkit.Color;
 import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.configuration.ConfigurationSection;
@@ -17,7 +18,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public class PetManager {
 
     private final ThunderCosmeticsPlugin plugin;
-    private final Map<String, PetModel> registeredPets = new HashMap<>();
+    private final Map<String, PetModel> registeredPets = new LinkedHashMap<>();
     private final Map<UUID, PetInstance> activePets = new ConcurrentHashMap<>();
 
     private double smoothFactor = 0.25;
@@ -30,9 +31,10 @@ public class PetManager {
 
     public void loadPets() {
         registeredPets.clear();
-        File file = new File(plugin.getDataFolder(), "pets.yml");
+        File file = new File(plugin.getDataFolder(), "miniaturas/miniaturas.yml");
         if (!file.exists()) {
-            plugin.saveResource("pets.yml", false);
+            file.getParentFile().mkdirs();
+            plugin.saveResource("miniaturas/miniaturas.yml", false);
         }
         YamlConfiguration config = YamlConfiguration.loadConfiguration(file);
 
@@ -53,16 +55,22 @@ public class PetManager {
                 String perm = p.getString("permission", "thundercosmetics.pet." + key);
                 int slot = p.getInt("gui.slot", 0);
                 List<String> lore = p.getStringList("gui.lore");
+                List<String> desc = p.getStringList("description");
+                if (desc.isEmpty()) {
+                    desc = List.of("&7Miniatura cosmetica que te sigue", "&7en todo momento por el servidor.");
+                }
 
                 boolean halfBody = p.getBoolean("model.half-body", false) || "HALF_BODY".equalsIgnoreCase(p.getString("type"));
                 String texture = p.getString("model.head-texture", p.getString("head-texture", ""));
 
                 String cMat = p.getString("model.chestplate.material", p.getString("chestplate.material"));
+                String cCol = p.getString("model.chestplate.color", p.getString("chestplate.color"));
                 String cPat = p.getString("model.chestplate.trim-pattern", p.getString("chestplate.trim-pattern"));
                 String cTrim = p.getString("model.chestplate.trim-material", p.getString("chestplate.trim-material"));
                 String hMat = p.getString("model.main-hand.material", p.getString("main-hand"));
 
                 Material chestMat = parseMaterial(cMat);
+                Color chestColor = parseColor(cCol);
                 TrimPattern pattern = parseTrimPattern(cPat);
                 TrimMaterial trimMat = parseTrimMaterial(cTrim);
                 Material handMat = parseMaterial(hMat);
@@ -80,15 +88,19 @@ public class PetManager {
                 int partCount = p.getInt("particles.count", 1);
                 int partInterval = p.getInt("particles.interval", p.getInt("particles.interval-ticks", 5));
 
-                PetModel model = new PetModel(key, name, quality, phase, reqLevel, perm, slot, lore,
-                        halfBody, texture, chestMat, pattern, trimMat, handMat,
+                PetModel model = new PetModel(key, name, quality, phase, reqLevel, perm, slot, lore, desc,
+                        halfBody, texture, chestMat, chestColor, pattern, trimMat, handMat,
                         offRight, offBehind, offHeight, bobbing, bobAmp, bobSpeed,
                         particles, part, partCount, partInterval);
 
                 registeredPets.put(key.toLowerCase(), model);
             }
         }
-        plugin.getLogger().info("Cargadas " + registeredPets.size() + " mascotas.");
+        plugin.getLogger().info("Cargadas " + registeredPets.size() + " miniaturas cosmeticas.");
+    }
+
+    public Collection<PetModel> getAllPets() {
+        return Collections.unmodifiableCollection(registeredPets.values());
     }
 
     public PetModel getPet(String id) {
@@ -107,8 +119,7 @@ public class PetManager {
 
     public boolean summonPet(Player player, String petId) {
         PetModel model = getPet(petId);
-        if (model == null) return false;
-        if (!hasPermission(player, model)) return false;
+        if (model == null || !hasPermission(player, model)) return false;
 
         despawnPet(player.getUniqueId());
 
@@ -144,7 +155,7 @@ public class PetManager {
             try {
                 pet.tick();
             } catch (Exception e) {
-                plugin.getLogger().warning("Error al actualizar tick de mascota: " + e.getMessage());
+                plugin.getLogger().warning("Error al actualizar tick de miniatura: " + e.getMessage());
             }
         }
     }
@@ -169,6 +180,15 @@ public class PetManager {
     private Material parseMaterial(String name) {
         if (name == null || name.trim().isEmpty()) return null;
         try { return Material.valueOf(name.toUpperCase()); } catch (Exception e) { return null; }
+    }
+
+    private Color parseColor(String hex) {
+        if (hex == null || hex.trim().isEmpty()) return null;
+        try {
+            return Color.fromRGB(Integer.parseInt(hex.replace("#", "").trim(), 16));
+        } catch (Exception e) {
+            return null;
+        }
     }
 
     private TrimPattern parseTrimPattern(String name) {

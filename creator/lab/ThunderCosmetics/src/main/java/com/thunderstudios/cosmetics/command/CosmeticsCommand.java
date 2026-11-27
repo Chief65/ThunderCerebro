@@ -1,8 +1,17 @@
 package com.thunderstudios.cosmetics.command;
 
 import com.thunderstudios.cosmetics.ThunderCosmeticsPlugin;
+import com.thunderstudios.cosmetics.gui.MenuCategory;
+import com.thunderstudios.cosmetics.modules.aura.AuraParticleModel;
+import com.thunderstudios.cosmetics.modules.chatcolor.ChatColorExporter;
+import com.thunderstudios.cosmetics.modules.chatcolor.ChatColorFormat;
+import com.thunderstudios.cosmetics.modules.glow.AuraModel;
+import com.thunderstudios.cosmetics.modules.joinmessage.JoinMessageModel;
+import com.thunderstudios.cosmetics.modules.pet.PetModel;
 import com.thunderstudios.cosmetics.modules.tag.Tag;
+import com.thunderstudios.cosmetics.modules.trail.TrailModel;
 import com.thunderstudios.cosmetics.util.ColorUtil;
+import com.thunderstudios.cosmetics.util.FeedbackUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -27,33 +36,34 @@ public class CosmeticsCommand implements CommandExecutor, TabCompleter {
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command cmd, @NotNull String label, @NotNull String[] args) {
         String base = label.toLowerCase();
 
-        // 1. Comando directo /chatcolor
-        if (base.equals("chatcolor")) {
+        if (base.equals("chatcolor") || base.equals("cc")) {
             return handleChatColorCommand(sender, args);
         }
-
-        // 2. Comando directo /glow
-        if (base.equals("glow")) {
-            return handleGlowCommand(sender, args);
+        if (base.equals("glow") || base.equals("glows")) {
+            return handleGlowsCommand(sender, args);
         }
-
-        // 3. Comando directo /tags o /alonsotags
-        if (base.equals("tags") || base.equals("tag") || base.equals("alonsotags")) {
+        if (base.equals("auras") || base.equals("aura")) {
+            return handleAurasCommand(sender, args);
+        }
+        if (base.equals("etiquetas") || base.equals("etiqueta") || base.equals("tags") || base.equals("tag") || base.equals("alonsotags")) {
             return handleTagsCommand(sender, args);
         }
-
-        // 4. Comando directo /pets o /pet
-        if (base.equals("pets") || base.equals("pet")) {
-            return handlePetsCommand(sender, args);
+        if (base.equals("miniaturas") || base.equals("miniatura") || base.equals("pets") || base.equals("pet") || base.equals("mascotas")) {
+            return handleMiniaturesCommand(sender, args);
+        }
+        if (base.equals("trails") || base.equals("trail") || base.equals("estelas") || base.equals("estela")) {
+            return handleTrailsCommand(sender, args);
+        }
+        if (base.equals("mensajes") || base.equals("joinmessages") || base.equals("joinmessage") || base.equals("entrada")) {
+            return handleJoinMessagesCommand(sender, args);
         }
 
-        // 5. Comando maestro /cosmetics o /tc
         if (args.length == 0) {
             if (sender instanceof Player p) {
-                p.performCommand("dm open cosmeticos_principal");
+                plugin.getMenuManager().openMenu(p, MenuCategory.TAGS);
                 return true;
             }
-            sender.sendMessage(ColorUtil.colorize("&8[&#008DFFThunderCosmetics&8] &7Usa &f/cosmetics <tag|chatcolor|glow|pet|reload>"));
+            sender.sendMessage(ColorUtil.colorize("&8[&#FEEB00ThunderCosmetics&8] &7Usa &f/cosmeticos <etiquetas|auras|miniaturas|chatcolor|reload>"));
             return true;
         }
 
@@ -64,64 +74,54 @@ public class CosmeticsCommand implements CommandExecutor, TabCompleter {
                 return true;
             }
             plugin.reloadAll();
-            sender.sendMessage(ColorUtil.colorize("&a[ThunderCosmetics] Configuración recargada con éxito."));
+            sender.sendMessage(ColorUtil.colorize("&a[ThunderCosmetics] Configuracion recargada con exito."));
             return true;
         }
-
-        if (sub.equals("tag") || sub.equals("tags")) {
-            String[] subArgs = Arrays.copyOfRange(args, 1, args.length);
-            return handleTagsCommand(sender, subArgs);
+        if (sub.equals("exportchatcolors")) {
+            return handleExportChatColors(sender);
         }
 
-        if (sub.equals("chatcolor") || sub.equals("color")) {
-            String[] subArgs = Arrays.copyOfRange(args, 1, args.length);
-            return handleChatColorCommand(sender, subArgs);
-        }
-
-        if (sub.equals("glow")) {
-            String[] subArgs = Arrays.copyOfRange(args, 1, args.length);
-            return handleGlowCommand(sender, subArgs);
-        }
-
-        if (sub.equals("pet") || sub.equals("pets")) {
-            String[] subArgs = Arrays.copyOfRange(args, 1, args.length);
-            return handlePetsCommand(sender, subArgs);
-        }
-
-        sender.sendMessage(ColorUtil.colorize("&cSubcomando no reconocido. Usa &f/cosmetics <tag|chatcolor|glow|pet|reload>"));
-        return true;
+        String[] subArgs = Arrays.copyOfRange(args, 1, args.length);
+        return switch (sub) {
+            case "tag", "tags", "etiqueta", "etiquetas" -> handleTagsCommand(sender, subArgs);
+            case "chatcolor", "color", "cc" -> handleChatColorCommand(sender, subArgs);
+            case "glow", "glows" -> handleGlowsCommand(sender, subArgs);
+            case "aura", "auras" -> handleAurasCommand(sender, subArgs);
+            case "miniatura", "miniaturas", "pet", "pets", "mascotas" -> handleMiniaturesCommand(sender, subArgs);
+            case "trail", "trails", "estela", "estelas" -> handleTrailsCommand(sender, subArgs);
+            case "mensajes", "joinmessages", "entrada" -> handleJoinMessagesCommand(sender, subArgs);
+            default -> {
+                sender.sendMessage(ColorUtil.colorize("&cSubcomando no reconocido. Usa &f/cosmeticos <etiquetas|auras|miniaturas|chatcolor|reload>"));
+                yield true;
+            }
+        };
     }
 
     private boolean handleTagsCommand(CommandSender sender, String[] args) {
         if (args.length == 0) {
             if (sender instanceof Player p) {
-                // Abrir menú DeluxeMenus si existe comando
-                p.performCommand("dm open cosmeticos_tags");
+                plugin.getMenuManager().openMenu(p, MenuCategory.TAGS);
             } else {
-                sender.sendMessage("Uso: /tags <select|set|clear>");
+                sender.sendMessage("Uso: /etiquetas <select|set|clear>");
             }
             return true;
         }
 
         String action = args[0].toLowerCase();
-
-        // /tags select <tagId>
         if (action.equals("select") && sender instanceof Player player) {
             if (args.length < 2) {
-                player.sendMessage(ColorUtil.colorize("&cUso: /tags select <id>"));
+                player.sendMessage(ColorUtil.colorize("&cUso: /etiquetas select <id>"));
                 return true;
             }
-            String tagId = args[1];
-            boolean success = plugin.getTagManager().equipTag(player, tagId);
-            if (success) {
-                player.sendMessage(ColorUtil.colorize("&aHas equipado el tag: " + plugin.getTagManager().getFormattedTag(player.getUniqueId())));
+            Tag tag = plugin.getTagManager().getTag(args[1]);
+            if (tag != null && plugin.getTagManager().equipTag(player, args[1])) {
+                FeedbackUtil.sendEquip(player, "Etiqueta", tag.getDisplayName());
             } else {
-                player.sendMessage(ColorUtil.colorize("&cNo tienes permiso o el tag '" + tagId + "' no existe."));
+                FeedbackUtil.sendLocked(player, args[1]);
             }
             return true;
         }
 
-        // /alonsotags set <player> <tagId> (Sintaxis compatible con AlonsoTags)
         if (action.equals("set") && args.length >= 3) {
             if (!sender.hasPermission("thundercosmetics.admin")) {
                 sender.sendMessage(ColorUtil.colorize("&cNo tienes permiso."));
@@ -135,15 +135,14 @@ public class CosmeticsCommand implements CommandExecutor, TabCompleter {
             String tagId = args[2];
             if (tagId.equalsIgnoreCase("null") || tagId.equalsIgnoreCase("none")) {
                 plugin.getTagManager().clearTag(target);
-                sender.sendMessage(ColorUtil.colorize("&aTag removido a " + target.getName()));
+                sender.sendMessage(ColorUtil.colorize("&aEtiqueta removida a " + target.getName()));
                 return true;
             }
             plugin.getTagManager().equipTag(target, tagId);
-            sender.sendMessage(ColorUtil.colorize("&aTag '" + tagId + "' asignado a " + target.getName()));
+            sender.sendMessage(ColorUtil.colorize("&aEtiqueta '" + tagId + "' asignada a " + target.getName()));
             return true;
         }
 
-        // /tags clear [player]
         if (action.equals("clear") || action.equals("off")) {
             Player target = (sender instanceof Player p) ? p : null;
             if (args.length >= 2) {
@@ -155,9 +154,9 @@ public class CosmeticsCommand implements CommandExecutor, TabCompleter {
             }
             if (target != null) {
                 plugin.getTagManager().clearTag(target);
-                target.sendMessage(ColorUtil.colorize("&eHas desequipado tu tag."));
+                FeedbackUtil.sendUnequip(target, "Etiquetas");
                 if (!target.equals(sender)) {
-                    sender.sendMessage(ColorUtil.colorize("&aTag desequipado a " + target.getName()));
+                    sender.sendMessage(ColorUtil.colorize("&aEtiqueta desequipado a " + target.getName()));
                 }
             }
             return true;
@@ -167,42 +166,42 @@ public class CosmeticsCommand implements CommandExecutor, TabCompleter {
     }
 
     private boolean handleChatColorCommand(CommandSender sender, String[] args) {
-        // Compatibilidad con ExecutableItems: 'chatcolor %player% <color>'
         if (args.length >= 2 && !args[0].equalsIgnoreCase("select") && !args[0].equalsIgnoreCase("set")) {
             Player target = Bukkit.getPlayer(args[0]);
             if (target != null && sender.hasPermission("thundercosmetics.admin")) {
-                String colorKey = args[1];
-                plugin.getChatColorManager().equipColor(target, colorKey);
-                sender.sendMessage(ColorUtil.colorize("&aColor de chat '" + colorKey + "' asignado a " + target.getName()));
+                plugin.getChatColorManager().equipColor(target, args[1]);
+                sender.sendMessage(ColorUtil.colorize("&aColor de chat '" + args[1] + "' asignado a " + target.getName()));
                 return true;
             }
         }
 
         if (args.length == 0) {
             if (sender instanceof Player p) {
-                p.performCommand("dm open cosmeticos_chatcolor");
+                plugin.getMenuManager().openMenu(p, MenuCategory.CHATCOLOR);
             } else {
                 sender.sendMessage("Uso: /chatcolor <color> o /chatcolor <player> <color>");
             }
             return true;
         }
 
+        if (args[0].equalsIgnoreCase("export")) {
+            return handleExportChatColors(sender);
+        }
+
         if (args[0].equalsIgnoreCase("clear") || args[0].equalsIgnoreCase("off")) {
             if (sender instanceof Player p) {
                 plugin.getChatColorManager().clearColor(p);
-                p.sendMessage(ColorUtil.colorize("&eColor de chat restablecido al por defecto."));
+                FeedbackUtil.sendUnequip(p, "Colores de Chat");
             }
             return true;
         }
 
-        // /chatcolor <color>
         if (sender instanceof Player player) {
-            String color = args[0];
-            boolean success = plugin.getChatColorManager().equipColor(player, color);
-            if (success) {
-                player.sendMessage(ColorUtil.colorize("&aColor de chat seleccionado correctamente."));
+            ChatColorFormat fmt = plugin.getChatColorManager().getFormat(args[0]);
+            if (fmt != null && plugin.getChatColorManager().equipColor(player, args[0])) {
+                FeedbackUtil.sendEquip(player, "Color de Chat", fmt.getDisplayName());
             } else {
-                player.sendMessage(ColorUtil.colorize("&cNo tienes permiso para usar este color de chat."));
+                FeedbackUtil.sendLocked(player, args[0]);
             }
             return true;
         }
@@ -210,8 +209,24 @@ public class CosmeticsCommand implements CommandExecutor, TabCompleter {
         return true;
     }
 
-    private boolean handleGlowCommand(CommandSender sender, String[] args) {
-        // Compatibilidad con ExecutableItems: 'glow set %player% <color>'
+    private boolean handleExportChatColors(CommandSender sender) {
+        if (!sender.hasPermission("thundercosmetics.admin")) {
+            sender.sendMessage(ColorUtil.colorize("&cNo tienes permiso."));
+            return true;
+        }
+        try {
+            var targetPath = plugin.getDataFolder().toPath().resolve("chatcolors-preview.json");
+            ChatColorExporter.exportFromPlugin(plugin, targetPath);
+            int count = plugin.getChatColorManager().getAllColors().size();
+            sender.sendMessage(ColorUtil.colorize("&a[ThunderCosmetics] Exportados &f" + count + " &achatcolors a &e" + targetPath.toAbsolutePath()));
+        } catch (Exception e) {
+            sender.sendMessage(ColorUtil.colorize("&c[ThunderCosmetics] Error exportando chatcolors: " + e.getMessage()));
+            plugin.getLogger().warning("Error exportando chatcolors-preview.json: " + e.getMessage());
+        }
+        return true;
+    }
+
+    private boolean handleGlowsCommand(CommandSender sender, String[] args) {
         if (args.length >= 3 && args[0].equalsIgnoreCase("set")) {
             if (!sender.hasPermission("thundercosmetics.admin")) {
                 sender.sendMessage(ColorUtil.colorize("&cNo tienes permiso."));
@@ -222,14 +237,12 @@ public class CosmeticsCommand implements CommandExecutor, TabCompleter {
                 sender.sendMessage(ColorUtil.colorize("&cJugador no encontrado."));
                 return true;
             }
-            String color = args[2];
-            plugin.getGlowManager().applyGlow(target, color);
-            sender.sendMessage(ColorUtil.colorize("&aGlow '" + color + "' aplicado a " + target.getName()));
+            plugin.getGlowManager().applyGlow(target, args[2]);
+            sender.sendMessage(ColorUtil.colorize("&aGlow '" + args[2] + "' aplicado a " + target.getName()));
             return true;
         }
 
-        // /glow disable [player] o /glow off
-        if (args.length >= 1 && (args[0].equalsIgnoreCase("disable") || args[0].equalsIgnoreCase("off"))) {
+        if (args.length >= 1 && (args[0].equalsIgnoreCase("disable") || args[0].equalsIgnoreCase("off") || args[0].equalsIgnoreCase("clear"))) {
             Player target = (sender instanceof Player p) ? p : null;
             if (args.length >= 2) {
                 if (!sender.hasPermission("thundercosmetics.admin")) {
@@ -240,23 +253,21 @@ public class CosmeticsCommand implements CommandExecutor, TabCompleter {
             }
             if (target != null) {
                 plugin.getGlowManager().removeGlow(target);
-                target.sendMessage(ColorUtil.colorize("&eGlow desactivado."));
+                FeedbackUtil.sendUnequip(target, "Glows");
             }
             return true;
         }
 
-        // /glow <color>
         if (sender instanceof Player player) {
             if (args.length == 0) {
-                player.performCommand("dm open cosmeticos_glow");
+                plugin.getMenuManager().openMenu(player, MenuCategory.GLOWS);
                 return true;
             }
-            String color = args[0];
-            boolean success = plugin.getGlowManager().applyGlow(player, color);
-            if (success) {
-                player.sendMessage(ColorUtil.colorize("&aGlow '" + color + "' activado correctamente."));
+            AuraModel glow = plugin.getGlowManager().getAura(args[0]);
+            if (glow != null && plugin.getGlowManager().applyGlow(player, args[0])) {
+                FeedbackUtil.sendEquip(player, "Glow", glow.getDisplayName());
             } else {
-                player.sendMessage(ColorUtil.colorize("&cNo tienes permiso o el color de glow no es válido."));
+                FeedbackUtil.sendLocked(player, args[0]);
             }
             return true;
         }
@@ -264,12 +275,40 @@ public class CosmeticsCommand implements CommandExecutor, TabCompleter {
         return true;
     }
 
-    private boolean handlePetsCommand(CommandSender sender, String[] args) {
+    private boolean handleAurasCommand(CommandSender sender, String[] args) {
         if (args.length == 0) {
             if (sender instanceof Player p) {
-                p.performCommand("dm open cosmeticos_mascotas");
+                plugin.getMenuManager().openMenu(p, MenuCategory.AURAS);
             } else {
-                sender.sendMessage("Uso: /pets <summon|despawn> [id]");
+                sender.sendMessage("Uso: /auras <id|off>");
+            }
+            return true;
+        }
+
+        String arg = args[0].toLowerCase();
+        if ((arg.equals("off") || arg.equals("clear")) && sender instanceof Player player) {
+            plugin.getAuraParticleManager().clearAura(player);
+            FeedbackUtil.sendUnequip(player, "Auras");
+            return true;
+        }
+
+        if (sender instanceof Player player) {
+            AuraParticleModel aura = plugin.getAuraParticleManager().getAura(arg);
+            if (aura != null && plugin.getAuraParticleManager().equipAura(player, arg)) {
+                FeedbackUtil.sendEquip(player, "Aura", aura.getDisplayName());
+            } else {
+                FeedbackUtil.sendLocked(player, arg);
+            }
+        }
+        return true;
+    }
+
+    private boolean handleMiniaturesCommand(CommandSender sender, String[] args) {
+        if (args.length == 0) {
+            if (sender instanceof Player p) {
+                plugin.getMenuManager().openMenu(p, MenuCategory.MINIATURES);
+            } else {
+                sender.sendMessage("Uso: /miniaturas <summon|despawn> [id]");
             }
             return true;
         }
@@ -277,25 +316,80 @@ public class CosmeticsCommand implements CommandExecutor, TabCompleter {
         String action = args[0].toLowerCase();
         if ((action.equals("despawn") || action.equals("clear") || action.equals("off")) && sender instanceof Player player) {
             plugin.getPetManager().despawnAndClear(player);
-            player.sendMessage(ColorUtil.colorize("&eHas guardado a tu mascota."));
+            FeedbackUtil.sendUnequip(player, "Miniaturas");
             return true;
         }
 
         if ((action.equals("summon") || action.equals("equip") || action.equals("select")) && sender instanceof Player player) {
             if (args.length < 2) {
-                player.sendMessage(ColorUtil.colorize("&cUso: /pets summon <id>"));
+                player.sendMessage(ColorUtil.colorize("&cUso: /miniaturas summon <id>"));
                 return true;
             }
-            String petId = args[1];
-            boolean ok = plugin.getPetManager().summonPet(player, petId);
-            if (ok) {
-                player.sendMessage(ColorUtil.colorize("&aHas invocado a tu compañero " + plugin.getPetManager().getActivePetName(player.getUniqueId())));
+            PetModel pet = plugin.getPetManager().getPet(args[1]);
+            if (pet != null && plugin.getPetManager().summonPet(player, args[1])) {
+                FeedbackUtil.sendEquip(player, "Miniatura", pet.getName());
             } else {
-                player.sendMessage(ColorUtil.colorize("&cNo tienes permiso o la mascota '" + petId + "' no existe."));
+                FeedbackUtil.sendLocked(player, args[1]);
             }
             return true;
         }
 
+        return true;
+    }
+
+    private boolean handleTrailsCommand(CommandSender sender, String[] args) {
+        if (args.length == 0) {
+            if (sender instanceof Player p) {
+                plugin.getMenuManager().openMenu(p, MenuCategory.TRAILS);
+            } else {
+                sender.sendMessage("Uso: /trails <id|off>");
+            }
+            return true;
+        }
+
+        String arg = args[0].toLowerCase();
+        if ((arg.equals("off") || arg.equals("clear")) && sender instanceof Player player) {
+            plugin.getTrailManager().clearTrail(player);
+            FeedbackUtil.sendUnequip(player, "Trails");
+            return true;
+        }
+
+        if (sender instanceof Player player) {
+            TrailModel trail = plugin.getTrailManager().getTrail(arg);
+            if (trail != null && plugin.getTrailManager().equipTrail(player, arg)) {
+                FeedbackUtil.sendEquip(player, "Trail", trail.getDisplayName());
+            } else {
+                FeedbackUtil.sendLocked(player, arg);
+            }
+        }
+        return true;
+    }
+
+    private boolean handleJoinMessagesCommand(CommandSender sender, String[] args) {
+        if (args.length == 0) {
+            if (sender instanceof Player p) {
+                plugin.getMenuManager().openMenu(p, MenuCategory.JOIN_MESSAGES);
+            } else {
+                sender.sendMessage("Uso: /mensajes <id|off>");
+            }
+            return true;
+        }
+
+        String arg = args[0].toLowerCase();
+        if ((arg.equals("off") || arg.equals("clear")) && sender instanceof Player player) {
+            plugin.getJoinMessageManager().clearMessage(player);
+            FeedbackUtil.sendUnequip(player, "Bienvenidas");
+            return true;
+        }
+
+        if (sender instanceof Player player) {
+            JoinMessageModel msg = plugin.getJoinMessageManager().getMessage(arg);
+            if (msg != null && plugin.getJoinMessageManager().equipMessage(player, arg)) {
+                FeedbackUtil.sendEquip(player, "Mensaje de Entrada", msg.getDisplayName());
+            } else {
+                FeedbackUtil.sendLocked(player, arg);
+            }
+        }
         return true;
     }
 
@@ -304,19 +398,37 @@ public class CosmeticsCommand implements CommandExecutor, TabCompleter {
         List<String> completions = new ArrayList<>();
         String base = label.toLowerCase();
 
-        if (base.equals("cosmetics") || base.equals("tc")) {
+        if (base.equals("cosmeticos") || base.equals("cosmetics") || base.equals("tc") || base.equals("armario")) {
             if (args.length == 1) {
-                completions.addAll(Arrays.asList("tag", "chatcolor", "glow", "pet", "reload"));
+                completions.addAll(Arrays.asList("etiquetas", "glow", "auras", "miniaturas", "chatcolor", "trails", "mensajes"));
+                if (sender.hasPermission("thundercosmetics.admin")) {
+                    completions.add("reload");
+                    completions.add("exportchatcolors");
+                }
             }
-        } else if (base.equals("tags") || base.equals("tag")) {
+        } else if (base.equals("chatcolor") || base.equals("cc")) {
+            if (args.length == 1 && sender.hasPermission("thundercosmetics.admin")) {
+                completions.add("export");
+            }
+        } else if (base.equals("etiquetas") || base.equals("tags") || base.equals("tag")) {
             if (args.length == 1) {
                 completions.addAll(Arrays.asList("select", "clear"));
             }
-        } else if (base.equals("glow")) {
+        } else if (base.equals("glow") || base.equals("glows")) {
             if (args.length == 1) {
-                completions.addAll(Arrays.asList("white", "yellow", "gold", "red", "blue", "green", "aqua", "light_purple", "dark_purple", "off"));
+                for (AuraModel a : plugin.getGlowManager().getAllAuras()) {
+                    completions.add(a.getId());
+                }
+                completions.add("off");
             }
-        } else if (base.equals("pets") || base.equals("pet")) {
+        } else if (base.equals("auras") || base.equals("aura")) {
+            if (args.length == 1) {
+                for (AuraParticleModel a : plugin.getAuraParticleManager().getAllAuras()) {
+                    completions.add(a.getId());
+                }
+                completions.add("off");
+            }
+        } else if (base.equals("miniaturas") || base.equals("pets") || base.equals("pet")) {
             if (args.length == 1) {
                 completions.addAll(Arrays.asList("summon", "despawn"));
             }

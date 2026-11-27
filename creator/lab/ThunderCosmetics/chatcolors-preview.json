@@ -1,0 +1,6791 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-11-27T14:28:04.274499700Z",
+  "plugin": {
+    "name": "ThunderCosmetics",
+    "version": "2.0.0"
+  },
+  "minecraftTargetVersion": "1.21.11",
+  "sampleContext": {
+    "senderName": "Ejemplo",
+    "sampleMessage": "¡Así se verá tu mensaje en ThunderMC!"
+  },
+  "chatFormat": {
+    "controlledByCore": false,
+    "listenerClass": "com.thunderstudios.cosmetics.listener.ChatListener",
+    "event": "io.papermc.paper.event.player.AsyncChatEvent",
+    "eventPriority": "HIGHEST",
+    "coreResponsibility": "Reemplaza exclusivamente event.message() tras limpiar colores previos; no construye prefijos, rangos, nicks ni separadores.",
+    "externalPlugins": [
+      "ZelChat",
+      "LuckPerms",
+      "PlaceholderAPI"
+    ],
+    "template": "{prefix}{player}{separator}{message}",
+    "segments": {
+      "prefix": {
+        "controlledByCore": false,
+        "source": "ZelChat + LuckPerms / PlaceholderAPI (%thunder_tag%, %alonsotags_tag%)",
+        "placeholder": "{prefix}"
+      },
+      "player": {
+        "controlledByCore": false,
+        "source": "ZelChat + LuckPerms",
+        "placeholder": "{player}",
+        "fallbackSample": "Ejemplo"
+      },
+      "separator": {
+        "controlledByCore": false,
+        "source": "ZelChat (plugins/ZelChat/formatting/)",
+        "placeholder": "{separator}"
+      },
+      "message": {
+        "controlledByCore": true,
+        "source": "ThunderCosmetics (ChatColorManager.formatMessage)",
+        "placeholder": "{message}",
+        "defaultColorHex": "#AAAAAA",
+        "defaultColorCode": "&7"
+      }
+    }
+  },
+  "font": {
+    "customFontAppliedByCore": false,
+    "defaultFont": "minecraft:default",
+    "resourcePackOverrides": null
+  },
+  "textFormats": [
+    {
+      "id": "BOLD",
+      "displayName": "Negrita",
+      "rawDisplayName": "&#FEEB00&lNegrita",
+      "legacyCode": "&l",
+      "miniMessageOpen": "<b>",
+      "miniMessageClose": "</b>",
+      "permission": "thundercosmetics.chatformat.bold",
+      "legacyPermission": "chatcolor.format.bold",
+      "quality": "RARA",
+      "clientAnimated": false
+    },
+    {
+      "id": "ITALIC",
+      "displayName": "Cursiva",
+      "rawDisplayName": "&#1DC8FF&oCursiva",
+      "legacyCode": "&o",
+      "miniMessageOpen": "<i>",
+      "miniMessageClose": "</i>",
+      "permission": "thundercosmetics.chatformat.italic",
+      "legacyPermission": "chatcolor.format.italic",
+      "quality": "SUPER",
+      "clientAnimated": false
+    },
+    {
+      "id": "UNDERLINE",
+      "displayName": "Subrayado",
+      "rawDisplayName": "&#3CDB10&nSubrayado",
+      "legacyCode": "&n",
+      "miniMessageOpen": "<u>",
+      "miniMessageClose": "</u>",
+      "permission": "thundercosmetics.chatformat.underline",
+      "legacyPermission": "chatcolor.format.underline",
+      "quality": "RARA",
+      "clientAnimated": false
+    },
+    {
+      "id": "STRIKETHROUGH",
+      "displayName": "Tachado",
+      "rawDisplayName": "&#D02626&mTachado",
+      "legacyCode": "&m",
+      "miniMessageOpen": "<st>",
+      "miniMessageClose": "</st>",
+      "permission": "thundercosmetics.chatformat.strikethrough",
+      "legacyPermission": "chatcolor.format.strikethrough",
+      "quality": "EPICA",
+      "clientAnimated": false
+    },
+    {
+      "id": "OBFUSCATED",
+      "displayName": "Magico (abc)",
+      "rawDisplayName": "&#EFFF00Magico &7(&kabc&7)",
+      "legacyCode": "&k",
+      "miniMessageOpen": "<obf>",
+      "miniMessageClose": "</obf>",
+      "permission": "thundercosmetics.chatformat.obfuscated",
+      "legacyPermission": "chatcolor.format.obfuscated",
+      "quality": "DIVINA",
+      "clientAnimated": true
+    }
+  ],
+  "chatColors": [
+    {
+      "id": "f",
+      "order": 0,
+      "displayName": "Blanco",
+      "rawDisplayName": "Blanco",
+      "category": "solid",
+      "quality": {
+        "id": "SUPER",
+        "nameColorRaw": "&#3CDB10",
+        "nameColorHex": "#3CDB10"
+      },
+      "availability": {
+        "permission": "chatcolor.color.f",
+        "compatPermissions": [
+          "chatcolor.color.f",
+          "thundercosmetics.chatcolor.f"
+        ],
+        "defaultUnlocked": false
+      },
+      "tebexPackageId": null,
+      "description": [
+        "Escribe con claridad total usando",
+        "el color blanco puro en el chat."
+      ],
+      "effect": {
+        "type": "solid_legacy",
+        "rawCode": "&f",
+        "dependsOnMessageContent": false,
+        "colors": [
+          "#FFFFFF"
+        ],
+        "decorations": {
+          "bold": false,
+          "italic": false,
+          "underlined": false,
+          "strikethrough": false,
+          "obfuscated": false
+        },
+        "font": "minecraft:default",
+        "gradient": null,
+        "animation": {
+          "animated": false,
+          "type": "none",
+          "intervalMs": null,
+          "frames": []
+        }
+      },
+      "preview": {
+        "senderName": "Ejemplo",
+        "messageText": "¡Así se verá tu mensaje en ThunderMC!",
+        "normalizedComponents": [
+          {
+            "text": "¡Así se verá tu mensaje en ThunderMC!",
+            "color": "#FFFFFF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          }
+        ]
+      }
+    },
+    {
+      "id": "e",
+      "order": 1,
+      "displayName": "Amarillo",
+      "rawDisplayName": "Amarillo",
+      "category": "solid",
+      "quality": {
+        "id": "SUPER",
+        "nameColorRaw": "&#3CDB10",
+        "nameColorHex": "#3CDB10"
+      },
+      "availability": {
+        "permission": "chatcolor.color.e",
+        "compatPermissions": [
+          "chatcolor.color.e",
+          "thundercosmetics.chatcolor.e"
+        ],
+        "defaultUnlocked": false
+      },
+      "tebexPackageId": null,
+      "description": [
+        "Ilumina tus mensajes con un",
+        "tono amarillo calido y visible."
+      ],
+      "effect": {
+        "type": "solid_legacy",
+        "rawCode": "&e",
+        "dependsOnMessageContent": false,
+        "colors": [
+          "#FFFF55"
+        ],
+        "decorations": {
+          "bold": false,
+          "italic": false,
+          "underlined": false,
+          "strikethrough": false,
+          "obfuscated": false
+        },
+        "font": "minecraft:default",
+        "gradient": null,
+        "animation": {
+          "animated": false,
+          "type": "none",
+          "intervalMs": null,
+          "frames": []
+        }
+      },
+      "preview": {
+        "senderName": "Ejemplo",
+        "messageText": "¡Así se verá tu mensaje en ThunderMC!",
+        "normalizedComponents": [
+          {
+            "text": "¡Así se verá tu mensaje en ThunderMC!",
+            "color": "#FFFF55",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          }
+        ]
+      }
+    },
+    {
+      "id": "6",
+      "order": 2,
+      "displayName": "Dorado",
+      "rawDisplayName": "Dorado",
+      "category": "solid",
+      "quality": {
+        "id": "RARA",
+        "nameColorRaw": "&#1DC8FF",
+        "nameColorHex": "#1DC8FF"
+      },
+      "availability": {
+        "permission": "chatcolor.color.6",
+        "compatPermissions": [
+          "chatcolor.color.6",
+          "thundercosmetics.chatcolor.6"
+        ],
+        "defaultUnlocked": false
+      },
+      "tebexPackageId": null,
+      "description": [
+        "Aporta un toque de oro clasico",
+        "a cada palabra que envias."
+      ],
+      "effect": {
+        "type": "solid_legacy",
+        "rawCode": "&6",
+        "dependsOnMessageContent": false,
+        "colors": [
+          "#FFAA00"
+        ],
+        "decorations": {
+          "bold": false,
+          "italic": false,
+          "underlined": false,
+          "strikethrough": false,
+          "obfuscated": false
+        },
+        "font": "minecraft:default",
+        "gradient": null,
+        "animation": {
+          "animated": false,
+          "type": "none",
+          "intervalMs": null,
+          "frames": []
+        }
+      },
+      "preview": {
+        "senderName": "Ejemplo",
+        "messageText": "¡Así se verá tu mensaje en ThunderMC!",
+        "normalizedComponents": [
+          {
+            "text": "¡Así se verá tu mensaje en ThunderMC!",
+            "color": "#FFAA00",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c",
+      "order": 3,
+      "displayName": "Rojo",
+      "rawDisplayName": "Rojo",
+      "category": "solid",
+      "quality": {
+        "id": "RARA",
+        "nameColorRaw": "&#1DC8FF",
+        "nameColorHex": "#1DC8FF"
+      },
+      "availability": {
+        "permission": "chatcolor.color.c",
+        "compatPermissions": [
+          "chatcolor.color.c",
+          "thundercosmetics.chatcolor.c"
+        ],
+        "defaultUnlocked": false
+      },
+      "tebexPackageId": null,
+      "description": [
+        "Mensajes en rojo vibrante para",
+        "llamar la atencion al instante."
+      ],
+      "effect": {
+        "type": "solid_legacy",
+        "rawCode": "&c",
+        "dependsOnMessageContent": false,
+        "colors": [
+          "#FF5555"
+        ],
+        "decorations": {
+          "bold": false,
+          "italic": false,
+          "underlined": false,
+          "strikethrough": false,
+          "obfuscated": false
+        },
+        "font": "minecraft:default",
+        "gradient": null,
+        "animation": {
+          "animated": false,
+          "type": "none",
+          "intervalMs": null,
+          "frames": []
+        }
+      },
+      "preview": {
+        "senderName": "Ejemplo",
+        "messageText": "¡Así se verá tu mensaje en ThunderMC!",
+        "normalizedComponents": [
+          {
+            "text": "¡Así se verá tu mensaje en ThunderMC!",
+            "color": "#FF5555",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          }
+        ]
+      }
+    },
+    {
+      "id": "9",
+      "order": 4,
+      "displayName": "Azul",
+      "rawDisplayName": "Azul",
+      "category": "solid",
+      "quality": {
+        "id": "SUPER",
+        "nameColorRaw": "&#3CDB10",
+        "nameColorHex": "#3CDB10"
+      },
+      "availability": {
+        "permission": "chatcolor.color.9",
+        "compatPermissions": [
+          "chatcolor.color.9",
+          "thundercosmetics.chatcolor.9"
+        ],
+        "defaultUnlocked": false
+      },
+      "tebexPackageId": null,
+      "description": [
+        "Tono azul electrico clasico",
+        "para tus conversaciones."
+      ],
+      "effect": {
+        "type": "solid_legacy",
+        "rawCode": "&9",
+        "dependsOnMessageContent": false,
+        "colors": [
+          "#5555FF"
+        ],
+        "decorations": {
+          "bold": false,
+          "italic": false,
+          "underlined": false,
+          "strikethrough": false,
+          "obfuscated": false
+        },
+        "font": "minecraft:default",
+        "gradient": null,
+        "animation": {
+          "animated": false,
+          "type": "none",
+          "intervalMs": null,
+          "frames": []
+        }
+      },
+      "preview": {
+        "senderName": "Ejemplo",
+        "messageText": "¡Así se verá tu mensaje en ThunderMC!",
+        "normalizedComponents": [
+          {
+            "text": "¡Así se verá tu mensaje en ThunderMC!",
+            "color": "#5555FF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b",
+      "order": 5,
+      "displayName": "Celeste",
+      "rawDisplayName": "Celeste",
+      "category": "solid",
+      "quality": {
+        "id": "RARA",
+        "nameColorRaw": "&#1DC8FF",
+        "nameColorHex": "#1DC8FF"
+      },
+      "availability": {
+        "permission": "chatcolor.color.b",
+        "compatPermissions": [
+          "chatcolor.color.b",
+          "thundercosmetics.chatcolor.b"
+        ],
+        "defaultUnlocked": false
+      },
+      "tebexPackageId": null,
+      "description": [
+        "Color diamante cristalino que",
+        "destaca sobre fondos oscuros."
+      ],
+      "effect": {
+        "type": "solid_legacy",
+        "rawCode": "&b",
+        "dependsOnMessageContent": false,
+        "colors": [
+          "#55FFFF"
+        ],
+        "decorations": {
+          "bold": false,
+          "italic": false,
+          "underlined": false,
+          "strikethrough": false,
+          "obfuscated": false
+        },
+        "font": "minecraft:default",
+        "gradient": null,
+        "animation": {
+          "animated": false,
+          "type": "none",
+          "intervalMs": null,
+          "frames": []
+        }
+      },
+      "preview": {
+        "senderName": "Ejemplo",
+        "messageText": "¡Así se verá tu mensaje en ThunderMC!",
+        "normalizedComponents": [
+          {
+            "text": "¡Así se verá tu mensaje en ThunderMC!",
+            "color": "#55FFFF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          }
+        ]
+      }
+    },
+    {
+      "id": "3",
+      "order": 6,
+      "displayName": "Cian",
+      "rawDisplayName": "Cian",
+      "category": "solid",
+      "quality": {
+        "id": "RARA",
+        "nameColorRaw": "&#1DC8FF",
+        "nameColorHex": "#1DC8FF"
+      },
+      "availability": {
+        "permission": "chatcolor.color.3",
+        "compatPermissions": [
+          "chatcolor.color.3",
+          "thundercosmetics.chatcolor.3"
+        ],
+        "defaultUnlocked": false
+      },
+      "tebexPackageId": null,
+      "description": [
+        "Matiz turquesa equilibrado",
+        "y facil de leer en el chat."
+      ],
+      "effect": {
+        "type": "solid_legacy",
+        "rawCode": "&3",
+        "dependsOnMessageContent": false,
+        "colors": [
+          "#00AAAA"
+        ],
+        "decorations": {
+          "bold": false,
+          "italic": false,
+          "underlined": false,
+          "strikethrough": false,
+          "obfuscated": false
+        },
+        "font": "minecraft:default",
+        "gradient": null,
+        "animation": {
+          "animated": false,
+          "type": "none",
+          "intervalMs": null,
+          "frames": []
+        }
+      },
+      "preview": {
+        "senderName": "Ejemplo",
+        "messageText": "¡Así se verá tu mensaje en ThunderMC!",
+        "normalizedComponents": [
+          {
+            "text": "¡Así se verá tu mensaje en ThunderMC!",
+            "color": "#00AAAA",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a",
+      "order": 7,
+      "displayName": "Verde",
+      "rawDisplayName": "Verde",
+      "category": "solid",
+      "quality": {
+        "id": "SUPER",
+        "nameColorRaw": "&#3CDB10",
+        "nameColorHex": "#3CDB10"
+      },
+      "availability": {
+        "permission": "chatcolor.color.a",
+        "compatPermissions": [
+          "chatcolor.color.a",
+          "thundercosmetics.chatcolor.a"
+        ],
+        "defaultUnlocked": false
+      },
+      "tebexPackageId": null,
+      "description": [
+        "Verde lima fresco para dar",
+        "vida a tus mensajes diarios."
+      ],
+      "effect": {
+        "type": "solid_legacy",
+        "rawCode": "&a",
+        "dependsOnMessageContent": false,
+        "colors": [
+          "#55FF55"
+        ],
+        "decorations": {
+          "bold": false,
+          "italic": false,
+          "underlined": false,
+          "strikethrough": false,
+          "obfuscated": false
+        },
+        "font": "minecraft:default",
+        "gradient": null,
+        "animation": {
+          "animated": false,
+          "type": "none",
+          "intervalMs": null,
+          "frames": []
+        }
+      },
+      "preview": {
+        "senderName": "Ejemplo",
+        "messageText": "¡Así se verá tu mensaje en ThunderMC!",
+        "normalizedComponents": [
+          {
+            "text": "¡Así se verá tu mensaje en ThunderMC!",
+            "color": "#55FF55",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2",
+      "order": 8,
+      "displayName": "Verde Oscuro",
+      "rawDisplayName": "Verde Oscuro",
+      "category": "solid",
+      "quality": {
+        "id": "SUPER",
+        "nameColorRaw": "&#3CDB10",
+        "nameColorHex": "#3CDB10"
+      },
+      "availability": {
+        "permission": "chatcolor.color.2",
+        "compatPermissions": [
+          "chatcolor.color.2",
+          "thundercosmetics.chatcolor.2"
+        ],
+        "defaultUnlocked": false
+      },
+      "tebexPackageId": null,
+      "description": [
+        "Tono esmeralda sobrio para",
+        "un estilo mas discreto."
+      ],
+      "effect": {
+        "type": "solid_legacy",
+        "rawCode": "&2",
+        "dependsOnMessageContent": false,
+        "colors": [
+          "#00AA00"
+        ],
+        "decorations": {
+          "bold": false,
+          "italic": false,
+          "underlined": false,
+          "strikethrough": false,
+          "obfuscated": false
+        },
+        "font": "minecraft:default",
+        "gradient": null,
+        "animation": {
+          "animated": false,
+          "type": "none",
+          "intervalMs": null,
+          "frames": []
+        }
+      },
+      "preview": {
+        "senderName": "Ejemplo",
+        "messageText": "¡Así se verá tu mensaje en ThunderMC!",
+        "normalizedComponents": [
+          {
+            "text": "¡Así se verá tu mensaje en ThunderMC!",
+            "color": "#00AA00",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          }
+        ]
+      }
+    },
+    {
+      "id": "5",
+      "order": 9,
+      "displayName": "Morado",
+      "rawDisplayName": "Morado",
+      "category": "solid",
+      "quality": {
+        "id": "RARA",
+        "nameColorRaw": "&#1DC8FF",
+        "nameColorHex": "#1DC8FF"
+      },
+      "availability": {
+        "permission": "chatcolor.color.5",
+        "compatPermissions": [
+          "chatcolor.color.5",
+          "thundercosmetics.chatcolor.5"
+        ],
+        "defaultUnlocked": false
+      },
+      "tebexPackageId": null,
+      "description": [
+        "Color amatista mistico para",
+        "tus mensajes del chat."
+      ],
+      "effect": {
+        "type": "solid_legacy",
+        "rawCode": "&5",
+        "dependsOnMessageContent": false,
+        "colors": [
+          "#AA00AA"
+        ],
+        "decorations": {
+          "bold": false,
+          "italic": false,
+          "underlined": false,
+          "strikethrough": false,
+          "obfuscated": false
+        },
+        "font": "minecraft:default",
+        "gradient": null,
+        "animation": {
+          "animated": false,
+          "type": "none",
+          "intervalMs": null,
+          "frames": []
+        }
+      },
+      "preview": {
+        "senderName": "Ejemplo",
+        "messageText": "¡Así se verá tu mensaje en ThunderMC!",
+        "normalizedComponents": [
+          {
+            "text": "¡Así se verá tu mensaje en ThunderMC!",
+            "color": "#AA00AA",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          }
+        ]
+      }
+    },
+    {
+      "id": "d",
+      "order": 10,
+      "displayName": "Rosa",
+      "rawDisplayName": "Rosa",
+      "category": "solid",
+      "quality": {
+        "id": "RARA",
+        "nameColorRaw": "&#1DC8FF",
+        "nameColorHex": "#1DC8FF"
+      },
+      "availability": {
+        "permission": "chatcolor.color.d",
+        "compatPermissions": [
+          "chatcolor.color.d",
+          "thundercosmetics.chatcolor.d"
+        ],
+        "defaultUnlocked": false
+      },
+      "tebexPackageId": null,
+      "description": [
+        "Un tono rosa brillante lleno",
+        "de personalidad y estilo."
+      ],
+      "effect": {
+        "type": "solid_legacy",
+        "rawCode": "&d",
+        "dependsOnMessageContent": false,
+        "colors": [
+          "#FF55FF"
+        ],
+        "decorations": {
+          "bold": false,
+          "italic": false,
+          "underlined": false,
+          "strikethrough": false,
+          "obfuscated": false
+        },
+        "font": "minecraft:default",
+        "gradient": null,
+        "animation": {
+          "animated": false,
+          "type": "none",
+          "intervalMs": null,
+          "frames": []
+        }
+      },
+      "preview": {
+        "senderName": "Ejemplo",
+        "messageText": "¡Así se verá tu mensaje en ThunderMC!",
+        "normalizedComponents": [
+          {
+            "text": "¡Así se verá tu mensaje en ThunderMC!",
+            "color": "#FF55FF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          }
+        ]
+      }
+    },
+    {
+      "id": "8",
+      "order": 11,
+      "displayName": "Gris Oscuro",
+      "rawDisplayName": "Gris Oscuro",
+      "category": "solid",
+      "quality": {
+        "id": "SUPER",
+        "nameColorRaw": "&#3CDB10",
+        "nameColorHex": "#3CDB10"
+      },
+      "availability": {
+        "permission": "chatcolor.color.8",
+        "compatPermissions": [
+          "chatcolor.color.8",
+          "thundercosmetics.chatcolor.8"
+        ],
+        "defaultUnlocked": false
+      },
+      "tebexPackageId": null,
+      "description": [
+        "Gris grafito elegante para",
+        "mensajes minimalistas."
+      ],
+      "effect": {
+        "type": "solid_legacy",
+        "rawCode": "&8",
+        "dependsOnMessageContent": false,
+        "colors": [
+          "#555555"
+        ],
+        "decorations": {
+          "bold": false,
+          "italic": false,
+          "underlined": false,
+          "strikethrough": false,
+          "obfuscated": false
+        },
+        "font": "minecraft:default",
+        "gradient": null,
+        "animation": {
+          "animated": false,
+          "type": "none",
+          "intervalMs": null,
+          "frames": []
+        }
+      },
+      "preview": {
+        "senderName": "Ejemplo",
+        "messageText": "¡Así se verá tu mensaje en ThunderMC!",
+        "normalizedComponents": [
+          {
+            "text": "¡Así se verá tu mensaje en ThunderMC!",
+            "color": "#555555",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          }
+        ]
+      }
+    },
+    {
+      "id": "blue-rainbow",
+      "order": 12,
+      "displayName": "Arcoiris Azul",
+      "rawDisplayName": "Arcoiris Azul",
+      "category": "gradient",
+      "quality": {
+        "id": "EPICA",
+        "nameColorRaw": "&#732AE2",
+        "nameColorHex": "#732AE2"
+      },
+      "availability": {
+        "permission": "chatcolor.color.blue-rainbow",
+        "compatPermissions": [
+          "chatcolor.color.blue-rainbow",
+          "thundercosmetics.chatcolor.blue-rainbow"
+        ],
+        "defaultUnlocked": false
+      },
+      "tebexPackageId": null,
+      "description": [
+        "Degradado fluido de tonos",
+        "azules electricos y celestes."
+      ],
+      "effect": {
+        "type": "minimessage_gradient",
+        "rawCode": "<gradient:#5da7ee:#3574ff:#1b3cff:#3574ff>",
+        "dependsOnMessageContent": true,
+        "colors": [
+          "#5DA7EE",
+          "#3574FF",
+          "#1B3CFF",
+          "#3574FF"
+        ],
+        "decorations": {
+          "bold": false,
+          "italic": false,
+          "underlined": false,
+          "strikethrough": false,
+          "obfuscated": false
+        },
+        "font": "minecraft:default",
+        "gradient": {
+          "engine": "Adventure MiniMessage",
+          "colorSpace": "srgb",
+          "interpolation": "linear_per_codepoint",
+          "phase": 0.0,
+          "includesSpaces": true,
+          "stops": [
+            "#5DA7EE",
+            "#3574FF",
+            "#1B3CFF",
+            "#3574FF"
+          ]
+        },
+        "animation": {
+          "animated": false,
+          "type": "none",
+          "intervalMs": null,
+          "frames": []
+        }
+      },
+      "preview": {
+        "senderName": "Ejemplo",
+        "messageText": "¡Así se verá tu mensaje en ThunderMC!",
+        "normalizedComponents": [
+          {
+            "text": "¡",
+            "color": "#5DA7EE",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "A",
+            "color": "#5AA3EF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "s",
+            "color": "#569FF1",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "í",
+            "color": "#539AF2",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#5096F4",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "s",
+            "color": "#4C92F5",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#498EF7",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#4689F8",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "v",
+            "color": "#4285F9",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#3F81FB",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "r",
+            "color": "#3C7DFC",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "á",
+            "color": "#3878FE",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#3574FF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "t",
+            "color": "#336FFF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "u",
+            "color": "#316BFF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#2F66FF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "m",
+            "color": "#2C61FF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#2A5DFF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "n",
+            "color": "#2858FF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "s",
+            "color": "#2653FF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "a",
+            "color": "#244FFF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "j",
+            "color": "#224AFF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#1F45FF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#1D41FF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#1B3CFF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "n",
+            "color": "#1D41FF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#1F45FF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "T",
+            "color": "#224AFF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "h",
+            "color": "#244FFF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "u",
+            "color": "#2653FF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "n",
+            "color": "#2858FF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "d",
+            "color": "#2A5DFF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#2C61FF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "r",
+            "color": "#2F66FF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "M",
+            "color": "#316BFF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "C",
+            "color": "#336FFF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "!",
+            "color": "#3574FF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bright-rainbow",
+      "order": 13,
+      "displayName": "Arcoiris Brillante",
+      "rawDisplayName": "Arcoiris Brillante",
+      "category": "gradient",
+      "quality": {
+        "id": "DIVINA",
+        "nameColorRaw": "&#EFFF00",
+        "nameColorHex": "#EFFF00"
+      },
+      "availability": {
+        "permission": "chatcolor.color.bright-rainbow",
+        "compatPermissions": [
+          "chatcolor.color.bright-rainbow",
+          "thundercosmetics.chatcolor.bright-rainbow"
+        ],
+        "defaultUnlocked": false
+      },
+      "tebexPackageId": null,
+      "description": [
+        "Explosion multicolor de alta",
+        "luminosidad en cada frase."
+      ],
+      "effect": {
+        "type": "minimessage_gradient",
+        "rawCode": "<gradient:#55FF55:#55FFFF:#FF5555:#FF55FF:#FFFF55>",
+        "dependsOnMessageContent": true,
+        "colors": [
+          "#55FF55",
+          "#55FFFF",
+          "#FF5555",
+          "#FF55FF",
+          "#FFFF55"
+        ],
+        "decorations": {
+          "bold": false,
+          "italic": false,
+          "underlined": false,
+          "strikethrough": false,
+          "obfuscated": false
+        },
+        "font": "minecraft:default",
+        "gradient": {
+          "engine": "Adventure MiniMessage",
+          "colorSpace": "srgb",
+          "interpolation": "linear_per_codepoint",
+          "phase": 0.0,
+          "includesSpaces": true,
+          "stops": [
+            "#55FF55",
+            "#55FFFF",
+            "#FF5555",
+            "#FF55FF",
+            "#FFFF55"
+          ]
+        },
+        "animation": {
+          "animated": false,
+          "type": "none",
+          "intervalMs": null,
+          "frames": []
+        }
+      },
+      "preview": {
+        "senderName": "Ejemplo",
+        "messageText": "¡Así se verá tu mensaje en ThunderMC!",
+        "normalizedComponents": [
+          {
+            "text": "¡",
+            "color": "#55FF55",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "A",
+            "color": "#55FF68",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "s",
+            "color": "#55FF7B",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "í",
+            "color": "#55FF8E",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#55FFA1",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "s",
+            "color": "#55FFB3",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#55FFC6",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#55FFD9",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "v",
+            "color": "#55FFEC",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#55FFFF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "r",
+            "color": "#68ECEC",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "á",
+            "color": "#7BD9D9",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#8EC6C6",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "t",
+            "color": "#A1B3B3",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "u",
+            "color": "#B3A1A1",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#C68E8E",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "m",
+            "color": "#D97B7B",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#EC6868",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "n",
+            "color": "#FF5555",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "s",
+            "color": "#FF5568",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "a",
+            "color": "#FF557B",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "j",
+            "color": "#FF558E",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#FF55A1",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#FF55B3",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#FF55C6",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "n",
+            "color": "#FF55D9",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#FF55EC",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "T",
+            "color": "#FF55FF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "h",
+            "color": "#FF68EC",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "u",
+            "color": "#FF7BD9",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "n",
+            "color": "#FF8EC6",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "d",
+            "color": "#FFA1B3",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#FFB3A1",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "r",
+            "color": "#FFC68E",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "M",
+            "color": "#FFD97B",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "C",
+            "color": "#FFEC68",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "!",
+            "color": "#FFFF55",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pastel-rainbow",
+      "order": 14,
+      "displayName": "Arcoiris Pastel",
+      "rawDisplayName": "Arcoiris Pastel",
+      "category": "gradient",
+      "quality": {
+        "id": "MITICA",
+        "nameColorRaw": "&#D02626",
+        "nameColorHex": "#D02626"
+      },
+      "availability": {
+        "permission": "chatcolor.color.pastel-rainbow",
+        "compatPermissions": [
+          "chatcolor.color.pastel-rainbow",
+          "thundercosmetics.chatcolor.pastel-rainbow"
+        ],
+        "defaultUnlocked": false
+      },
+      "tebexPackageId": null,
+      "description": [
+        "Suave espectro pastel que",
+        "recorre todo tu mensaje."
+      ],
+      "effect": {
+        "type": "minimessage_gradient",
+        "rawCode": "<gradient:#ffadad:#ffd6a5:#fdffb6:#caffbf:#9bf6ff:#a0c4ff:#bdb2ff:#ffc6ff>",
+        "dependsOnMessageContent": true,
+        "colors": [
+          "#FFADAD",
+          "#FFD6A5",
+          "#FDFFB6",
+          "#CAFFBF",
+          "#9BF6FF",
+          "#A0C4FF",
+          "#BDB2FF",
+          "#FFC6FF"
+        ],
+        "decorations": {
+          "bold": false,
+          "italic": false,
+          "underlined": false,
+          "strikethrough": false,
+          "obfuscated": false
+        },
+        "font": "minecraft:default",
+        "gradient": {
+          "engine": "Adventure MiniMessage",
+          "colorSpace": "srgb",
+          "interpolation": "linear_per_codepoint",
+          "phase": 0.0,
+          "includesSpaces": true,
+          "stops": [
+            "#FFADAD",
+            "#FFD6A5",
+            "#FDFFB6",
+            "#CAFFBF",
+            "#9BF6FF",
+            "#A0C4FF",
+            "#BDB2FF",
+            "#FFC6FF"
+          ]
+        },
+        "animation": {
+          "animated": false,
+          "type": "none",
+          "intervalMs": null,
+          "frames": []
+        }
+      },
+      "preview": {
+        "senderName": "Ejemplo",
+        "messageText": "¡Así se verá tu mensaje en ThunderMC!",
+        "normalizedComponents": [
+          {
+            "text": "¡",
+            "color": "#FFADAD",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "A",
+            "color": "#FFB5AB",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "s",
+            "color": "#FFBDAA",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "í",
+            "color": "#FFC5A8",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#FFCDA7",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "s",
+            "color": "#FFD5A5",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#FFDDA8",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#FEE5AB",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "v",
+            "color": "#FEEDAE",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#FEF5B2",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "r",
+            "color": "#FDFDB5",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "á",
+            "color": "#F6FFB7",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#ECFFB9",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "t",
+            "color": "#E2FFBB",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "u",
+            "color": "#D8FFBD",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#CEFFBE",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "m",
+            "color": "#C5FEC6",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#BCFCD3",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "n",
+            "color": "#B3FBDF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "s",
+            "color": "#A9F9EB",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "a",
+            "color": "#A0F7F8",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "j",
+            "color": "#9BF2FF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#9CE8FF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#9DDEFF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#9ED5FF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "n",
+            "color": "#9FCBFF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#A2C3FF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "T",
+            "color": "#A7C0FF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "h",
+            "color": "#ADBCFF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "u",
+            "color": "#B3B9FF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "n",
+            "color": "#B8B5FF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "d",
+            "color": "#BFB3FF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#CCB6FF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "r",
+            "color": "#D8BAFF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "M",
+            "color": "#E5BEFF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "C",
+            "color": "#F2C2FF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "!",
+            "color": "#FFC6FF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sunset",
+      "order": 15,
+      "displayName": "Atardecer",
+      "rawDisplayName": "Atardecer",
+      "category": "gradient",
+      "quality": {
+        "id": "EPICA",
+        "nameColorRaw": "&#732AE2",
+        "nameColorHex": "#732AE2"
+      },
+      "availability": {
+        "permission": "chatcolor.color.sunset",
+        "compatPermissions": [
+          "chatcolor.color.sunset",
+          "thundercosmetics.chatcolor.sunset"
+        ],
+        "defaultUnlocked": false
+      },
+      "tebexPackageId": null,
+      "description": [
+        "Colores calidos del ocaso",
+        "entre naranja, rosa y violeta."
+      ],
+      "effect": {
+        "type": "minimessage_gradient",
+        "rawCode": "<gradient:#ffbc68:#ff9364:#ff6878:#ef67b3:#d046f5>",
+        "dependsOnMessageContent": true,
+        "colors": [
+          "#FFBC68",
+          "#FF9364",
+          "#FF6878",
+          "#EF67B3",
+          "#D046F5"
+        ],
+        "decorations": {
+          "bold": false,
+          "italic": false,
+          "underlined": false,
+          "strikethrough": false,
+          "obfuscated": false
+        },
+        "font": "minecraft:default",
+        "gradient": {
+          "engine": "Adventure MiniMessage",
+          "colorSpace": "srgb",
+          "interpolation": "linear_per_codepoint",
+          "phase": 0.0,
+          "includesSpaces": true,
+          "stops": [
+            "#FFBC68",
+            "#FF9364",
+            "#FF6878",
+            "#EF67B3",
+            "#D046F5"
+          ]
+        },
+        "animation": {
+          "animated": false,
+          "type": "none",
+          "intervalMs": null,
+          "frames": []
+        }
+      },
+      "preview": {
+        "senderName": "Ejemplo",
+        "messageText": "¡Así se verá tu mensaje en ThunderMC!",
+        "normalizedComponents": [
+          {
+            "text": "¡",
+            "color": "#FFBC68",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "A",
+            "color": "#FFB768",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "s",
+            "color": "#FFB367",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "í",
+            "color": "#FFAE67",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#FFAA66",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "s",
+            "color": "#FFA566",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#FFA165",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#FF9C65",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "v",
+            "color": "#FF9864",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#FF9364",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "r",
+            "color": "#FF8E66",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "á",
+            "color": "#FF8968",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#FF856B",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "t",
+            "color": "#FF806D",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "u",
+            "color": "#FF7B6F",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#FF7671",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "m",
+            "color": "#FF7274",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#FF6D76",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "n",
+            "color": "#FF6878",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "s",
+            "color": "#FD687F",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "a",
+            "color": "#FB6885",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "j",
+            "color": "#FA688C",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#F86892",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#F66799",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#F4679F",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "n",
+            "color": "#F367A6",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#F167AC",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "T",
+            "color": "#EF67B3",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "h",
+            "color": "#EC63BA",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "u",
+            "color": "#E860C2",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "n",
+            "color": "#E55CC9",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "d",
+            "color": "#E158D0",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#DE55D8",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "r",
+            "color": "#DA51DF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "M",
+            "color": "#D74DE6",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "C",
+            "color": "#D34AEE",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "!",
+            "color": "#D046F5",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ice",
+      "order": 16,
+      "displayName": "Hielo Puro",
+      "rawDisplayName": "Hielo Puro",
+      "category": "gradient",
+      "quality": {
+        "id": "EPICA",
+        "nameColorRaw": "&#732AE2",
+        "nameColorHex": "#732AE2"
+      },
+      "availability": {
+        "permission": "chatcolor.color.ice",
+        "compatPermissions": [
+          "chatcolor.color.ice",
+          "thundercosmetics.chatcolor.ice"
+        ],
+        "defaultUnlocked": false
+      },
+      "tebexPackageId": null,
+      "description": [
+        "Degradado glacial azulado",
+        "con reflejos cristalinos."
+      ],
+      "effect": {
+        "type": "minimessage_gradient",
+        "rawCode": "<gradient:#76cdff:#005ed9:#76cdff>",
+        "dependsOnMessageContent": true,
+        "colors": [
+          "#76CDFF",
+          "#005ED9",
+          "#76CDFF"
+        ],
+        "decorations": {
+          "bold": false,
+          "italic": false,
+          "underlined": false,
+          "strikethrough": false,
+          "obfuscated": false
+        },
+        "font": "minecraft:default",
+        "gradient": {
+          "engine": "Adventure MiniMessage",
+          "colorSpace": "srgb",
+          "interpolation": "linear_per_codepoint",
+          "phase": 0.0,
+          "includesSpaces": true,
+          "stops": [
+            "#76CDFF",
+            "#005ED9",
+            "#76CDFF"
+          ]
+        },
+        "animation": {
+          "animated": false,
+          "type": "none",
+          "intervalMs": null,
+          "frames": []
+        }
+      },
+      "preview": {
+        "senderName": "Ejemplo",
+        "messageText": "¡Así se verá tu mensaje en ThunderMC!",
+        "normalizedComponents": [
+          {
+            "text": "¡",
+            "color": "#76CDFF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "A",
+            "color": "#6FC7FD",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "s",
+            "color": "#69C1FB",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "í",
+            "color": "#62BBF9",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#5CB4F7",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "s",
+            "color": "#55AEF4",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#4FA8F2",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#48A2F0",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "v",
+            "color": "#429CEE",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#3B96EC",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "r",
+            "color": "#348FEA",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "á",
+            "color": "#2E89E8",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#2783E6",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "t",
+            "color": "#217DE4",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "u",
+            "color": "#1A77E1",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#1471DF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "m",
+            "color": "#0D6ADD",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#0764DB",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "n",
+            "color": "#005ED9",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "s",
+            "color": "#0764DB",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "a",
+            "color": "#0D6ADD",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "j",
+            "color": "#1471DF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#1A77E1",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#217DE4",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#2783E6",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "n",
+            "color": "#2E89E8",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#348FEA",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "T",
+            "color": "#3B96EC",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "h",
+            "color": "#429CEE",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "u",
+            "color": "#48A2F0",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "n",
+            "color": "#4FA8F2",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "d",
+            "color": "#55AEF4",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#5CB4F7",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "r",
+            "color": "#62BBF9",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "M",
+            "color": "#69C1FB",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "C",
+            "color": "#6FC7FD",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "!",
+            "color": "#76CDFF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hot",
+      "order": 17,
+      "displayName": "Llama Ardiente",
+      "rawDisplayName": "Llama Ardiente",
+      "category": "gradient",
+      "quality": {
+        "id": "EPICA",
+        "nameColorRaw": "&#732AE2",
+        "nameColorHex": "#732AE2"
+      },
+      "availability": {
+        "permission": "chatcolor.color.hot",
+        "compatPermissions": [
+          "chatcolor.color.hot",
+          "thundercosmetics.chatcolor.hot"
+        ],
+        "defaultUnlocked": false
+      },
+      "tebexPackageId": null,
+      "description": [
+        "Gradiente igneo de brasas",
+        "naranjas, rojas y doradas."
+      ],
+      "effect": {
+        "type": "minimessage_gradient",
+        "rawCode": "<gradient:#f59141:#ff4b29:#f5b72f>",
+        "dependsOnMessageContent": true,
+        "colors": [
+          "#F59141",
+          "#FF4B29",
+          "#F5B72F"
+        ],
+        "decorations": {
+          "bold": false,
+          "italic": false,
+          "underlined": false,
+          "strikethrough": false,
+          "obfuscated": false
+        },
+        "font": "minecraft:default",
+        "gradient": {
+          "engine": "Adventure MiniMessage",
+          "colorSpace": "srgb",
+          "interpolation": "linear_per_codepoint",
+          "phase": 0.0,
+          "includesSpaces": true,
+          "stops": [
+            "#F59141",
+            "#FF4B29",
+            "#F5B72F"
+          ]
+        },
+        "animation": {
+          "animated": false,
+          "type": "none",
+          "intervalMs": null,
+          "frames": []
+        }
+      },
+      "preview": {
+        "senderName": "Ejemplo",
+        "messageText": "¡Así se verá tu mensaje en ThunderMC!",
+        "normalizedComponents": [
+          {
+            "text": "¡",
+            "color": "#F59141",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "A",
+            "color": "#F68D40",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "s",
+            "color": "#F6893E",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "í",
+            "color": "#F7853D",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#F7813C",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "s",
+            "color": "#F87E3A",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#F87A39",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#F97638",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "v",
+            "color": "#F97236",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#FA6E35",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "r",
+            "color": "#FB6A34",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "á",
+            "color": "#FB6632",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#FC6231",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "t",
+            "color": "#FC5E30",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "u",
+            "color": "#FD5B2E",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#FD572D",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "m",
+            "color": "#FE532C",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#FE4F2A",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "n",
+            "color": "#FF4B29",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "s",
+            "color": "#FE5129",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "a",
+            "color": "#FE572A",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "j",
+            "color": "#FD5D2A",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#FD632A",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#FC692B",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#FC6F2B",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "n",
+            "color": "#FB752B",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#FB7B2C",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "T",
+            "color": "#FA812C",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "h",
+            "color": "#F9872C",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "u",
+            "color": "#F98D2D",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "n",
+            "color": "#F8932D",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "d",
+            "color": "#F8992D",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#F79F2E",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "r",
+            "color": "#F7A52E",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "M",
+            "color": "#F6AB2E",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "C",
+            "color": "#F6B12F",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "!",
+            "color": "#F5B72F",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          }
+        ]
+      }
+    },
+    {
+      "id": "earth",
+      "order": 18,
+      "displayName": "Naturaleza",
+      "rawDisplayName": "Naturaleza",
+      "category": "gradient",
+      "quality": {
+        "id": "RARA",
+        "nameColorRaw": "&#1DC8FF",
+        "nameColorHex": "#1DC8FF"
+      },
+      "availability": {
+        "permission": "chatcolor.color.earth",
+        "compatPermissions": [
+          "chatcolor.color.earth",
+          "thundercosmetics.chatcolor.earth"
+        ],
+        "defaultUnlocked": false
+      },
+      "tebexPackageId": null,
+      "description": [
+        "Combinacion organica de verde",
+        "bosque y tonos tierra."
+      ],
+      "effect": {
+        "type": "minimessage_gradient",
+        "rawCode": "<gradient:#00d728:#795d31:#644a22>",
+        "dependsOnMessageContent": true,
+        "colors": [
+          "#00D728",
+          "#795D31",
+          "#644A22"
+        ],
+        "decorations": {
+          "bold": false,
+          "italic": false,
+          "underlined": false,
+          "strikethrough": false,
+          "obfuscated": false
+        },
+        "font": "minecraft:default",
+        "gradient": {
+          "engine": "Adventure MiniMessage",
+          "colorSpace": "srgb",
+          "interpolation": "linear_per_codepoint",
+          "phase": 0.0,
+          "includesSpaces": true,
+          "stops": [
+            "#00D728",
+            "#795D31",
+            "#644A22"
+          ]
+        },
+        "animation": {
+          "animated": false,
+          "type": "none",
+          "intervalMs": null,
+          "frames": []
+        }
+      },
+      "preview": {
+        "senderName": "Ejemplo",
+        "messageText": "¡Así se verá tu mensaje en ThunderMC!",
+        "normalizedComponents": [
+          {
+            "text": "¡",
+            "color": "#00D728",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "A",
+            "color": "#07D029",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "s",
+            "color": "#0DC929",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "í",
+            "color": "#14C32A",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#1BBC2A",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "s",
+            "color": "#22B52B",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#28AE2B",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#2FA82C",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "v",
+            "color": "#36A12C",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#3D9A2D",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "r",
+            "color": "#43932D",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "á",
+            "color": "#4A8C2E",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#51862E",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "t",
+            "color": "#577F2F",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "u",
+            "color": "#5E782F",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#657130",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "m",
+            "color": "#6C6B30",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#726431",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "n",
+            "color": "#795D31",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "s",
+            "color": "#785C30",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "a",
+            "color": "#775B2F",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "j",
+            "color": "#765A2F",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#74592E",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#73582D",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#72572C",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "n",
+            "color": "#71562B",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#70552A",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "T",
+            "color": "#6F542A",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "h",
+            "color": "#6D5229",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "u",
+            "color": "#6C5128",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "n",
+            "color": "#6B5027",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "d",
+            "color": "#6A4F26",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#694E25",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "r",
+            "color": "#684D25",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "M",
+            "color": "#664C24",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "C",
+            "color": "#654B23",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "!",
+            "color": "#644A22",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          }
+        ]
+      }
+    },
+    {
+      "id": "magic",
+      "order": 19,
+      "displayName": "Magico",
+      "rawDisplayName": "Magico",
+      "category": "gradient",
+      "quality": {
+        "id": "MITICA",
+        "nameColorRaw": "&#D02626",
+        "nameColorHex": "#D02626"
+      },
+      "availability": {
+        "permission": "chatcolor.color.magic",
+        "compatPermissions": [
+          "chatcolor.color.magic",
+          "thundercosmetics.chatcolor.magic"
+        ],
+        "defaultUnlocked": false
+      },
+      "tebexPackageId": null,
+      "description": [
+        "Aura arcana que mezcla",
+        "purpura, azul y magenta."
+      ],
+      "effect": {
+        "type": "minimessage_gradient",
+        "rawCode": "<gradient:#763bbc:#2e7dc4:#d758d4>",
+        "dependsOnMessageContent": true,
+        "colors": [
+          "#763BBC",
+          "#2E7DC4",
+          "#D758D4"
+        ],
+        "decorations": {
+          "bold": false,
+          "italic": false,
+          "underlined": false,
+          "strikethrough": false,
+          "obfuscated": false
+        },
+        "font": "minecraft:default",
+        "gradient": {
+          "engine": "Adventure MiniMessage",
+          "colorSpace": "srgb",
+          "interpolation": "linear_per_codepoint",
+          "phase": 0.0,
+          "includesSpaces": true,
+          "stops": [
+            "#763BBC",
+            "#2E7DC4",
+            "#D758D4"
+          ]
+        },
+        "animation": {
+          "animated": false,
+          "type": "none",
+          "intervalMs": null,
+          "frames": []
+        }
+      },
+      "preview": {
+        "senderName": "Ejemplo",
+        "messageText": "¡Así se verá tu mensaje en ThunderMC!",
+        "normalizedComponents": [
+          {
+            "text": "¡",
+            "color": "#763BBC",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "A",
+            "color": "#723FBC",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "s",
+            "color": "#6E42BD",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "í",
+            "color": "#6A46BD",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#664ABE",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "s",
+            "color": "#624DBE",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#5E51BF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#5A55BF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "v",
+            "color": "#5658C0",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#525CC0",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "r",
+            "color": "#4E60C0",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "á",
+            "color": "#4A63C1",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#4667C1",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "t",
+            "color": "#426BC2",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "u",
+            "color": "#3E6EC2",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#3A72C3",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "m",
+            "color": "#3676C3",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#3279C4",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "n",
+            "color": "#2E7DC4",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "s",
+            "color": "#377BC5",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "a",
+            "color": "#4179C6",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "j",
+            "color": "#4A77C7",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#5475C8",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#5D73C8",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#6671C9",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "n",
+            "color": "#706FCA",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#796DCB",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "T",
+            "color": "#836BCC",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "h",
+            "color": "#8C68CD",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "u",
+            "color": "#9566CE",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "n",
+            "color": "#9F64CF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "d",
+            "color": "#A862D0",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#B160D0",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "r",
+            "color": "#BB5ED1",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "M",
+            "color": "#C45CD2",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "C",
+            "color": "#CE5AD3",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "!",
+            "color": "#D758D4",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cherry-blossom",
+      "order": 20,
+      "displayName": "Cerezo en Flor",
+      "rawDisplayName": "Cerezo en Flor",
+      "category": "gradient",
+      "quality": {
+        "id": "MITICA",
+        "nameColorRaw": "&#D02626",
+        "nameColorHex": "#D02626"
+      },
+      "availability": {
+        "permission": "chatcolor.color.cherry-blossom",
+        "compatPermissions": [
+          "chatcolor.color.cherry-blossom",
+          "thundercosmetics.chatcolor.cherry-blossom"
+        ],
+        "defaultUnlocked": false
+      },
+      "tebexPackageId": null,
+      "description": [
+        "Petalos rosados en gradiente",
+        "suave y primaveral."
+      ],
+      "effect": {
+        "type": "minimessage_gradient",
+        "rawCode": "<gradient:#f2c6de:#f874ff:#f6c0ff:#ff68e8>",
+        "dependsOnMessageContent": true,
+        "colors": [
+          "#F2C6DE",
+          "#F874FF",
+          "#F6C0FF",
+          "#FF68E8"
+        ],
+        "decorations": {
+          "bold": false,
+          "italic": false,
+          "underlined": false,
+          "strikethrough": false,
+          "obfuscated": false
+        },
+        "font": "minecraft:default",
+        "gradient": {
+          "engine": "Adventure MiniMessage",
+          "colorSpace": "srgb",
+          "interpolation": "linear_per_codepoint",
+          "phase": 0.0,
+          "includesSpaces": true,
+          "stops": [
+            "#F2C6DE",
+            "#F874FF",
+            "#F6C0FF",
+            "#FF68E8"
+          ]
+        },
+        "animation": {
+          "animated": false,
+          "type": "none",
+          "intervalMs": null,
+          "frames": []
+        }
+      },
+      "preview": {
+        "senderName": "Ejemplo",
+        "messageText": "¡Así se verá tu mensaje en ThunderMC!",
+        "normalizedComponents": [
+          {
+            "text": "¡",
+            "color": "#F2C6DE",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "A",
+            "color": "#F3BFE1",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "s",
+            "color": "#F3B8E4",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "í",
+            "color": "#F4B2E6",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#F4ABE9",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "s",
+            "color": "#F5A4EC",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#F59DEF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#F696F1",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "v",
+            "color": "#F68FF4",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#F789F7",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "r",
+            "color": "#F782FA",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "á",
+            "color": "#F87BFC",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#F874FF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "t",
+            "color": "#F87AFF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "u",
+            "color": "#F881FF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#F887FF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "m",
+            "color": "#F78DFF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#F794FF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "n",
+            "color": "#F79AFF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "s",
+            "color": "#F7A0FF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "a",
+            "color": "#F7A7FF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "j",
+            "color": "#F7ADFF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#F6B3FF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#F6BAFF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#F6C0FF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "n",
+            "color": "#F7B9FD",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#F8B1FB",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "T",
+            "color": "#F8AAF9",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "h",
+            "color": "#F9A3F7",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "u",
+            "color": "#FA9BF5",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "n",
+            "color": "#FB94F4",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "d",
+            "color": "#FB8DF2",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#FC85F0",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "r",
+            "color": "#FD7EEE",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "M",
+            "color": "#FE77EC",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "C",
+            "color": "#FE6FEA",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "!",
+            "color": "#FF68E8",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rose",
+      "order": 21,
+      "displayName": "Rosa Carmesi",
+      "rawDisplayName": "Rosa Carmesi",
+      "category": "gradient",
+      "quality": {
+        "id": "EPICA",
+        "nameColorRaw": "&#732AE2",
+        "nameColorHex": "#732AE2"
+      },
+      "availability": {
+        "permission": "chatcolor.color.rose",
+        "compatPermissions": [
+          "chatcolor.color.rose",
+          "thundercosmetics.chatcolor.rose"
+        ],
+        "defaultUnlocked": false
+      },
+      "tebexPackageId": null,
+      "description": [
+        "Rojo intenso que se aclara",
+        "hacia un matiz coral."
+      ],
+      "effect": {
+        "type": "minimessage_gradient",
+        "rawCode": "<gradient:#ff1b1b:#ff1b1b:#ff7c7c>",
+        "dependsOnMessageContent": true,
+        "colors": [
+          "#FF1B1B",
+          "#FF1B1B",
+          "#FF7C7C"
+        ],
+        "decorations": {
+          "bold": false,
+          "italic": false,
+          "underlined": false,
+          "strikethrough": false,
+          "obfuscated": false
+        },
+        "font": "minecraft:default",
+        "gradient": {
+          "engine": "Adventure MiniMessage",
+          "colorSpace": "srgb",
+          "interpolation": "linear_per_codepoint",
+          "phase": 0.0,
+          "includesSpaces": true,
+          "stops": [
+            "#FF1B1B",
+            "#FF1B1B",
+            "#FF7C7C"
+          ]
+        },
+        "animation": {
+          "animated": false,
+          "type": "none",
+          "intervalMs": null,
+          "frames": []
+        }
+      },
+      "preview": {
+        "senderName": "Ejemplo",
+        "messageText": "¡Así se verá tu mensaje en ThunderMC!",
+        "normalizedComponents": [
+          {
+            "text": "¡Así se verá tu men",
+            "color": "#FF1B1B",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "s",
+            "color": "#FF2020",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "a",
+            "color": "#FF2626",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "j",
+            "color": "#FF2B2B",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#FF3131",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#FF3636",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#FF3B3B",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "n",
+            "color": "#FF4141",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#FF4646",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "T",
+            "color": "#FF4C4C",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "h",
+            "color": "#FF5151",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "u",
+            "color": "#FF5656",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "n",
+            "color": "#FF5C5C",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "d",
+            "color": "#FF6161",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#FF6666",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "r",
+            "color": "#FF6C6C",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "M",
+            "color": "#FF7171",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "C",
+            "color": "#FF7777",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "!",
+            "color": "#FF7C7C",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vibrant-rainbow-gradient",
+      "order": 22,
+      "displayName": "Arcoiris Vibrante",
+      "rawDisplayName": "Arcoiris Vibrante",
+      "category": "gradient",
+      "quality": {
+        "id": "DIVINA",
+        "nameColorRaw": "&#EFFF00",
+        "nameColorHex": "#EFFF00"
+      },
+      "availability": {
+        "permission": "chatcolor.color.vibrant-rainbow-gradient",
+        "compatPermissions": [
+          "chatcolor.color.vibrant-rainbow-gradient",
+          "thundercosmetics.chatcolor.vibrant-rainbow-gradient"
+        ],
+        "defaultUnlocked": false
+      },
+      "tebexPackageId": null,
+      "description": [
+        "El arcoiris clasico saturado",
+        "con los siete colores puros."
+      ],
+      "effect": {
+        "type": "minimessage_gradient",
+        "rawCode": "<gradient:#ff0000:#ffa500:#ffff00:#008000:#0000ff:#4b0082:#ee82ee>",
+        "dependsOnMessageContent": true,
+        "colors": [
+          "#FF0000",
+          "#FFA500",
+          "#FFFF00",
+          "#008000",
+          "#0000FF",
+          "#4B0082",
+          "#EE82EE"
+        ],
+        "decorations": {
+          "bold": false,
+          "italic": false,
+          "underlined": false,
+          "strikethrough": false,
+          "obfuscated": false
+        },
+        "font": "minecraft:default",
+        "gradient": {
+          "engine": "Adventure MiniMessage",
+          "colorSpace": "srgb",
+          "interpolation": "linear_per_codepoint",
+          "phase": 0.0,
+          "includesSpaces": true,
+          "stops": [
+            "#FF0000",
+            "#FFA500",
+            "#FFFF00",
+            "#008000",
+            "#0000FF",
+            "#4B0082",
+            "#EE82EE"
+          ]
+        },
+        "animation": {
+          "animated": false,
+          "type": "none",
+          "intervalMs": null,
+          "frames": []
+        }
+      },
+      "preview": {
+        "senderName": "Ejemplo",
+        "messageText": "¡Así se verá tu mensaje en ThunderMC!",
+        "normalizedComponents": [
+          {
+            "text": "¡",
+            "color": "#FF0000",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "A",
+            "color": "#FF1C00",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "s",
+            "color": "#FF3700",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "í",
+            "color": "#FF5300",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#FF6E00",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "s",
+            "color": "#FF8A00",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#FFA500",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#FFB400",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "v",
+            "color": "#FFC300",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#FFD200",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "r",
+            "color": "#FFE100",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "á",
+            "color": "#FFF000",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#FFFF00",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "t",
+            "color": "#D4EA00",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "u",
+            "color": "#AAD500",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#80C000",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "m",
+            "color": "#55AA00",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#2B9500",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "n",
+            "color": "#008000",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "s",
+            "color": "#006B2B",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "a",
+            "color": "#005555",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "j",
+            "color": "#004080",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#002BAA",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#0015D4",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#0000FF",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "n",
+            "color": "#0C00EA",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": " ",
+            "color": "#1900D5",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "T",
+            "color": "#2600C1",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "h",
+            "color": "#3200AC",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "u",
+            "color": "#3F0097",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "n",
+            "color": "#4B0082",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "d",
+            "color": "#661694",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "e",
+            "color": "#812BA6",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "r",
+            "color": "#9D41B8",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "M",
+            "color": "#B857CA",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "C",
+            "color": "#D36CDC",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          },
+          {
+            "text": "!",
+            "color": "#EE82EE",
+            "shadowColor": null,
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shadow-0",
+      "order": 23,
+      "displayName": "Sombra Negra",
+      "rawDisplayName": "Sombra Negra",
+      "category": "shadow",
+      "quality": {
+        "id": "EPICA",
+        "nameColorRaw": "&#732AE2",
+        "nameColorHex": "#732AE2"
+      },
+      "availability": {
+        "permission": "chatcolor.color.shadow-0",
+        "compatPermissions": [
+          "chatcolor.color.shadow-0",
+          "thundercosmetics.chatcolor.shadow-0"
+        ],
+        "defaultUnlocked": false
+      },
+      "tebexPackageId": null,
+      "description": [
+        "Texto blanco con sombra",
+        "negra profunda y nitida."
+      ],
+      "effect": {
+        "type": "minimessage_shadow",
+        "rawCode": "<white><shadow:#000000:0.95>",
+        "dependsOnMessageContent": false,
+        "colors": [
+          "#000000"
+        ],
+        "decorations": {
+          "bold": false,
+          "italic": false,
+          "underlined": false,
+          "strikethrough": false,
+          "obfuscated": false
+        },
+        "font": "minecraft:default",
+        "gradient": null,
+        "animation": {
+          "animated": false,
+          "type": "none",
+          "intervalMs": null,
+          "frames": []
+        }
+      },
+      "preview": {
+        "senderName": "Ejemplo",
+        "messageText": "¡Así se verá tu mensaje en ThunderMC!",
+        "normalizedComponents": [
+          {
+            "text": "¡Así se verá tu mensaje en ThunderMC!",
+            "color": "#FFFFFF",
+            "shadowColor": "#F2000000",
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shadow-f",
+      "order": 24,
+      "displayName": "Sombra Blanca",
+      "rawDisplayName": "Sombra Blanca",
+      "category": "shadow",
+      "quality": {
+        "id": "EPICA",
+        "nameColorRaw": "&#732AE2",
+        "nameColorHex": "#732AE2"
+      },
+      "availability": {
+        "permission": "chatcolor.color.shadow-f",
+        "compatPermissions": [
+          "chatcolor.color.shadow-f",
+          "thundercosmetics.chatcolor.shadow-f"
+        ],
+        "defaultUnlocked": false
+      },
+      "tebexPackageId": null,
+      "description": [
+        "Texto blanco con resplandor",
+        "de sombra blanca brillante."
+      ],
+      "effect": {
+        "type": "minimessage_shadow",
+        "rawCode": "<white><shadow:#FFFFFF:0.95>",
+        "dependsOnMessageContent": false,
+        "colors": [
+          "#FFFFFF"
+        ],
+        "decorations": {
+          "bold": false,
+          "italic": false,
+          "underlined": false,
+          "strikethrough": false,
+          "obfuscated": false
+        },
+        "font": "minecraft:default",
+        "gradient": null,
+        "animation": {
+          "animated": false,
+          "type": "none",
+          "intervalMs": null,
+          "frames": []
+        }
+      },
+      "preview": {
+        "senderName": "Ejemplo",
+        "messageText": "¡Así se verá tu mensaje en ThunderMC!",
+        "normalizedComponents": [
+          {
+            "text": "¡Así se verá tu mensaje en ThunderMC!",
+            "color": "#FFFFFF",
+            "shadowColor": "#F2FFFFFF",
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shadow-e",
+      "order": 25,
+      "displayName": "Sombra Amarilla",
+      "rawDisplayName": "Sombra Amarilla",
+      "category": "shadow",
+      "quality": {
+        "id": "EPICA",
+        "nameColorRaw": "&#732AE2",
+        "nameColorHex": "#732AE2"
+      },
+      "availability": {
+        "permission": "chatcolor.color.shadow-e",
+        "compatPermissions": [
+          "chatcolor.color.shadow-e",
+          "thundercosmetics.chatcolor.shadow-e"
+        ],
+        "defaultUnlocked": false
+      },
+      "tebexPackageId": null,
+      "description": [
+        "Texto blanco con sombra",
+        "amarilla calida y luminosa."
+      ],
+      "effect": {
+        "type": "minimessage_shadow",
+        "rawCode": "<white><shadow:#FFFF55:0.95>",
+        "dependsOnMessageContent": false,
+        "colors": [
+          "#FFFF55"
+        ],
+        "decorations": {
+          "bold": false,
+          "italic": false,
+          "underlined": false,
+          "strikethrough": false,
+          "obfuscated": false
+        },
+        "font": "minecraft:default",
+        "gradient": null,
+        "animation": {
+          "animated": false,
+          "type": "none",
+          "intervalMs": null,
+          "frames": []
+        }
+      },
+      "preview": {
+        "senderName": "Ejemplo",
+        "messageText": "¡Así se verá tu mensaje en ThunderMC!",
+        "normalizedComponents": [
+          {
+            "text": "¡Así se verá tu mensaje en ThunderMC!",
+            "color": "#FFFFFF",
+            "shadowColor": "#F2FFFF55",
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shadow-6",
+      "order": 26,
+      "displayName": "Sombra Dorada",
+      "rawDisplayName": "Sombra Dorada",
+      "category": "shadow",
+      "quality": {
+        "id": "EPICA",
+        "nameColorRaw": "&#732AE2",
+        "nameColorHex": "#732AE2"
+      },
+      "availability": {
+        "permission": "chatcolor.color.shadow-6",
+        "compatPermissions": [
+          "chatcolor.color.shadow-6",
+          "thundercosmetics.chatcolor.shadow-6"
+        ],
+        "defaultUnlocked": false
+      },
+      "tebexPackageId": null,
+      "description": [
+        "Texto blanco con sombra",
+        "dorada intensa al escribir."
+      ],
+      "effect": {
+        "type": "minimessage_shadow",
+        "rawCode": "<white><shadow:#FFAA00:0.95>",
+        "dependsOnMessageContent": false,
+        "colors": [
+          "#FFAA00"
+        ],
+        "decorations": {
+          "bold": false,
+          "italic": false,
+          "underlined": false,
+          "strikethrough": false,
+          "obfuscated": false
+        },
+        "font": "minecraft:default",
+        "gradient": null,
+        "animation": {
+          "animated": false,
+          "type": "none",
+          "intervalMs": null,
+          "frames": []
+        }
+      },
+      "preview": {
+        "senderName": "Ejemplo",
+        "messageText": "¡Así se verá tu mensaje en ThunderMC!",
+        "normalizedComponents": [
+          {
+            "text": "¡Así se verá tu mensaje en ThunderMC!",
+            "color": "#FFFFFF",
+            "shadowColor": "#F2FFAA00",
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shadow-c",
+      "order": 27,
+      "displayName": "Sombra Roja",
+      "rawDisplayName": "Sombra Roja",
+      "category": "shadow",
+      "quality": {
+        "id": "EPICA",
+        "nameColorRaw": "&#732AE2",
+        "nameColorHex": "#732AE2"
+      },
+      "availability": {
+        "permission": "chatcolor.color.shadow-c",
+        "compatPermissions": [
+          "chatcolor.color.shadow-c",
+          "thundercosmetics.chatcolor.shadow-c"
+        ],
+        "defaultUnlocked": false
+      },
+      "tebexPackageId": null,
+      "description": [
+        "Texto blanco con sombra",
+        "roja vibrante en el chat."
+      ],
+      "effect": {
+        "type": "minimessage_shadow",
+        "rawCode": "<white><shadow:#FF5555:0.95>",
+        "dependsOnMessageContent": false,
+        "colors": [
+          "#FF5555"
+        ],
+        "decorations": {
+          "bold": false,
+          "italic": false,
+          "underlined": false,
+          "strikethrough": false,
+          "obfuscated": false
+        },
+        "font": "minecraft:default",
+        "gradient": null,
+        "animation": {
+          "animated": false,
+          "type": "none",
+          "intervalMs": null,
+          "frames": []
+        }
+      },
+      "preview": {
+        "senderName": "Ejemplo",
+        "messageText": "¡Así se verá tu mensaje en ThunderMC!",
+        "normalizedComponents": [
+          {
+            "text": "¡Así se verá tu mensaje en ThunderMC!",
+            "color": "#FFFFFF",
+            "shadowColor": "#F2FF5555",
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shadow-9",
+      "order": 28,
+      "displayName": "Sombra Azul",
+      "rawDisplayName": "Sombra Azul",
+      "category": "shadow",
+      "quality": {
+        "id": "EPICA",
+        "nameColorRaw": "&#732AE2",
+        "nameColorHex": "#732AE2"
+      },
+      "availability": {
+        "permission": "chatcolor.color.shadow-9",
+        "compatPermissions": [
+          "chatcolor.color.shadow-9",
+          "thundercosmetics.chatcolor.shadow-9"
+        ],
+        "defaultUnlocked": false
+      },
+      "tebexPackageId": null,
+      "description": [
+        "Texto blanco con sombra",
+        "azul electrico alrededor."
+      ],
+      "effect": {
+        "type": "minimessage_shadow",
+        "rawCode": "<white><shadow:#5555FF:0.95>",
+        "dependsOnMessageContent": false,
+        "colors": [
+          "#5555FF"
+        ],
+        "decorations": {
+          "bold": false,
+          "italic": false,
+          "underlined": false,
+          "strikethrough": false,
+          "obfuscated": false
+        },
+        "font": "minecraft:default",
+        "gradient": null,
+        "animation": {
+          "animated": false,
+          "type": "none",
+          "intervalMs": null,
+          "frames": []
+        }
+      },
+      "preview": {
+        "senderName": "Ejemplo",
+        "messageText": "¡Así se verá tu mensaje en ThunderMC!",
+        "normalizedComponents": [
+          {
+            "text": "¡Así se verá tu mensaje en ThunderMC!",
+            "color": "#FFFFFF",
+            "shadowColor": "#F25555FF",
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shadow-b",
+      "order": 29,
+      "displayName": "Sombra Celeste",
+      "rawDisplayName": "Sombra Celeste",
+      "category": "shadow",
+      "quality": {
+        "id": "EPICA",
+        "nameColorRaw": "&#732AE2",
+        "nameColorHex": "#732AE2"
+      },
+      "availability": {
+        "permission": "chatcolor.color.shadow-b",
+        "compatPermissions": [
+          "chatcolor.color.shadow-b",
+          "thundercosmetics.chatcolor.shadow-b"
+        ],
+        "defaultUnlocked": false
+      },
+      "tebexPackageId": null,
+      "description": [
+        "Texto blanco con sombra",
+        "celeste cristalina."
+      ],
+      "effect": {
+        "type": "minimessage_shadow",
+        "rawCode": "<white><shadow:#55FFFF:0.95>",
+        "dependsOnMessageContent": false,
+        "colors": [
+          "#55FFFF"
+        ],
+        "decorations": {
+          "bold": false,
+          "italic": false,
+          "underlined": false,
+          "strikethrough": false,
+          "obfuscated": false
+        },
+        "font": "minecraft:default",
+        "gradient": null,
+        "animation": {
+          "animated": false,
+          "type": "none",
+          "intervalMs": null,
+          "frames": []
+        }
+      },
+      "preview": {
+        "senderName": "Ejemplo",
+        "messageText": "¡Así se verá tu mensaje en ThunderMC!",
+        "normalizedComponents": [
+          {
+            "text": "¡Así se verá tu mensaje en ThunderMC!",
+            "color": "#FFFFFF",
+            "shadowColor": "#F255FFFF",
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shadow-3",
+      "order": 30,
+      "displayName": "Sombra Cian",
+      "rawDisplayName": "Sombra Cian",
+      "category": "shadow",
+      "quality": {
+        "id": "EPICA",
+        "nameColorRaw": "&#732AE2",
+        "nameColorHex": "#732AE2"
+      },
+      "availability": {
+        "permission": "chatcolor.color.shadow-3",
+        "compatPermissions": [
+          "chatcolor.color.shadow-3",
+          "thundercosmetics.chatcolor.shadow-3"
+        ],
+        "defaultUnlocked": false
+      },
+      "tebexPackageId": null,
+      "description": [
+        "Texto blanco con sombra",
+        "turquesa oscura y elegante."
+      ],
+      "effect": {
+        "type": "minimessage_shadow",
+        "rawCode": "<white><shadow:#00AAAA:0.95>",
+        "dependsOnMessageContent": false,
+        "colors": [
+          "#00AAAA"
+        ],
+        "decorations": {
+          "bold": false,
+          "italic": false,
+          "underlined": false,
+          "strikethrough": false,
+          "obfuscated": false
+        },
+        "font": "minecraft:default",
+        "gradient": null,
+        "animation": {
+          "animated": false,
+          "type": "none",
+          "intervalMs": null,
+          "frames": []
+        }
+      },
+      "preview": {
+        "senderName": "Ejemplo",
+        "messageText": "¡Así se verá tu mensaje en ThunderMC!",
+        "normalizedComponents": [
+          {
+            "text": "¡Así se verá tu mensaje en ThunderMC!",
+            "color": "#FFFFFF",
+            "shadowColor": "#F200AAAA",
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shadow-a",
+      "order": 31,
+      "displayName": "Sombra Verde",
+      "rawDisplayName": "Sombra Verde",
+      "category": "shadow",
+      "quality": {
+        "id": "EPICA",
+        "nameColorRaw": "&#732AE2",
+        "nameColorHex": "#732AE2"
+      },
+      "availability": {
+        "permission": "chatcolor.color.shadow-a",
+        "compatPermissions": [
+          "chatcolor.color.shadow-a",
+          "thundercosmetics.chatcolor.shadow-a"
+        ],
+        "defaultUnlocked": false
+      },
+      "tebexPackageId": null,
+      "description": [
+        "Texto blanco con sombra",
+        "verde lima brillante."
+      ],
+      "effect": {
+        "type": "minimessage_shadow",
+        "rawCode": "<white><shadow:#55FF55:0.95>",
+        "dependsOnMessageContent": false,
+        "colors": [
+          "#55FF55"
+        ],
+        "decorations": {
+          "bold": false,
+          "italic": false,
+          "underlined": false,
+          "strikethrough": false,
+          "obfuscated": false
+        },
+        "font": "minecraft:default",
+        "gradient": null,
+        "animation": {
+          "animated": false,
+          "type": "none",
+          "intervalMs": null,
+          "frames": []
+        }
+      },
+      "preview": {
+        "senderName": "Ejemplo",
+        "messageText": "¡Así se verá tu mensaje en ThunderMC!",
+        "normalizedComponents": [
+          {
+            "text": "¡Así se verá tu mensaje en ThunderMC!",
+            "color": "#FFFFFF",
+            "shadowColor": "#F255FF55",
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shadow-2",
+      "order": 32,
+      "displayName": "Sombra Verde Oscuro",
+      "rawDisplayName": "Sombra Verde Oscuro",
+      "category": "shadow",
+      "quality": {
+        "id": "EPICA",
+        "nameColorRaw": "&#732AE2",
+        "nameColorHex": "#732AE2"
+      },
+      "availability": {
+        "permission": "chatcolor.color.shadow-2",
+        "compatPermissions": [
+          "chatcolor.color.shadow-2",
+          "thundercosmetics.chatcolor.shadow-2"
+        ],
+        "defaultUnlocked": false
+      },
+      "tebexPackageId": null,
+      "description": [
+        "Texto blanco con sombra",
+        "esmeralda profunda."
+      ],
+      "effect": {
+        "type": "minimessage_shadow",
+        "rawCode": "<white><shadow:#00AA00:0.95>",
+        "dependsOnMessageContent": false,
+        "colors": [
+          "#00AA00"
+        ],
+        "decorations": {
+          "bold": false,
+          "italic": false,
+          "underlined": false,
+          "strikethrough": false,
+          "obfuscated": false
+        },
+        "font": "minecraft:default",
+        "gradient": null,
+        "animation": {
+          "animated": false,
+          "type": "none",
+          "intervalMs": null,
+          "frames": []
+        }
+      },
+      "preview": {
+        "senderName": "Ejemplo",
+        "messageText": "¡Así se verá tu mensaje en ThunderMC!",
+        "normalizedComponents": [
+          {
+            "text": "¡Así se verá tu mensaje en ThunderMC!",
+            "color": "#FFFFFF",
+            "shadowColor": "#F200AA00",
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shadow-5",
+      "order": 33,
+      "displayName": "Sombra Morada",
+      "rawDisplayName": "Sombra Morada",
+      "category": "shadow",
+      "quality": {
+        "id": "EPICA",
+        "nameColorRaw": "&#732AE2",
+        "nameColorHex": "#732AE2"
+      },
+      "availability": {
+        "permission": "chatcolor.color.shadow-5",
+        "compatPermissions": [
+          "chatcolor.color.shadow-5",
+          "thundercosmetics.chatcolor.shadow-5"
+        ],
+        "defaultUnlocked": false
+      },
+      "tebexPackageId": null,
+      "description": [
+        "Texto blanco con sombra",
+        "amatista mistica."
+      ],
+      "effect": {
+        "type": "minimessage_shadow",
+        "rawCode": "<white><shadow:#AA00AA:0.95>",
+        "dependsOnMessageContent": false,
+        "colors": [
+          "#AA00AA"
+        ],
+        "decorations": {
+          "bold": false,
+          "italic": false,
+          "underlined": false,
+          "strikethrough": false,
+          "obfuscated": false
+        },
+        "font": "minecraft:default",
+        "gradient": null,
+        "animation": {
+          "animated": false,
+          "type": "none",
+          "intervalMs": null,
+          "frames": []
+        }
+      },
+      "preview": {
+        "senderName": "Ejemplo",
+        "messageText": "¡Así se verá tu mensaje en ThunderMC!",
+        "normalizedComponents": [
+          {
+            "text": "¡Así se verá tu mensaje en ThunderMC!",
+            "color": "#FFFFFF",
+            "shadowColor": "#F2AA00AA",
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shadow-d",
+      "order": 34,
+      "displayName": "Sombra Rosa",
+      "rawDisplayName": "Sombra Rosa",
+      "category": "shadow",
+      "quality": {
+        "id": "EPICA",
+        "nameColorRaw": "&#732AE2",
+        "nameColorHex": "#732AE2"
+      },
+      "availability": {
+        "permission": "chatcolor.color.shadow-d",
+        "compatPermissions": [
+          "chatcolor.color.shadow-d",
+          "thundercosmetics.chatcolor.shadow-d"
+        ],
+        "defaultUnlocked": false
+      },
+      "tebexPackageId": null,
+      "description": [
+        "Texto blanco con sombra",
+        "rosa neon llamativa."
+      ],
+      "effect": {
+        "type": "minimessage_shadow",
+        "rawCode": "<white><shadow:#FF55FF:0.95>",
+        "dependsOnMessageContent": false,
+        "colors": [
+          "#FF55FF"
+        ],
+        "decorations": {
+          "bold": false,
+          "italic": false,
+          "underlined": false,
+          "strikethrough": false,
+          "obfuscated": false
+        },
+        "font": "minecraft:default",
+        "gradient": null,
+        "animation": {
+          "animated": false,
+          "type": "none",
+          "intervalMs": null,
+          "frames": []
+        }
+      },
+      "preview": {
+        "senderName": "Ejemplo",
+        "messageText": "¡Así se verá tu mensaje en ThunderMC!",
+        "normalizedComponents": [
+          {
+            "text": "¡Así se verá tu mensaje en ThunderMC!",
+            "color": "#FFFFFF",
+            "shadowColor": "#F2FF55FF",
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shadow-8",
+      "order": 35,
+      "displayName": "Sombra Gris Oscuro",
+      "rawDisplayName": "Sombra Gris Oscuro",
+      "category": "shadow",
+      "quality": {
+        "id": "RARA",
+        "nameColorRaw": "&#1DC8FF",
+        "nameColorHex": "#1DC8FF"
+      },
+      "availability": {
+        "permission": "chatcolor.color.shadow-8",
+        "compatPermissions": [
+          "chatcolor.color.shadow-8",
+          "thundercosmetics.chatcolor.shadow-8"
+        ],
+        "defaultUnlocked": false
+      },
+      "tebexPackageId": null,
+      "description": [
+        "Texto blanco con sombra",
+        "grafito sutil y marcada."
+      ],
+      "effect": {
+        "type": "minimessage_shadow",
+        "rawCode": "<white><shadow:#555555:0.95>",
+        "dependsOnMessageContent": false,
+        "colors": [
+          "#555555"
+        ],
+        "decorations": {
+          "bold": false,
+          "italic": false,
+          "underlined": false,
+          "strikethrough": false,
+          "obfuscated": false
+        },
+        "font": "minecraft:default",
+        "gradient": null,
+        "animation": {
+          "animated": false,
+          "type": "none",
+          "intervalMs": null,
+          "frames": []
+        }
+      },
+      "preview": {
+        "senderName": "Ejemplo",
+        "messageText": "¡Así se verá tu mensaje en ThunderMC!",
+        "normalizedComponents": [
+          {
+            "text": "¡Así se verá tu mensaje en ThunderMC!",
+            "color": "#FFFFFF",
+            "shadowColor": "#F2555555",
+            "bold": false,
+            "italic": false,
+            "underlined": false,
+            "strikethrough": false,
+            "obfuscated": false,
+            "font": "minecraft:default"
+          }
+        ]
+      }
+    }
+  ]
+}

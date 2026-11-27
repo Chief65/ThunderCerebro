@@ -10,5 +10,5 @@ settings:
 
 messages:
   prefix: "&8[&#008DFFThunderCosmetics&8] "
-  no-permission: "&cNo tienes permiso para utilizar este cosmético."
-  reload-success: "&a¡Configuración y módulos recargados correctamente!"
+  no-permission: "&cNo tienes permiso para utilizar este cosmetico."
+  reload-success: "&a¡Configuracion y modulos recargados correctamente!"

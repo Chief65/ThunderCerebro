@@ -1,0 +1,193 @@
+# ==============================================================
+#                 THUNDERCOSMETICS - MINIATURAS (MASCOTAS)
+#             ThunderStudios Network (MC 1.21.11)
+# ==============================================================
+
+settings:
+  tick-interval: 1
+  max-follow-distance: 20.0
+  smooth-factor: 0.25
+  hide-in-spectator: true
+
+pets:
+  baby_yoda_phase1:
+    name: "Bebe Yoda [Fase 1]"
+    quality: "SUPER"
+    phase: 1
+    permission: "thunderpets.pet.super"
+    description:
+      - "&7Una simpatica miniatura de Baby Yoda"
+      - "&7que te acompaña pacificamente al hombro."
+    type: "HEAD_ONLY"
+    head-texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzdkYjk2MzJjNzQ0MDkwZWE4ODE0ZGMyNWIzNTFhNjhlNWJhODI1NWY2Mzc0NTdjY2U4ZWIyMTY1NzkyYTE5YSJ9fX0="
+    offset:
+      right: 1.1
+      behind: 0.5
+      height: 0.85
+    bobbing:
+      enabled: false
+      amplitude: 0.0
+      speed: 0.0
+    particles:
+      enabled: false
+
+  baby_yoda_phase2:
+    name: "Bebe Yoda [Fase 2]"
+    quality: "EPICA"
+    phase: 2
+    permission: "thunderpets.pet.epica"
+    description:
+      - "&7Miniatura con levitacion gravitatoria"
+      - "&7y suaves particulas de cerezo."
+    type: "HEAD_ONLY"
+    head-texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzdkYjk2MzJjNzQ0MDkwZWE4ODE0ZGMyNWIzNTFhNjhlNWJhODI1NWY2Mzc0NTdjY2U4ZWIyMTY1NzkyYTE5YSJ9fX0="
+    offset:
+      right: 1.15
+      behind: 0.5
+      height: 0.85
+    bobbing:
+      enabled: true
+      amplitude: 0.12
+      speed: 0.08
+    particles:
+      enabled: true
+      type: "CHERRY_LEAVES"
+      count: 1
+      interval-ticks: 3
+
+  baby_yoda_phase3:
+    name: "Guardian Bebe Yoda [Fase 3]"
+    quality: "DIVINA"
+    phase: 3
+    permission: "thunderpets.pet.divina"
+    description:
+      - "&7Miniatura de cuerpo medio en Netherite"
+      - "&7con Silence Trim dorado y Totem."
+    type: "HALF_BODY"
+    head-texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzdkYjk2MzJjNzQ0MDkwZWE4ODE0ZGMyNWIzNTFhNjhlNWJhODI1NWY2Mzc0NTdjY2U4ZWIyMTY1NzkyYTE5YSJ9fX0="
+    chestplate:
+      material: "NETHERITE_CHESTPLATE"
+      trim-pattern: "SILENCE"
+      trim-material: "GOLD"
+    main-hand: "TOTEM_OF_UNDYING"
+    offset:
+      right: 1.25
+      behind: 0.6
+      height: 0.55
+    bobbing:
+      enabled: true
+      amplitude: 0.08
+      speed: 0.06
+    particles:
+      enabled: true
+      type: "TOTEM_OF_UNDYING"
+      count: 1
+      interval-ticks: 4
+
+  calabaza_flotante:
+    name: "Jack [Miniatura]"
+    quality: "LIMITED"
+    phase: 3
+    permission: "thunderpets.pet.limited"
+    description:
+      - "&7Espiritu de calabaza flotante con"
+      - "&7guadaña de inframundita."
+    type: "HALF_BODY"
+    head-texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDNjMDAxNTRjNTYxZjNkNjZhYzY5YjM3ZDA1NmE2MTBmMzcwMGY0MWVhOTMyM2NkZDQwZWViYTVlNmYzZGY5MSJ9fX0="
+    chestplate:
+      material: "LEATHER_CHESTPLATE"
+      color: "#FF6600"
+      trim-pattern: "SILENCE"
+      trim-material: "COPPER"
+    main-hand: "NETHERITE_HOE"
+    offset:
+      right: 1.05
+      behind: -0.45
+      height: 0.70
+    bobbing:
+      enabled: true
+      amplitude: 0.12
+      speed: 0.08
+    particles:
+      enabled: false
+
+  mini_guerrero:
+    name: "Mini Guerrero"
+    quality: "LIMITED"
+    phase: 3
+    permission: "thunderpets.pet.limited"
+    description:
+      - "&7Un pequeño guardian con tu propio"
+      - "&7rostro, armadura dorada y espada."
+    type: "HALF_BODY"
+    head-texture: "PLAYER_SKIN"
+    chestplate:
+      material: "GOLDEN_CHESTPLATE"
+    main-hand: "GOLDEN_SWORD"
+    offset:
+      right: 1.05
+      behind: -0.45
+      height: 0.70
+    bobbing:
+      enabled: true
+      amplitude: 0.10
+      speed: 0.07
+    particles:
+      enabled: false
+
+  ghostface:
+    name: "Ghostface"
+    quality: "LIMITED"
+    phase: 3
+    permission: "thunderpets.pet.limited"
+    description:
+      - "&7Sombra silenciosa con tunica oscura,"
+      - "&7trim Vex y mascara iconica."
+    type: "HALF_BODY"
+    head-texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzRhYmI3MjdmMjgyMzUwZDEwYjkwMGE2OWNhYTQxYjk0MzI4MTI5ZWVjNDBiZTc3NzJhN2I3NDQ3OTU5NmM5MSJ9fX0="
+    chestplate:
+      material: "LEATHER_CHESTPLATE"
+      color: "#111111"
+      trim-pattern: "VEX"
+      trim-material: "NETHERITE"
+    main-hand: "IRON_SWORD"
+    offset:
+      right: 1.05
+      behind: -0.45
+      height: 0.70
+    bobbing:
+      enabled: true
+      amplitude: 0.11
+      speed: 0.07
+    particles:
+      enabled: true
+      type: "SMOKE"
+      count: 1
+      interval-ticks: 4
+
+  michael_myers:
+    name: "Michael Myers"
+    quality: "LIMITED"
+    phase: 3
+    permission: "thunderpets.pet.limited"
+    description:
+      - "&7Acechador silencioso con mono azul"
+      - "&7oscuro y trim Silence de hierro."
+    type: "HALF_BODY"
+    head-texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTNiZDgyNThlZDA5OTk4ZWI5NTUxZjA0MmY5OGFmNTQ1MTJmYmYxNTBlYjk5NjAyYzQxYTcwZjVkNTlkN2VlMyJ9fX0="
+    chestplate:
+      material: "LEATHER_CHESTPLATE"
+      color: "#1B263B"
+      trim-pattern: "SILENCE"
+      trim-material: "IRON"
+    main-hand: "IRON_SWORD"
+    offset:
+      right: 1.05
+      behind: -0.45
+      height: 0.70
+    bobbing:
+      enabled: true
+      amplitude: 0.10
+      speed: 0.06
+    particles:
+      enabled: false

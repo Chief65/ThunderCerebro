@@ -1,6 +1,7 @@
 package com.thunderstudios.cosmetics.modules.tag;
 
 import com.thunderstudios.cosmetics.ThunderCosmeticsPlugin;
+import com.thunderstudios.cosmetics.model.CosmeticQuality;
 import com.thunderstudios.cosmetics.model.PlayerCosmetics;
 import com.thunderstudios.cosmetics.util.ColorUtil;
 import org.bukkit.configuration.ConfigurationSection;
@@ -14,7 +15,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public class TagManager {
 
     private final ThunderCosmeticsPlugin plugin;
-    private final Map<String, Tag> registeredTags = new HashMap<>();
+    private final Map<String, Tag> registeredTags = new LinkedHashMap<>();
     private final Map<UUID, String> activeTags = new ConcurrentHashMap<>();
 
     public TagManager(ThunderCosmeticsPlugin plugin) {
@@ -23,9 +24,10 @@ public class TagManager {
 
     public void loadTags() {
         registeredTags.clear();
-        File file = new File(plugin.getDataFolder(), "tags.yml");
+        File file = new File(plugin.getDataFolder(), "etiquetas/etiquetas.yml");
         if (!file.exists()) {
-            plugin.saveResource("tags.yml", false);
+            file.getParentFile().mkdirs();
+            plugin.saveResource("etiquetas/etiquetas.yml", false);
         }
         YamlConfiguration config = YamlConfiguration.loadConfiguration(file);
         ConfigurationSection section = config.getConfigurationSection("Tags");
@@ -35,12 +37,21 @@ public class TagManager {
                 String tagFormat = section.getString(key + ".Tag", "[" + key + "]");
                 String perm = section.getString(key + ".Permission", "none");
                 String defColor = section.getString(key + ".Default-color", "&7");
+                CosmeticQuality quality = CosmeticQuality.fromString(section.getString(key + ".Quality", "SUPER"));
+                List<String> description = section.getStringList(key + ".Description");
+                if (description.isEmpty()) {
+                    description = List.of("&7Etiqueta cosmetica exclusiva", "&7para destacar en el chat.");
+                }
+                String category = section.getString(key + ".Category", "");
+                if (category.isBlank()) {
+                    category = inferCategory(key, perm);
+                }
 
-                Tag tag = new Tag(key, displayName, tagFormat, perm, defColor);
+                Tag tag = new Tag(key, displayName, tagFormat, perm, defColor, quality, description, category);
                 registeredTags.put(key.toLowerCase(), tag);
             }
         }
-        plugin.getLogger().info("Cargados " + registeredTags.size() + " tags cosméticos.");
+        plugin.getLogger().info("Cargados " + registeredTags.size() + " etiquetas cosmeticas.");
     }
 
     public Tag getTag(String id) {
@@ -62,10 +73,7 @@ public class TagManager {
 
     public boolean equipTag(Player player, String tagId) {
         Tag tag = getTag(tagId);
-        if (tag == null) {
-            return false;
-        }
-        if (!hasPermission(player, tag)) {
+        if (tag == null || !hasPermission(player, tag)) {
             return false;
         }
 
@@ -112,5 +120,36 @@ public class TagManager {
         String rawFormat = tag.getTagFormat();
         rawFormat = rawFormat.replace("{COLOR}", tag.getDefaultColor());
         return ColorUtil.colorize(rawFormat);
+    }
+
+    public List<String> getAvailableCategories() {
+        List<String> ordered = new ArrayList<>();
+        ordered.add("Todas");
+        Set<String> present = new LinkedHashSet<>();
+        for (Tag tag : registeredTags.values()) {
+            present.add(tag.getCategory());
+        }
+        for (String preferred : List.of("Pins", "Paises", "Eventos", "Especiales")) {
+            if (present.remove(preferred)) {
+                ordered.add(preferred);
+            }
+        }
+        ordered.addAll(present);
+        return ordered;
+    }
+
+    private String inferCategory(String key, String permission) {
+        String p = permission != null ? permission.toLowerCase(Locale.ROOT) : "";
+        String k = key != null ? key.toLowerCase(Locale.ROOT) : "";
+        if (p.contains(".mundial.")) {
+            return "Paises";
+        }
+        if (p.contains(".halloween.") || p.contains(".evento")) {
+            return "Eventos";
+        }
+        if (p.contains(".pins.") || k.startsWith("pin")) {
+            return "Pins";
+        }
+        return "Especiales";
     }
 }

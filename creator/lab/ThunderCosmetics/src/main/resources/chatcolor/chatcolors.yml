@@ -1,0 +1,334 @@
+# ==============================================================
+#                 THUNDERCOSMETICS - COLORES DE CHAT
+#             ThunderStudios Network (MC 1.21.11)
+# ==============================================================
+
+colors:
+  f:
+    name: "Blanco"
+    code: "&f"
+    wool: "WHITE_WOOL"
+    quality: "SUPER"
+    permission: "chatcolor.color.f"
+    description:
+      - "&7Escribe con claridad total usando"
+      - "&7el color blanco puro en el chat."
+  e:
+    name: "Amarillo"
+    code: "&e"
+    wool: "YELLOW_WOOL"
+    quality: "SUPER"
+    permission: "chatcolor.color.e"
+    description:
+      - "&7Ilumina tus mensajes con un"
+      - "&7tono amarillo calido y visible."
+  6:
+    name: "Dorado"
+    code: "&6"
+    wool: "ORANGE_WOOL"
+    quality: "RARA"
+    permission: "chatcolor.color.6"
+    description:
+      - "&7Aporta un toque de oro clasico"
+      - "&7a cada palabra que envias."
+  c:
+    name: "Rojo"
+    code: "&c"
+    wool: "RED_WOOL"
+    quality: "RARA"
+    permission: "chatcolor.color.c"
+    description:
+      - "&7Mensajes en rojo vibrante para"
+      - "&7llamar la atencion al instante."
+  9:
+    name: "Azul"
+    code: "&9"
+    wool: "BLUE_WOOL"
+    quality: "SUPER"
+    permission: "chatcolor.color.9"
+    description:
+      - "&7Tono azul electrico clasico"
+      - "&7para tus conversaciones."
+  b:
+    name: "Celeste"
+    code: "&b"
+    wool: "LIGHT_BLUE_WOOL"
+    quality: "RARA"
+    permission: "chatcolor.color.b"
+    description:
+      - "&7Color diamante cristalino que"
+      - "&7destaca sobre fondos oscuros."
+  3:
+    name: "Cian"
+    code: "&3"
+    wool: "CYAN_WOOL"
+    quality: "RARA"
+    permission: "chatcolor.color.3"
+    description:
+      - "&7Matiz turquesa equilibrado"
+      - "&7y facil de leer en el chat."
+  a:
+    name: "Verde"
+    code: "&a"
+    wool: "LIME_WOOL"
+    quality: "SUPER"
+    permission: "chatcolor.color.a"
+    description:
+      - "&7Verde lima fresco para dar"
+      - "&7vida a tus mensajes diarios."
+  2:
+    name: "Verde Oscuro"
+    code: "&2"
+    wool: "GREEN_WOOL"
+    quality: "SUPER"
+    permission: "chatcolor.color.2"
+    description:
+      - "&7Tono esmeralda sobrio para"
+      - "&7un estilo mas discreto."
+  5:
+    name: "Morado"
+    code: "&5"
+    wool: "PURPLE_WOOL"
+    quality: "RARA"
+    permission: "chatcolor.color.5"
+    description:
+      - "&7Color amatista mistico para"
+      - "&7tus mensajes del chat."
+  d:
+    name: "Rosa"
+    code: "&d"
+    wool: "MAGENTA_WOOL"
+    quality: "RARA"
+    permission: "chatcolor.color.d"
+    description:
+      - "&7Un tono rosa brillante lleno"
+      - "&7de personalidad y estilo."
+  8:
+    name: "Gris Oscuro"
+    code: "&8"
+    wool: "GRAY_WOOL"
+    quality: "SUPER"
+    permission: "chatcolor.color.8"
+    description:
+      - "&7Gris grafito elegante para"
+      - "&7mensajes minimalistas."
+
+  # Gradientes ChatColor2
+  blue-rainbow:
+    name: "Arcoiris Azul"
+    code: "<gradient:#5da7ee:#3574ff:#1b3cff:#3574ff>"
+    wool: "BLUE_WOOL"
+    quality: "EPICA"
+    permission: "chatcolor.color.blue-rainbow"
+    description:
+      - "&7Degradado fluido de tonos"
+      - "&7azules electricos y celestes."
+  bright-rainbow:
+    name: "Arcoiris Brillante"
+    code: "<gradient:#55FF55:#55FFFF:#FF5555:#FF55FF:#FFFF55>"
+    wool: "PINK_WOOL"
+    quality: "DIVINA"
+    permission: "chatcolor.color.bright-rainbow"
+    description:
+      - "&7Explosion multicolor de alta"
+      - "&7luminosidad en cada frase."
+  pastel-rainbow:
+    name: "Arcoiris Pastel"
+    code: "<gradient:#ffadad:#ffd6a5:#fdffb6:#caffbf:#9bf6ff:#a0c4ff:#bdb2ff:#ffc6ff>"
+    wool: "LIGHT_GRAY_WOOL"
+    quality: "MITICA"
+    permission: "chatcolor.color.pastel-rainbow"
+    description:
+      - "&7Suave espectro pastel que"
+      - "&7recorre todo tu mensaje."
+  sunset:
+    name: "Atardecer"
+    code: "<gradient:#ffbc68:#ff9364:#ff6878:#ef67b3:#d046f5>"
+    wool: "ORANGE_WOOL"
+    quality: "EPICA"
+    permission: "chatcolor.color.sunset"
+    description:
+      - "&7Colores calidos del ocaso"
+      - "&7entre naranja, rosa y violeta."
+  ice:
+    name: "Hielo Puro"
+    code: "<gradient:#76cdff:#005ed9:#76cdff>"
+    wool: "LIGHT_BLUE_WOOL"
+    quality: "EPICA"
+    permission: "chatcolor.color.ice"
+    description:
+      - "&7Degradado glacial azulado"
+      - "&7con reflejos cristalinos."
+  hot:
+    name: "Llama Ardiente"
+    code: "<gradient:#f59141:#ff4b29:#f5b72f>"
+    wool: "RED_WOOL"
+    quality: "EPICA"
+    permission: "chatcolor.color.hot"
+    description:
+      - "&7Gradiente igneo de brasas"
+      - "&7naranjas, rojas y doradas."
+  earth:
+    name: "Naturaleza"
+    code: "<gradient:#00d728:#795d31:#644a22>"
+    wool: "BROWN_WOOL"
+    quality: "RARA"
+    permission: "chatcolor.color.earth"
+    description:
+      - "&7Combinacion organica de verde"
+      - "&7bosque y tonos tierra."
+  magic:
+    name: "Magico"
+    code: "<gradient:#763bbc:#2e7dc4:#d758d4>"
+    wool: "PURPLE_WOOL"
+    quality: "MITICA"
+    permission: "chatcolor.color.magic"
+    description:
+      - "&7Aura arcana que mezcla"
+      - "&7purpura, azul y magenta."
+  cherry-blossom:
+    name: "Cerezo en Flor"
+    code: "<gradient:#f2c6de:#f874ff:#f6c0ff:#ff68e8>"
+    wool: "PINK_WOOL"
+    quality: "MITICA"
+    permission: "chatcolor.color.cherry-blossom"
+    description:
+      - "&7Petalos rosados en gradiente"
+      - "&7suave y primaveral."
+  rose:
+    name: "Rosa Carmesi"
+    code: "<gradient:#ff1b1b:#ff1b1b:#ff7c7c>"
+    wool: "RED_WOOL"
+    quality: "EPICA"
+    permission: "chatcolor.color.rose"
+    description:
+      - "&7Rojo intenso que se aclara"
+      - "&7hacia un matiz coral."
+  vibrant-rainbow-gradient:
+    name: "Arcoiris Vibrante"
+    code: "<gradient:#ff0000:#ffa500:#ffff00:#008000:#0000ff:#4b0082:#ee82ee>"
+    wool: "YELLOW_WOOL"
+    quality: "DIVINA"
+    permission: "chatcolor.color.vibrant-rainbow-gradient"
+    description:
+      - "&7El arcoiris clasico saturado"
+      - "&7con los siete colores puros."
+
+  # Sombras MiniMessage (MC 1.21.4+)
+  shadow-0:
+    name: "Sombra Negra"
+    code: "<white><shadow:#000000:0.95>"
+    wool: "BLACK_WOOL"
+    quality: "EPICA"
+    permission: "chatcolor.color.shadow-0"
+    description:
+      - "&7Texto blanco con sombra"
+      - "&7negra profunda y nitida."
+  shadow-f:
+    name: "Sombra Blanca"
+    code: "<white><shadow:#FFFFFF:0.95>"
+    wool: "WHITE_WOOL"
+    quality: "EPICA"
+    permission: "chatcolor.color.shadow-f"
+    description:
+      - "&7Texto blanco con resplandor"
+      - "&7de sombra blanca brillante."
+  shadow-e:
+    name: "Sombra Amarilla"
+    code: "<white><shadow:#FFFF55:0.95>"
+    wool: "YELLOW_WOOL"
+    quality: "EPICA"
+    permission: "chatcolor.color.shadow-e"
+    description:
+      - "&7Texto blanco con sombra"
+      - "&7amarilla calida y luminosa."
+  shadow-6:
+    name: "Sombra Dorada"
+    code: "<white><shadow:#FFAA00:0.95>"
+    wool: "ORANGE_WOOL"
+    quality: "EPICA"
+    permission: "chatcolor.color.shadow-6"
+    description:
+      - "&7Texto blanco con sombra"
+      - "&7dorada intensa al escribir."
+  shadow-c:
+    name: "Sombra Roja"
+    code: "<white><shadow:#FF5555:0.95>"
+    wool: "RED_WOOL"
+    quality: "EPICA"
+    permission: "chatcolor.color.shadow-c"
+    description:
+      - "&7Texto blanco con sombra"
+      - "&7roja vibrante en el chat."
+  shadow-9:
+    name: "Sombra Azul"
+    code: "<white><shadow:#5555FF:0.95>"
+    wool: "BLUE_WOOL"
+    quality: "EPICA"
+    permission: "chatcolor.color.shadow-9"
+    description:
+      - "&7Texto blanco con sombra"
+      - "&7azul electrico alrededor."
+  shadow-b:
+    name: "Sombra Celeste"
+    code: "<white><shadow:#55FFFF:0.95>"
+    wool: "LIGHT_BLUE_WOOL"
+    quality: "EPICA"
+    permission: "chatcolor.color.shadow-b"
+    description:
+      - "&7Texto blanco con sombra"
+      - "&7celeste cristalina."
+  shadow-3:
+    name: "Sombra Cian"
+    code: "<white><shadow:#00AAAA:0.95>"
+    wool: "CYAN_WOOL"
+    quality: "EPICA"
+    permission: "chatcolor.color.shadow-3"
+    description:
+      - "&7Texto blanco con sombra"
+      - "&7turquesa oscura y elegante."
+  shadow-a:
+    name: "Sombra Verde"
+    code: "<white><shadow:#55FF55:0.95>"
+    wool: "LIME_WOOL"
+    quality: "EPICA"
+    permission: "chatcolor.color.shadow-a"
+    description:
+      - "&7Texto blanco con sombra"
+      - "&7verde lima brillante."
+  shadow-2:
+    name: "Sombra Verde Oscuro"
+    code: "<white><shadow:#00AA00:0.95>"
+    wool: "GREEN_WOOL"
+    quality: "EPICA"
+    permission: "chatcolor.color.shadow-2"
+    description:
+      - "&7Texto blanco con sombra"
+      - "&7esmeralda profunda."
+  shadow-5:
+    name: "Sombra Morada"
+    code: "<white><shadow:#AA00AA:0.95>"
+    wool: "PURPLE_WOOL"
+    quality: "EPICA"
+    permission: "chatcolor.color.shadow-5"
+    description:
+      - "&7Texto blanco con sombra"
+      - "&7amatista mistica."
+  shadow-d:
+    name: "Sombra Rosa"
+    code: "<white><shadow:#FF55FF:0.95>"
+    wool: "MAGENTA_WOOL"
+    quality: "EPICA"
+    permission: "chatcolor.color.shadow-d"
+    description:
+      - "&7Texto blanco con sombra"
+      - "&7rosa neon llamativa."
+  shadow-8:
+    name: "Sombra Gris Oscuro"
+    code: "<white><shadow:#555555:0.95>"
+    wool: "GRAY_WOOL"
+    quality: "RARA"
+    permission: "chatcolor.color.shadow-8"
+    description:
+      - "&7Texto blanco con sombra"
+      - "&7grafito sutil y marcada."

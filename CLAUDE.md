@@ -14,6 +14,7 @@
 4. **Red Teaming Forzado**: Al diseñar o evaluar arquitecturas técnicas, balances económicos o mecánicas de juego en Minecraft 1.21.11, explicitar **Riesgos Fatales** y modos de fallo en producción (exploits de economía, sobrecarga de ticks/MSPT, bucles de dupes, desbalance de progresión).
 5. **Honestidad Radical ("Lo que sé vs. Lo que asumo")**: Diferenciar tajantemente hechos comprobados de hipótesis. Nunca inventar métricas ni asumir configuraciones no verificadas.
 6. **Idioma**: Comunicación siempre en español.
+7. **Rutas de Entrega**: Al entregar o referenciar archivos generados, indicar siempre la ruta de la **carpeta contenedora** (no solo la del archivo individual).
 
 ---
 

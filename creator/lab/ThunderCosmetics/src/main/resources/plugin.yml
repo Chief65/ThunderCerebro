@@ -1,41 +1,56 @@
 name: ThunderCosmetics
-version: 1.0.0
+version: 2.0.0
 main: com.thunderstudios.cosmetics.ThunderCosmeticsPlugin
 api-version: '1.21'
 author: ThunderStudios
-description: Core unificado de cosméticos (Tags, ChatColor, Glow y Mascotas) para ThunderMC.
+description: Core unificado de cosmeticos (Etiquetas, Auras, Miniaturas y Colores de Chat) para ThunderMC.
 softdepend:
   - PlaceholderAPI
   - TAB
   - Vault
+  - packetevents
 
 commands:
-  cosmetics:
-    description: Comando principal de cosméticos de ThunderMC
-    aliases: [tc]
+  cosmeticos:
+    description: Abre el menu principal de cosmeticos de ThunderMC
+    aliases: [cosmetics, tc, armario]
     permission: thundercosmetics.use
   chatcolor:
-    description: Seleccionar o gestionar color de chat
+    description: Abre el menu de colores y formatos de chat
+    aliases: [cc]
+    permission: thundercosmetics.use
+  auras:
+    description: Abre el menu de auras de particulas
+    aliases: [aura]
     permission: thundercosmetics.use
   glow:
-    description: Activar o configurar resplandor (Glow)
+    description: Abre el menu de glows luminosos
+    aliases: [glows]
     permission: thundercosmetics.use
-  tags:
-    description: Seleccionar o gestionar títulos y tags cosméticos
-    aliases: [tag]
+  etiquetas:
+    description: Abre el menu de etiquetas cosmeticas
+    aliases: [etiqueta, tags, tag]
     permission: thundercosmetics.use
   alonsotags:
     description: Comando de compatibilidad con AlonsoTags
     permission: thundercosmetics.use
-  pets:
-    description: Invocar o gestionar compañeros y mascotas
-    aliases: [pet]
+  miniaturas:
+    description: Abre el menu de miniaturas cosmeticas
+    aliases: [miniatura, pets, pet, mascotas]
+    permission: thundercosmetics.use
+  trails:
+    description: Abre el menu de estelas de particulas
+    aliases: [trail, estelas, estela]
+    permission: thundercosmetics.use
+  mensajes:
+    description: Abre el menu de mensajes de entrada
+    aliases: [joinmessages, joinmessage, entrada]
     permission: thundercosmetics.use
 
 permissions:
   thundercosmetics.admin:
-    description: Acceso a todos los cosméticos y comandos administrativos
+    description: Acceso a todos los cosmeticos y comandos administrativos
     default: op
   thundercosmetics.use:
-    description: Permiso básico para usar cosméticos
+    description: Permiso basico para usar cosmeticos
     default: true

@@ -53,12 +53,16 @@ public class PetInstance {
 
             EntityEquipment eq = entity.getEquipment();
             if (eq != null) {
-                eq.setHelmet(HeadUtil.createCustomHead(model.getHeadTexture()));
+                eq.setHelmet(HeadUtil.createCustomHead(model.getHeadTexture(), player));
 
                 if (model.isHalfBody()) {
                     entity.setArms(true);
                     if (model.getChestplateMaterial() != null) {
                         ItemStack chest = new ItemStack(model.getChestplateMaterial());
+                        if (model.getChestplateColor() != null && chest.getItemMeta() instanceof org.bukkit.inventory.meta.LeatherArmorMeta leatherMeta) {
+                            leatherMeta.setColor(model.getChestplateColor());
+                            chest.setItemMeta(leatherMeta);
+                        }
                         if (model.getTrimPattern() != null && model.getTrimMaterial() != null) {
                             if (chest.getItemMeta() instanceof ArmorMeta armorMeta) {
                                 armorMeta.setTrim(new ArmorTrim(model.getTrimMaterial(), model.getTrimPattern()));
@@ -107,10 +111,14 @@ public class PetInstance {
             hiddenInSpectator = false;
             EntityEquipment eq = armorStand.getEquipment();
             if (eq != null) {
-                eq.setHelmet(HeadUtil.createCustomHead(model.getHeadTexture()));
+                eq.setHelmet(HeadUtil.createCustomHead(model.getHeadTexture(), player));
                 if (model.isHalfBody()) {
                     if (model.getChestplateMaterial() != null) {
                         ItemStack chest = new ItemStack(model.getChestplateMaterial());
+                        if (model.getChestplateColor() != null && chest.getItemMeta() instanceof org.bukkit.inventory.meta.LeatherArmorMeta leatherMeta) {
+                            leatherMeta.setColor(model.getChestplateColor());
+                            chest.setItemMeta(leatherMeta);
+                        }
                         if (model.getTrimPattern() != null && model.getTrimMaterial() != null) {
                             if (chest.getItemMeta() instanceof ArmorMeta armorMeta) {
                                 armorMeta.setTrim(new ArmorTrim(model.getTrimMaterial(), model.getTrimPattern()));

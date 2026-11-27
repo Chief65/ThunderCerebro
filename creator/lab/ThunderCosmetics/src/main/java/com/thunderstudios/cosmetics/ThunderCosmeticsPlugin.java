@@ -2,16 +2,23 @@ package com.thunderstudios.cosmetics;
 
 import com.thunderstudios.cosmetics.command.CosmeticsCommand;
 import com.thunderstudios.cosmetics.database.DatabaseManager;
+import com.thunderstudios.cosmetics.gui.CosmeticsMenuListener;
+import com.thunderstudios.cosmetics.gui.CosmeticsMenuManager;
+import com.thunderstudios.cosmetics.gui.MenuConfigManager;
 import com.thunderstudios.cosmetics.hook.AlonsoTagsCompatExpansion;
 import com.thunderstudios.cosmetics.hook.ThunderPapiExpansion;
 import com.thunderstudios.cosmetics.listener.ChatListener;
 import com.thunderstudios.cosmetics.listener.PlayerConnectionListener;
 import com.thunderstudios.cosmetics.model.CosmeticsManager;
 import com.thunderstudios.cosmetics.model.PlayerCosmetics;
+import com.thunderstudios.cosmetics.modules.aura.AuraParticleManager;
 import com.thunderstudios.cosmetics.modules.chatcolor.ChatColorManager;
 import com.thunderstudios.cosmetics.modules.glow.GlowManager;
+import com.thunderstudios.cosmetics.modules.glow.GlowPacketHook;
+import com.thunderstudios.cosmetics.modules.joinmessage.JoinMessageManager;
 import com.thunderstudios.cosmetics.modules.pet.PetManager;
 import com.thunderstudios.cosmetics.modules.tag.TagManager;
+import com.thunderstudios.cosmetics.modules.trail.TrailManager;
 import org.bukkit.Bukkit;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -24,7 +31,13 @@ public class ThunderCosmeticsPlugin extends JavaPlugin {
     private TagManager tagManager;
     private ChatColorManager chatColorManager;
     private GlowManager glowManager;
+    private GlowPacketHook glowPacketHook;
+    private AuraParticleManager auraParticleManager;
     private PetManager petManager;
+    private TrailManager trailManager;
+    private JoinMessageManager joinMessageManager;
+    private MenuConfigManager menuConfigManager;
+    private CosmeticsMenuManager menuManager;
 
     private BukkitTask petTickTask;
 
@@ -32,12 +45,10 @@ public class ThunderCosmeticsPlugin extends JavaPlugin {
     public void onEnable() {
         saveDefaultConfig();
 
-        // 1. Inicializar almacenamiento y manager de memoria
         this.databaseManager = new DatabaseManager(this);
         this.databaseManager.initialize();
         this.cosmeticsManager = new CosmeticsManager();
 
-        // 2. Inicializar módulos
         this.tagManager = new TagManager(this);
         this.tagManager.loadTags();
 
@@ -45,29 +56,49 @@ public class ThunderCosmeticsPlugin extends JavaPlugin {
         this.chatColorManager.loadColors();
 
         this.glowManager = new GlowManager(this);
+        this.glowManager.loadAuras();
+
+        if (Bukkit.getPluginManager().getPlugin("packetevents") != null) {
+            this.glowPacketHook = new GlowPacketHook(this.glowManager);
+            this.glowPacketHook.register();
+            this.glowManager.setPacketHook(this.glowPacketHook);
+            getLogger().info("PacketEvents conectado para compatibilidad de Glow con TAB.");
+        }
+
+        this.auraParticleManager = new AuraParticleManager(this);
+        this.auraParticleManager.loadAuras();
 
         this.petManager = new PetManager(this);
         this.petManager.loadPets();
 
-        // 3. Tarea de mascotas (tick suave cada 1 tick)
-        this.petTickTask = getServer().getScheduler().runTaskTimer(this, () -> {
-            petManager.tickAll();
-        }, 1L, 1L);
+        this.trailManager = new TrailManager(this);
+        this.trailManager.loadTrails();
 
-        // 4. Registrar Listeners
+        this.joinMessageManager = new JoinMessageManager(this);
+        this.joinMessageManager.loadMessages();
+
+        this.menuConfigManager = new MenuConfigManager(this);
+        this.menuConfigManager.loadAll();
+
+        this.menuManager = new CosmeticsMenuManager(this);
+
+        this.petTickTask = getServer().getScheduler().runTaskTimer(this, () -> petManager.tickAll(), 1L, 1L);
+
         getServer().getPluginManager().registerEvents(new PlayerConnectionListener(this), this);
         getServer().getPluginManager().registerEvents(new ChatListener(this), this);
+        getServer().getPluginManager().registerEvents(new CosmeticsMenuListener(this), this);
 
-        // 5. Registrar Comandos y Aliases
         CosmeticsCommand cmdExecutor = new CosmeticsCommand(this);
-        registerCmd("cosmetics", cmdExecutor);
+        registerCmd("cosmeticos", cmdExecutor);
         registerCmd("chatcolor", cmdExecutor);
+        registerCmd("auras", cmdExecutor);
         registerCmd("glow", cmdExecutor);
-        registerCmd("tags", cmdExecutor);
+        registerCmd("etiquetas", cmdExecutor);
+        registerCmd("miniaturas", cmdExecutor);
+        registerCmd("trails", cmdExecutor);
+        registerCmd("mensajes", cmdExecutor);
         registerCmd("alonsotags", cmdExecutor);
-        registerCmd("pets", cmdExecutor);
 
-        // 6. Integración con PlaceholderAPI
         if (Bukkit.getPluginManager().getPlugin("PlaceholderAPI") != null) {
             new ThunderPapiExpansion(this).register();
             new AlonsoTagsCompatExpansion(this).register();
@@ -89,7 +120,12 @@ public class ThunderCosmeticsPlugin extends JavaPlugin {
         reloadConfig();
         tagManager.loadTags();
         chatColorManager.loadColors();
+        glowManager.loadAuras();
+        auraParticleManager.loadAuras();
         petManager.loadPets();
+        trailManager.loadTrails();
+        joinMessageManager.loadMessages();
+        menuConfigManager.loadAll();
         getLogger().info("Configuraciones de ThunderCosmetics recargadas.");
     }
 
@@ -99,23 +135,27 @@ public class ThunderCosmeticsPlugin extends JavaPlugin {
             petTickTask.cancel();
             petTickTask = null;
         }
-
         if (petManager != null) {
             petManager.despawnAll();
         }
-
-        if (glowManager != null) {
-            glowManager.cleanupTeams();
+        if (glowPacketHook != null) {
+            glowPacketHook.unregister();
         }
-
-        // Guardado sincrónico final de perfiles antes de apagar
+        if (glowManager != null) {
+            glowManager.shutdown();
+        }
+        if (auraParticleManager != null) {
+            auraParticleManager.shutdown();
+        }
+        if (trailManager != null) {
+            trailManager.shutdown();
+        }
         if (cosmeticsManager != null && databaseManager != null) {
             for (PlayerCosmetics profile : cosmeticsManager.getAllProfiles()) {
                 databaseManager.savePlayerSync(profile);
             }
             databaseManager.close();
         }
-
         getLogger().info("ThunderCosmetics Core desactivado.");
     }
 
@@ -124,5 +164,10 @@ public class ThunderCosmeticsPlugin extends JavaPlugin {
     public TagManager getTagManager() { return tagManager; }
     public ChatColorManager getChatColorManager() { return chatColorManager; }
     public GlowManager getGlowManager() { return glowManager; }
+    public AuraParticleManager getAuraParticleManager() { return auraParticleManager; }
     public PetManager getPetManager() { return petManager; }
+    public TrailManager getTrailManager() { return trailManager; }
+    public JoinMessageManager getJoinMessageManager() { return joinMessageManager; }
+    public MenuConfigManager getMenuConfigManager() { return menuConfigManager; }
+    public CosmeticsMenuManager getMenuManager() { return menuManager; }
 }

@@ -1,0 +1,151 @@
+package com.thunderstudios.cosmetics.modules.glow;
+
+import com.github.retrooper.packetevents.PacketEvents;
+import com.github.retrooper.packetevents.event.PacketListenerAbstract;
+import com.github.retrooper.packetevents.event.PacketListenerPriority;
+import com.github.retrooper.packetevents.event.PacketSendEvent;
+import com.github.retrooper.packetevents.protocol.packettype.PacketType;
+import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerTeams;
+import com.thunderstudios.cosmetics.util.ColorUtil;
+import net.kyori.adventure.text.format.NamedTextColor;
+import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
+
+import java.util.Collection;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
+/**
+ * Intercepta paquetes TEAMS (incluidos los de TAB) para aplicar el NamedTextColor del Glow
+ * sin romper los prefijos ni scoreboards de TAB.
+ */
+public class GlowPacketHook extends PacketListenerAbstract {
+
+    private final GlowManager glowManager;
+    private final Map<String, String> playerToTeam = new ConcurrentHashMap<>();
+    private final Map<String, TeamSnapshot> teamSnapshots = new ConcurrentHashMap<>();
+
+    public GlowPacketHook(GlowManager glowManager) {
+        super(PacketListenerPriority.HIGH);
+        this.glowManager = glowManager;
+    }
+
+    public void register() {
+        PacketEvents.getAPI().getEventManager().registerListener(this);
+    }
+
+    public void unregister() {
+        PacketEvents.getAPI().getEventManager().unregisterListener(this);
+        playerToTeam.clear();
+        teamSnapshots.clear();
+    }
+
+    @Override
+    public void onPacketSend(PacketSendEvent event) {
+        if (event.getPacketType() != PacketType.Play.Server.TEAMS) {
+            return;
+        }
+
+        WrapperPlayServerTeams wrapper = new WrapperPlayServerTeams(event);
+        String teamName = wrapper.getTeamName();
+        WrapperPlayServerTeams.TeamMode mode = wrapper.getTeamMode();
+
+        if (mode == WrapperPlayServerTeams.TeamMode.REMOVE) {
+            teamSnapshots.remove(teamName);
+            return;
+        }
+
+        Collection<String> players = wrapper.getPlayers();
+        if (players != null && !players.isEmpty()
+                && (mode == WrapperPlayServerTeams.TeamMode.CREATE || mode == WrapperPlayServerTeams.TeamMode.ADD_ENTITIES)) {
+            for (String entry : players) {
+                playerToTeam.put(entry, teamName);
+            }
+        }
+
+        if (wrapper.getTeamInfo().isPresent()) {
+            WrapperPlayServerTeams.ScoreBoardTeamInfo info = wrapper.getTeamInfo().get();
+            // Guardar snapshot original (sin nuestro override) para poder restaurarlo al quitar glow
+            teamSnapshots.put(teamName, new TeamSnapshot(
+                    info.getDisplayName(),
+                    info.getPrefix(),
+                    info.getSuffix(),
+                    info.getTagVisibility(),
+                    info.getCollisionRule(),
+                    info.getColor(),
+                    info.getOptionData()
+            ));
+
+            NamedTextColor glowColor = findGlowColorForTeam(teamName, players);
+            if (glowColor != null && info.getColor() != glowColor) {
+                info.setColor(glowColor);
+                event.markForReEncode(true);
+            }
+        }
+    }
+
+    private NamedTextColor findGlowColorForTeam(String teamName, Collection<String> packetPlayers) {
+        if (packetPlayers != null) {
+            for (String entry : packetPlayers) {
+                NamedTextColor c = getActiveGlowColorByName(entry);
+                if (c != null) return c;
+            }
+        }
+        for (Map.Entry<String, String> e : playerToTeam.entrySet()) {
+            if (e.getValue().equals(teamName)) {
+                NamedTextColor c = getActiveGlowColorByName(e.getKey());
+                if (c != null) return c;
+            }
+        }
+        return null;
+    }
+
+    private NamedTextColor getActiveGlowColorByName(String playerName) {
+        Player p = Bukkit.getPlayerExact(playerName);
+        if (p == null) return null;
+        String active = glowManager.getActiveGlow(p.getUniqueId());
+        if (active == null) return null;
+        String resolved = glowManager.resolveEffectiveColor(p.getUniqueId(), active);
+        return ColorUtil.parseNamedColor(resolved);
+    }
+
+    /**
+     * Envia una actualizacion inmediata del color del Team del jugador a todos los jugadores online.
+     */
+    public void pushTeamColorUpdate(Player target, NamedTextColor overrideColor) {
+        String teamName = playerToTeam.get(target.getName());
+        if (teamName == null) return;
+        TeamSnapshot snap = teamSnapshots.get(teamName);
+        if (snap == null) return;
+
+        NamedTextColor colorToSend = overrideColor != null ? overrideColor : snap.originalColor();
+        WrapperPlayServerTeams.ScoreBoardTeamInfo updated = new WrapperPlayServerTeams.ScoreBoardTeamInfo(
+                snap.displayName(),
+                snap.prefix(),
+                snap.suffix(),
+                snap.tagVisibility(),
+                snap.collisionRule(),
+                colorToSend,
+                snap.optionData()
+        );
+        WrapperPlayServerTeams packet = new WrapperPlayServerTeams(
+                teamName,
+                WrapperPlayServerTeams.TeamMode.UPDATE,
+                updated
+        );
+
+        for (Player viewer : Bukkit.getOnlinePlayers()) {
+            PacketEvents.getAPI().getPlayerManager().sendPacket(viewer, packet);
+        }
+    }
+
+    private record TeamSnapshot(
+            net.kyori.adventure.text.Component displayName,
+            net.kyori.adventure.text.Component prefix,
+            net.kyori.adventure.text.Component suffix,
+            WrapperPlayServerTeams.NameTagVisibility tagVisibility,
+            WrapperPlayServerTeams.CollisionRule collisionRule,
+            NamedTextColor originalColor,
+            WrapperPlayServerTeams.OptionData optionData
+    ) {}
+}

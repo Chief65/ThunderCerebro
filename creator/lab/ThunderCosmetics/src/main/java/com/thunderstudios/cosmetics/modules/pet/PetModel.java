@@ -1,10 +1,12 @@
 package com.thunderstudios.cosmetics.modules.pet;
 
+import org.bukkit.Color;
 import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.inventory.meta.trim.TrimMaterial;
 import org.bukkit.inventory.meta.trim.TrimPattern;
 
+import java.util.Collections;
 import java.util.List;
 
 public class PetModel {
@@ -17,11 +19,13 @@ public class PetModel {
     private final String permission;
     private final int guiSlot;
     private final List<String> guiLore;
+    private final List<String> description;
 
     private final boolean halfBody;
     private final String headTexture;
 
     private final Material chestplateMaterial;
+    private final Color chestplateColor;
     private final TrimPattern trimPattern;
     private final TrimMaterial trimMaterial;
     private final Material mainHandMaterial;
@@ -40,9 +44,9 @@ public class PetModel {
     private final int particleInterval;
 
     public PetModel(String id, String name, PetQuality quality, int phase, int requiredLevel,
-                    String permission, int guiSlot, List<String> guiLore,
+                    String permission, int guiSlot, List<String> guiLore, List<String> description,
                     boolean halfBody, String headTexture,
-                    Material chestplateMaterial, TrimPattern trimPattern, TrimMaterial trimMaterial,
+                    Material chestplateMaterial, Color chestplateColor, TrimPattern trimPattern, TrimMaterial trimMaterial,
                     Material mainHandMaterial,
                     double offsetRight, double offsetBehind, double offsetHeight,
                     boolean bobbingEnabled, double bobbingAmplitude, double bobbingSpeed,
@@ -54,10 +58,12 @@ public class PetModel {
         this.requiredLevel = requiredLevel;
         this.permission = permission;
         this.guiSlot = guiSlot;
-        this.guiLore = guiLore;
+        this.guiLore = guiLore != null ? guiLore : Collections.emptyList();
+        this.description = description != null ? description : Collections.emptyList();
         this.halfBody = halfBody;
         this.headTexture = headTexture;
         this.chestplateMaterial = chestplateMaterial;
+        this.chestplateColor = chestplateColor;
         this.trimPattern = trimPattern;
         this.trimMaterial = trimMaterial;
         this.mainHandMaterial = mainHandMaterial;
@@ -81,9 +87,11 @@ public class PetModel {
     public String getPermission() { return permission; }
     public int getGuiSlot() { return guiSlot; }
     public List<String> getGuiLore() { return guiLore; }
+    public List<String> getDescription() { return description; }
     public boolean isHalfBody() { return halfBody; }
     public String getHeadTexture() { return headTexture; }
     public Material getChestplateMaterial() { return chestplateMaterial; }
+    public Color getChestplateColor() { return chestplateColor; }
     public TrimPattern getTrimPattern() { return trimPattern; }
     public TrimMaterial getTrimMaterial() { return trimMaterial; }
     public Material getMainHandMaterial() { return mainHandMaterial; }

@@ -1,0 +1,123 @@
+{
+  "source": "Minecraft Java Edition Official Client JAR",
+  "minecraftVersion": "1.21.11",
+  "note": "Las particulas DUST se colorean multiplicando generic_0..7.png por el RGB de DustOptions; sculk_soul_* y trial_spawner_detection_* usan su propia textura sin tinte RGB.",
+  "files": [
+    {
+      "file": "assets/particles/generic_0.png",
+      "sourceInJar": "assets/minecraft/textures/particle/generic_0.png"
+    },
+    {
+      "file": "assets/particles/generic_1.png",
+      "sourceInJar": "assets/minecraft/textures/particle/generic_1.png"
+    },
+    {
+      "file": "assets/particles/generic_2.png",
+      "sourceInJar": "assets/minecraft/textures/particle/generic_2.png"
+    },
+    {
+      "file": "assets/particles/generic_3.png",
+      "sourceInJar": "assets/minecraft/textures/particle/generic_3.png"
+    },
+    {
+      "file": "assets/particles/generic_4.png",
+      "sourceInJar": "assets/minecraft/textures/particle/generic_4.png"
+    },
+    {
+      "file": "assets/particles/generic_5.png",
+      "sourceInJar": "assets/minecraft/textures/particle/generic_5.png"
+    },
+    {
+      "file": "assets/particles/generic_6.png",
+      "sourceInJar": "assets/minecraft/textures/particle/generic_6.png"
+    },
+    {
+      "file": "assets/particles/generic_7.png",
+      "sourceInJar": "assets/minecraft/textures/particle/generic_7.png"
+    },
+    {
+      "file": "assets/particles/sculk_soul_0.png",
+      "sourceInJar": "assets/minecraft/textures/particle/sculk_soul_0.png"
+    },
+    {
+      "file": "assets/particles/sculk_soul_1.png",
+      "sourceInJar": "assets/minecraft/textures/particle/sculk_soul_1.png"
+    },
+    {
+      "file": "assets/particles/sculk_soul_10.png",
+      "sourceInJar": "assets/minecraft/textures/particle/sculk_soul_10.png"
+    },
+    {
+      "file": "assets/particles/sculk_soul_2.png",
+      "sourceInJar": "assets/minecraft/textures/particle/sculk_soul_2.png"
+    },
+    {
+      "file": "assets/particles/sculk_soul_3.png",
+      "sourceInJar": "assets/minecraft/textures/particle/sculk_soul_3.png"
+    },
+    {
+      "file": "assets/particles/sculk_soul_4.png",
+      "sourceInJar": "assets/minecraft/textures/particle/sculk_soul_4.png"
+    },
+    {
+      "file": "assets/particles/sculk_soul_5.png",
+      "sourceInJar": "assets/minecraft/textures/particle/sculk_soul_5.png"
+    },
+    {
+      "file": "assets/particles/sculk_soul_6.png",
+      "sourceInJar": "assets/minecraft/textures/particle/sculk_soul_6.png"
+    },
+    {
+      "file": "assets/particles/sculk_soul_7.png",
+      "sourceInJar": "assets/minecraft/textures/particle/sculk_soul_7.png"
+    },
+    {
+      "file": "assets/particles/sculk_soul_8.png",
+      "sourceInJar": "assets/minecraft/textures/particle/sculk_soul_8.png"
+    },
+    {
+      "file": "assets/particles/sculk_soul_9.png",
+      "sourceInJar": "assets/minecraft/textures/particle/sculk_soul_9.png"
+    },
+    {
+      "file": "assets/particles/trial_spawner_detection_0.png",
+      "sourceInJar": "assets/minecraft/textures/particle/trial_spawner_detection_0.png"
+    },
+    {
+      "file": "assets/particles/trial_spawner_detection_1.png",
+      "sourceInJar": "assets/minecraft/textures/particle/trial_spawner_detection_1.png"
+    },
+    {
+      "file": "assets/particles/trial_spawner_detection_2.png",
+      "sourceInJar": "assets/minecraft/textures/particle/trial_spawner_detection_2.png"
+    },
+    {
+      "file": "assets/particles/trial_spawner_detection_3.png",
+      "sourceInJar": "assets/minecraft/textures/particle/trial_spawner_detection_3.png"
+    },
+    {
+      "file": "assets/particles/trial_spawner_detection_4.png",
+      "sourceInJar": "assets/minecraft/textures/particle/trial_spawner_detection_4.png"
+    },
+    {
+      "file": "assets/particles/trial_spawner_detection_ominous_0.png",
+      "sourceInJar": "assets/minecraft/textures/particle/trial_spawner_detection_ominous_0.png"
+    },
+    {
+      "file": "assets/particles/trial_spawner_detection_ominous_1.png",
+      "sourceInJar": "assets/minecraft/textures/particle/trial_spawner_detection_ominous_1.png"
+    },
+    {
+      "file": "assets/particles/trial_spawner_detection_ominous_2.png",
+      "sourceInJar": "assets/minecraft/textures/particle/trial_spawner_detection_ominous_2.png"
+    },
+    {
+      "file": "assets/particles/trial_spawner_detection_ominous_3.png",
+      "sourceInJar": "assets/minecraft/textures/particle/trial_spawner_detection_ominous_3.png"
+    },
+    {
+      "file": "assets/particles/trial_spawner_detection_ominous_4.png",
+      "sourceInJar": "assets/minecraft/textures/particle/trial_spawner_detection_ominous_4.png"
+    }
+  ]
+}

@@ -95,6 +95,26 @@ public class ThunderPapiExpansion extends PlaceholderExpansion {
             return String.valueOf(plugin.getPetManager().getActivePetId(uuid) != null);
         }
 
+        // Placeholders de Trails
+        if (lower.equals("trail")) {
+            var trail = plugin.getTrailManager().getActiveTrail(uuid);
+            return trail != null ? trail.getDisplayName() : "";
+        }
+        if (lower.equals("trail_id")) {
+            String tId = plugin.getTrailManager().getActiveTrailId(uuid);
+            return tId != null ? tId : "none";
+        }
+
+        // Placeholders de Auras (particulas) y Mensajes de Entrada
+        if (lower.equals("aura_id")) {
+            String aId = plugin.getAuraParticleManager().getActiveAuraId(uuid);
+            return aId != null ? aId : "none";
+        }
+        if (lower.equals("join_message_id")) {
+            String jId = plugin.getJoinMessageManager().getActiveMessageId(uuid);
+            return jId != null ? jId : "none";
+        }
+
         return null;
     }
 }

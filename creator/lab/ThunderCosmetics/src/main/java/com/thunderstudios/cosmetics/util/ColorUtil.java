@@ -2,7 +2,7 @@ package com.thunderstudios.cosmetics.util;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
-import net.kyori.adventure.text.format.TextColor;
+import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.ChatColor;
@@ -14,24 +14,22 @@ public final class ColorUtil {
 
     private static final Pattern HEX_PATTERN = Pattern.compile("&#([A-Fa-f0-9]{6})");
     private static final MiniMessage MINI_MESSAGE = MiniMessage.miniMessage();
-    private static final LegacyComponentSerializer LEGACY_AMPERSAND = LegacyComponentSerializer.legacyAmpersand();
     private static final LegacyComponentSerializer LEGACY_SECTION = LegacyComponentSerializer.legacySection();
 
     private ColorUtil() {}
 
     /**
-     * Convierte códigos de color estándar (&a, &1, etc.) y hexadecimales (&#RRGGBB)
-     * a códigos de formato nativos de Minecraft con §.
+     * Convierte codigos de color estandar (&a, &1, etc.) y hexadecimales (&#RRGGBB)
+     * a codigos de formato nativos de Minecraft con §.
      */
     public static String colorize(String text) {
         if (text == null || text.isEmpty()) {
             return "";
         }
 
-        // Si contiene MiniMessage tags (<gradient: ...>, etc.), parsear con MiniMessage primero
-        if (text.contains("<") && text.contains(">")) {
+        if (hasMiniMessageColorTag(text)) {
             try {
-                Component comp = MINI_MESSAGE.deserialize(text);
+                Component comp = MINI_MESSAGE.deserialize(legacyToMiniMessage(text));
                 return LEGACY_SECTION.serialize(comp);
             } catch (Exception ignored) {
             }
@@ -53,15 +51,15 @@ public final class ColorUtil {
     }
 
     /**
-     * Convierte texto a Componente Adventure respetando MiniMessage o colores clásicos.
+     * Convierte texto a Componente Adventure respetando &, &#RRGGBB y MiniMessage (<gradient:>, <rainbow>).
      */
     public static Component parseComponent(String text) {
         if (text == null || text.isEmpty()) {
             return Component.empty();
         }
-        if (text.contains("<") && text.contains(">")) {
+        if (hasMiniMessageColorTag(text)) {
             try {
-                return MINI_MESSAGE.deserialize(text);
+                return MINI_MESSAGE.deserialize(legacyToMiniMessage(text));
             } catch (Exception ignored) {
             }
         }
@@ -69,7 +67,42 @@ public final class ColorUtil {
     }
 
     /**
-     * Parsea un NamedTextColor a partir de un nombre estándar (red, yellow, gold, etc.).
+     * Igual que parseComponent, pero desactiva la cursiva por defecto de nombres y lores de items.
+     */
+    public static Component parseItemComponent(String text) {
+        return parseComponent(text).decorationIfAbsent(TextDecoration.ITALIC, TextDecoration.State.FALSE);
+    }
+
+    private static boolean hasMiniMessageColorTag(String text) {
+        return text.contains("<gradient:") || text.contains("<rainbow>") || text.contains("<shadow:");
+    }
+
+    private static String legacyToMiniMessage(String text) {
+        String out = HEX_PATTERN.matcher(text).replaceAll("<#$1>");
+        out = out.replace("&0", "<black>").replace("&1", "<dark_blue>")
+                 .replace("&2", "<dark_green>").replace("&3", "<dark_aqua>")
+                 .replace("&4", "<dark_red>").replace("&5", "<dark_purple>")
+                 .replace("&6", "<gold>").replace("&7", "<gray>")
+                 .replace("&8", "<dark_gray>").replace("&9", "<blue>")
+                 .replace("&a", "<green>").replace("&b", "<aqua>")
+                 .replace("&c", "<red>").replace("&d", "<light_purple>")
+                 .replace("&e", "<yellow>").replace("&f", "<white>")
+                 .replace("&l", "<bold>").replace("&o", "<italic>")
+                 .replace("&n", "<underlined>").replace("&m", "<strikethrough>")
+                 .replace("&k", "<obfuscated>").replace("&r", "<reset>");
+        return out;
+    }
+
+    public static String stripAll(String text) {
+        if (text == null || text.isEmpty()) return "";
+        String noHex = HEX_PATTERN.matcher(text).replaceAll("");
+        String noMini = noHex.replaceAll("<[^>]+>", "");
+        String noLegacy = noMini.replaceAll("[&§][0-9a-fA-Fk-oK-OrRxX]", "");
+        return noLegacy.trim();
+    }
+
+    /**
+     * Parsea un NamedTextColor a partir de un nombre estandar (red, yellow, gold, etc.).
      */
     public static NamedTextColor parseNamedColor(String name) {
         if (name == null) return NamedTextColor.WHITE;

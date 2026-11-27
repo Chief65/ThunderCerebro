@@ -1,0 +1,161 @@
+# ==============================================================
+#          THUNDERCOSMETICS - CONFIG DE MENU: COLORES Y FORMATOS DE CHAT
+# ==============================================================
+
+title: "&0&l|&r &0Cosmeticos &0▶ &8Colores de Chat"
+shadows-title: "&0&l|&r &0Cosmeticos &0▶ &8Sombras de Chat"
+formats-title: "&0&l|&r &0Cosmeticos &0▶ &8Formatos de Chat"
+category-name: "Colores de Chat"
+shadows-category-name: "Sombras de Chat"
+formats-category-name: "Formatos de Chat"
+
+lore-states:
+  selected: "&a✔ Seleccionado"
+  unlocked: "&#FEEB00▶ Click: Seleccionar"
+  locked: "&c🔒 Bloqueado"
+  preview-line: "&7Vista previa: {preview}"
+
+header-empty:
+  name: "&cSin color de chat equipado"
+  lore:
+    - "&8ɪɴꜰᴏʀᴍᴀᴄɪᴏɴ"
+    - ""
+    - " &7No tienes ningun"
+    - " &7cosmetico activo"
+    - ""
+
+empty-catalog:
+  name: "&cNo tienes cosmeticos"
+  lore:
+    - "&8ɪɴꜰᴏʀᴍᴀᴄɪᴏɴ"
+    - ""
+    - " &7Consigue cosmeticos en:"
+    - " &8&l| &f&ntienda.thundermc.es"
+    - ""
+  hint-show-all: "&8(Usa el Catalejo ↗ para ver todos)"
+
+navbar:
+  store:
+    name: "&#FEEB00Tienda Oficial"
+    lore:
+      - "&8ʙᴏᴛᴏɴ ɪɴᴛᴇʀᴀᴄᴛɪᴠᴏ"
+      - ""
+      - "&7Desbloquea cosmeticos"
+      - ""
+      - "&#FEEB00▶ Click para ir"
+  clear:
+    name: "&#FEEB00Limpiar Cosmeticos"
+    lore:
+      - "&8ʙᴏᴛᴏɴ ɪɴᴛᴇʀᴀᴄᴛɪᴠᴏ"
+      - ""
+      - " &7Retira todos los cosmeticos"
+      - " &7que tienes equipados."
+      - ""
+      - "&#FEEB00▶ Clic para limpiar"
+  compass:
+    name: "&#FEEB00Cambiar Categoria"
+    lore:
+      - "&8ʙᴏᴛᴏɴ ɪɴᴛᴇʀᴀᴄᴛɪᴠᴏ"
+      - ""
+      - " &8ᴄᴀᴛᴇɢᴏʀɪᴀꜱ"
+      - " &7● Etiquetas"
+      - " &7● Glows"
+      - " &7● Auras"
+      - " &7● Miniaturas"
+      - " &#FEEB00● Chatcolor"
+      - " &7● Trails"
+      - " &7● Bienvenidas"
+      - ""
+      - "&#FEEB00▶ Clic para cambiar"
+  comparator-to-formats:
+    name: "&#FEEB00Formatos de Chat"
+    lore:
+      - "&8ʙᴏᴛᴏɴ ɪɴᴛᴇʀᴀᴄᴛɪᴠᴏ"
+      - ""
+      - " &7Combina negrita, cursiva,"
+      - " &7subrayado, tachado o magico."
+      - ""
+      - "&#FEEB00▶ Clic para abrir formatos"
+  comparator-to-colors:
+    name: "&#FEEB00Volver a Colores"
+    lore:
+      - "&8ʙᴏᴛᴏɴ ɪɴᴛᴇʀᴀᴄᴛɪᴠᴏ"
+      - ""
+      - " &7Regresa al selector de"
+      - " &7colores y gradientes."
+      - ""
+      - "&#FEEB00▶ Clic para volver"
+  to-shadows:
+    name: "&#FEEB00Sombras de Chat"
+    lore:
+      - "&8ʙᴏᴛᴏɴ ɪɴᴛᴇʀᴀᴄᴛɪᴠᴏ"
+      - ""
+      - " &7Anade sombras de colores"
+      - " &7a tus mensajes en el chat."
+      - ""
+      - "&#FEEB00▶ Clic para abrir sombras"
+  shadow-to-colors:
+    name: "&#FEEB00Volver a Colores"
+    lore:
+      - "&8ʙᴏᴛᴏɴ ɪɴᴛᴇʀᴀᴄᴛɪᴠᴏ"
+      - ""
+      - " &7Regresa al selector de"
+      - " &7colores y gradientes."
+      - ""
+      - "&#FEEB00▶ Clic para volver"
+  spyglass:
+    name: "&#FEEB00Catalogo Completo"
+    lore:
+      - "&8ʙᴏᴛᴏɴ ɪɴᴛᴇʀᴀᴄᴛɪᴠᴏ"
+      - ""
+      - "&7Revisa todos los"
+      - "&7colores disponibles"
+      - ""
+      - " &8ᴇꜱᴛᴀᴅᴏ"
+      - " &#FEEB00● Mis Colores"
+      - " &7● Catalogo Completo"
+      - ""
+      - "&#FEEB00▶ Clic para alternar"
+    lore-all:
+      - "&8ʙᴏᴛᴏɴ ɪɴᴛᴇʀᴀᴄᴛɪᴠᴏ"
+      - ""
+      - "&7Revisa todos los"
+      - "&7colores disponibles"
+      - ""
+      - " &8ᴇꜱᴛᴀᴅᴏ"
+      - " &7● Mis Colores"
+      - " &#FEEB00● Catalogo Completo"
+      - ""
+      - "&#FEEB00▶ Clic para alternar"
+
+chat-formats:
+  BOLD:
+    name: "&#FEEB00&lNegrita"
+    quality: "RARA"
+    description:
+      - "&7Resalta tus mensajes en el chat"
+      - "&7con un trazo grueso y llamativo."
+  ITALIC:
+    name: "&#1DC8FF&oCursiva"
+    quality: "SUPER"
+    description:
+      - "&7Inclina tus palabras en el chat"
+      - "&7para dar un toque elegante."
+  UNDERLINE:
+    name: "&#3CDB10&nSubrayado"
+    quality: "RARA"
+    description:
+      - "&7Añade una linea inferior a todo"
+      - "&7tu texto en el chat general."
+  STRIKETHROUGH:
+    name: "&#D02626&mTachado"
+    quality: "EPICA"
+    description:
+      - "&7Cruza tus mensajes con una linea"
+      - "&7horizontal de estilo unico."
+  OBFUSCATED:
+    name: "&#EFFF00Magico &7(&kabc&7)"
+    quality: "DIVINA"
+    description:
+      - "&7Codifica tus letras con caracteres"
+      - "&7en movimiento constante."
