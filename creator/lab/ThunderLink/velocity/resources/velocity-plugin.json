@@ -1,0 +1,18 @@
+{
+  "id": "thunderlink",
+  "name": "ThunderLink",
+  "version": "1.0.0",
+  "description": "Sistema de vinculacion ThunderMC <-> Discord para Velocity",
+  "authors": ["ThunderStudios"],
+  "dependencies": [
+    {
+      "id": "mysqlandconfigurateforvelocity",
+      "optional": false
+    },
+    {
+      "id": "floodgate",
+      "optional": true
+    }
+  ],
+  "main": "com.thundermc.thunderlink.velocity.ThunderLinkVelocity"
+}

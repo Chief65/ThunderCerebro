@@ -1,0 +1,16 @@
+# ThunderLink - Configuracion Paper (Sandbox / Survival)
+mysql:
+  host: mia-241005.bloom.host
+  port: 3306
+  database: s114753_discordlink
+  username: CAMBIAR_USUARIO
+  password: CAMBIAR_PASSWORD
+  use-ssl: false
+  pool-size: 4
+
+security:
+  unlink-cooldown-days: 7
+
+otp:
+  length: 8
+  ttl-seconds: 300

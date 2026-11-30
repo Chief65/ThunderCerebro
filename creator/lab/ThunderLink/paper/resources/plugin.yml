@@ -1,0 +1,20 @@
+name: ThunderLink
+version: 1.0.0
+main: com.thundermc.thunderlink.paper.ThunderLinkPaper
+api-version: '1.21'
+authors: [ThunderStudios]
+description: Sistema de vinculacion ThunderMC <-> Discord (Paper 1.21.11)
+softdepend: [PlaceholderAPI, floodgate]
+libraries:
+  - com.mysql:mysql-connector-j:9.1.0
+
+commands:
+  discordlink:
+    description: Genera tu codigo para vincular tu cuenta con Discord
+    aliases: [vincular, link]
+  desvincular:
+    description: Desvincula tu cuenta de Discord actual
+    aliases: [unlink, discordunlink]
+  cuenta:
+    description: Consulta el estado de vinculacion de tu cuenta
+    aliases: [discordaccount]

@@ -1793,6 +1793,25 @@ async def on_sorteo_estado(inter: Interaction) -> None:
 
 
 # =============================================================================
+# HANDLERS — THUNDERLINK (VINCULACIÓN MINECRAFT ↔ DISCORD)
+# =============================================================================
+
+try:
+    from thunderlink_module import register_thunderlink
+
+    register_thunderlink(
+        route=route,
+        itype=IType,
+        discord_request=discord_request,
+        setting=_setting,
+        guild_id=GUILD_ID,
+        log=log,
+    )
+except Exception as _tl_exc:
+    log.warning("No se pudo cargar thunderlink_module: %s", _tl_exc)
+
+
+# =============================================================================
 # AUTO-DEPLOY PIPELINE (HOT-RELOAD, VERIFICACIÓN Y GESTIÓN DE CÓDIGO)
 # =============================================================================
 

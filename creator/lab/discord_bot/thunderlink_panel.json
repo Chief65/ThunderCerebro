@@ -1,0 +1,37 @@
+{
+  "embeds": [
+    {
+      "title": "⚡ ᴠɪɴᴄᴜʟᴀᴄɪᴏ́ɴ ᴛʜᴜɴᴅᴇʀᴍᴄ ↔ ᴅɪsᴄᴏʀᴅ",
+      "color": 16706304,
+      "description": "Enlaza tu cuenta de **Minecraft** con **Discord** para desbloquear accesos exclusivos, recompensas de Boosters, sorteos verificados y beneficios en el servidor.\n\n**ᴘᴀsᴏs ᴘᴀʀᴀ ᴠɪɴᴄᴜʟᴀʀ:**\n**1.** Entra al servidor y ejecuta **`/discordlink`**.\n**2.** Copia el código temporal de 8 caracteres.\n**3.** Pulsa **Vincular Cuenta** abajo e introduce tu código.\n\n> 🛡️ *Requisito anti-alts: tu cuenta de Discord debe tener al menos **14 días** de antigüedad.*",
+      "footer": {
+        "text": "ThunderMC · Sistema Oficial de Vinculación"
+      }
+    }
+  ],
+  "components": [
+    {
+      "type": 1,
+      "components": [
+        {
+          "type": 2,
+          "style": 3,
+          "label": "Vincular Cuenta",
+          "custom_id": "tl_open_link_modal",
+          "emoji": {
+            "name": "⚡"
+          }
+        },
+        {
+          "type": 2,
+          "style": 2,
+          "label": "Mi Estado",
+          "custom_id": "tl_check_status",
+          "emoji": {
+            "name": "🔍"
+          }
+        }
+      ]
+    }
+  ]
+}
