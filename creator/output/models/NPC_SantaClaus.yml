@@ -1,0 +1,19 @@
+NPC_SantaClaus:
+  Type: VILLAGER
+  Display: '&c&lSanta Claus'
+  Health: 100
+  Options:
+    NoAI: true
+    Silent: true
+    Invincible: true
+    KnockbackResistance: 1.0
+    Collidable: false
+    Despawn: false
+    Persistent: true
+    PreventOtherDrops: true
+  AIGoalSelectors:
+    - clear
+  AITargetSelectors:
+    - clear
+  Skills:
+    - model{mid=santa_claus;n=false;i=true} @self ~onSpawn
