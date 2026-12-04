@@ -1,0 +1,23 @@
+NPC_CerdoRey:
+  Type: VILLAGER
+  Display: '&6&lRey Cerdo'
+  Health: 100
+  Options:
+    NoAI: true
+    Silent: true
+    Invincible: true
+    KnockbackResistance: 1.0
+    Collidable: false
+    Despawn: false
+    Persistent: true
+    PreventOtherDrops: true
+  AIGoalSelectors:
+    - clear
+  AITargetSelectors:
+    - clear
+  Skills:
+    - model{mid=cerdo_rey;n=false;i=true} @self ~onSpawn
+    - state{mid=cerdo_rey;s=idle} @self ~onSpawn
+    - particles{particle=SMOKE;amount=1;hSpread=0.06;vSpread=0.04;speed=0.01;y=0.86;forwardOffset=-0.34} @self ~onTimer:6
+    - particles{particle=CAMPFIRE_COSY_SMOKE;amount=1;hSpread=0.04;vSpread=0.03;speed=0.008;y=0.82;forwardOffset=-0.34} @self ~onTimer:14
+    - sound{s=entity.pig.ambient;v=0.55;p=1.55} @self ~onTimer:90

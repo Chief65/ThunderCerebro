@@ -1,0 +1,10 @@
+{
+  "christmas_village": {
+    "sounds": [
+      {
+        "name": "christmas_set:christmas_village",
+        "stream": true
+      }
+    ]
+  }
+}

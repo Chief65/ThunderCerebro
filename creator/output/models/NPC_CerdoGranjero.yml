@@ -1,0 +1,20 @@
+NPC_CerdoGranjero:
+  Type: VILLAGER
+  Display: '&e&lCerdo Granjero'
+  Health: 100
+  Options:
+    NoAI: true
+    Silent: true
+    Invincible: true
+    KnockbackResistance: 1.0
+    Collidable: false
+    Despawn: false
+    Persistent: true
+    PreventOtherDrops: true
+  AIGoalSelectors:
+    - clear
+  AITargetSelectors:
+    - clear
+  Skills:
+    - model{mid=cerdo_granjero;n=false;i=true} @self ~onSpawn
+    - state{mid=cerdo_granjero;s=idle} @self ~onSpawn

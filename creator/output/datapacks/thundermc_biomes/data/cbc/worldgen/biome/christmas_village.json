@@ -1,0 +1,60 @@
+{
+  "temperature": 0.0,
+  "downfall": 0.8,
+  "has_precipitation": true,
+  "effects": {
+    "water_color": "#4B86B4",
+    "grass_color": "#7AA899",
+    "foliage_color": "#5D8F7F",
+    "dry_foliage_color": "#8BA89E"
+  },
+  "attributes": {
+    "minecraft:visual/sky_color": "#9BC4E2",
+    "minecraft:visual/fog_color": "#DCEAF5",
+    "minecraft:visual/fog_start_distance": 24.0,
+    "minecraft:visual/fog_end_distance": 135.0,
+    "minecraft:visual/sky_fog_end_distance": 180.0,
+    "minecraft:visual/water_fog_color": "#7BA8C9",
+    "minecraft:visual/cloud_color": "#FFF0F6FC",
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:snowflake"
+        },
+        "probability": 0.018
+      }
+    ],
+    "minecraft:audio/ambient_sounds": {
+      "loop": {
+        "sound_id": "christmas_set:christmas_village"
+      }
+    },
+    "minecraft:audio/background_music": {},
+    "minecraft:audio/music_volume": 0.0
+  },
+  "carvers": [],
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "spawners": {
+    "monster": [],
+    "creature": [],
+    "ambient": [],
+    "underground_water_creature": [],
+    "axolotls": [],
+    "misc": [],
+    "water_creature": [],
+    "water_ambient": []
+  },
+  "spawn_costs": {}
+}

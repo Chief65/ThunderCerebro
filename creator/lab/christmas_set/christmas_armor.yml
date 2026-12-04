@@ -1,0 +1,84 @@
+info:
+  namespace: christmas_set
+equipments:
+  christmas_armor:
+    type: armor
+    layer_1: armor/christmas_armor/layer_1
+    layer_2: armor/christmas_armor/layer_2
+items:
+  christmas_armor_helmet:
+    display_name: christmas Helmet
+    permission: christmas_armor
+    resource:
+      material: IRON_HELMET
+      generate: true
+      textures:
+      - item/christmas_armor/helmet
+    durability:
+      max_custom_durability: 275
+    equipment:
+      id: christmas_set:christmas_armor
+    specific_properties:
+      armor:
+        slot: head
+    attribute_modifiers:
+      head:
+        armor: 9
+        armorToughness: 1
+  christmas_armor_chestplate:
+    display_name: christmas Chestplate
+    permission: christmas_armor
+    resource:
+      material: IRON_CHESTPLATE
+      generate: true
+      textures:
+      - item/christmas_armor/chestplate
+    durability:
+      max_custom_durability: 400
+    equipment:
+      id: christmas_set:christmas_armor
+    specific_properties:
+      armor:
+        slot: chest
+    attribute_modifiers:
+      chest:
+        armor: 7
+        armorToughness: 1
+  christmas_armor_leggings:
+    display_name: christmas Leggings
+    permission: christmas_armor
+    resource:
+      material: IRON_LEGGINGS
+      generate: true
+      textures:
+      - item/christmas_armor/leggings
+    durability:
+      max_custom_durability: 375
+    equipment:
+      id: christmas_set:christmas_armor
+    specific_properties:
+      armor:
+        slot: legs
+    attribute_modifiers:
+      legs:
+        armor: 5
+        armorToughness: 1
+  christmas_armor_boots:
+    display_name: christmas Boots
+    permission: christmas_armor
+    resource:
+      material: IRON_BOOTS
+      generate: true
+      textures:
+      - item/christmas_armor/boots
+    durability:
+      max_custom_durability: 325
+    equipment:
+      id: christmas_set:christmas_armor
+    specific_properties:
+      armor:
+        slot: FEET
+    attribute_modifiers:
+      feet:
+        armor: 3
+        armorToughness: 1
