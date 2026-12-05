@@ -1,0 +1,50 @@
+ItemsAdder resource-pack diagnostics
+
+## Custom model data collisions (1)
+
+Material/CMD: LIGHT_GRAY_DYE/4534101
+Requested by: cubees:frost_breathing_7
+File: /contents/configs/cuboss/cuboss-frosty-particles.yml
+Reserved in storage/items_ids_cache.yml by: [cubees:frost_breathing_1]
+
+## Missing textures (10)
+
+Texture 'cubees:cuboss_cubees/cubee-conduit' not found; referenced by 1 model:
+  - assets/cubees/models/item/ia_auto/cubees-icon-conduit.json
+  Check the namespace and path for typos
+
+Texture 'cubees:cuboss_cubees/cubee-crystal' not found; referenced by 1 model:
+  - assets/cubees/models/item/ia_auto/cubees-icon-crystal.json
+  Check the namespace and path for typos
+
+Texture 'cubees:cuboss_cubees/cubee-feral' not found; referenced by 1 model:
+  - assets/cubees/models/item/ia_auto/cubees-icon-feral.json
+  Check the namespace and path for typos
+
+Texture 'cubees:cuboss_cubees/cubee-golem' not found; referenced by 1 model:
+  - assets/cubees/models/item/ia_auto/cubees-icon-golem.json
+  Check the namespace and path for typos
+
+Texture 'cubees:cuboss_cubees/cubee-imperial' not found; referenced by 1 model:
+  - assets/cubees/models/item/ia_auto/cubees-icon-imperial.json
+  Check the namespace and path for typos
+
+Texture 'cubees:cuboss_cubees/cubee-inferno' not found; referenced by 1 model:
+  - assets/cubees/models/item/ia_auto/cubees-icon-inferno.json
+  Check the namespace and path for typos
+
+Texture 'cubees:cuboss_cubees/cubee-rubiks' not found; referenced by 1 model:
+  - assets/cubees/models/item/ia_auto/cubees-icon-rubiks.json
+  Check the namespace and path for typos
+
+Texture 'cubees:cuboss_cubees/cubee-runic' not found; referenced by 1 model:
+  - assets/cubees/models/item/ia_auto/cubees-icon-runic.json
+  Check the namespace and path for typos
+
+Texture 'cubees:cuboss_cubees/cubee-undead' not found; referenced by 1 model:
+  - assets/cubees/models/item/ia_auto/cubees-icon-undead.json
+  Check the namespace and path for typos
+
+Texture 'cubees:cuboss_cubees/cubee-void' not found; referenced by 1 model:
+  - assets/cubees/models/item/ia_auto/cubees-icon-void.json
+  Check the namespace and path for typos

@@ -1,0 +1,24 @@
+info:
+  namespace: christmas_icons_custom
+items:
+  cabeza_santa:
+    display_name: "&c&lCabeza de Santa Claus"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/cabeza_santa
+  moneda_navidad:
+    display_name: "&6&lMoneda de Oro Navideña"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/moneda_navidad
+  moneda_base:
+    display_name: "&6&lMoneda de Oro Base"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/moneda_base

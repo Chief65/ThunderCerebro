@@ -1,0 +1,351 @@
+
+
+Cuboss-Frosty-Spawn:
+  Skills:
+  # - barCreate{
+  #   name="Dummy";
+  #   display="&f&l<caster.name>";
+  #   value=0;color=WHITE;
+  #   style=SOLID
+  #   } @self
+  #- sound{s=horn;sc=MASTER;pitch=0.9;v=2} @selflocation ~onDeath
+  - sound{s=cuboss_frosty:frost_spawn;sc=HOSTILE;pitch=1;v=4} @selflocation
+  - delay 99
+  - look{force=true} @NearestPlayer{radius=100}
+  - delay 1
+  - addtag{t=SPAWNED} @self
+
+Cuboss-Frosty-DamagedBossbar:
+  Skills:  
+  - aura{auraname=Damaged;d=4} @self
+  - delay 2
+  - delay 1
+Cuboss-Frosty-DeathFlickering:
+  Cooldown: 0.1
+  Skills:  
+  - meg:tint{m=cuboss-frosty;color=ff7575} @self
+  - meg:tint{m=cuboss-frosty;color=ffffff;delay=1} @self
+  - particle{p=explosion;a=2;hS=2;vS=3} @selflocation{y=3}
+
+Cuboss-Frosty-onDeath:
+  Cooldown: 1
+  Skills: 
+  - sudoskill{s=[
+      - message{m="&7You have defeated the &a&l&oCuboss Frosty &r&2!"}
+      - message{m="&7check out your collection, &e/cudex&7."}
+      - command{c="codex unlock <caster.name> cudex_cubosses_p1 cuboss-frosty false"} @self 
+    ]} @PIR{r=50}
+  #- summon{t=XDummy-9_Tailed_Beast_DeathBossbar} @self 
+
+Cuboss-Frosty-DeathBossbar:
+  Cooldown: 1
+  Skills: 
+
+Cuboss-Frosty-DeathBossbarFlicker:
+  Cooldown: 0.1
+  Skills: 
+
+##### Frosty Cuboss
+
+Cuboss-Frosty-Loop:
+  Skills:
+  - skill{s=Cuboss-Frosty-LocatingTarget_Front} @EIC{a=90;range=20;rotation=0}
+  - skill{s=Cuboss-Frosty-Attack} @Target
+  - throw{v=4;vy=0} @EIR{r=(2.25*1.0);targetconditions=[ - faction{faction=Cuboss} false]} ?!hasaura{aura=Unblock}
+  - skill{s=Cuboss-Frosty-TargetAmount} @PIR{r=30}
+
+Cuboss-Frosty-TargetAmount:
+  Conditions:
+  - targets{a=>0}
+  Skills:
+  - setvar{var=caster.amountTargets;type=INTEGER;value=<skill.targets>}
+
+Cuboss-Frosty-LocatingTarget_Front:
+  Conditions:
+  - targets{a=>0} orElsecast Cuboss-Frosty-LocatingTarget_Left
+  Skills:
+  - aura{auraname=TargetIsInfront_AURA;d=3;ms=1;ma=true;rd=true} @self
+
+Cuboss-Frosty-LocatingTarget_Left:
+  Skills:
+  - skill{s=Cuboss-Frosty-RotatingToTarget_Left} @EIC{a=90;range=20;rotation=270}
+
+Cuboss-Frosty-RotatingToTarget_Left:
+  Cooldown: 0.6
+  Conditions:
+  - hasaura{aura=Attacking} false
+  - targets{a=>0} orElsecast Cuboss-Frosty-LocatingTarget_Right
+  Skills:
+  - aura{auraname=Attacking;d=10;ms=1;ma=true;rd=true} @self
+  - setrotation{relative=true;pitch=0;yaw=-10;repeat=8;repeatInterval=1} @self 
+
+Cuboss-Frosty-LocatingTarget_Right:
+  Skills:
+  - skill{s=Cuboss-Frosty-RotatingToTarget_Right} @EIC{a=90;range=20;rotation=90}
+
+Cuboss-Frosty-RotatingToTarget_Right:
+  Cooldown: 0.6
+  Conditions:
+  - hasaura{aura=Attacking} false
+  - targets{a=>0} orElsecast Cuboss-Frosty-LocatingTarget_Back
+  Skills:
+  - aura{auraname=Attacking;d=10;ms=1;ma=true;rd=true} @self
+  - setrotation{relative=true;pitch=0;yaw=10;repeat=8;repeatInterval=1} @self 
+
+Cuboss-Frosty-LocatingTarget_Back:
+  Skills:
+  - skill{s=Cuboss-Frosty-RotatingToTarget_Back} @EIC{a=90;range=20;rotation=180}
+
+Cuboss-Frosty-RotatingToTarget_Back:
+  Cooldown: 0.6
+  Conditions:
+  - hasaura{aura=Attacking} false
+  - targets{a=>0}
+  Skills:
+  - aura{auraname=Attacking;d=10;ms=1;ma=true;rd=true} @self
+  - setrotation{relative=true;pitch=0;yaw=20;repeat=8;repeatInterval=1} @self 
+
+####### Attack
+#######
+
+Cuboss-Frosty-Attack:
+  Conditions:
+  - hasaura{aura=Attacking} false
+  - hastag{t=SPAWNED}
+  - incombat
+  Cooldown: 1
+  Skills:
+  - randomskill{s=Cuboss-Frosty-Ability-pillar 0.1,Cuboss-Frosty-Ability-frost_breath 0.1,Cuboss-Frosty-Ability-smash 0.3,Cuboss-Frosty-Ability-summon 0.1,Cuboss-Frosty-Ability-sneeze 0.1}
+  #- skill{s=Cuboss-Frosty-Ability-pillar} 
+  #- skill{s=Cuboss-Frosty-Ability-frost_breath}
+  #- skill{s=Cuboss-Frosty-Ability-smash} 
+  #- skill{s=Cuboss-Frosty-Ability-summon}
+  #- skill{s=Cuboss-Frosty-Ability-sneeze}
+
+Cuboss-Frosty-Ability-pillar:
+  Cooldown: 7.65
+  Skills: #(Duration+Lerp-In/Out)+Sparef
+  - aura{auraname=Attacking;d=63;overwriteall=true} @self
+  - state{s=pillar;li=3;lo=0} @self
+  - delay 3 #Lerp In
+  #- aura{aura=Unblock;d=24+25;delay=24} @self
+  #- aura{aura=Invincible;d=24+21;delay=24} @self
+  - sound{s=cuboss_frosty:frost_skill_1;sc=HOSTILE;pitch=1;v=3} @selflocation
+  - delay 15
+  - summon{t=xVFX-vfx-cuboss-frosty-snow_pillar;sio=true;sip=true;a=5;noise=10} @Self
+  - skill{s=[ - summon{t=xVFX-vfx-cuboss-frosty-snow_pillar;sio=true;sip=true;a=2;noise=0} @targetedTarget{}]} @PIR{r=30;limit=3;sort=RANDOM}
+  - skill{s=[ - summon{t=xVFX-vfx-cuboss-frosty-snow_pillar;sio=true;sip=true;a=2;noise=8;delay=15} @targetedTarget{}]} @PIR{r=30;limit=3;sort=RANDOM}
+  - skill{s=[ - summon{t=xVFX-vfx-cuboss-frosty-snow_pillar;sio=true;sip=true;a=2;noise=8;delay=30} @targetedTarget{}]} @PIR{r=30;limit=3;sort=RANDOM}
+  - skill{s=[ - summon{t=xVFX-vfx-cuboss-frosty-snow_pillar;sio=true;sip=true;a=2;noise=8;delay=45} @targetedTarget{}]} @PIR{r=30;limit=3;sort=RANDOM}
+  - delay 2
+  - remove @Child{targetconditions=[ - distance{d=0to5} true]}
+  - remove{delay=15} @Child{targetconditions=[ - distance{d=0to5} true]}
+  - remove{delay=30} @Child{targetconditions=[ - distance{d=0to5} true]}
+  - remove{delay=45} @Child{targetconditions=[ - distance{d=0to5} true]}
+
+Cuboss-Frosty-Ability-pillar_aura:
+  Skills:
+  - summon{t=xVFX-particle-cuboss_frosty-frost_breathing_1f;amount=4;noise=3;ynoise=1.5;chance=0.4} @self
+  - summon{t=xVFX-particle-cuboss_frosty-frost_breathing_2f;amount=4;noise=3;ynoise=1.5;chance=0.4} @self
+  - summon{t=xVFX-particle-cuboss_frosty-frost_breathing_3f;amount=4;noise=3;ynoise=1.5;chance=0.4} @self
+  - summon{t=xVFX-particle-cuboss_frosty-snowflakes;amount=3;noise=4;ynoise=2;chance=0.4} @self
+  - summon{t=xVFX-particle-cuboss_frosty-snowflakes;amount=3;noise=4;ynoise=2;chance=0.4} @self
+  - potion{t=SLOWNESS;duration=30;lvl=3;p=false} @PIR{r=4}
+  - potion{t=WEAKNESS;duration=30;lvl=3;p=false} @PIR{r=4}
+  - potion{t=MINING_FATIGUE;duration=30;lvl=3;p=false;i=false} @PIR{r=4}
+
+Cuboss-Frosty-sudo-pillar_summoned:
+  Skills:
+  - totem{c=99;hp=true;hnp=true;oS=[
+    - damage{a=1;pi=true} @ENO{r=4;targetconditions=[ - faction{faction=Cuboss} false]}];d=3} @TriggerLocation
+
+Cuboss-Frosty-Ability-frost_breath:
+  Conditions:
+  #- ( playerwithin{distance=15} false && playerWithin{distance=30} true) castinstead Cuboss-Frosty-Move-Closer
+  - playerWithin{distance=20}
+  Cooldown: 10.65
+  Skills: #(Duration+Lerp-In/Out)+Spare
+  - aura{auraname=Attacking;d=123;overwriteall=true} @self
+  - setTarget @PIR{r=30;sort=FURTHEST;limit=1} 
+  - state{s=frost_breath;li=3;lo=0} @self
+  - delay 3 #Lerp In
+  - sound{s=cuboss_frosty:frost_skill_3;sc=HOSTILE;pitch=1;v=3} @selflocation
+  - delay 30
+  - projectile{sE=false;sB=false;startyoffset=1.6;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_1f;v=30;a=0.9;md=8;repeat=59;repeatinterval=1} @Target
+  - projectile{sE=false;sB=false;startyoffset=1.6;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_1f;v=30;a=0.9;sideoffset=0;md=8;repeat=59;repeatinterval=1} @Target
+  - projectile{sE=false;sB=false;startyoffset=1.6;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_1f;v=30;a=0.9;sideoffset=1;md=8;repeat=59;repeatinterval=1} @Target
+  - projectile{sE=false;sB=false;startyoffset=1.6;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_2f;v=25;a=0.9;md=16;repeat=59;repeatinterval=1} @Target
+  - projectile{sE=false;sB=false;startyoffset=1.6;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_2f;v=25;a=0.9;sideoffset=0;md=16;repeat=59;repeatinterval=1} @Target
+  - projectile{sE=false;sB=false;startyoffset=1.6;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_2f;v=25;a=0.9;sideoffset=1;md=16;repeat=59;repeatinterval=1} @Target
+  - projectile{sE=false;sB=false;startyoffset=1.6;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_3f;v=20;a=0.9;md=24;repeat=59;repeatinterval=1;i=3;oT=[ - skill{s=Cuboss-Frosty-Ability-frost_breath_hit} @ENO{r=2.5;targetconditions=[ - faction{faction=Cuboss} false]}]} @Target
+  - projectile{sE=false;sB=false;startyoffset=1.6;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_3f;v=20;a=0.9;sideoffset=0;md=24;repeat=59;repeatinterval=1} @Target
+  - projectile{sE=false;sB=false;startyoffset=1.6;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_3f;v=20;a=0.9;sideoffset=1;md=24;repeat=59;repeatinterval=1} @Target
+  - projectile{sE=false;sB=false;startyoffset=1.6;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-snowflakes;v=15;a=0.8;sideoffset=-1.5;md=20;repeat=59;repeatinterval=1} @Target
+  - projectile{sE=false;sB=false;startyoffset=1.6;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-snowflakes;v=25;a=0.8;sideoffset=-1.5;md=20;repeat=59;repeatinterval=1} @Target
+  - look{force=true;repeat=59;repeatinterval=1} @Target
+
+
+Cuboss-Frosty-Ability-frost_breath_hit:
+  Skills:
+  - damage{a=0.5;pi=true;preventknockback=true;ignoreshield=true}
+  - potion{t=SLOWNESS;d=30;lvl=2;p=false;i=true}
+  - potion{t=MINING_FATIGUE;d=30;lvl=2;p=false;i=false}
+
+Cuboss-Frosty-Ability-smash:
+  Conditions:
+  - targetWithin{distance=22} true
+  Cooldown: 5.15
+  Skills: #(Duration+Lerp-In/Out)+Spare
+  - aura{auraname=Attacking;d=63;overwriteall=true} @self
+  - state{s=smash;li=3;lo=0} @self
+  - delay 3 #Lerp In
+  - summon{t=xVFX-WarningCircle-CubossFrosty_Smash;a=1} @Self
+  - sound{s=cuboss_frosty:frost_skill_2;sc=HOSTILE;pitch=1;v=3} @selflocation
+  - look{force=true} @Target
+  - delay 1
+  - look{force=true} @Target 
+  - delay 1
+  - lockmodel{l=true} @Self
+  - lockmodel{l=false;delay=40} @Self
+  - delay 16
+  - projectile{sE=false;sB=false;startyoffset=1.75;tyo=1.75;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_1f;v=17;a=0.95;sideoffset=-1;md=8} @Forward{f=12}
+  - projectile{sE=false;sB=false;startyoffset=1.75;tyo=1.75;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_1f;v=17;a=0.95;sideoffset=-2;md=8} @Forward{f=12}
+  - projectile{sE=false;sB=false;startyoffset=1.75;tyo=1.75;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_1f;v=17;a=0.95;sideoffset=2;md=8} @Forward{f=12}
+  - projectile{sE=false;sB=false;startyoffset=1.75;tyo=1.75;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_2f;v=17;a=0.95;sideoffset=1;md=16} @Forward{f=12}
+  - projectile{sE=false;sB=false;startyoffset=1.75;tyo=1.75;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_2f;v=17;a=0.95;sideoffset=-3;md=16} @Forward{f=12}
+  - projectile{sE=false;sB=false;startyoffset=1.75;tyo=1.75;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_2f;v=17;a=0.95;sideoffset=3;md=16} @Forward{f=12}
+  - projectile{sE=false;sB=false;startyoffset=1.75;tyo=1.75;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_3f;v=17;a=0.95;sideoffset=-4;md=24} @Forward{f=12}
+  - projectile{sE=false;sB=false;startyoffset=1.75;tyo=1.75;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_3f;v=17;a=0.95;sideoffset=4;md=24} @Forward{f=12}
+  - projectile{sE=false;sB=false;startyoffset=1.75;tyo=1.75;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_1f;v=17;a=0.95;sideoffset=-1.5;md=8} @Forward{f=12}
+  - projectile{sE=false;sB=false;startyoffset=1.75;tyo=1.75;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_1f;v=17;a=0.95;sideoffset=-2.5;md=8} @Forward{f=12}
+  - projectile{sE=false;sB=false;startyoffset=1.75;tyo=1.75;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_1f;v=17;a=0.95;sideoffset=2.5;md=8} @Forward{f=12}
+  - projectile{sE=false;sB=false;startyoffset=1.75;tyo=1.75;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_2f;v=17;a=0.95;sideoffset=1.5;md=16} @Forward{f=12}
+  - projectile{sE=false;sB=false;startyoffset=1.75;tyo=1.75;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_2f;v=17;a=0.95;sideoffset=-3.5;md=16} @Forward{f=12}
+  - projectile{sE=false;sB=false;startyoffset=1.75;tyo=1.75;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_2f;v=17;a=0.95;sideoffset=3.5;md=16} @Forward{f=12}
+  - projectile{sE=false;sB=false;startyoffset=1.75;tyo=1.75;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_3f;v=17;a=0.95;sideoffset=-4.5;md=24} @Forward{f=12}
+  - projectile{sE=false;sB=false;startyoffset=1.75;tyo=1.75;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_3f;v=17;a=0.95;sideoffset=4.5;md=24} @Forward{f=12}
+  - projectile{fo=2;sE=false;sB=false;startyoffset=1.75;tyo=1.75;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_1f;v=12;a=0.95;sideoffset=-1;md=8} @Forward{f=12}
+  - projectile{fo=2;sE=false;sB=false;startyoffset=1.75;tyo=1.75;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_1f;v=12;a=0.95;sideoffset=-2;md=8} @Forward{f=12}
+  - projectile{fo=2;sE=false;sB=false;startyoffset=1.75;tyo=1.75;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_1f;v=12;a=0.95;sideoffset=2;md=8} @Forward{f=12}
+  - projectile{fo=2;sE=false;sB=false;startyoffset=1.75;tyo=1.75;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_2f;v=12;a=0.95;sideoffset=1;md=16} @Forward{f=12}
+  - projectile{fo=2;sE=false;sB=false;startyoffset=1.75;tyo=1.75;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_2f;v=12;a=0.95;sideoffset=-3;md=16} @Forward{f=12}
+  - projectile{fo=2;sE=false;sB=false;startyoffset=1.75;tyo=1.75;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_2f;v=12;a=0.95;sideoffset=3;md=16} @Forward{f=12}
+  - projectile{fo=2;sE=false;sB=false;startyoffset=1.75;tyo=1.75;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_3f;v=12;a=0.95;sideoffset=-4;md=24} @Forward{f=12}
+  - projectile{fo=2;sE=false;sB=false;startyoffset=1.75;tyo=1.75;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_3f;v=12;a=0.95;sideoffset=4;md=24} @Forward{f=12}
+  - projectile{fo=2;sE=false;sB=false;startyoffset=1.75;tyo=1.75;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_1f;v=12;a=0.95;sideoffset=-1.5;md=8} @Forward{f=12}
+  - projectile{fo=2;sE=false;sB=false;startyoffset=1.75;tyo=1.75;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_1f;v=12;a=0.95;sideoffset=-2.5;md=8} @Forward{f=12}
+  - projectile{fo=2;sE=false;sB=false;startyoffset=1.75;tyo=1.75;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_1f;v=12;a=0.95;sideoffset=2.5;md=8} @Forward{f=12}
+  - projectile{fo=2;sE=false;sB=false;startyoffset=1.75;tyo=1.75;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_2f;v=12;a=0.95;sideoffset=1.5;md=16} @Forward{f=12}
+  - projectile{fo=2;sE=false;sB=false;startyoffset=1.75;tyo=1.75;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_2f;v=12;a=0.95;sideoffset=-3.5;md=16} @Forward{f=12}
+  - projectile{fo=2;sE=false;sB=false;startyoffset=1.75;tyo=1.75;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_2f;v=12;a=0.95;sideoffset=3.5;md=16} @Forward{f=12}
+  - projectile{fo=2;sE=false;sB=false;startyoffset=1.75;tyo=1.75;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_3f;v=12;a=0.95;sideoffset=-4.5;md=24} @Forward{f=12}
+  - projectile{fo=2;sE=false;sB=false;startyoffset=1.75;tyo=1.75;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_3f;v=12;a=0.95;sideoffset=5.5;md=24} @Forward{f=12}
+  - pull{toorigin=true;sourceisorigin=true;v=8;origin=@Forward{f=15};repeat=12;repeatInterval=1} @Self
+  - skill{s=[
+    - damage{a=2.5;pi=false}
+    - sudoskill{s=[ - jump{v=1} ]}
+    - throw{v=20;velocityy=0;delay=2}
+    ];repeat=12;repeatInterval=1} @EIR{r=6;targetconditions=[ - faction{faction=Cuboss} false]}
+  - sudoskill{s=Cuboss-Frosty-Ability-smash_destroy_pillar;repeat=12;repeatInterval=1} @EIR{r=6;targetconditions=[ - child ]}
+
+Cuboss-Frosty-Ability-smash_destroy_pillar:
+  Conditions:
+  - mythicMobType{types=xVFX-vfx-cuboss-frosty-snow_pillar}
+  Skills: 
+  - skill{s=[ - addtag{t=Destroyed} @self - defaultstate{s=idle_destroy;t=IDLE} @self - state{s=destroy} @self ];delay=1} @self  
+  - skill{s=[ - remove{delay=60} @self];delay=1} @self
+
+Cuboss-Frosty-Ability-summon:
+  Conditions:
+  - targetWithin{distance=25} true
+  - hasaura{aura=Attacking} false
+  Cooldown: 8.9
+  Skills: #(Duration+Lerp-In/Out)+Spare
+  - aura{auraname=Attacking;d=168;overwriteall=true} @self
+  - state{s=summon;li=3;lo=0} @self
+  - delay 3 #Lerp In
+  - look{force=true} @Target
+  - sound{s=cuboss_frosty:frost_skill_5;sc=HOSTILE;pitch=1;v=3} @selflocation
+  - delay 24
+  - summon{t=Cuboss-vfx-cuboss-frosty-sngome;sip=true;a=1} @Forward{f=1;sideoffset=-5;lockpitch=true}
+  - summon{t=Cuboss-vfx-cuboss-frosty-snow_shard;sip=true;a=1} @Forward{f=1;sideoffset=-5;lockpitch=true}
+  - delay 20
+  - summon{t=Cuboss-vfx-cuboss-frosty-sngome;sip=true;a=1} @Forward{f=4;sideoffset=0;lockpitch=true}
+  - summon{t=Cuboss-vfx-cuboss-frosty-snow_shard;sip=true;a=1} @Forward{f=1;sideoffset=-5;lockpitch=true}
+  - delay 20
+  - summon{t=Cuboss-vfx-cuboss-frosty-sngome;sip=true;a=1} @Forward{f=1;sideoffset=-5;lockpitch=true}
+  - summon{t=Cuboss-vfx-cuboss-frosty-snow_shard;sip=true;a=1} @Forward{f=1;sideoffset=-5;lockpitch=true}
+
+Cuboss-Frosty-sudo-sgnome_push:
+  Skills:
+  - totem{c=99;hp=true;hnp=true;oS=[
+    - damage{a=0.5;pi=true} @ENO{r=4;targetconditions=[ - faction{faction=Cuboss} false]}
+    - throw{v=7.5;vy=0;delay=1} @ENO{r=3;targetconditions=[ - faction{faction=Cuboss} false]}
+    - potion{t=SLOWNESS;d=20;lvl=3;p=false;i=false} @ENO{r=3;targetconditions=[ - faction{faction=Cuboss} false]}
+    - sudoskill{s=[ - jump{v=0.5} @self]} @ENO{r=3;targetconditions=[ - faction{faction=Cuboss} false]}];d=3} @TriggerLocation{forwardoffset=1;trigger=true}
+
+Cuboss-Frosty-sudo-sgnome_explode:
+  Skills:
+  - totem{c=99;hp=true;hnp=true;oS=[
+    - damage{a=4;pi=true} @ENO{r=4;targetconditions=[ - faction{faction=Cuboss} false]}
+    - throw{v=15;vy=0;delay=2} @ENO{r=4;targetconditions=[ - faction{faction=Cuboss} false]}
+    - sudoskill{s=[ - jump{v=0.5} @self]} @ENO{r=4;targetconditions=[ - faction{faction=Cuboss} false]}];d=3} @TriggerLocation
+
+
+Cuboss-Frosty-Ability-sneeze:
+  Conditions:
+  - targetWithin{distance=25} true
+  Conditions:
+  - hasaura{aura=Attacking} false
+  Cooldown: 12.65
+  Skills: #(Duration+Lerp-In/Out)+Spare
+  - aura{auraname=Attacking;d=143;overwriteall=true} @self
+  - state{s=sneeze;li=3;lo=0} @self
+  - delay 3 #Lerp In
+  - sound{s=cuboss_frosty:frost_skill_4;sc=HOSTILE;pitch=1;v=3} @selflocation
+  - look{force=true} @Target
+  - delay 29
+  - look{force=true} @Target
+  - delay 1
+  - projectile{sE=false;sB=false;startyoffset=1.6;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_1f;v=30;a=0.9;md=8;repeat=2;repeatinterval=1} @Forward{f=20;lockpitch=true}
+  - projectile{sE=false;sB=false;startyoffset=1.6;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_1f;v=30;a=0.9;sideoffset=0;md=8;repeat=2;repeatinterval=1} @Forward{f=20;lockpitch=true}
+  - projectile{sE=false;sB=false;startyoffset=1.6;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_1f;v=30;a=0.9;sideoffset=1;md=8;repeat=2;repeatinterval=1} @Forward{f=20;lockpitch=true}
+  - projectile{sE=false;sB=false;startyoffset=1.6;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_2f;v=25;a=0.9;md=16;repeat=2;repeatinterval=1} @Forward{f=20;lockpitch=true}
+  - projectile{sE=false;sB=false;startyoffset=1.6;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_2f;v=25;a=0.9;sideoffset=0;md=16;repeat=2;repeatinterval=1} @Forward{f=20;lockpitch=true}
+  - projectile{sE=false;sB=false;startyoffset=1.6;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_2f;v=25;a=0.9;sideoffset=1;md=16;repeat=2;repeatinterval=1} @Forward{f=20;lockpitch=true}
+  - projectile{sE=false;sB=false;startyoffset=1.6;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_3f;v=20;a=0.9;sideoffset=0;md=24;repeat=2;repeatinterval=1} @Forward{f=20;lockpitch=true}
+  - projectile{sE=false;sB=false;startyoffset=1.6;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-frost_breathing_3f;v=20;a=0.9;sideoffset=1;md=24;repeat=2;repeatinterval=1} @Forward{f=20;lockpitch=true}
+  - projectile{sE=false;sB=false;startyoffset=1.6;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-snowflakes;v=15;a=0.8;sideoffset=-1.5;md=20;repeat=2;repeatinterval=1} @Forward{f=20;lockpitch=true}
+  - projectile{sE=false;sB=false;startyoffset=1.6;type=NORMAL;bullettype=MOB;mob=xVFX-particle-cuboss_frosty-snowflakes;v=25;a=0.8;sideoffset=-1.5;md=20;repeat=2;repeatinterval=1} @Forward{f=20;lockpitch=true}
+  - summon{t=Cuboss-vfx-cuboss-frosty-snow_blob;a=6;noise=1} @Forward{f=2;lockpitch=true}
+  - summon{t=Cuboss-vfx-cuboss-frosty-snow_shard;a=1;noise=1} @Forward{f=2;lockpitch=true}
+
+Cuboss-Frosty-Ability-snow_blob_aura:
+  Conditions:
+  - hastag{t=Ready} true
+  - playerwithin{d=2}
+  - hastag{t=Triggered} castinstead Cuboss-Frosty-Ability-snow_blob_aura-eating
+  Skills:
+  - sound{s=minecraft:entity.evoker_fangs.attack;p=1.5;v=1} @self
+  - sound{s=minecraft:entity.vex.hurt;p=0.7;v=1} @self
+  - state{s=attack;li=0;lo=0} @self 
+  - setTarget @NearestPlayer{radius=3}
+  - addtag{t=Triggered} @self
+  - damage{a=1} @Target
+  - particle{particle=snowball;amount=20;hs=0.3;hs=0.3} @self
+
+Cuboss-Frosty-Ability-snow_blob_aura-eating:
+  Conditions:
+  - playerwithin{d=2}
+  Skills:
+  - title{title="&e";subtitle="&9&lYou are eaten!";fadeout=0;fadein=0;d=5} @Target
+  - pull{v=8} @Target
+  - freeze{ticks=40} @Target
+  - aura{aura=snowblobAURA;oT=Cuboss-Frosty-Ability-snow_blob_aura;d=80;ms=1;ma=true;oE=[ - remove @self];i=1;overwriteall=true;overwritesamecaster=true} @self
+  
+Cuboss-ForceLookTarget:
+  CancelIfNoTargets: true
+  Conditions:
+  - targets{a=>0}
+  Skills:
+  - look{force=true} @Target

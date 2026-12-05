@@ -1,0 +1,350 @@
+Cuboss-Frosty:
+  Health: 200
+  Damage: 5
+  Type: IRON_GOLEM
+  Disguise: ARMOR_STAND
+  Faction: Cuboss
+  Display: '&b Frosty Cuboss'
+  BossBar:
+    Enabled: true
+    Title: '&b&l❄ Frosty Cuboss'
+    Range: 45
+    Color: BLUE
+    Style: SOLID
+  Variables:
+    BossbarSymbol: ""
+    modelScaled: "1.5"
+  Options:
+    PreventOtherDrops: true
+    PreventSunburn: true
+    Invisible: true
+    VisibleByDefault: true
+    ApplyInvisibility: true
+    FollowRange: 100
+    MaxCombatDistance: 30
+    Silent: true 
+    NoDamageTicks: 3
+    Despawn: persistent
+    KnockbackResistance: 1
+    MovementSpeed: 0.2
+    Collidable: true
+  Drop:
+  - SNOWBALL
+  AIGoalSelectors:
+  - 0 clear
+  AITargetSelectors:
+  - 0 clear
+  Modules:
+    ThreatTable: true
+  Skills:
+  - cullconfig{bkc=false;blc=false;vc=false;delay=2} @self ~onSpawn
+  - showEntity{forcesync=true;targetcreative=true;delay=1} @Server ~onSpawn
+  # Spawn & Load
+  - skill{s=Cuboss-Frosty-Spawn} @self ~onSpawn
+  - skill{s=Cuboss-Frosty-Spawn;delay=5} @self ~onLoad
+  - setstance{s=Free;delay=2} @self ~onSpawn
+  - cancelEvent{forcesync=true} @self ~onDamaged ?!hastag{t=SPAWNED}
+  - cancelEvent{forcesync=true} @self ~onDamaged ?hasaura{aura=Invincible}
+  #- model
+  - model{mid=cuboss-frosty;tint=false;scale=1.5;usm=true;h=true;forcesync=true;save=true} @self ~onSpawn
+  - model{mid=cuboss-frosty;tint=false;scale=1.5;usm=true;h=true;forcesync=true;save=true;delay=5} @self ~onLoad
+  - bodyclamp{mh=360} @self ~onSpawn
+  #### Loop
+  - aura{auraname=Cuboss-Frosty-LoopAURA;oT=Cuboss-Frosty-Loop;d=999999;i=1;ms=1;ma=true;rd=true} @self ~onSpawn
+  - aura{auraname=Cuboss-Frosty-LoopAURA;oT=Cuboss-Frosty-Loop;d=999999;i=1;ms=1;ma=true;rd=true;delay=5} @self ~onLoad
+  - aura{auraname=Cuboss-Frosty-LoopAURA;oT=Cuboss-Frosty-Loop;d=999999;i=1;ms=1;ma=true;rd=true;delay=5} @self ~onTimer:200 ?!hasaura{aura=Cuboss-Frosty-LoopAURA}
+  #### onDamaged
+  - skill{s=Cuboss-Frosty-DamagedBossbar} @self ~onDamaged
+  #### Death  
+  - skill{s=Cuboss-Frosty-onDeath} @self ~onDeath
+  ##### Health Update
+  ### Force Look
+  - aura{auraname=<caster.uuid>;ms=3;ma=true;rd=true} @Target ~onTimer:1
+  #- removeaura{auraname=<caster.uuid>} @PIR{r=30;targetconditions=[ - hasaura{auraname=<caster.uuid>} ]} ~onTimer:1
+  - setTarget{delay=5} @PIR{r=30;sort=RANDOM;limit=1} ~onSpawn ?!hasaura{auraname=Attacking}
+  - setTarget @PIR{r=30;sort=RANDOM;limit=1} ~onTimer:1 ?!hasaura{auraname=Attacking} ?!incombat ?hastag{t=SPAWNED}
+  - look{force=true} @Target ~onTimer:1 ?!hasaura{auraname=Attacking} ?hasaura{auraname=TargetIsInfront_AURA} ?hastag{t=SPAWNED} 
+  ### 
+  - stopsound{s=cuboss_frosty:frost_skill_1;sc=HOSTILE} @PIR{r=30} ~onDeath
+  - stopsound{s=cuboss_frosty:frost_skill_2;sc=HOSTILE} @PIR{r=30} ~onDeath
+  - stopsound{s=cuboss_frosty:frost_skill_3;sc=HOSTILE} @PIR{r=30} ~onDeath
+  - stopsound{s=cuboss_frosty:frost_skill_4;sc=HOSTILE} @PIR{r=30} ~onDeath
+  - stopsound{s=cuboss_frosty:frost_skill_5;sc=HOSTILE} @PIR{r=30} ~onDeath
+  - sound{s=cuboss_frosty:frost_death;sc=HOSTILE;pitch=1;v=3} @selflocation ~onDeath
+  - sound{s=ui.toast.challenge_complete;sc=MASTER;pitch=0.9;v=2} @selflocation ~onDeath
+  - remove @Child ~onDeath
+
+Cuboss-vfx-cuboss-frosty-sngome:
+  Health: 20
+  Damage: 0
+  Type: IRON_GOLEM
+  Disguise: ARMOR_STAND
+  Faction: Cuboss
+  Display: '&bSngome'
+  Variables:
+    BossbarSymbol: ""
+    modelScaled: 1
+  Options:
+    PreventOtherDrops: true
+    PreventSunburn: true
+    Invisible: true
+    VisibleByDefault: true
+    ApplyInvisibility: true
+    FollowRange: 999
+    MaxCombatDistance: 100
+    Silent: true 
+    NoDamageTicks: 3
+    Despawn: persistent
+    KnockbackResistance: 1
+    MovementSpeed: 0.33
+    Collidable: true
+  AIGoalSelectors:
+  - meleeattack
+  AITargetSelectors:
+  - players
+  Modules:
+    ThreatTable: true
+  Skills:
+  - showEntity{forcesync=true;targetcreative=true;delay=1} @Server ~onSpawn
+  - setTarget{delay=1} @PIR{r=30;sort=RANDOM;limit=1} ~onSpawn
+  #- model
+  - model{mid=vfx-cuboss-frosty-sngome;tint=false;scale=1.5;usm=true;h=true;forcesync=true} @self ~onSpawn
+  - model{mid=vfx-cuboss-frosty-sngome;tint=false;scale=1.5;usm=true;h=true;forcesync=true;delay=5} @self ~onLoad
+  - bodyclamp{mh=360} @self ~onSpawn
+  # particle
+  - particle{p=block;material=snow_block;a=15;hS=0.45;vS=0.45;repeat=32;repeatinterval=2} @ModelPart{p=efball1} ~onSpawn
+  - cancelEvent{forcesync=true} @self ~onAttack
+  - potion{t=SPEED;lvl=2;duration=20;delay=20;overwrite=true} @self ~onSpawn
+  - potion{t=SPEED;lvl=3;duration=20;delay=40;overwrite=true} @self ~onSpawn
+  - potion{t=SPEED;lvl=4;duration=20;delay=60;overwrite=true} @self ~onSpawn
+  - sudoskill{s=Cuboss-Frosty-sudo-sgnome_push;cat=true} @Parent ~onTimer:3
+  - potion{t=SLOW;lvl=99;duration=20;delay=80;overwrite=true} @self ~onSpawn
+  - sound{s=minecraft:entity.breeze.shoot;p=1.3;v=2;delay=1} @self ~onSpawn
+  - sound{s=minecraft:entity.breeze.death;p=0.8;v=2;delay=80} @self ~onSpawn
+  - sudoskill{s=Cuboss-Frosty-sudo-sgnome_explode;cat=true;delay=81} @Parent ~onSpawn
+  # remove
+  - remove{delay=94} @self ~onSpawn
+  - remove{delay=94} @self ~onLoad
+
+Cuboss-vfx-cuboss-frosty-snow_shard:
+  Health: 1
+  Damage: 0
+  Type: BAT
+  Disguise: ARMOR_STAND
+  Faction: Cuboss
+  Display: '&bSnow Shard'
+  Variables:
+    BossbarSymbol: ""
+    modelScaled: 1
+  Options:
+    PreventOtherDrops: true
+    PreventSunburn: true
+    Invisible: true
+    VisibleByDefault: true
+    ApplyInvisibility: true
+    FollowRange: 999
+    MaxCombatDistance: 100
+    Silent: true 
+    NoDamageTicks: 3
+    Despawn: persistent
+    KnockbackResistance: 1
+    MovementSpeed: 1
+    Collidable: true
+  Modules:
+    ThreatTable: true
+  Skills:
+  - showEntity{forcesync=true;targetcreative=true;delay=1} @Server ~onSpawn
+  - setTarget{delay=1} @PIR{r=30;sort=RANDOM;limit=1} ~onSpawn
+  #- model
+  - model{mid=vfx-cuboss-frosty-snow_shard;tint=false;scale=1.5;usm=true;h=true;forcesync=true} @self ~onSpawn
+  - model{mid=vfx-cuboss-frosty-snow_shard;tint=false;scale=1.5;usm=true;h=true;forcesync=true;delay=5} @self ~onLoad
+  - bodyclamp{mh=360} @self ~onSpawn
+  - lunge{velocity=1.1;velocityy=0.75;delay=1} @Forward{f=7;sideoffset=0} ~onSpawn
+  - potion{t=LEVITATION;level=3;d=200;p=false} @self ~onSpawn
+  - projectile{type=NORMAL;oT=[ - particle{particle=electric_spark;a=2;hs=0.07;vs=0.07} @Origin - particle{particle=end_rod;a=2;hs=0.07;vs=0.07} @Origin];syo=-0.75;v=30;hR=1;vR=1;oH=[ - particle{particle=explosion;a=1;hs=0.04;vs=0.04} @Origin - potion{t=SLOW;level=99;duration=5;p=false} - damage{a=1;pi=true}];fromorigin=true;origin=@ModelPart{p=group3};chance=0.33} @PIR{r=30;sort=RANDOM} ~onTimer:20 
+  - remove{delay=125} @self ~onSpawn
+
+
+Cuboss-vfx-cuboss-frosty-snow_blob:
+  Health: 18
+  Damage: 0
+  Type: IRON_GOLEM
+  Disguise: ARMOR_STAND
+  Faction: Cuboss
+  Display: '&bSnow Blob'
+  Variables:
+    BossbarSymbol: ""
+    modelScaled: 1
+  Options:
+    PreventOtherDrops: true
+    PreventSunburn: true
+    Invisible: true
+    VisibleByDefault: true
+    ApplyInvisibility: true
+    FollowRange: 999
+    MaxCombatDistance: 100
+    Silent: true 
+    Collidable: false
+    NoDamageTicks: 3
+    Despawn: persistent
+    KnockbackResistance: 1
+    MovementSpeed: 0
+    Collidable: true
+  AIGoalSelectors:
+  - meleeattack
+  AITargetSelectors:
+  - players
+  Modules:
+    ThreatTable: true
+  Skills:
+  - showEntity{forcesync=true;targetcreative=true;delay=1} @Server ~onSpawn
+  - setTarget{delay=1} @PIR{r=30;sort=RANDOM;limit=1} ~onSpawn
+  #- model
+  - model{mid=vfx-cuboss-frosty-snow_blob;tint=false;scale=1.5;usm=true;h=true;forcesync=true} @self ~onSpawn
+  - model{mid=vfx-cuboss-frosty-snow_blob;tint=false;scale=1.5;usm=true;h=true;forcesync=true;delay=5} @self ~onLoad
+  #- state{s=idle} @Self ~onSpawn
+  - bodyclamp{mh=360} @self ~onSpawn
+  # particle
+  - lunge{velocity=1.2;velocityy=0.75;delay=1} @Forward{f=6;sideoffset=0} ~onSpawn
+  - addtag{t=Ready;delay=60} @self ~onSpawn
+  - aura{aura=snowblobAURA;oT=Cuboss-Frosty-Ability-snow_blob_aura;d=200;ms=1;ma=true;rd=true;oE=[ - remove @self];i=1;overwriteall=true} @self ~onSpawn
+  - aura{aura=snowblobAURA;oT=Cuboss-Frosty-Ability-snow_blob_aura;d=200;ms=1;ma=true;rd=true;oE=[ - remove @self];i=1;delay=5;overwriteall=true} @self ~onLoad
+  - particle{particle=snowball;amount=30;hs=0.3;hs=0.3} @self ~onDeath
+  - particle{particle=snowball;amount=30;hs=0.3;hs=0.3} @self ~onSpawn
+  
+xVFX-WarningCircle-CubossFrosty_Stomp:
+  Type: ITEM_DISPLAY
+  DisplayOptions:
+    Item: AIR
+  Options:
+    Collidable: false
+  Skills:
+  - model{mid=warning-rectangle;scale=6} @self ~onSpawn
+  - effect:particlering{particle=snowflake;radius=6;points=24;amount=2} @self ~onSpawn
+  - state{s=appear;li=0;lo=0} @self ~onSpawn
+  - remove{delay=25} @self ~onSpawn
+  - sound{s=minecraft:block.note_block.didgeridoo;v=1.5;p=1} @self ~onSpawn
+  - sound{s=minecraft:block.note_block.didgeridoo;v=1.5;p=1.059463;delay=2} @self ~onSpawn
+  - sound{s=minecraft:block.note_block.didgeridoo;v=1.5;p=1.122462;delay=4} @self ~onSpawn
+  - sound{s=minecraft:block.note_block.didgeridoo;v=1.5;p=1.189207;delay=6} @self ~onSpawn
+  - sound{s=minecraft:block.note_block.didgeridoo;v=1.5;p=1.259921;delay=8} @self ~onSpawn
+  - sound{s=minecraft:block.note_block.didgeridoo;v=1.5;p=1.334840;delay=10} @self ~onSpawn
+  - sound{s=minecraft:block.note_block.didgeridoo;v=1.5;p=1.414214;delay=12} @self ~onSpawn
+  - sound{s=minecraft:block.note_block.didgeridoo;v=1.5;p=1.587401;delay=14} @self ~onSpawn
+  - sound{s=minecraft:block.note_block.didgeridoo;v=1.5;p=1.781797;delay=16} @self ~onSpawn
+  - sound{s=minecraft:block.note_block.didgeridoo;v=1.5;p=1.887749;delay=18} @self ~onSpawn
+  - sound{s=minecraft:block.note_block.didgeridoo;v=1.5;p=2;delay=20} @self ~onSpawn
+
+xVFX-WarningCircle-CubossFrosty_Smash:
+  Type: ITEM_DISPLAY
+  DisplayOptions:
+    Item: AIR
+  Options:
+    Collidable: false
+  Skills:
+  - setvar{var=caster.parentUUID;value="<target.uuid>";type=STRING} @Parent ~onSpawn
+  #- look{immediately=true;force=true;repeat=19;repeatInterval=1} @PIR{r=30} ~onSpawn
+  - sudoskill{s=[ - setrotation{relative=false;yaw=<caster.l.yaw>;pitch=0} @Trigger ];cat=true} @Parent ~onTimer:1
+  - model{mid=warning-rectangle;lockpitch=true;scale=8.25} @self ~onSpawn
+  - state{s=appear;li=0;lo=0;speed=1.2} @self ~onSpawn
+  - remove{delay=20} @self ~onSpawn
+  - sound{s=minecraft:block.note_block.didgeridoo;v=1.5;p=1} @self ~onSpawn
+  - sound{s=minecraft:block.note_block.didgeridoo;v=1.5;p=1.059463;delay=2} @self ~onSpawn
+  - sound{s=minecraft:block.note_block.didgeridoo;v=1.5;p=1.122462;delay=4} @self ~onSpawn
+  - sound{s=minecraft:block.note_block.didgeridoo;v=1.5;p=1.189207;delay=6} @self ~onSpawn
+  - sound{s=minecraft:block.note_block.didgeridoo;v=1.5;p=1.259921;delay=8} @self ~onSpawn
+  - sound{s=minecraft:block.note_block.didgeridoo;v=1.5;p=1.334840;delay=10} @self ~onSpawn
+  - sound{s=minecraft:block.note_block.didgeridoo;v=1.5;p=1.414214;delay=12} @self ~onSpawn
+  - sound{s=minecraft:block.note_block.didgeridoo;v=1.5;p=1.587401;delay=14} @self ~onSpawn
+  - sound{s=minecraft:block.note_block.didgeridoo;v=1.5;p=1.781797;delay=16} @self ~onSpawn
+  - sound{s=minecraft:block.note_block.didgeridoo;v=1.5;p=1.887749;delay=18} @self ~onSpawn
+  - sound{s=minecraft:block.note_block.didgeridoo;v=1.5;p=2;delay=19} @self ~onSpawn
+
+xVFX-particle-cuboss_frosty-frost_breathing_1f:
+  Type: ITEM_DISPLAY
+  DisplayOptions:
+    TeleportDuration: 1
+    Billboard: CENTER
+    Item: CubeeParticle-frost_breathing_1 
+  Variables:
+    FrameTime: '1'
+  Skills:
+  - settransformation{action=SET;transformationtype=SCALE;value=2.0,2.0,2.0} @self ~onSpawn
+  - setDisplayEntityItem{item=CubeeParticle-frost_breathing_2;delay=1} @self ~onSpawn
+  - setDisplayEntityItem{item=CubeeParticle-frost_breathing_3;delay=2} @self ~onSpawn
+  - setDisplayEntityItem{item=CubeeParticle-frost_breathing_4;delay=3} @self ~onSpawn
+  - setDisplayEntityItem{item=CubeeParticle-frost_breathing_5;delay=4} @self ~onSpawn
+  - setDisplayEntityItem{item=CubeeParticle-frost_breathing_6;delay=5} @self ~onSpawn
+  - setDisplayEntityItem{item=CubeeParticle-frost_breathing_7;delay=6} @self ~onSpawn
+  - setDisplayEntityItem{item=CubeeParticle-frost_breathing_8;delay=7} @self ~onSpawn
+  - remove{delay=8} @self ~onSpawn
+
+xVFX-particle-cuboss_frosty-frost_breathing_2f:
+  Type: ITEM_DISPLAY
+  DisplayOptions:
+    TeleportDuration: 1
+    Billboard: CENTER
+    Item: CubeeParticle-frost_breathing_1 
+  Variables:
+    FrameTime: '2'
+  Skills:
+  - settransformation{action=SET;transformationtype=SCALE;value=2.0,2.0,2.0} @self ~onSpawn
+  - setDisplayEntityItem{item=CubeeParticle-frost_breathing_2;delay=2} @self ~onSpawn
+  - setDisplayEntityItem{item=CubeeParticle-frost_breathing_3;delay=4} @self ~onSpawn
+  - setDisplayEntityItem{item=CubeeParticle-frost_breathing_4;delay=6} @self ~onSpawn
+  - setDisplayEntityItem{item=CubeeParticle-frost_breathing_5;delay=8} @self ~onSpawn
+  - setDisplayEntityItem{item=CubeeParticle-frost_breathing_6;delay=10} @self ~onSpawn
+  - setDisplayEntityItem{item=CubeeParticle-frost_breathing_7;delay=12} @self ~onSpawn
+  - setDisplayEntityItem{item=CubeeParticle-frost_breathing_8;delay=14} @self ~onSpawn
+  - remove{delay=16} @self ~onSpawn
+
+
+xVFX-particle-cuboss_frosty-frost_breathing_3f:
+  Type: ITEM_DISPLAY
+  DisplayOptions:
+    TeleportDuration: 1
+    Billboard: CENTER
+    Item: CubeeParticle-frost_breathing_1 
+  Variables:
+    FrameTime: '3'
+  Skills:
+  - settransformation{action=SET;transformationtype=SCALE;value=2.0,2.0,2.0} @self ~onSpawn
+  - setDisplayEntityItem{item=CubeeParticle-frost_breathing_2;delay=3} @self ~onSpawn
+  - setDisplayEntityItem{item=CubeeParticle-frost_breathing_3;delay=6} @self ~onSpawn
+  - setDisplayEntityItem{item=CubeeParticle-frost_breathing_4;delay=9} @self ~onSpawn
+  - setDisplayEntityItem{item=CubeeParticle-frost_breathing_5;delay=12} @self ~onSpawn
+  - setDisplayEntityItem{item=CubeeParticle-frost_breathing_6;delay=15} @self ~onSpawn
+  - setDisplayEntityItem{item=CubeeParticle-frost_breathing_7;delay=18} @self ~onSpawn
+  - setDisplayEntityItem{item=CubeeParticle-frost_breathing_8;delay=21} @self ~onSpawn
+  - remove{delay=24} @self ~onSpawn
+
+xVFX-particle-cuboss_frosty-snowflakes:
+  Type: ITEM_DISPLAY
+  DisplayOptions:
+    TeleportDuration: 1
+    Billboard: CENTER
+    Item: CubeeParticle-snowflakes
+  Skills:
+  - remove{delay=15} @self ~onSpawn
+
+xVFX-vfx-cuboss-frosty-snow_pillar:
+  Type: ITEM_DISPLAY
+  DisplayOptions:
+    Item: AIR
+  Skills: 
+  - addtag{t=pillar;delay=25} @self ~onSpawn
+  - skill{s=[ - teleport @floorOfTargets{tries=99;y=1}]} @Self ~onSpawn
+  - sound{s=entity.zombie.break_wooden_door;sc=BLOCKS;pitch=0.8;v=3;delay=25} @selflocation ~onSpawn
+  - sound{s=block.glass.break;sc=BLOCKS;pitch=0.75;v=3;delay=25} @selflocation ~onSpawn
+  - sound{s=block.amethyst_cluster.break;sc=BLOCKS;pitch=0.2;v=3;delay=60} @selflocation ~onSpawn
+  - sound{s=block.glass.break;sc=BLOCKS;pitch=0.2;v=3;delay=60} @selflocation ~onSpawn
+  - sound{s=minecraft:entity.evoker.cast_spell;sc=BLOCKS;pitch=1.2;v=3;delay=25} @selflocation ~onSpawn
+  - sound{s=minecraft:entity.evoker.cast_spell;sc=BLOCKS;pitch=0.5;v=3} @selflocation ~onSpawn
+  - model{mid=vfx-cuboss-frosty-snow_pillar;lockpitch=true;scale=1.5} @self ~onSpawn
+  - setvar{var=caster.Lifetime;value="<random.100to200>";type=INTEGER} @Self ~onSpawn
+  - state{s=spawn;li=0;lo=0} @self ~onSpawn
+  - skill{s=[ - sudoskill{s=Cuboss-Frosty-sudo-pillar_summoned;cat=true} @Parent - throw{v=20;vy=0;delay=2} @EIR{r=4} - sudoskill{s=[ - jump{v=0.7}]} @EIR{r=4} ];delay=25} @self ~onSpawn
+  - blockMask{material=BARRIER;radius=1;radiusy=5;onlyair=true;noair=false;shape=CUBE;duration=32;delay=28} @selflocation{y=1} ~onSpawn
+  - skill{s=[ - skill{s=Cuboss-Frosty-Ability-smash_destroy_pillar} @self ?!hastag{t=Destroyed}];delay=60} @self ~onSpawn 
+  - skill{s=Cuboss-Frosty-Ability-pillar_aura} @self ~onTimer:5 ?hastag{t=pillar} ?!hastag{t=Destroyed}
+#5853e29e33ece58ec363fac394331be7

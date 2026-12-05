@@ -1,0 +1,161 @@
+ItemsAdder resource-pack diagnostics
+
+## Custom model data collisions (1)
+
+Material/CMD: LIGHT_GRAY_DYE/4534101
+Requested by: cubees:frost_breathing_7
+File: /contents/configs/cuboss/cuboss-frosty-particles.yml
+Reserved in storage/items_ids_cache.yml by: [cubees:frost_breathing_1]
+
+## Missing textures (28)
+
+Texture 'cubees:cuboss_cubees/cubee-conduit' not found; referenced by 1 model:
+  - assets/cubees/models/item/ia_auto/cubees-icon-conduit.json
+  Check the namespace and path for typos
+
+Texture 'cubees:cuboss_cubees/cubee-crystal' not found; referenced by 1 model:
+  - assets/cubees/models/item/ia_auto/cubees-icon-crystal.json
+  Check the namespace and path for typos
+
+Texture 'cubees:cuboss_cubees/cubee-feral' not found; referenced by 1 model:
+  - assets/cubees/models/item/ia_auto/cubees-icon-feral.json
+  Check the namespace and path for typos
+
+Texture 'cubees:cuboss_cubees/cubee-golem' not found; referenced by 1 model:
+  - assets/cubees/models/item/ia_auto/cubees-icon-golem.json
+  Check the namespace and path for typos
+
+Texture 'cubees:cuboss_cubees/cubee-imperial' not found; referenced by 1 model:
+  - assets/cubees/models/item/ia_auto/cubees-icon-imperial.json
+  Check the namespace and path for typos
+
+Texture 'cubees:cuboss_cubees/cubee-inferno' not found; referenced by 1 model:
+  - assets/cubees/models/item/ia_auto/cubees-icon-inferno.json
+  Check the namespace and path for typos
+
+Texture 'cubees:cuboss_cubees/cubee-rubiks' not found; referenced by 1 model:
+  - assets/cubees/models/item/ia_auto/cubees-icon-rubiks.json
+  Check the namespace and path for typos
+
+Texture 'cubees:cuboss_cubees/cubee-runic' not found; referenced by 1 model:
+  - assets/cubees/models/item/ia_auto/cubees-icon-runic.json
+  Check the namespace and path for typos
+
+Texture 'cubees:cuboss_cubees/cubee-undead' not found; referenced by 1 model:
+  - assets/cubees/models/item/ia_auto/cubees-icon-undead.json
+  Check the namespace and path for typos
+
+Texture 'cubees:cuboss_cubees/cubee-void' not found; referenced by 1 model:
+  - assets/cubees/models/item/ia_auto/cubees-icon-void.json
+  Check the namespace and path for typos
+
+Texture 'naviverde:item/acebo/boots' not found; referenced by 1 model:
+  - assets/naviverde/models/item/ia_auto/verdebotas2.json
+  Check the namespace and path for typos
+
+Texture 'naviverde:item/acebo/chestplate' not found; referenced by 1 model:
+  - assets/naviverde/models/item/ia_auto/verdepechera2.json
+  Check the namespace and path for typos
+
+Texture 'naviverde:item/acebo/leggings' not found; referenced by 1 model:
+  - assets/naviverde/models/item/ia_auto/verdepantalones2.json
+  Check the namespace and path for typos
+
+Texture 'naviverde:item/aurora_navidena/boots' not found; referenced by 1 model:
+  - assets/naviverde/models/item/ia_auto/verdebotas5.json
+  Check the namespace and path for typos
+
+Texture 'naviverde:item/aurora_navidena/chestplate' not found; referenced by 1 model:
+  - assets/naviverde/models/item/ia_auto/verdepechera5.json
+  Check the namespace and path for typos
+
+Texture 'naviverde:item/aurora_navidena/leggings' not found; referenced by 1 model:
+  - assets/naviverde/models/item/ia_auto/verdepantalones5.json
+  Check the namespace and path for typos
+
+Texture 'naviverde:item/aurora_navidena/star_aurora' not found; referenced by 1 model:
+  - contents/naviverde/naviverde/models/item/aurora_navidena/helmet.json
+  Check the namespace and path for typos
+
+Texture 'naviverde:item/bosque/boots' not found; referenced by 1 model:
+  - assets/naviverde/models/item/ia_auto/verdebotas1.json
+  Check the namespace and path for typos
+
+Texture 'naviverde:item/bosque/chestplate' not found; referenced by 1 model:
+  - assets/naviverde/models/item/ia_auto/verdepechera1.json
+  Check the namespace and path for typos
+
+Texture 'naviverde:item/bosque/leggings' not found; referenced by 1 model:
+  - assets/naviverde/models/item/ia_auto/verdepantalones1.json
+  Check the namespace and path for typos
+
+Texture 'naviverde:item/duende/boots' not found; referenced by 1 model:
+  - assets/naviverde/models/item/ia_auto/verdebotas3.json
+  Check the namespace and path for typos
+
+Texture 'naviverde:item/duende/chestplate' not found; referenced by 1 model:
+  - assets/naviverde/models/item/ia_auto/verdepechera3.json
+  Check the namespace and path for typos
+
+Texture 'naviverde:item/duende/leggings' not found; referenced by 1 model:
+  - assets/naviverde/models/item/ia_auto/verdepantalones3.json
+  Check the namespace and path for typos
+
+Texture 'naviverde:item/gold_trim' not found; referenced by 5 models:
+  - contents/naviverde/naviverde/models/item/acebo/helmet.json
+  - contents/naviverde/naviverde/models/item/aurora_navidena/helmet.json
+  - contents/naviverde/naviverde/models/item/bosque/helmet.json
+  - contents/naviverde/naviverde/models/item/duende/helmet.json
+  - contents/naviverde/naviverde/models/item/guardian_pinos/helmet.json
+  Check the namespace and path for typos
+
+Texture 'naviverde:item/guardian_pinos/boots' not found; referenced by 1 model:
+  - assets/naviverde/models/item/ia_auto/verdebotas4.json
+  Check the namespace and path for typos
+
+Texture 'naviverde:item/guardian_pinos/chestplate' not found; referenced by 1 model:
+  - assets/naviverde/models/item/ia_auto/verdepechera4.json
+  Check the namespace and path for typos
+
+Texture 'naviverde:item/guardian_pinos/leggings' not found; referenced by 1 model:
+  - assets/naviverde/models/item/ia_auto/verdepantalones4.json
+  Check the namespace and path for typos
+
+Texture 'naviverde:item/santa_verde' not found; referenced by 5 models:
+  - contents/naviverde/naviverde/models/item/acebo/helmet.json
+  - contents/naviverde/naviverde/models/item/aurora_navidena/helmet.json
+  - contents/naviverde/naviverde/models/item/bosque/helmet.json
+  - contents/naviverde/naviverde/models/item/duende/helmet.json
+  - contents/naviverde/naviverde/models/item/guardian_pinos/helmet.json
+  Check the namespace and path for typos
+
+## Modern atlas (1)
+
+[Pack] Found 5 model files with no static item or block reference.
+  Affected Versions: 1.21.11, 26.1.1, 26.1.2, 26.2
+  Technical details:
+    Fallback contexts: item 5, block 0
+    Source user content pack: 5
+
+  These files exist in the generated pack; they are not missing or invalid by themselves.
+  Check them only if a configured item or block was expected to use them.
+
+  Unreferenced model files from resource packs (5)
+    No item declaration or blockstate in the pack references these files.
+      naviverde (5):
+        - naviverde:item/acebo/helmet
+          File: contents/naviverde/naviverde/models/item/acebo/helmet.json
+          Context: item; source: user content pack; reason: folder fallback; no item declaration root
+        - naviverde:item/aurora_navidena/helmet
+          File: contents/naviverde/naviverde/models/item/aurora_navidena/helmet.json
+          Context: item; source: user content pack; reason: folder fallback; no item declaration root
+        - naviverde:item/bosque/helmet
+          File: contents/naviverde/naviverde/models/item/bosque/helmet.json
+          Context: item; source: user content pack; reason: folder fallback; no item declaration root
+        - naviverde:item/duende/helmet
+          File: contents/naviverde/naviverde/models/item/duende/helmet.json
+          Context: item; source: user content pack; reason: folder fallback; no item declaration root
+        - naviverde:item/guardian_pinos/helmet
+          File: contents/naviverde/naviverde/models/item/guardian_pinos/helmet.json
+          Context: item; source: user content pack; reason: folder fallback; no item declaration root
+

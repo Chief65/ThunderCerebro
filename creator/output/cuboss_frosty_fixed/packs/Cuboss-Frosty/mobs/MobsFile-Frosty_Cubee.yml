@@ -1,0 +1,56 @@
+
+cubee-frosty:
+  Type: VEX
+  Display: '&b&oFrosty Cubee' 
+  Health: 20
+  Damage: 1
+  Options:
+    PreventSunburn: true
+    KnockbackResistance: 1
+    PreventRandomEquipment: true
+    AlwaysShowName: true
+    PreventOtherDrops: true
+    Persistent: false
+    Invincible: true
+    LockPitch: true
+    FollowRange: 20
+    MovementSpeed: 0.27
+    Silent: true
+  AIGoalSelectors:
+  - 0 clear
+  AITargetSelectors:
+  - 0 clear
+  Disguise: armor_stand
+  Skills:
+  - state{s=loop;loop=true;delay=5;p=1} @self ~onSpawn
+  - state{s=loop;loop=true;delay=5;p=1} @self ~onLoad
+  - state{s=loop;loop=true;delay=5;p=1} @self ~onChangeworld 
+  - sudoskill{s=[ - pull{v=10;to=true;Origin=@Forward{f=1.5;y=0.3;sideOffset=0.95;sudoowner=true;lockpitch=true};fo=true} @trigger ];cat=true} @owner{conditions=[ - crouching true]} ~onTimer:1 ?stringEQ{val1="<placeholder.Cubees-Memes-I-Crouch_To_Face_Owner>";val2="true"}
+  - sudoskill{s=[ - setrotation{relative=false;yaw=0} @trigger ];cat=true} @owner{conditions=[ - crouching true]} ~onTimer:1 ?stringEQ{val1="<placeholder.Cubees-Memes-I-Crouch_To_Face_Owner>";val2="true"}
+  - sudoskill{s=[ - pull{v=10;to=true;Origin=@Forward{f=1.5;y=0.9;sideOffset=0.95;sudoowner=true;lockpitch=true};fo=true} @trigger ];cat=true} @owner{conditions=[ - crouching false]} ~onTimer:1 ?stringEQ{val1="<placeholder.Cubees-Memes-I-Crouch_To_Face_Owner>";val2="true"} ?hasaura{auraname=Crouching}
+  - sudoskill{s=[ - setrotation{relative=false;yaw=0} @trigger ];cat=true} @owner ~onTimer:1 ?stringEQ{val1="<placeholder.Cubees-Memes-I-Crouch_To_Face_Owner>";val2="true"} ?hasaura{auraname=Crouching}
+  - sudoskill{s=[ - aura{auraname=Crouching;d=20;ms=1;ma=true;rd=true} @Trigger];cat=true} @owner{conditions=[ - crouching true]} ~onTimer:1 ?stringEQ{val1="<placeholder.Cubees-Memes-I-Crouch_To_Face_Owner>";val2="true"}
+
+  - state{s=emote;cooldown=7} @self ~onInteract
+  - sudoskill{s=[ - aura{auraname=Crouching;d=120;ow=true} @Trigger];cat=true;cooldown=7} @owner ~onInteract ?hasaura{aura=Crouching} 0.5
+  - aura{auraname=Crouching;d=100} @Self ~onInteract ?hasaura{auraname=Crouching}
+  # cubee-frosty
+  - setvar{var=target.cubeetype;value="frosty";type=STRING;save=true;delay=2} @Owner ~onSpawn
+  - unsetvar{var=target.cubeetype} @Owner ~onDespawn
+  - setvar{var=caster.cubeemodel;value="frosty";type=STRING;save=true} @Self ~onSpawn
+  #- animation{a=walk} @self ~onMove
+  - sudoskill{s=[ - setrotation{relative=false;yaw=<caster.l.yaw>;pitch=0} @trigger ];cat=true} @owner{conditions=[ - crouching false]} ~onTimer:1 ?!hasaura{auraname=Crouching}
+  - model{scale=0.9;mid=cubee-frosty;n=false;usm=true} @self ~onSpawn
+  - skill{s=Cubees-Setting-Movement} @self ~onTimer:1 ?!hasaura{auraname=Crouching}
+  - sound{s=entity.allay.ambient;p=1.0;v=1.0} @self ~onTimer:100
+  - sound{s=entity.allay.hurt;p=1.0;v=1.0} @self ~onDamaged
+  #- skill{s=Cubees-Interaction} @self ~onInteract
+  - sound{s=entity.allay.ambient;p=1.0;v=1.0} @self ~onInteract
+  - sound{s=entity.allay.death;p=1.0;v=1.0} @self ~onDeath
+  - potion{t=SLOW_FALLING;d=99999;l=-1;p=false} @self ~onSpawn
+  - setgravity{g=false} @Self ~onSpawn 
+  #- message{m="<caster.l.yaw>"} @World ~onTimer:3
+  #- BodyRotation{headuneven=true;maxhead=180;minhead=-180;bodyuneven=true;maxbody=180;minbody=-180;playermode=true;stable=0;rdelay=0;rduration=0;delay=3} @self ~onSpawn
+  - effect:particles{particle=block;material=frosty_block;a=2;hs=0.2;vs=0.2;y=1;speed=0;forwardoffset=-0.4} @self ~onTimer:10 ?stringEQ{val1="<placeholder.Cubees-EjectParticles>";val2="true"}
+
+#5853e29e33ece58ec363fac394331be7
