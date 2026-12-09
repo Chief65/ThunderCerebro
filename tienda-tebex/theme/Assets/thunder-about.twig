@@ -1,0 +1,104 @@
+{% include 'thunder-store-style.twig' %}
+<style>
+html body.tz-type-scope .ta-page { max-width:1120px; margin:0 auto; padding:40px 24px 64px; }
+.ta-page, .ta-page * { box-sizing:border-box; }
+.ta-heading { text-align:center; margin-bottom:26px; }
+.ta-eyebrow { color:#facc15; font-size:11px; font-weight:800; letter-spacing:1.4px; text-transform:uppercase; }
+.ta-heading h1 { margin:10px 0 12px; color:#fff; font:400 clamp(25px,4vw,38px)/1.3 'Thunder Minecraft',sans-serif !important; }
+.ta-heading p { margin:0; color:#aebdd0; font-size:14px; }
+.ta-hero { display:grid; grid-template-columns:1.15fr 1fr; align-items:center; gap:24px; padding:36px 40px; border:1px solid #293d58; border-radius:16px; background:radial-gradient(ellipse at 85% 50%,rgba(57,88,127,.24),transparent 60%),#111e32; overflow:hidden; }
+.ta-hero-copy { position:relative; z-index:1; }
+.ta-tag { display:inline-block; padding:6px 10px; margin-bottom:16px; border:1px solid #3b4b4a; border-radius:5px; background:rgba(250,204,21,.06); color:#f4d66e; font-size:10px; font-weight:800; letter-spacing:.8px; text-transform:uppercase; }
+.ta-hero h2 { margin:0 0 18px; color:#f5f7fc; font-size:clamp(25px,3.6vw,37px); line-height:1.2; font-weight:800; letter-spacing:-.035em; }
+.ta-hero h2 span { color:#facc15; }
+.ta-hero p { margin:0 0 15px; max-width:52ch; color:#b6c5d9; font-size:14px; line-height:1.85; }
+.ta-actions { display:flex; align-items:center; flex-wrap:wrap; gap:16px; margin-top:24px; }
+.ta-button { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:12px 21px; border:0; border-bottom:4px solid #a77b0c; border-radius:7px; background:#facc15; color:#142034; font-size:12px; font-weight:800; text-decoration:none; }
+.ta-button:hover { background:#ffda42; }
+.ta-link { color:#facc15; font-size:12px; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+.ta-art { position:relative; display:flex; justify-content:center; align-items:center; min-width:0; }
+.ta-art::before { content:''; position:absolute; width:75%; height:20px; bottom:5%; border-radius:50%; background:#050b15; filter:blur(12px); opacity:.65; }
+.ta-art img { position:relative; display:block; width:100%; max-width:340px; height:auto; max-height:360px; object-fit:contain; filter:drop-shadow(0 12px 14px rgba(0,0,0,.22)); }
+.ta-section { margin-top:38px; }
+.ta-section-heading { margin:0 0 20px; text-align:center; }
+.ta-section-heading h2 { margin:8px 0 0; color:#f5f7fc; font-size:23px; font-weight:800; line-height:1.4; }
+.ta-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.ta-feature { padding:25px 24px; border:1px solid #293d58; border-bottom:4px solid #0b1525; border-radius:12px; background:#132239; }
+.ta-feature-icon { display:flex; align-items:center; justify-content:center; width:44px; height:44px; margin-bottom:18px; border-radius:10px; background:rgba(250,204,21,.08); color:#facc15; }
+.ta-feature-icon svg { width:25px; height:25px; }
+.ta-feature h3 { margin:0 0 10px; color:#f1f5fb; font-size:17px; font-weight:800; line-height:1.4; }
+.ta-feature p { margin:0; color:#aebed4; font-size:13px; line-height:1.85; }
+.ta-studio { display:flex; align-items:center; justify-content:space-between; gap:28px; padding:24px 28px; margin-top:26px; border:1px solid #293d58; border-radius:12px; background:#0f1b2e; }
+.ta-studio h2 { margin:7px 0 10px; color:#f1f5fb; font-size:20px; font-weight:800; }
+.ta-studio p { margin:0; max-width:70ch; color:#aebed4; font-size:13px; line-height:1.8; }
+.ta-studio .ta-link { flex-shrink:0; }
+.ta-page a:focus-visible { outline:2px solid #facc15; outline-offset:4px; }
+@media(max-width:800px) {
+  .ta-hero { padding:28px; grid-template-columns:1.2fr .8fr; gap:18px; }
+  .ta-grid { grid-template-columns:minmax(0,1fr); gap:12px; }
+  .ta-feature { display:grid; grid-template-columns:44px minmax(0,1fr); column-gap:18px; padding:22px; }
+  .ta-feature-icon { grid-row:span 2; margin:0; }
+  .ta-studio { flex-direction:column; align-items:flex-start; gap:16px; }
+}
+@media(max-width:600px) {
+  html body.tz-type-scope .ta-page { padding:28px 16px 44px; }
+  .ta-hero { grid-template-columns:minmax(0,1fr); padding:25px 22px 16px; gap:22px; }
+  .ta-hero h2 { font-size:29px; }
+  .ta-art img { max-width:230px; max-height:250px; }
+  .ta-section { margin-top:30px; }
+  .ta-section-heading h2 { font-size:21px; }
+  .ta-feature { padding:20px 18px; column-gap:14px; }
+  .ta-studio { padding:22px; }
+}
+</style>
+<main class="ta-page" aria-labelledby="taTitle">
+  <header class="ta-heading">
+    <span class="ta-eyebrow">Conoce ThunderMC</span>
+    <div class="tz-info-title-row">{{ tzCmsBackArrow|raw }}<h1 id="taTitle">Sobre Thunder</h1></div>
+    <p>Un mundo para construir. Un desafío para superarte.</p>
+  </header>
+  <section class="ta-hero" aria-labelledby="taAdventureTitle">
+    <div class="ta-hero-copy">
+      <span class="ta-tag">Minecraft · Survival Dungeons</span>
+      <h2 id="taAdventureTitle">Tu hogar en Survival.<br><span>Tu reto en las dungeons.</span></h2>
+      <p>ThunderMC es un servidor de Minecraft que une la libertad de construir tu propia base con la progresión y el combate de las dungeons.</p>
+      <p>Crea tu hogar, prepárate para enfrentarte a mobs y jefes, y vuelve con recursos para seguir mejorando tu equipamiento.</p>
+      <div class="ta-actions">
+        <a href="/jugar" class="ta-button">Entrar a jugar</a>
+        <a href="https://discord.gg/Ufmxdy8Dye" class="ta-link" target="_blank" rel="noopener noreferrer">Únete a nuestro Discord</a>
+      </div>
+    </div>
+    <div class="ta-art" aria-hidden="true"><img src="{{ asset('thunder-dungeon-gate-clean.webp') }}" width="640" height="800" alt="" decoding="async"></div>
+  </section>
+  <section class="ta-section" aria-labelledby="taExperienceTitle">
+    <header class="ta-section-heading">
+      <span class="ta-eyebrow">Así se vive Thunder</span>
+      <h2 id="taExperienceTitle">Cada aventura te lleva un paso más lejos</h2>
+    </header>
+    <div class="ta-grid">
+      <article class="ta-feature">
+        <span class="ta-feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7M5 9v12h14V9M10 21v-7h4v7"/></svg></span>
+        <h3>Construye tu refugio</h3>
+        <p>Explora el mundo Survival, reúne recursos y crea una base a tu manera. Tu hogar es el punto de partida para la próxima expedición.</p>
+      </article>
+      <article class="ta-feature">
+        <span class="ta-feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7L9 22l-7-7zM7 10l7 7M3 21l3-3M16 5l3 3"/></svg></span>
+        <h3>Conquista las dungeons</h3>
+        <p>Enfréntate a mobs y jefes en un modo centrado en el combate PVE. Prepárate, mejora tu equipo y afronta el siguiente desafío.</p>
+      </article>
+      <article class="ta-feature">
+        <span class="ta-feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 6-9 13L3 9zM3 9h18M8 9l4 13 4-13M8 9l4-6 4 6"/></svg></span>
+        <h3>Haz que tu esfuerzo cuente</h3>
+        <p>Consigue almas en las dungeons y úsalas para comprar llaves de cajas. La progresión forma parte del viaje: combate, consigue recompensas y sigue mejorando.</p>
+      </article>
+    </div>
+  </section>
+  <section class="ta-studio" aria-labelledby="taStudioTitle">
+    <div>
+      <span class="ta-eyebrow">Detrás de ThunderMC</span>
+      <h2 id="taStudioTitle">Un proyecto de ThunderStudios</h2>
+      <p>Somos un estudio independiente de videojuegos y comunidad. ThunderMC es nuestro espacio para compartir aventuras en Minecraft con jugadores de España y Latinoamérica.</p>
+    </div>
+    <a href="https://discord.gg/Ufmxdy8Dye" class="ta-link" target="_blank" rel="noopener noreferrer">Forma parte de la comunidad →</a>
+  </section>
+</main>

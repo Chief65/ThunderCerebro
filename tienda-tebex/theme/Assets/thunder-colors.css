@@ -1,0 +1,131 @@
+/* ThunderMC · sistema cromático 1.0.0 · tema oscuro.
+   Contrato de colores. No migra por sí solo los HEX del tema actual.
+   Primitivas internas; los componentes consumen --color-*.
+*/
+:root {
+  --palette-navy-950: #0D0E11;
+  --palette-navy-925: #14161A;
+  --palette-navy-900: #181B20;
+  --palette-navy-850: #1F2329;
+  --palette-navy-800: #262A31;
+  --palette-navy-700: #2F343D;
+  --palette-navy-600: #434954;
+  --palette-navy-500: #68707D;
+  --palette-white-soft: #F8FAFC;
+  --palette-white: #FFFFFF;
+  --palette-slate-light: #CBD5E1;
+  --palette-slate-muted: #94A3B8;
+  --palette-slate-disabled: #64748B;
+  --palette-ink: #0C0E12;
+  --palette-gold-300: #FEF08A;
+  --palette-gold-400: #FDE047;
+  --palette-gold-500: #FACC15;
+  --palette-gold-600: #EAB308;
+  --palette-sky-400: #38BDF8;
+  --palette-sky-500: #0EA5E9;
+  --palette-sky-600: #0284C7;
+  --palette-green-bright: #4ADE80;
+  --palette-green-border: #34D399;
+  --palette-green-light: #A7F3D0;
+  --palette-green-tint: #102B23;
+  --palette-orange-bright: #FB923C;
+  --palette-orange-light: #FED7AA;
+  --palette-orange-tint: #332516;
+  --palette-red-bright: #FB7185;
+  --palette-red-light: #FECDD3;
+  --palette-red-tint: #321C28;
+  --palette-red-600: #E11D48;
+  --palette-red-700: #BE123C;
+  --palette-red-800: #9F1239;
+  --palette-sky-light: #BAE6FD;
+  --palette-sky-tint: #102B3F;
+  --palette-lime: #84CC16;
+  --palette-violet: #C084FC;
+  --palette-violet-light: #E9D5FF;
+  --palette-selected: #302B18;
+  --palette-selected-hover: #41391C;
+
+  --color-surface-base: var(--palette-navy-950); /* Fondo general de las tres fases */
+  --color-surface-inset: var(--palette-navy-925); /* Campos, zonas hundidas y franja inferior */
+  --color-surface-card: var(--palette-navy-900); /* Tarjetas, paneles y bloques principales */
+  --color-surface-raised: var(--palette-navy-850); /* Drawer, modal y elementos elevados */
+  --color-surface-hover: var(--palette-navy-800); /* Hover de filas y controles oscuros */
+  --color-surface-pressed: var(--palette-navy-700); /* Pulsación sobre controles oscuros */
+  --color-surface-footer: var(--palette-navy-900); /* Fondo del footer y su curva */
+  --color-text-primary: var(--palette-white-soft); /* Títulos y texto principal */
+  --color-text-secondary: var(--palette-slate-light); /* Párrafos y descripciones */
+  --color-text-muted: var(--palette-slate-muted); /* Ayudas, metadatos y placeholders */
+  --color-text-on-bright: var(--palette-ink); /* Texto sobre amarillo, azul vivo y rangos luminosos */
+  --color-text-disabled: var(--palette-slate-disabled); /* Texto de controles realmente desactivados */
+  --color-border-subtle: var(--palette-navy-700); /* Separación decorativa de tarjetas */
+  --color-border-strong: var(--palette-navy-600); /* Divisores de mayor énfasis */
+  --color-border-control: var(--palette-navy-500); /* Identificación de campos, checkbox y radio */
+  --color-focus-ring: var(--palette-gold-500); /* Anillo exterior de foco */
+  --color-focus-gap: var(--palette-ink); /* Separador oscuro del foco en dos tonos */
+  --color-link: var(--palette-gold-500); /* Enlaces dentro de contenido */
+  --color-link-hover: var(--palette-gold-400); /* Enlace al interactuar */
+  --color-link-visited: var(--palette-violet-light); /* Historial solo en enlaces editoriales, no navegación/compra */
+  --color-selected-bg: var(--palette-selected); /* Fondo seleccionado persistente */
+  --color-selected-hover-bg: var(--palette-selected-hover); /* Selección persistente al pasar el cursor */
+  --color-selected-fg: var(--palette-gold-300); /* Texto en una selección oscura */
+  --color-selected-indicator: var(--palette-gold-500); /* Borde y check de selección */
+  --color-price: var(--palette-white-soft); /* Precio normal */
+  --color-price-discount: var(--palette-gold-500); /* Precio rebajado y total destacado */
+  --color-price-original: var(--palette-slate-muted); /* Precio anterior, siempre tachado */
+  --color-rank-lite: var(--palette-lime); /* Identidad visual de LITE */
+  --color-rank-star: var(--palette-gold-500); /* Identidad visual de STAR */
+  --color-rank-mega: var(--palette-violet); /* Identidad visual de MEGA */
+  --color-action-primary-bg: var(--palette-gold-500); /* Fondo normal de acción primary */
+  --color-action-primary-hover-bg: var(--palette-gold-400); /* Fondo hover de acción primary */
+  --color-action-primary-pressed-bg: var(--palette-gold-600); /* Fondo al pulsar de acción primary */
+  --color-action-primary-fg: var(--color-text-on-bright); /* Texto e icono de acción primary */
+  --color-action-secondary-bg: var(--palette-navy-700); /* Fondo normal de acción secondary */
+  --color-action-secondary-hover-bg: var(--palette-navy-600); /* Fondo hover de acción secondary */
+  --color-action-secondary-pressed-bg: var(--palette-navy-800); /* Fondo al pulsar de acción secondary */
+  --color-action-secondary-fg: var(--color-text-primary); /* Texto e icono de acción secondary */
+  --color-action-ghost-bg: transparent; /* Fondo normal de acción ghost */
+  --color-action-ghost-hover-bg: var(--color-surface-hover); /* Fondo hover de acción ghost */
+  --color-action-ghost-pressed-bg: var(--color-surface-pressed); /* Fondo al pulsar de acción ghost */
+  --color-action-ghost-fg: var(--color-text-secondary); /* Texto e icono de acción ghost */
+  --color-action-danger-bg: var(--palette-red-600); /* Fondo normal de acción danger */
+  --color-action-danger-hover-bg: var(--palette-red-700); /* Fondo hover de acción danger */
+  --color-action-danger-pressed-bg: var(--palette-red-800); /* Fondo al pulsar de acción danger */
+  --color-action-danger-fg: var(--palette-white); /* Texto e icono de acción danger */
+  --color-success-bg: var(--palette-green-tint); /* bg de mensaje success */
+  --color-success-fg: var(--palette-green-light); /* fg de mensaje success */
+  --color-success-border: var(--palette-green-border); /* border de mensaje success */
+  --color-success-icon: var(--palette-green-bright); /* icon de mensaje success */
+  --color-warning-bg: var(--palette-orange-tint); /* bg de mensaje warning */
+  --color-warning-fg: var(--palette-orange-light); /* fg de mensaje warning */
+  --color-warning-border: var(--palette-orange-bright); /* border de mensaje warning */
+  --color-warning-icon: var(--palette-orange-bright); /* icon de mensaje warning */
+  --color-danger-bg: var(--palette-red-tint); /* bg de mensaje danger */
+  --color-danger-fg: var(--palette-red-light); /* fg de mensaje danger */
+  --color-danger-border: var(--palette-red-bright); /* border de mensaje danger */
+  --color-danger-icon: var(--palette-red-bright); /* icon de mensaje danger */
+  --color-info-bg: var(--palette-sky-tint); /* bg de mensaje info */
+  --color-info-fg: var(--palette-sky-light); /* fg de mensaje info */
+  --color-info-border: var(--palette-sky-400); /* border de mensaje info */
+  --color-info-icon: var(--palette-sky-400); /* icon de mensaje info */
+  --color-input-bg: var(--color-surface-inset); /* Fondo de campo */
+  --color-input-fg: var(--color-text-primary); /* Contenido del campo */
+  --color-input-placeholder: var(--color-text-muted); /* Ejemplo o pista; no sustituye la etiqueta */
+  --color-input-border: var(--color-border-control); /* Borde normal */
+  --color-input-invalid-border: var(--color-danger-border); /* Error visible junto al mensaje */
+  --color-input-readonly-bg: var(--color-surface-card); /* Campo de solo lectura; texto principal y atributo readonly */
+  --color-disabled-bg: var(--color-surface-hover); /* Fondo de control desactivado */
+  --color-disabled-fg: var(--color-text-disabled); /* Texto desactivado */
+  --color-disabled-border: var(--color-border-strong); /* Borde de control desactivado */
+  --color-platform-java-bg: var(--palette-sky-500); /* Tarjeta Java normal */
+  --color-platform-java-hover-bg: var(--palette-sky-400); /* Tarjeta Java interactuada */
+  --color-platform-java-pressed-bg: var(--palette-sky-600); /* Tarjeta Java durante la pulsación */
+  --color-platform-java-fg: var(--color-text-on-bright); /* Todo el texto de Java, incluidos metadatos */
+  --color-platform-bedrock-bg: var(--color-action-primary-bg); /* Tarjeta Bedrock normal */
+  --color-platform-bedrock-hover-bg: var(--color-action-primary-hover-bg); /* Tarjeta Bedrock interactuada */
+  --color-platform-bedrock-pressed-bg: var(--color-action-primary-pressed-bg); /* Tarjeta Bedrock durante la pulsación */
+  --color-platform-bedrock-fg: var(--color-text-on-bright); /* Todo el texto de Bedrock */
+  --color-overlay-scrim: rgba(3, 7, 18, .80); /* Fondo que bloquea interacción detrás del modal */
+  --color-shadow: rgba(0, 0, 0, .35); /* Sombra decorativa de tarjeta */
+  --color-shadow-strong: rgba(0, 0, 0, .55); /* Sombra de panel elevado */
+  --color-glow-brand: rgba(250, 204, 21, .16); /* Resplandor decorativo amarillo; no usar como fondo único de texto */
+}

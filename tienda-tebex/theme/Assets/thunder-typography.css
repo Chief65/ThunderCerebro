@@ -1,0 +1,209 @@
+/* ThunderMC · tipografía v1. Cargar tras los CSS base.
+   No modifica fuentes de iconos, lógica de compra ni footer legal de Tebex. */
+:root {
+  --th-font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* 1rem × 1.2^n; redondeo a cuatro decimales. */
+  --th-size-sm: .8333rem;
+  --th-size-base: 1rem;
+  --th-size-md: 1.2rem;
+  --th-size-lg: 1.44rem;
+  --th-size-xl: 1.728rem;
+  --th-size-2xl: 2.0736rem;
+  --th-size-3xl: 2.4883rem;
+  --th-size-5xl: 3.5832rem;
+  --th-size-ui: .875rem; /* Ajuste óptico para navegación y botones. */
+  /* Interpolación entre 320 y 1280 CSS px, raíz de referencia 16px. */
+  --th-display: clamp(var(--th-size-2xl), 1.5704rem + 2.516vw, var(--th-size-5xl));
+  --th-page: clamp(var(--th-size-xl), 1.4746rem + 1.2672vw, var(--th-size-3xl));
+  --th-section: clamp(var(--th-size-lg), 1.2288rem + 1.056vw, var(--th-size-2xl));
+  --th-text: #f8fafc;
+  --th-muted: #a8b5c7;
+  --th-accent: #facc15;
+  --th-on-accent: #0b0f19;
+  --font-family: var(--th-font);
+  --heading-font: var(--th-font);
+  --primary-text-color: var(--th-text);
+  --secondary-text-color: var(--th-muted);
+  --tiny-font: var(--th-size-sm);
+  --small-font: var(--th-size-ui);
+  --medium-font: var(--th-size-base);
+  --big-font: var(--th-size-md);
+}
+/* No se fija el tamaño raíz: respeta las preferencias del navegador. */
+body.tz-type-scope {
+  font-family: var(--th-font);
+  font-size: var(--th-size-base);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--th-text);
+  font-synthesis: none;
+}
+/* La clase de body aísla el tema. package__modal también llega mediante AJAX.
+   :where() mantiene la especificidad baja dentro del ámbito del tema. */
+:is(body.tz-type-scope, .package__modal.package__modal)
+  :where([class*="tz-"], [class^="de-"], h1, h2, h3, h4, h5, h6, p, label, input, select, textarea, button):not(:where(i, svg, [class*="mdi"], [class*="fa-"], pre, code)) {
+  font-family: var(--th-font);
+  font-synthesis: none;
+}
+
+:is(body.tz-type-scope, .package__modal.package__modal) :is(.th-type-display, .de-landing h1, .tz-slide-title) {
+  font-size: var(--th-display) !important;
+  font-weight: 800;
+  line-height: 1.12 !important;
+  letter-spacing: -.035em;
+}
+
+:is(body.tz-type-scope, .package__modal.package__modal) :is(.th-type-page, .de-access-heading h1, .de-session h1, .tz-cms-page-title, .tz-checkout-page-title, .tz-modal-pkg-name, .triplezone-main-content > div > h1) {
+  font-size: var(--th-page) !important;
+  font-weight: 800;
+  line-height: 1.18 !important;
+  letter-spacing: -.025em;
+}
+
+:is(body.tz-type-scope, .package__modal.package__modal) :is(.th-type-section, .tz-category-section-title, .tz-promo-title, .tz-catalog-brand-title) {
+  font-size: var(--th-section) !important;
+  font-weight: 800;
+  line-height: 1.22 !important;
+  letter-spacing: -.02em;
+}
+
+:is(body.tz-type-scope, .package__modal.package__modal) :is(.th-type-card, .tz-card-title, .tz-cat-card-title, .tz-vip-outer-title, .tz-login-title, .tz-widget-title, .tz-cart-empty-title, .tz-checkout-block-title) {
+  font-size: var(--th-size-md) !important;
+  font-weight: 800;
+  line-height: 1.3 !important;
+  letter-spacing: -.015em;
+}
+
+:is(body.tz-type-scope, .package__modal.package__modal) :is(.th-type-body, .de-landing-description, .de-access-heading > p:last-child, .de-session p, .tz-slide-sub, .tz-cms-content-card, .tz-contenido-box) {
+  font-size: var(--th-size-base) !important;
+  font-weight: 400;
+  line-height: 1.65 !important;
+  letter-spacing: 0em;
+}
+
+:is(body.tz-type-scope, .package__modal.package__modal) :is(.th-type-compact, .tz-card-desc-snippet, .tz-card-perks-list, .tz-promo-sub, .tz-recent-subheadline, .tz-cart-empty-desc, .tz-login-subtitle, .tz-checkout-item-unit-price, .tz-terms-label, .tz-footer__tagline, .tz-footer__links a, .tz-footer__payments-desc) {
+  font-size: var(--th-size-ui) !important;
+  font-weight: 400;
+  line-height: 1.6 !important;
+  letter-spacing: 0em;
+}
+
+:is(body.tz-type-scope, .package__modal.package__modal) :is(.th-type-label, .tz-nav-link, .tz-nav-dropdown-link, .tz-nav-cart-user, .tz-cat-link, .tz-cart-item-name, .tz-cart-title, .de-platform strong, .de-platforms legend, .de-field-label, .de-preview-name, .tz-checkout-item-name, .tz-footer__title, .tz-checkout-player-name) {
+  font-size: var(--th-size-ui) !important;
+  font-weight: 700;
+  line-height: 1.4 !important;
+  letter-spacing: .01em;
+}
+
+:is(body.tz-type-scope, .package__modal.package__modal) :is(.th-type-button, .de-button, .de-back, .tz-slide-cta, .tz-btn-buy, .tz-btn-info, .tz-btn-checkout, .tz-btn-add-cart, .tz-cart-checkout-btn, .tz-cart-logout, .tz-login-submit-btn, .tz-tab-btn, .tz-nav-login-btn, .tz-nav-discord, .tz-checkout-back-link, .tz-checkout-pay-btn, .tz-coupon-btn, .tz-checkout-switch-user, .tz-cms-back-btn) {
+  font-size: var(--th-size-ui) !important;
+  font-weight: 800;
+  line-height: 1.4 !important;
+  letter-spacing: .025em;
+}
+
+:is(body.tz-type-scope, .package__modal.package__modal) :is(.th-type-help, .de-help, .de-submit-hint, .de-landing-hint, .de-platform small, .de-character-preview > p, .de-character-preview > small, .de-preview-label, .de-steps, .de-eyebrow, .de-location, .de-location b, .tz-cart-user-tag, .tz-cart-item-meta, .tz-cart-secure-badge, .tz-nav-cart-price, .tz-price-tag-label, .tz-price-old, .tz-cd-lbl, .tz-footer__mojang-disclaimer, .tz-footer__copyright-row, .tz-tebex-bottom-bar, .tz-trust-item, .tz-user-target-badge, .tz-modal-category-badge, .tz-modal-price-pill, .tz-gift-toggle-btn, .tz-badge-popular, .tz-badge-bonus, .tz-discount-pill, .tz-promo-tag, .tz-promo-badge-action, .tz-slide-badge) {
+  font-size: var(--th-size-sm) !important;
+  font-weight: 600;
+  line-height: 1.5 !important;
+  letter-spacing: .015em;
+}
+
+:is(body.tz-type-scope, .package__modal.package__modal) :is(.th-type-price, .tz-price-current, .tz-cart-total-value, .tz-modal-price-val, .tz-summary-calc-row.final-total .total-amount) {
+  font-size: var(--th-size-lg) !important;
+  font-weight: 800;
+  line-height: 1.2 !important;
+  letter-spacing: -.02em;
+}
+
+/* Lectura, cifras y estados. Sin cambiar colores propios de los rangos. */
+body.tz-type-scope :is(.de-landing-description, .de-access-heading > p:last-child,
+ .de-help, .de-submit-hint, .de-landing-hint, .de-platform small,
+ .de-character-preview > p, .de-character-preview > small,
+ .tz-slide-sub, .tz-recent-subheadline, .tz-card-desc-snippet,
+ .tz-cart-empty-desc, .tz-login-subtitle, .tz-nav-cart-price,
+ .tz-price-old, .tz-footer__tagline, .tz-footer__payments-desc) { color: var(--th-muted); }
+:is(body.tz-type-scope, .package__modal.package__modal)
+ :is(.th-type-price, .tz-price-current, .tz-price-old, .tz-cart-total-value,
+ .tz-cart-item-price, .tz-summary-calc-row.final-total .total-amount, .tz-modal-price-val,
+ .tz-nav-cart-price, .tz-cd-num, .tz-timer-badge) {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+body.tz-type-scope :is(.de-input-wrap input, .tz-login-input) {
+  font-size: var(--th-size-base); line-height: 1.5; height: auto; min-height: 3.25rem;
+}
+body.tz-type-scope :is(.de-input-wrap input, .tz-login-input)::placeholder {
+  font-size: var(--th-size-ui); color: var(--th-muted); opacity: 1;
+}
+body.tz-type-scope :is(.de-landing-description, .tz-slide-sub) {
+  max-width: 52ch; margin-inline: auto;
+}
+body.tz-type-scope .tz-cms-content-card { max-width: 75ch; }
+body.tz-type-scope .tz-cms-content-card :is(p, li) { font-size: inherit; line-height: inherit; }
+body.tz-type-scope .tz-cms-content-card :is(h2, h3) {
+  font-weight: 800; line-height: 1.3; letter-spacing: -.015em; overflow-wrap: anywhere;
+}
+body.tz-type-scope .tz-cms-content-card h2 { font-size: var(--th-size-lg); }
+body.tz-type-scope .tz-cms-content-card h3 { font-size: var(--th-size-md); }
+body.tz-type-scope :is(.tz-slide-title, .de-landing h1, .de-access-heading h1) {
+  text-wrap: balance;
+}
+body.tz-type-scope :is(.tz-card-title, .tz-cart-item-name, .tz-checkout-item-name,
+ .tz-nav-cart-user, .de-preview-name, .tz-cms-page-title, .tz-checkout-page-title),
+.package__modal.package__modal .tz-modal-pkg-name { overflow-wrap: anywhere; }
+body.tz-type-scope :is(.tz-card-title, .tz-cart-item-name, .tz-checkout-item-name, .tz-footer__title, .tz-checkout-player-name) {
+  white-space: normal; overflow: visible; text-overflow: clip;
+}
+/* CTA de colores: se oscurecen los degradados para conservar texto blanco legible. */
+body.tz-type-scope .tz-cta-green { background: linear-gradient(135deg,#15803d,#166534); }
+body.tz-type-scope .tz-cta-green:hover { background: linear-gradient(135deg,#15803d,#14532d); }
+body.tz-type-scope .tz-cta-purple { background: linear-gradient(135deg,#7c3aed,#6d28d9); }
+body.tz-type-scope .tz-cta-purple:hover { background: linear-gradient(135deg,#7c3aed,#5b21b6); }
+body.tz-type-scope .tz-cta-royal-red:hover { background: linear-gradient(135deg,#dc2626,#991b1b); }
+/* Contenedores que antes dependían de una sola línea de texto. */
+body.tz-type-scope :is(.de-button, .tz-cart-checkout-btn, .tz-cart-logout,
+ .tz-btn-buy, .tz-btn-checkout, .tz-btn-add-cart, .tz-slide-cta, .tz-login-submit-btn) {
+  height: auto; min-height: 2.75rem; white-space: normal; text-align: center;
+}
+body.tz-type-scope .tz-cart-drawer-header { flex-shrink: 0; }
+body.tz-type-scope .tz-cart-drawer-footer { flex-shrink: 0; }
+body.tz-type-scope .tz-cart-drawer-body { min-height: 0; }
+body.tz-type-scope .tz-nav-cart-info { min-width: 0; }
+body.tz-type-scope .tz-nav-cart-user { max-width: 15ch; white-space: normal; }
+/* Barra existente: texto adaptable, sin cambiar su fondo amarillo. */
+body.tz-type-scope .tz-announcement-bar {
+  min-height: 2.75rem; height: auto; padding: .5rem 1rem;
+  font-size: var(--th-size-sm); line-height: 1.5; letter-spacing: .015em;
+  box-sizing: border-box; white-space: normal; text-align: center;
+}
+body.tz-type-scope .tz-nav-inner { height: auto; min-height: 4rem; padding-block: .5rem; }
+body.tz-type-scope .de-steps { flex-wrap: wrap; gap: .5rem 1rem; }
+body.tz-type-scope .de-location { letter-spacing: .04em; }
+/* El alto del hero crece con el texto; se conserva la posición de las diapositivas. */
+body.tz-type-scope .tz-hero-viewport-section { height: auto; }
+body.tz-type-scope .tz-hero-slider { height: auto !important; min-height: 31.25rem; }
+body.tz-type-scope .tz-slides-track { display: grid; }
+body.tz-type-scope .tz-slide-item { grid-area: 1 / 1; position: relative; min-width: 0; }
+body.tz-type-scope .tz-slide-inner { min-height: 31.25rem; height: auto; box-sizing: border-box; }
+@media (max-width: 768px) {
+  body.tz-type-scope .tz-slide-inner { min-height: 0; }
+  body.tz-type-scope .tz-hero-slider { min-height: 0; }
+  body.tz-type-scope .tz-slide-title { font-size: var(--th-page) !important; }
+  body.tz-type-scope :is(.tz-nav-inner, .tz-cart-drawer-header) { gap: .5rem; }
+  body.tz-type-scope .tz-cart-drawer-footer { padding: 1rem; gap: .75rem; }
+  body.tz-type-scope .tz-nav-cart-user { max-width: 10ch; }
+}
+@media (max-width: 360px) {
+  body.tz-type-scope .tz-nav-cart { padding-inline: .5rem; }
+}
+
+/* Descripción del producto: texto de lectura uniforme incluso con HTML del editor. */
+.package__modal.package__modal .tz-contenido-box :is(p, li) {
+  font-size: var(--th-size-base) !important; line-height: 1.65 !important;
+}
+body.tz-type-scope :is(.tz-coupon-input, .quantity__input:not([type="hidden"])) {
+  font-family: var(--th-font); font-size: var(--th-size-base); line-height: 1.5;
+}
+body.tz-type-scope :is(.tz-checkout-pay-btn, .tz-coupon-btn) {
+  height: auto; min-height: 2.75rem; white-space: normal;
+}

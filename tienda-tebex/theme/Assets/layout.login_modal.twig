@@ -1,0 +1,391 @@
+{% set loadingAnimation %}<div class="login-loader" style="display:none"><div class="loader"></div></div>{% endset %}
+
+{% if config("serverType") == "Minecraft" %}
+<style>
+  /* ══════════════════════════════════════════════════════════════════
+     THUNDERMC LOGIN MODAL (PREMIUM NICKNAME & PLATFORM SELECTOR)
+     ══════════════════════════════════════════════════════════════════ */
+  .tz-login-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 7, 13, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+    animation: tzFadeInModal 0.2s ease-out;
+  }
+  .tz-login-modal-overlay.is-active {
+    display: flex !important;
+  }
+  @keyframes tzFadeInModal {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .tz-login-modal-box {
+    background: #090a0d !important;
+    border: 1px solid #1e2128 !important;
+    border-radius: 4px !important;
+    padding: 30px 28px !important;
+    text-align: left !important;
+    box-sizing: border-box !important;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85) !important;
+    position: relative !important;
+    max-width: 440px !important;
+    width: 100% !important;
+    animation: tzPopModal 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes tzPopModal {
+    from { transform: scale(0.96) translateY(8px); opacity: 0; }
+    to { transform: scale(1) translateY(0); opacity: 1; }
+  }
+
+  .tz-login-close-btn {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: transparent !important;
+    border: 0 !important;
+    outline: none !important;
+    border-radius: 4px;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9ca3af !important;
+    cursor: pointer;
+    font-size: 20px;
+    transition: color 0.15s ease;
+  }
+  .tz-login-close-btn:hover {
+    color: #ffffff !important;
+    background: transparent !important;
+  }
+
+  .tz-login-header {
+    display: block;
+    margin-bottom: 18px;
+  }
+  .tz-login-title {
+    font-family: 'Thunder Minecraft', monospace !important;
+    font-size: 24px !important;
+    font-weight: 400 !important;
+    color: #ffffff !important;
+    letter-spacing: 0.02em;
+    margin: 0 !important;
+    line-height: 1.2;
+  }
+
+  /* Campo de Texto con Prefijo Bedrock (.) dinámico */
+  .tz-login-input-group {
+    position: relative;
+    width: 100%;
+    margin-bottom: 18px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+  }
+  .tz-login-bedrock-prefix {
+    display: none;
+    position: absolute;
+    left: 14px;
+    font-family: 'Thunder Minecraft', monospace !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    color: #facc15 !important;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .tz-login-bedrock-prefix.is-visible {
+    display: block;
+  }
+  .tz-login-input {
+    width: 100%;
+    background: #282b30 !important;
+    border: 1px solid #353942 !important;
+    border-radius: 2px !important;
+    padding: 13px 16px !important;
+    color: #ffffff !important;
+    font-family: 'Thunder Minecraft', monospace !important;
+    font-size: 13.5px !important;
+    font-weight: 400 !important;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.15s ease;
+  }
+  .tz-login-input::placeholder {
+    color: #9ca3af !important;
+    font-family: 'Thunder Minecraft', monospace !important;
+    opacity: 1;
+  }
+  .tz-login-input.has-prefix {
+    padding-left: 28px !important;
+  }
+  .tz-login-input:focus {
+    border-color: #facc15 !important;
+    box-shadow: none !important;
+  }
+
+  /* Fila de acciones: botón ENTRAR + alternador Java / Bedrock */
+  .tz-login-actions-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .tz-login-submit-btn {
+    width: auto !important;
+    padding: 11px 22px !important;
+    background: #ffcf00 !important;
+    border: none !important;
+    border-radius: 2px !important;
+    color: #111215 !important;
+    font-family: 'Thunder Minecraft', monospace !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 0 18px rgba(250, 204, 21, 0.34) !important;
+    transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    box-sizing: border-box;
+  }
+  .tz-login-submit-btn:hover {
+    background: #ffdb34 !important;
+    box-shadow: 0 0 24px rgba(250, 204, 21, 0.52) !important;
+    transform: translateY(-1px);
+  }
+  .tz-login-submit-btn:active {
+    transform: translateY(1px);
+    background: #eab308 !important;
+  }
+  .tz-platform-toggle {
+    padding: 11px 14px;
+    border: 1px solid #2e333d;
+    border-radius: 2px;
+    background: #181b20;
+    color: #cbd5e1;
+    font-family: 'Thunder Minecraft', monospace !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  }
+  .tz-platform-toggle:hover {
+    border-color: #4b525e;
+    color: #ffffff;
+  }
+  .tz-platform-toggle[aria-pressed="true"] {
+    border-color: #facc15;
+    color: #facc15;
+    background: rgba(250, 204, 21, 0.08);
+  }
+</style>
+
+<!-- MODAL DE INICIO DE SESIÓN FLOTANTE -->
+<div class="tz-login-modal-overlay" id="tzLoginModalOverlay" role="dialog" aria-modal="true" aria-labelledby="tzLoginTitle">
+    <div class="tz-login-modal-box">
+        <button type="button" class="tz-login-close-btn" id="tzCloseLoginModalBtn" aria-label="Cerrar">×</button>
+
+        <div class="tz-login-header">
+            <h2 class="tz-login-title" id="tzLoginTitle">Inicia sesión</h2>
+        </div>
+
+        <form method="post" action="/login" id="tzLoginForm">
+            <input type="hidden" name="is_bedrock" id="tzIsBedrockInput" value="0">
+
+            <div class="tz-login-input-group">
+                <span class="tz-login-bedrock-prefix" id="tzBedrockPrefix">.</span>
+                <label for="mc_IGN_INPUT" class="tz-visually-hidden">Nombre de usuario de Minecraft</label>
+                <input type="text" name="ign" id="mc_IGN_INPUT" class="tz-login-input" placeholder="Introduce tu nick de Minecraft" autocomplete="off" required>
+            </div>
+
+            <div class="tz-login-actions-row">
+                <button class="tz-login-submit-btn" type="submit" id="tzLoginSubmitBtn">ENTRAR</button>
+                <button type="button" class="tz-platform-toggle" id="tzPlatformToggle" aria-pressed="false">Java</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+(function() {
+    var overlay = document.getElementById('tzLoginModalOverlay');
+    var closeBtn = document.getElementById('tzCloseLoginModalBtn');
+    var input = document.getElementById('mc_IGN_INPUT');
+    var platformToggle = document.getElementById('tzPlatformToggle');
+    var bedrockPrefix = document.getElementById('tzBedrockPrefix');
+    var isBedrockInput = document.getElementById('tzIsBedrockInput');
+    var focusTimer = null;
+    var previousFocus = null;
+    var previousOverflow = '';
+    var prefix = '.';
+    var isBedrockMode = false;
+
+    function openModal() {
+        if (overlay) {
+            if (overlay.classList.contains('is-active')) return;
+            if (window.tzCloseCartDrawer) window.tzCloseCartDrawer();
+            previousFocus = document.activeElement;
+            previousOverflow = document.body.style.overflow;
+            overlay.classList.add('is-active');
+            document.body.style.overflow = 'hidden';
+            clearTimeout(focusTimer);
+            if (input) focusTimer = setTimeout(function() { if (overlay.classList.contains('is-active')) input.focus(); }, 100);
+        }
+    }
+
+    function closeModal() {
+        if (overlay) {
+            if (!overlay.classList.contains('is-active')) return;
+            clearTimeout(focusTimer);
+            overlay.classList.remove('is-active');
+            document.body.style.overflow = previousOverflow;
+            if (previousFocus && previousFocus.isConnected) previousFocus.focus();
+        }
+    }
+
+    // Delegación para los accesos de inicio de sesión del tema.
+    document.addEventListener('click', function(e) {
+        if (!(e.target instanceof Element) || e.defaultPrevented) return;
+        var trigger = e.target.closest('#tzOpenLoginBtn, .tz-nav-login-btn, .tz-nav-user-logged, [data-open-login]');
+        if (trigger) {
+            e.preventDefault();
+            openModal();
+        }
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    if (overlay) {
+        overlay.addEventListener('click', function(e) {
+            if (e.target === overlay) closeModal();
+        });
+    }
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && overlay && overlay.classList.contains('is-active')) {
+            closeModal();
+        }
+        if (e.key === 'Tab' && overlay && overlay.classList.contains('is-active')) {
+            var controls = Array.from(overlay.querySelectorAll('button, input:not([type=hidden]), a[href]')).filter(function(el) { return !el.disabled && el.getClientRects().length; });
+            if (!controls.length) return;
+            if (e.shiftKey && document.activeElement === controls[0]) { e.preventDefault(); controls[controls.length - 1].focus(); }
+            else if (!e.shiftKey && document.activeElement === controls[controls.length - 1]) { e.preventDefault(); controls[0].focus(); }
+        }
+    });
+
+    // Botón alternador Java / Bedrock (agrega prefijo '.' en Bedrock)
+    function applyPlatform(bedrock) {
+        isBedrockMode = !!bedrock;
+        if (platformToggle) {
+            platformToggle.setAttribute('aria-pressed', String(isBedrockMode));
+            platformToggle.textContent = isBedrockMode ? 'Bedrock (.)' : 'Java';
+        }
+        if (bedrockPrefix) bedrockPrefix.classList.toggle('is-visible', isBedrockMode);
+        if (input) {
+            input.classList.toggle('has-prefix', isBedrockMode);
+            input.placeholder = isBedrockMode ? 'Nick de Bedrock' : 'Introduce tu nick de Minecraft';
+            input.setCustomValidity('');
+        }
+        if (isBedrockInput) isBedrockInput.value = isBedrockMode ? '1' : '0';
+    }
+    if (platformToggle) {
+        platformToggle.addEventListener('click', function() {
+            applyPlatform(!isBedrockMode);
+            if (input) input.focus();
+        });
+    }
+    applyPlatform(false);
+
+    // Native POST lets Tebex display validation errors and confirm the real session.
+    var form = document.getElementById('tzLoginForm');
+    if (form) form.addEventListener('submit', function(e) {
+        var nick = input.value.trim();
+        var bedrock = isBedrockInput && isBedrockInput.value === '1';
+        input.setCustomValidity('');
+        if (!nick || (!bedrock && !/^[A-Za-z0-9_]{3,16}$/.test(nick))) {
+            e.preventDefault(); input.setCustomValidity(bedrock ? 'Introduce tu nombre de usuario.' : 'Java: entre 3 y 16 letras, números o guiones bajos.'); input.reportValidity(); return;
+        }
+        if (bedrock && !nick.startsWith(prefix)) nick = prefix + nick;
+        input.value = nick;
+    });
+    if (input) input.addEventListener('input', function() { input.setCustomValidity(''); });
+
+    window.tzOpenLoginModal = openModal;
+    window.tzCloseLoginModal = closeModal;
+})();
+</script>
+{% endif %}
+
+{% if config("serverType") == "Rust" or config("serverType") == "Unturned" %}
+<div id="modal-login" style="display: none;">
+    {{ loadingAnimation }}
+    <div class="login-panel">
+        <p class="login-title">{{ lang.steam_login }}</p>
+        <p class="login-description">{{ lang.steam_aff }}</p>
+        <form method="post" action="/login">
+            <div class="username">
+                <div class="triplezone-login">
+                    <div id="IGN_MC" style="display: none;">
+                        <img src="https://minotar.net/avatar/MHF_Question/32" alt="" id="avatar_MC">
+                        <input type="text" name="ign" id="mc_IGN_INPUT" autocomplete="off">
+                    </div>
+                    <a href="https://ident.tebex.io/steam?return={{ url() }}?ign=" class="steam__login">{{ lang.steam_click_to_login_in }}</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endif %}
+
+{% if config("serverType") == "FiveM" %}
+<div id="modal-login" style="display: none;">
+    {{ loadingAnimation }}
+    <div class="login-panel">
+        <p class="login-title">Please login using your CFX.re account so we can identify you in game</p>
+        <p class="login-description">{{ lang.steam_aff }}</p>
+        <form method="post" action="/login">
+            <div class="username">
+                <div class="triplezone-login">
+                    <div id="IGN_MC" style="display: none;">
+                        <img src="https://minotar.net/avatar/MHF_Question/32" alt="" id="avatar_MC">
+                        <input type="text" name="ign" id="mc_IGN_INPUT" autocomplete="off">
+                    </div>
+                    <a href="https://ident.tebex.io/fivem?return={{ url() }}%2Flogin%3Fign%3D" class="steam__login">{{ lang.steam_click_to_login_in }}</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endif %}
+
+{% if config("serverType") == "Discord" %}
+<div id="modal-login" style="display: none;">
+    {{ loadingAnimation }}
+    <div class="login-panel">
+        <p class="login-title">Please login using your Discord account so we can identify you</p>
+        <p class="login-description"></p>
+        <form method="post" action="/login">
+            <div class="username">
+                <div class="triplezone-login">
+                    <div id="IGN_MC" style="display: none;">
+                        <img src="https://minotar.net/avatar/MHF_Question/32" alt="" id="avatar_MC">
+                        <input type="text" name="ign" id="mc_IGN_INPUT" autocomplete="off">
+                    </div>
+                    <a href="https://ident.tebex.io/discord?return={{ url() }}%2Flogin%3Fign%3D" class="steam__login">Login with Discord</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endif %}

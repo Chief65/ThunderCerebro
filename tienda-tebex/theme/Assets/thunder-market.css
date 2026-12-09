@@ -1,0 +1,957 @@
+/* Thunder · estructura lateral + banner. Colores editables en estas variables. */
+.tz-market{--market-ink:#edf4ff;--market-muted:#a6bad4;--market-yellow:#facc15;max-width:1600px;margin:auto;padding:32px 28px 52px;color:var(--market-ink);font-family:'Plus Jakarta Sans',sans-serif}
+.tz-market *{box-sizing:border-box}.tz-market [hidden]{display:none!important}.tz-market a{text-decoration:none}.tz-market :is(a,button):focus-visible{outline:2px solid var(--market-yellow);outline-offset:4px}
+.tz-market-layout{display:grid;grid-template-columns:290px minmax(0,1fr);align-items:start;gap:30px}.tz-market-sidebar{align-self:stretch;min-width:0}.tz-market-sidebar-sticky{position:sticky;top:calc(var(--market-header-height,100px) + 18px);overflow:visible;border:0;background:transparent;box-shadow:none}
+.tz-market-player-card{padding:20px 15px 18px;text-align:center;border-bottom:0}.tz-market-eyebrow{display:block;margin-bottom:10px;color:#a8bed7;font-size:9px;letter-spacing:1.8px;font-weight:800}.tz-market-player-scene{height:240px;position:relative;background:radial-gradient(ellipse at 50% 80%,#668cba35,transparent 65%)}.tz-market-player-scene:after{content:'';position:absolute;bottom:0;left:15%;width:70%;height:17px;border-radius:50%;background:#050e2277;z-index:0}.tz-market-player-scene img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 8px 8px #03091755)}.tz-market-player-card>strong{display:block;margin-top:11px;font-size:15px;overflow-wrap:anywhere}.tz-market-player-card>a{display:inline-block;margin-top:7px;color:var(--market-yellow);font-size:11px;text-decoration:underline;text-underline-offset:3px}
+.tz-market-side-nav{padding:18px 10px 14px}.tz-market-side-label{display:block;padding:0 12px 12px;color:#93a8c4;font-size:9px;letter-spacing:1.3px;font-weight:800}.tz-market-side-nav>a{display:flex;align-items:center;gap:11px;min-height:47px;padding:12px;margin-bottom:5px;border:1px solid transparent;border-radius:6px;color:#cedaed;font-size:12px;font-weight:800;transition:background .18s,color .18s}.tz-market-side-nav>a:hover{background:#263a54;color:#fff}.tz-market-side-nav>a[aria-current]{background:#facc1517;border-color:#facc1538;color:#ffe384}.tz-market-nav-mark{color:#7189aa;font-size:11px}.tz-market-nav-arrow{margin-left:auto;font-size:23px;font-weight:400;color:#91aac9}.tz-market-side-nav .tz-market-side-child{padding-left:30px;font-size:11px}.tz-market-nav-empty{padding:12px;color:#9aafc9;font-size:12px}
+.tz-market-catalog{min-width:0}.tz-market-heading{margin:0 0 20px}.tz-market-heading .tz-market-eyebrow{margin-bottom:8px}html body.tz-type-scope .tz-market h1{margin:0;color:#fff;font:400 clamp(26px,3vw,40px)/1.2 'Thunder Minecraft',monospace;text-transform:uppercase;letter-spacing:0}.tz-market-back{display:inline-block;margin-bottom:10px;color:#b9cce3;font-size:11px}
+.tz-market-hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);min-height:400px;margin-bottom:34px;overflow:hidden;scroll-margin-top:calc(var(--market-header-height,100px) + 18px);border:1px solid #466382;border-radius:11px;background:radial-gradient(ellipse at 80% 18%,#507bb955,transparent 63%),linear-gradient(115deg,#112039,#204569);box-shadow:0 18px 32px #02091855}.tz-market-hero-pattern{position:absolute;inset:0;z-index:-1;opacity:.25;background:repeating-linear-gradient(120deg,transparent 0 90px,#9ac5ff18 90px 91px)}.tz-market-hero:after{content:'';position:absolute;inset:auto 0 0;height:45%;z-index:-1;background:linear-gradient(transparent,#050d1e88)}.tz-market-hero-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:34px 0 25px 32px}.tz-market-selected-category{color:#b9cee8;font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.tz-market-hero-label{display:inline-block;margin:17px 0 12px;padding:6px 9px;border:1px solid #facc1544;border-radius:3px;color:#ffe184;background:#facc1512;font-size:9px;font-weight:800;letter-spacing:1px}html body.tz-type-scope .tz-market-hero h2{margin:0 0 14px;color:#fff;font:400 clamp(24px,3.2vw,43px)/1.2 'Thunder Minecraft',monospace;overflow-wrap:anywhere}.tz-market-preview-description{width:100%;max-height:96px;overflow:auto;scrollbar-width:thin;color:#c0d0e4;font-size:12px;line-height:1.7}.tz-market-preview-description :is(p,ul,ol){margin:0 0 8px}.tz-market-preview-description :is(ul,ol){padding-left:18px}.tz-market-preview-description img{max-width:100%;height:auto}.tz-market-preview-description :is(h1,h2,h3,h4,h5,h6){font:800 13px/1.5 'Plus Jakarta Sans',sans-serif!important;color:#eff4fb;margin:8px 0}.tz-market-preview-description a{color:#ffe184}.tz-market-preview-bottom{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:23px}.tz-market-preview-bottom strong{display:block;color:#ffe187;font-size:26px;font-weight:800}.tz-market-preview-billing{display:block;margin-top:4px;color:#aebfd6;font-size:9px}.tz-market-detail{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 20px;border-radius:4px;border-bottom:3px solid #ad7f0a;background:#facc15;color:#142039!important;font-size:12px;font-weight:800}.tz-market-detail:hover{background:#ffdc55}.tz-market-preview-status{margin:0;height:0;overflow:hidden}.tz-market-hero-art{position:relative;min-width:0;display:flex;align-items:center;justify-content:center;padding:20px 14px 20px 0}.tz-market-hero-art>img{position:relative;width:100%;height:100%;max-height:420px;object-fit:contain;filter:drop-shadow(0 24px 17px #020b20a0);transform:rotate(-7deg)}.tz-market-hero-ring{position:absolute;width:80%;aspect-ratio:1;border:1px solid #a6c9e72b;border-radius:50%;box-shadow:0 0 0 35px #94b6e009,0 0 0 70px #94b6e005}
+.tz-market-section{margin-bottom:32px;scroll-margin-top:calc(var(--market-header-height,100px) + 18px)}.tz-market-section-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:15px}.tz-market-section-kicker{display:block;margin-bottom:5px;color:#8da5c4;font-size:8px;letter-spacing:1.7px;font-weight:800}html body.tz-type-scope .tz-market-section-heading h2{margin:0;color:#f8fbff;font:400 clamp(22px,2vw,29px)/1.25 'Thunder Minecraft',monospace;text-transform:uppercase}.tz-market-section-heading>a{color:#b4c7df;font-size:10px;white-space:nowrap}.tz-market-section-heading>a:hover{color:#facc15}
+.tz-market-product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.tz-market-card{min-width:0;overflow:hidden;border:1px solid #334a66;border-radius:8px;background:#14253d;box-shadow:0 10px 20px #030b1b44;transition:transform .18s,border-color .18s}.tz-market-card:hover{transform:translateY(-4px);border-color:#647f9f}.tz-market-select{display:block;height:100%;color:inherit;cursor:pointer}.tz-market-card-art{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;height:235px;padding:35px 12px 25px;overflow:hidden;background:radial-gradient(ellipse at 50% 0,#6f99bd55,transparent 75%),linear-gradient(140deg,#254868,#12273f)}.tz-market-card-art:before{content:'';position:absolute;inset:0;z-index:-1;opacity:.25;background:repeating-linear-gradient(120deg,transparent 0 60px,#b7d0ed17 60px 61px)}.tz-market-card-art>img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 15px 10px #030c1c88);transition:transform .2s}.tz-market-card:hover .tz-market-card-art>img{transform:scale(1.04)}.tz-market-card-category{position:absolute;top:13px;left:13px;color:#bdd2e9;font-size:8px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}.tz-market-card-sale{position:absolute;top:34px;left:13px;padding:4px 7px;border-radius:3px;background:#af3d40;color:#fff;font-size:8px;font-weight:800}.tz-market-card-hint{position:absolute;right:10px;bottom:10px;color:#c4d5e9;font-size:9px}.tz-market-card-copy{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:76px;padding:15px 13px}html body.tz-type-scope .tz-market-card-copy h3{margin:0;color:#f2f6ff;font:800 12px/1.5 'Plus Jakarta Sans',sans-serif;overflow-wrap:anywhere}.tz-market-card-price{flex-shrink:0;text-align:right}.tz-market-card-price strong{display:block;color:#ffdc79;font-size:13px;font-weight:800}.tz-market-card-price del{display:block;color:#92a7c1;font-size:9px}.tz-market-loading,.tz-market-empty{display:grid;place-content:center;min-height:220px;padding:24px;border:1px dashed #373d47;border-radius:8px;background:#1c1f2499;color:#9ca3af;font-size:12px;text-align:center}.tz-market-empty{grid-column:1/-1}.tz-market-loading a{display:block;margin-top:12px;color:#facc15;text-decoration:underline}.tz-market-loading button{margin:12px auto 0;padding:8px 13px;border:1px solid #4b525e;border-radius:5px;background:#23272e;color:#fff;cursor:pointer;font:inherit}.tz-market-trust{max-width:1600px;margin:auto}
+@media(min-width:1500px){.tz-market-product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1100px){.tz-market{padding:25px 20px 40px}.tz-market-layout{grid-template-columns:250px minmax(0,1fr);gap:20px}.tz-market-player-scene{height:220px}.tz-market-hero{min-height:355px}.tz-market-hero-copy{padding:25px 0 25px 23px}.tz-market-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tz-market-card-art{height:210px}}
+@media(max-width:760px){.tz-market{padding:20px 14px 32px}.tz-market-layout{grid-template-columns:minmax(0,1fr);gap:20px}.tz-market-sidebar-sticky{position:static;max-height:none;overflow:visible}.tz-market-player-card{display:grid;grid-template-columns:66px minmax(0,1fr);gap:3px 14px;padding:10px 16px;text-align:left;align-items:center}.tz-market-player-scene{grid-column:1;grid-row:1/4;height:74px}.tz-market-player-card .tz-market-eyebrow{grid-column:2;margin:0;align-self:end}.tz-market-player-card>strong{grid-column:2;margin:0;font-size:13px}.tz-market-player-card>a{grid-column:2;margin:0;align-self:start}.tz-market-side-nav{display:flex;gap:7px;overflow-x:auto;padding:10px;scrollbar-width:thin}.tz-market-side-label{display:none}.tz-market-side-nav>a,.tz-market-side-nav .tz-market-side-child{flex:0 0 auto;margin:0;padding:9px 12px;min-height:40px;white-space:nowrap;background:#1c2d44;border:1px solid #30455e;font-size:11px}.tz-market-nav-arrow,.tz-market-nav-mark{display:none}.tz-market-heading{margin-bottom:16px}.tz-market-hero{grid-template-columns:minmax(0,1fr) minmax(0,.8fr);min-height:330px;margin-bottom:26px}.tz-market-hero-copy{padding:23px 0 23px 20px}.tz-market-hero-art{padding:12px 6px}.tz-market-preview-description{font-size:10px;max-height:80px}.tz-market-preview-bottom{gap:12px;margin-top:15px}.tz-market-preview-bottom strong{font-size:22px}.tz-market-detail{min-height:38px;padding:10px 12px;font-size:10px}.tz-market-card-art{height:190px}.tz-market-product-grid{gap:11px}.tz-market-card-copy{flex-direction:column;align-items:flex-start;gap:6px;padding:12px}.tz-market-card-price{text-align:left}}
+@media(max-width:420px){.tz-market-hero{grid-template-columns:minmax(0,1fr);min-height:0}.tz-market-hero-art{grid-row:1;height:185px;padding:10px 20px}.tz-market-hero-art>img{max-height:180px}.tz-market-hero-ring{width:140px}.tz-market-hero-copy{padding:0 20px 22px}.tz-market-hero-label{margin-top:10px}.tz-market-card-art{height:160px}html body.tz-type-scope .tz-market-card-copy h3{font-size:11px}.tz-market-card-category{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.tz-market *,.tz-market *:before,.tz-market *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* El lateral usa el fondo de la página y el recorte QUESTION del header. */
+.tz-market-player-scene{display:flex;align-items:center;justify-content:center}
+.tz-market-player-scene .tz-market-guest-skin{position:relative;z-index:1;display:block;width:180px;height:199px;overflow:hidden}
+.tz-market-player-scene .tz-market-guest-skin img{position:absolute;left:0;top:0;width:225%;height:auto;max-width:none;object-fit:fill;filter:none}
+
+@media(max-width:760px){.tz-market-player-scene .tz-market-guest-skin{width:60px;height:66.32px}.tz-market-side-nav{flex-wrap:wrap;overflow:visible}.tz-market-side-nav>a{white-space:normal}.tz-market-player-scene{height:74px}}
+
+/* Lateral fijo durante el catálogo: sin scroll interno ni desactivación por altura. */
+.tz-market-sidebar-sticky{position:sticky;top:calc(var(--market-header-height,100px) + 16px)}
+.tz-market-player-card{padding-top:0;padding-bottom:10px}
+.tz-market-player-identity{display:flex;flex-direction:column;align-items:center;gap:9px;margin-bottom:10px}
+html body.tz-type-scope .tz-market-name-tag{display:inline-block;max-width:100%;padding:9px 16px;background:rgba(0,0,0,.64);color:#fff;font:400 22px/1.25 'Thunder Minecraft',monospace;text-shadow:2px 2px 0 #0009;overflow-wrap:anywhere}
+.tz-market-player-identity>a{color:#facc15;font-size:11px;text-decoration:underline;text-underline-offset:3px}
+.tz-market-player-scene{height:clamp(110px,24vh,210px)}
+.tz-market-player-scene .tz-market-guest-skin{width:160px;height:177px;max-height:100%}
+.tz-market-side-nav{padding-top:6px}
+.tz-market-side-label{font-size:10px;padding-bottom:10px}
+.tz-market-side-nav>a{min-height:43px;padding-top:10px;padding-bottom:10px}
+.tz-market-hero-copy{padding-bottom:32px}
+.tz-market-hero-copy>[data-market-preview-price]{color:#ffe187;font-size:27px;font-weight:800}
+.tz-market-hero-link{position:absolute;inset:0;z-index:4;border-radius:inherit;cursor:pointer}
+.tz-market-hero-link:focus-visible{outline-offset:-5px!important}
+.tz-market-hero-art>img{transition:transform .2s}
+.tz-market-hero:hover .tz-market-hero-art>img{transform:rotate(-7deg) scale(1.025)}
+@media(max-width:760px){.tz-market-sidebar-sticky{position:static}.tz-market-player-card{grid-template-columns:86px minmax(0,1fr);padding:0 6px 10px}.tz-market-player-identity{grid-column:2;grid-row:1;align-items:flex-start;margin:0;gap:7px}.tz-market-player-scene{grid-column:1;grid-row:1;height:90px}.tz-market-player-scene .tz-market-guest-skin{width:80px;height:88.5px}html body.tz-type-scope .tz-market-name-tag{font-size:19px;padding:7px 11px}.tz-market-side-label{display:block;flex-basis:100%;padding:0 3px 4px}.tz-market-hero-copy{padding-bottom:24px}.tz-market-hero-copy>[data-market-preview-price]{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.tz-market-hero-art>img{transition:none}}
+
+/* Acceso rápido: selector Java / Bedrock y envío nativo a Tebex. */
+.tz-market-login{margin:8px 0 0;text-align:left}
+.tz-market-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.tz-market-edition{padding:0;margin:0 0 10px;border:0;min-width:0}
+.tz-market-edition-toggle{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:4px;border:1px solid #344961;border-radius:7px;background:#0b1628}
+.tz-market-edition-toggle label{position:relative;cursor:pointer;margin:0}
+.tz-market-edition-toggle input{position:absolute;opacity:0;width:1px;height:1px}
+.tz-market-edition-toggle span{display:block;padding:9px 12px;border-radius:4px;color:#9eb3ce;text-align:center;font-size:11px;font-weight:800;transition:background .18s,color .18s}
+.tz-market-edition-toggle input:checked+span{background:#facc15;color:#17223a;box-shadow:0 2px 5px #0003}
+.tz-market-edition-toggle input:focus-visible+span{outline:2px solid #ffe89b;outline-offset:3px}
+.tz-market-login-entry{display:flex;align-items:center;gap:8px;padding:5px 5px 5px 12px;border:1px solid #3b516d;border-radius:6px;background:#101e32}
+.tz-market-login-entry:focus-within{border-color:#facc15}
+.tz-market-login-prefix{color:#facc15;font-size:17px;font-weight:800;margin-right:-5px}
+.tz-market-login-entry input{width:100%;min-width:0;padding:8px 0;border:0;outline:0;background:transparent;color:#edf4ff;font:500 12px/1.4 'Plus Jakarta Sans',sans-serif;box-shadow:none}
+.tz-market-login-entry input::placeholder{color:#8ba2bf;opacity:1}
+.tz-market-login-entry button{display:grid;place-items:center;flex:0 0 35px;width:35px;height:35px;padding:0;border:0;border-bottom:2px solid #a9800e;border-radius:4px;background:#facc15;color:#14213a;cursor:pointer}
+.tz-market-login-entry button:hover{background:#ffdc55}
+.tz-market-login-message{margin:6px 0 0;color:#f6b0a8;font-size:10px;line-height:1.5}
+.tz-market-login-message:empty{display:none}
+@media(max-width:760px){.tz-market-login{grid-column:1/-1;width:100%;margin-top:12px}.tz-market-edition-toggle span{padding:8px 10px}}
+
+/* Solo la lista de categorías se desplaza dentro del lateral. */
+@media(min-width:761px){
+.tz-market-sidebar-sticky{display:flex;flex-direction:column;height:calc(100dvh - var(--market-header-height,100px) - 32px);max-height:calc(100dvh - var(--market-header-height,100px) - 32px);min-height:0}
+.tz-market-player-card{flex:0 0 auto}
+.tz-market-side-nav{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;scrollbar-width:thin;scrollbar-color:#4a6485 transparent;padding-right:7px}
+.tz-market-side-nav::-webkit-scrollbar{width:4px}.tz-market-side-nav::-webkit-scrollbar-thumb{background:#4a6485;border-radius:4px}
+.tz-market-side-label{position:sticky;top:0;z-index:1;background:#090d16;padding-top:6px;padding-bottom:12px}
+.tz-market-nav-mark{display:inline-flex;align-items:center;justify-content:center;flex:0 0 23px;width:23px;color:#a4b9d3;font-size:inherit}
+.tz-market-nav-mark svg{display:block;width:21px;height:21px}
+.tz-market-side-nav>a:hover .tz-market-nav-mark,.tz-market-side-nav>a[aria-current] .tz-market-nav-mark{color:#ffe184}
+}
+@media(min-width:761px) and (max-height:700px){.tz-market-player-scene{height:clamp(75px,19vh,145px)}.tz-market-player-scene .tz-market-guest-skin{width:120px;height:133px}.tz-market-player-card{padding-bottom:5px}.tz-market-player-identity{gap:5px;margin-bottom:5px}.tz-market-login{margin-top:4px}.tz-market-edition{margin-bottom:7px}}
+
+/* El título queda fuera del área desplazable; el recorte evita que las filas sobresalgan. */
+.tz-market-side-list{min-width:0;min-height:0}
+.tz-market-side-list a{display:flex;align-items:center;gap:11px;min-height:43px;padding:10px 12px;margin-bottom:5px;border:1px solid transparent;border-radius:6px;color:#cedaed;font-size:12px;font-weight:800;transition:background .18s,color .18s}
+.tz-market-side-list a:hover{background:#263a54;color:#fff}
+.tz-market-side-list a[aria-current]{background:#facc1517;border-color:#facc1538;color:#ffe384}
+.tz-market-side-list .tz-market-side-child{padding-left:30px;font-size:11px}
+.tz-market-side-list a:hover .tz-market-nav-mark,.tz-market-side-list a[aria-current] .tz-market-nav-mark{color:#ffe184}
+@media(min-width:761px){
+.tz-market-side-nav{display:flex;flex-direction:column;overflow:hidden;padding-right:0;isolation:isolate}
+.tz-market-side-label{position:static;flex:0 0 auto;background:transparent}
+.tz-market-side-list{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;scrollbar-width:thin;scrollbar-color:#4a6485 transparent;padding-right:7px;isolation:isolate}
+.tz-market-side-list::-webkit-scrollbar{width:4px}.tz-market-side-list::-webkit-scrollbar-thumb{background:#4a6485;border-radius:4px}
+.tz-market-side-list a:focus-visible{outline-offset:-3px}
+}
+.tz-market-category-header{margin:0 0 32px;padding:0 0 26px;border-bottom:1px solid #8aa5c225}
+.tz-market-category-header .tz-market-eyebrow{margin:8px 0 12px}
+.tz-market-category-count{margin:16px 0 0;color:#9eb2cc;font-size:12px}
+.tz-market-category-description{max-width:900px;margin-top:20px;color:#d0dced;font-size:14px;line-height:1.85;overflow-wrap:anywhere}
+.tz-market-category-description :is(p,ul,ol){margin:0 0 12px}.tz-market-category-description :is(ul,ol){padding-left:22px}
+.tz-market-category-description img{max-width:100%;height:auto}.tz-market-category-description a{color:#facc15;text-decoration:underline}
+.tz-market-category-description :last-child{margin-bottom:0}
+.tz-market-home-categories{margin:0 0 25px}
+html body.tz-type-scope .tz-market-home-categories .tz-main-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 0;padding:0;max-width:none}
+html body.tz-type-scope .tz-market-home-categories .tz-entry-category{min-height:180px;height:180px}
+html body.tz-type-scope .tz-market-home-categories .tz-entry-category-title{font-size:clamp(22px,2.7vw,34px)}
+html body.tz-type-scope .tz-market-home-categories .tz-entry-category-subtitle{font-size:11px}
+html body.tz-type-scope .tz-market-home-categories .tz-market-home-halloween{background:linear-gradient(145deg,#753c93,#402259)}
+html body.tz-type-scope .tz-market-home-recent #tz-recent-purchases{max-width:none;width:100%;margin:0 0 32px;padding:0}
+html body.tz-type-scope .tz-market-home-recent .tz-recent-subheadline{display:none}
+html body.tz-type-scope .tz-market-home-recent .tz-recent-box{gap:12px}
+html body.tz-type-scope .tz-market-home-recent .tz-recent-left-static{padding-right:12px;gap:8px}
+@media(max-width:760px){.tz-market-side-nav{display:block;overflow:hidden}.tz-market-side-label{display:block;margin-bottom:7px}.tz-market-side-list{display:flex;flex-wrap:wrap;gap:7px;overflow:visible}.tz-market-side-list a{margin:0;padding:8px 11px;background:#1c2d44;font-size:11px}.tz-market-side-list .tz-market-side-child{padding-left:11px}.tz-market-category-header{margin-bottom:24px;padding-bottom:22px}.tz-market-category-description{font-size:12px}.tz-market-home-recent .tz-recent-left-static{width:100%}}
+@media(max-width:420px){html body.tz-type-scope .tz-market-home-categories .tz-main-categories{grid-template-columns:minmax(0,1fr)}}
+
+/* Eventos: variante Halloween original, sin imagen ni sombra de producto. */
+html body.tz-type-scope .tz-restored-home .tz-entry-category.tz-event-card{background:linear-gradient(145deg,#71301c 0%,#99451f 48%,#59283f 100%);color:#fff1dc;align-items:flex-start;justify-content:flex-start;text-align:left}
+html body.tz-type-scope .tz-restored-home .tz-entry-category.tz-event-card:hover{background:linear-gradient(145deg,#803820,#b15724 52%,#672d48)}
+html body.tz-type-scope .tz-restored-home .tz-event-card .tz-entry-category-title{color:#fff1dc}
+html body.tz-type-scope .tz-restored-home .tz-event-card .tz-entry-pass-countdown{margin:0;align-self:flex-start}
+html body.tz-type-scope .tz-restored-home .tz-event-card .tz-entry-season-status{color:#f1ceb4;font-size:9px}
+html body.tz-type-scope .tz-restored-home .tz-entry-category[aria-disabled=true]{cursor:default}
+
+/* Encabezado general de Tienda: centrado sobre lateral y catálogo. */
+.tz-market-store-heading{display:block;text-align:center;border-top:1px solid rgba(155,178,207,.12);padding:27px 0 0;margin:0 0 30px}
+@media(max-width:760px){.tz-market-store-heading{padding-top:22px;margin-bottom:24px}}
+
+
+/* Acceso centrado sobre el mismo cielo/textura que la portada. */
+html body.tz-type-scope .tz-market-auth-sky{padding-top:0;padding-bottom:0}
+.tz-market-auth-page{padding-top:42px;padding-bottom:64px}
+.tz-market-auth-heading{margin:0 auto 22px;text-align:center}
+.tz-market-auth-title-row{display:inline-flex;align-items:center;justify-content:center;gap:15px;max-width:100%}
+html body.tz-type-scope .tz-market-auth-heading h1{display:inline-block;width:auto;max-width:100%;margin:0;padding:12px 24px;background:rgba(0,0,0,.55);color:#fff;font:400 clamp(25px,3.5vw,38px)/1.25 'Thunder Minecraft',monospace;text-shadow:2px 2px 0 #0009;font-synthesis:none}
+html body.tz-type-scope .tz-market-auth-heading .tz-category-back-icon{display:grid;place-items:center;flex:0 0 34px;width:34px;height:38px;padding:0;border:0;border-radius:0;background:transparent;color:#e6effc;box-shadow:none}
+.tz-market-auth-heading .tz-back-arrow{display:block;transition:transform .18s ease}
+.tz-market-auth-heading .tz-category-back-icon:hover .tz-back-arrow{transform:translateX(-3px)}
+html body.tz-type-scope .tz-market-auth-heading .tz-category-back-icon:hover{color:#facc15}
+.tz-market-auth-block{display:flex;flex-direction:column;align-items:center;max-width:430px;margin:0 auto;padding:0;border:0;border-radius:0;overflow:visible;background:transparent;box-shadow:none}
+.tz-market-auth-player{display:flex;align-items:center;justify-content:center;width:100%;padding:0;margin-bottom:22px}
+.tz-market-auth-guest{display:block;position:relative;width:190px;height:240px;overflow:hidden;flex:0 0 auto}
+.tz-market-auth-guest img{position:absolute;top:0;left:0;width:225%;height:auto;max-width:none;image-rendering:pixelated}
+.tz-market-auth-fields{width:100%;max-width:370px;min-width:0;padding:0}
+.tz-market-auth-fields .tz-market-login{width:100%;margin:0}
+.tz-market-auth-fields .tz-market-edition-toggle span{padding:12px;font-size:13px}
+.tz-market-auth-fields .tz-market-login-entry{gap:10px;padding:7px 7px 7px 15px}
+.tz-market-auth-fields .tz-market-login-entry input{min-height:42px;font-size:15px}
+.tz-market-auth-fields .tz-market-login-entry button{display:flex;justify-content:center;gap:7px;flex:0 0 auto;width:auto;height:44px;padding:0 14px;font:800 12px 'Plus Jakarta Sans',sans-serif}
+@media(max-width:760px){.tz-market-auth-page{padding-top:30px;padding-bottom:44px}.tz-market-auth-heading{margin-bottom:20px}.tz-market-auth-title-row{gap:10px}html body.tz-type-scope .tz-market-auth-heading h1{padding:10px 15px}.tz-market-auth-guest{width:160px;height:200px}.tz-market-auth-player{margin-bottom:20px}.tz-market-auth-fields{max-width:350px}}
+@media(prefers-reduced-motion:reduce){.tz-market-auth-heading .tz-back-arrow{transition:none}}
+
+/* El título usa exactamente la escala y etiqueta de Elige una categoría. */
+.tz-market-auth-title-row{position:relative;display:block;width:fit-content;max-width:calc(100% - 72px);margin:6px auto 26px}
+html body.tz-type-scope .tz-market-auth-heading h1{display:block;margin:0;padding:12px 22px;background:rgba(0,0,0,.48);font-size:clamp(1.4rem,3vw,1.8rem);font-weight:400!important;line-height:1.25;letter-spacing:0;text-transform:none!important}
+html body.tz-type-scope .tz-market-auth-heading .tz-category-back-icon{position:absolute;right:calc(100% + 10px);left:auto;top:50%;transform:translateY(-50%);width:36px;height:36px;z-index:2}
+html body.tz-type-scope .tz-market-auth-heading .tz-back-arrow{width:30px;height:30px;visibility:visible;opacity:1}
+html body.tz-type-scope .tz-market-step-title{margin:0 0 18px;color:#edf4ff;text-align:center;font:500 18px/1.4 'Plus Jakarta Sans',sans-serif;text-transform:none}
+.tz-market-platform-options{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.tz-market-platform-options button{min-height:58px;padding:15px 20px;border:1px solid #48617e;border-bottom:3px solid #263a54;border-radius:5px;background:#182b43;color:#edf4ff;font:600 15px/1.4 'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:background .18s,color .18s,border-color .18s}
+.tz-market-platform-options button:hover{background:#facc15;color:#13233a;border-color:#facc15;border-bottom-color:#b18a12}
+@media(max-width:760px){.tz-market-auth-title-row{margin-bottom:20px}.tz-market-platform-options button{min-height:53px}}
+@media(prefers-reduced-motion:reduce){.tz-market-platform-options button{transition:none}}
+
+/* Tarjetas de edición: ilustración sobresaliente y dispositivos, sin personaje invitado. */
+.tz-market-auth-page{padding-bottom:76px}
+.tz-market-auth-block{max-width:980px;padding-top:14px}
+.tz-market-auth-fields{max-width:930px}
+.tz-market-auth-fields [data-auth-nick-step]{max-width:370px;margin:auto}
+.tz-market-auth-fields [data-auth-platform-step]>.tz-market-step-title{margin-bottom:32px}
+.tz-market-platform-options{gap:38px;padding:0 16px}
+.tz-market-platform-options .tz-platform-card{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:flex-end;width:100%;min-height:174px;padding:26px 22px 25px 37%;overflow:visible;border:1px solid #5ba1ec66;border-bottom:4px solid #18568c;border-radius:12px;background:radial-gradient(ellipse at 60% 15%,#47c6ff55,transparent 65%),linear-gradient(125deg,#087cd9,#1a91e6 65%,#197acb);color:#eef8ff;text-align:center;box-shadow:0 12px 26px #020d2238;transition:transform .18s,box-shadow .18s,border-color .18s}
+.tz-market-platform-options .tz-platform-bedrock{border-color:#f6de8866;border-bottom-color:#b49337;background:radial-gradient(ellipse at 80% 5%,#fff7be66,transparent 66%),linear-gradient(125deg,#eacb5d,#f6df87 70%,#ead16f);color:#3e3c2a}
+.tz-market-platform-options .tz-platform-card:hover{transform:translateY(-4px);border-color:#fff9;box-shadow:0 17px 32px #020d2255}
+.tz-market-platform-options .tz-platform-art{position:absolute;z-index:1;left:-25px;top:calc(50% - 98px);width:194px;height:194px;pointer-events:none;transform:rotate(-12deg);filter:drop-shadow(0 10px 7px #07152744);transition:transform .18s}
+.tz-market-platform-options .tz-platform-card:hover .tz-platform-art{transform:rotate(-8deg) translateY(-3px)}
+.tz-platform-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;width:100%;gap:9px}
+.tz-platform-copy>strong{color:inherit;font:800 clamp(15px,1.9vw,21px)/1.3 'Plus Jakarta Sans',sans-serif;white-space:nowrap}
+.tz-platform-copy>small{color:inherit;opacity:.8;font:500 11px/1.5 'Plus Jakarta Sans',sans-serif}
+.tz-platform-devices{display:flex;align-items:center;justify-content:center;gap:10px}
+.tz-platform-devices svg{width:27px;height:27px}
+.tz-platform-check{position:absolute;right:-10px;top:-13px;z-index:3;display:none;place-items:center;width:36px;height:36px;border:3px solid #13223a;border-radius:50%;background:#facc15;color:#16243a;box-shadow:0 3px 0 #8e6a10}
+.tz-platform-check svg{width:20px;height:20px}
+.tz-platform-card[aria-pressed=true] .tz-platform-check{display:grid}
+@media(max-width:760px){.tz-market-auth-fields{max-width:500px}.tz-market-platform-options{grid-template-columns:minmax(0,1fr);gap:28px;padding:0 16px}.tz-market-platform-options .tz-platform-card{min-height:153px;padding-left:37%}.tz-market-platform-options .tz-platform-art{width:172px;height:172px;top:calc(50% - 86px);left:-18px}.tz-platform-copy>strong{font-size:19px}.tz-platform-copy>small{font-size:11px}}
+@media(max-width:390px){.tz-market-platform-options .tz-platform-art{width:135px;height:135px;top:calc(50% - 67px);left:-18px}.tz-market-platform-options .tz-platform-card{min-height:140px;padding-right:12px}.tz-platform-copy>strong{font-size:15px}.tz-platform-copy>small{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.tz-market-platform-options .tz-platform-card,.tz-market-platform-options .tz-platform-art{transition:none}}
+.tz-market-platform-options .tz-platform-java:hover{background:radial-gradient(ellipse at 60% 15%,#47c6ff55,transparent 65%),linear-gradient(125deg,#087cd9,#1a91e6 65%,#197acb);color:#eef8ff;border-bottom-color:#18568c}
+.tz-market-platform-options .tz-platform-bedrock:hover{background:radial-gradient(ellipse at 80% 5%,#fff7be66,transparent 66%),linear-gradient(125deg,#eacb5d,#f6df87 70%,#ead16f);color:#3e3c2a;border-bottom-color:#b49337}
+
+/* Cabecera del catálogo continuo: mismo cielo de la pantalla inicial. */
+.tz-market-store-intro{position:relative;isolation:isolate;padding:34px 0 38px;margin:-32px 0 40px;}
+.tz-market-store-intro::before{content:'';position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);pointer-events:none;background:linear-gradient(180deg,#090d1633,#090d1680 65%,var(--color-surface-base,#090d16)),var(--market-intro-image) center 30%/cover no-repeat;}
+.tz-market-store-welcome{padding:12px 0 22px;text-align:center;}
+html body.tz-type-scope .tz-market-store-welcome h1{display:inline-block;max-width:100%;margin:0 0 16px;padding:10px 18px;background:#0008;color:#fff;font:400 clamp(27px,3vw,38px)/1.3 'Thunder Minecraft',monospace!important;text-shadow:2px 2px #0007;letter-spacing:0;text-transform:none!important;}
+.tz-market-store-welcome p{margin:0;color:var(--color-text-secondary,#b8c8dd);font:400 15px/1.7 'Plus Jakarta Sans',sans-serif;}
+html body.tz-type-scope .tz-market-store-intro #tz-recent-purchases{max-width:none;margin:8px 0 0;padding:0;}
+.tz-market-continuous .tz-market-section{scroll-margin-top:150px;}
+.tz-market-continuous .tz-market-section-content{min-height:140px;}
+@media(max-width:760px){.tz-market-store-intro{margin-top:-22px;padding:26px 0 28px;margin-bottom:28px;}.tz-market-store-welcome{padding-top:8px;}.tz-market-store-welcome p{font-size:14px;}.tz-market-continuous .tz-market-section{scroll-margin-top:160px;}}
+
+/* Navegación del catálogo sin perfil, con las imágenes de cada categoría. */
+.tz-market-continuous .tz-market-side-list .tz-market-nav-mark{flex:0 0 36px;width:36px;height:36px;}
+.tz-market-continuous .tz-market-nav-mark img{display:block;width:36px;height:36px;object-fit:contain;}
+.tz-market-continuous .tz-market-side-list a{min-height:52px;}
+
+/* Navegación del catálogo: el hover y la selección comparten el mismo azul. */
+.tz-market-continuous .tz-market-side-list a:hover,
+.tz-market-continuous .tz-market-side-list a[aria-current]{background:#263a54;border-color:transparent;color:#fff;}
+.tz-market-continuous .tz-market-side-list a:focus-visible{outline-color:#9fb7d6;}
+.tz-market-continuous .tz-market-side-list .tz-market-nav-mark{display:inline-flex;}
+html body.tz-type-scope .tz-market-continuous .tz-market-section-heading h2{
+ display:inline-block;width:fit-content;max-width:100%;margin:0;padding:9px 16px;
+ background:#0008;color:#fff;font-family:'Thunder Minecraft',monospace!important;
+ font-weight:400!important;line-height:1.3;text-transform:none;letter-spacing:0;
+ text-shadow:2px 2px #0006;overflow-wrap:anywhere;
+}
+
+/* Maqueta: un banner que ocupa cinco columnas y cinco tarjetas debajo. */
+.tz-market-continuous .tz-market-product-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;}
+.tz-market-pack-placeholder{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:210px;margin:0 0 16px;padding:28px 32px;border:1px dashed #5d7797;border-radius:9px;background:radial-gradient(ellipse at 85% 15%,#668db944,transparent 58%),repeating-linear-gradient(0deg,transparent 0 30px,#a5bed00a 30px 31px),linear-gradient(120deg,#1b3451,#122239);color:#d5e1ef;}
+.tz-market-mock-label{display:block;margin-bottom:12px;font-size:10px;font-weight:700;letter-spacing:1.3px;color:#8da8c7;}
+.tz-market-pack-placeholder strong{display:block;font:600 clamp(18px,2vw,26px)/1.4 'Plus Jakarta Sans',sans-serif;}
+.tz-market-pack-placeholder p{margin:9px 0 0;font:400 12px/1.6 'Plus Jakarta Sans',sans-serif;color:#9eb5cf;}
+.tz-market-banner-art-placeholder{display:grid;place-content:center;flex:0 0 30%;align-self:stretch;min-height:140px;padding:16px;border:1px dashed #7891ae66;border-radius:6px;color:#a9bfd8;font-size:12px;text-align:center;background:#0a17264d;}
+.tz-market-continuous .tz-market-card-art{height:auto;aspect-ratio:1/1;min-height:105px;padding:18px 10px 14px;}
+.tz-market-continuous .tz-market-card-copy{flex-direction:column;align-items:flex-start;justify-content:center;min-height:68px;gap:4px;padding:10px;}
+.tz-market-continuous .tz-market-card-price{text-align:left;}
+.tz-market-card-placeholder{border-style:dashed;opacity:.65;box-shadow:none;}
+.tz-market-card-placeholder:hover{transform:none;border-color:#334a66;}
+.tz-market-placeholder-art-label{color:#9bb1cc;font-size:10px;text-align:center;line-height:1.5;}
+.tz-market-card-placeholder .tz-market-card-copy strong{font:600 12px/1.4 'Plus Jakarta Sans',sans-serif;color:#cbd9ea;}
+.tz-market-card-placeholder .tz-market-card-copy>span{font-size:10px;color:#8da5c1;}
+@media(max-width:1100px){.tz-market-continuous .tz-market-product-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(max-width:600px){.tz-market-continuous .tz-market-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;}.tz-market-pack-placeholder{min-height:175px;padding:20px;gap:14px;}.tz-market-banner-art-placeholder{min-height:100px;font-size:10px;padding:10px;}}
+
+/* Los ejemplos se renderizan en todas las secciones sin esperar a Tebex. */
+.tz-market-card-placeholder{opacity:1;}
+.tz-market-banner-demo-image{display:block;flex:0 0 35%;width:35%;height:190px;object-fit:contain;filter:drop-shadow(0 15px 12px #020b1c88);}
+.tz-market-load-error{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0 0;padding:10px 12px;border-radius:5px;background:#101c2e;color:#9bb1cd;font-size:11px;}
+.tz-market-load-error p{margin:0;}
+.tz-market-load-error button{padding:6px 10px;border:1px solid #445b78;border-radius:4px;background:#23354d;color:#dfe9f6;font:inherit;cursor:pointer;}
+@media(max-width:600px){.tz-market-banner-demo-image{height:135px;}}
+
+/* Tarjetas gris oscuro neutro con borde sutil (#181b20 / #2a2e36). */
+.tz-market-continuous .tz-market-card,
+.tz-market-continuous .tz-market-pack-placeholder {
+ background:linear-gradient(180deg,#1c1f25 0%,#181b20 100%);
+ border:1px solid #2a2e36;
+ border-radius:12px;
+ color:#e5e7eb;
+ box-shadow:0 12px 28px rgba(0,0,0,.35);
+}
+.tz-market-continuous .tz-market-card-art {
+ background:radial-gradient(ellipse at 50% 0%,rgba(250,204,21,.07),transparent 70%),transparent;
+}
+.tz-market-continuous .tz-market-card-art::before {
+ opacity:.35;background:repeating-linear-gradient(0deg,transparent 0 4px,rgba(255,255,255,.02) 4px 5px);
+}
+.tz-market-continuous .tz-market-card-copy {
+ background:transparent;border-top:1px solid #2a2e36;
+}
+html body.tz-type-scope .tz-market-continuous .tz-market-card-copy h3,
+.tz-market-continuous .tz-market-card-copy>strong {color:#f8fafc;}
+.tz-market-continuous .tz-market-card-price strong {color:#ffdc79;}
+.tz-market-continuous .tz-market-card-category,
+.tz-market-continuous .tz-market-card-hint,
+.tz-market-continuous .tz-market-card-copy>span,
+.tz-market-continuous .tz-market-card-price del {color:#94a3b8;}
+.tz-market-continuous .tz-market-pack-placeholder .tz-market-mock-label,
+.tz-market-continuous .tz-market-pack-placeholder p {color:#94a3b8;}
+.tz-market-continuous .tz-market-card:hover {border-color:#facc15;box-shadow:0 16px 34px rgba(0,0,0,.45),0 0 0 1px rgba(250,204,21,.18);}
+.tz-market-continuous .tz-market-card-art::before{content:none;background:none;}
+.tz-market-continuous .tz-market-card-copy{background:rgba(91,56,0,.035);}
+.tz-market-continuous .tz-market-card:hover{border-color:#c89b13;}
+/* Ofertas: tres columnas ocupan la altura del banner y la fila de cinco. */
+.tz-market-continuous .tz-market-category-products{
+ container-type:inline-size;
+ --market-reference-row:calc(max(125px, calc((100cqw - 56px) / 5)) + 84px);
+ --market-offer-height:calc(264px + var(--market-reference-row));
+}
+.tz-market-continuous .tz-market-pack-placeholder{height:248px;min-height:248px;box-sizing:border-box;}
+.tz-market-continuous .tz-market-product-grid>.tz-market-card{height:var(--market-reference-row);}
+.tz-market-continuous .tz-market-card-art{height:calc(var(--market-reference-row) - 84px);aspect-ratio:auto;}
+.tz-market-continuous .tz-market-card-copy{height:82px;min-height:82px;}
+.tz-market-continuous .tz-market-category-products--offers .tz-market-product-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+.tz-market-continuous .tz-market-category-products--offers .tz-market-card{height:var(--market-offer-height);}
+.tz-market-continuous .tz-market-category-products--offers .tz-market-card-art{height:calc(var(--market-offer-height) - 84px);padding:38px 18px 28px;}
+.tz-market-continuous .tz-market-category-products--offers .tz-market-card-art img{max-height:330px;}
+@media(max-width:1100px) and (min-width:601px){
+ .tz-market-continuous .tz-market-category-products{
+  --market-reference-row:calc(max(125px, calc((100cqw - 28px) / 3)) + 84px);
+  --market-offer-height:calc(278px + var(--market-reference-row) + var(--market-reference-row));
+ }
+}
+@media(max-width:600px){
+ .tz-market-continuous .tz-market-category-products{--market-reference-row:calc(max(125px, calc((100cqw - 11px) / 2)) + 84px);--market-offer-height:320px;}
+ .tz-market-continuous .tz-market-pack-placeholder{height:195px;min-height:195px;}
+ .tz-market-continuous .tz-market-category-products--offers .tz-market-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+ .tz-market-continuous .tz-market-category-products--offers .tz-market-card-art{padding:30px 10px 24px;}
+}
+
+/* Nombre y precio sobre el fondo de la tienda; amarillo solo en la imagen. */
+.tz-market-continuous .tz-market-card,
+.tz-market-continuous .tz-market-card:hover {
+ background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible;
+}
+.tz-market-continuous .tz-market-card-art {
+ border:1px solid #c89b13;border-radius:8px;
+ background:radial-gradient(ellipse at center,transparent 36%,rgba(94,55,0,.24) 100%),#f4c414;
+ box-shadow:0 10px 20px #030b1b33;
+}
+.tz-market-continuous .tz-market-card-copy {
+ background:transparent;border:0;border-radius:0;box-shadow:none;padding:12px 2px;
+}
+html body.tz-type-scope .tz-market-continuous .tz-market-card-copy h3,
+.tz-market-continuous .tz-market-card-copy>strong {color:#f2f6ff;}
+.tz-market-continuous .tz-market-card-price strong {color:#facc15;}
+.tz-market-continuous .tz-market-card-copy>span,
+.tz-market-continuous .tz-market-card-price del {color:#9aafc9;}
+
+/* Altura natural: el scroll acerca las categorías a su anclaje sin recentrarlas. */
+@media(min-width:761px){
+ .tz-market-continuous .tz-market-sidebar-sticky{
+  top:var(--market-sidebar-top,112px);
+  height:auto;
+  max-height:var(--market-sidebar-height,calc(100dvh - 124px));
+  justify-content:flex-start;
+  transition:none;
+  transform:none;
+ }
+ .tz-market-continuous .tz-market-side-nav{padding-top:0;}
+}
+
+/* Solo la lista tiene scroll cuando no cabe; no se desplaza dentro de una caja alta. */
+@media(min-width:761px){
+ .tz-market-continuous .tz-market-side-nav{flex:1 1 auto;max-height:100%;min-height:0;}
+}
+
+/* Visor de mascotas integrado en la misma zona de imagen, sin enlaces sobre el lienzo. */
+.tz-market-continuous .tz-market-pet-art{padding:0;}
+.tz-market-pet-media{position:relative;width:100%;height:100%;min-height:125px;}
+.tz-market-pet-media>[data-pet-fallback],.tz-market-pet-media>[data-pet-fallback]>a{display:flex;align-items:center;justify-content:center;width:100%;height:100%;}
+.tz-market-pet-media>[data-pet-fallback] img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;}
+.tz-market-pet-media>[data-pet-frame]{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;z-index:1;}
+.tz-market-pet-media [hidden]{display:none!important;}
+.tz-market-pet-toggle{position:absolute;right:7px;bottom:7px;z-index:2;padding:5px 8px;border:0;border-radius:4px;background:#090d16cc;color:#fff;font:500 10px/1.4 'Plus Jakarta Sans',sans-serif;cursor:pointer;}
+.tz-market-pet-toggle:focus-visible{outline:2px solid #fff;outline-offset:2px;}
+.tz-market-pet-art>.tz-market-card-category,.tz-market-pet-art>.tz-market-card-sale{z-index:3;pointer-events:none;}
+a.tz-market-card-copy{text-decoration:none;}
+
+/* El documento embebido conserva la transparencia sobre cualquier color de tarjeta. */
+.tz-market-pet-media,.tz-market-pet-media>[data-pet-frame]{background:transparent!important;color-scheme:normal;}
+.tz-market-pet-media>[data-pet-fallback]{background:transparent!important;}
+
+/* Catálogo: nombres/precios grandes y espacio flexible para evitar recortes. */
+.tz-market-continuous .tz-market-category-products{--market-tile-art:max(125px,calc((100cqw - 56px)/5));}
+.tz-market-continuous .tz-market-product-grid{align-items:stretch;}
+.tz-market-continuous .tz-market-product-grid>.tz-market-card{height:auto;min-width:0;}
+.tz-market-continuous .tz-market-card>.tz-market-select{display:flex;flex-direction:column;height:100%;text-decoration:none;}
+.tz-market-continuous .tz-market-card-art{flex:0 0 auto;height:var(--market-tile-art);}
+.tz-market-continuous .tz-market-card-copy{flex:1 0 auto;justify-content:flex-start;align-items:flex-start;gap:8px;height:auto;min-height:88px;padding:12px 2px 16px;}
+html body.tz-type-scope .tz-market-continuous .tz-market-card-copy h3{font-size:16px;line-height:1.15;font-weight:800;overflow-wrap:anywhere;}
+.tz-market-continuous .tz-market-card-price strong{font-size:18px;line-height:1.15;}
+.tz-market-continuous .tz-market-card-price del{font-size:10px;line-height:1.2;}
+/* Ofertas y rangos comparten exactamente las mismas tres columnas grandes. */
+.tz-market-continuous .tz-market-category-products--large .tz-market-product-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+.tz-market-continuous .tz-market-category-products--large .tz-market-card-art{height:calc(264px + var(--market-tile-art));padding:38px 18px 28px;}
+.tz-market-continuous .tz-market-category-products--large .tz-market-card-art img{max-height:330px;}
+/* Pack X: paquete real a todo el ancho de la fila de cinco; la imagen sigue siendo la de Tebex. */
+.tz-market-continuous .tz-market-product-grid>.tz-market-card--banner{grid-column:1/-1;}
+.tz-market-continuous .tz-market-card--banner .tz-market-card-art{height:248px;padding:18px 28px;}
+.tz-market-continuous .tz-market-card--banner .tz-market-card-art>img{max-width:100%;max-height:100%;}
+.tz-market-continuous .tz-market-card--banner .tz-market-card-copy{flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap;min-height:100px;gap:12px 24px;}
+.tz-market-card-pack-label{position:absolute;left:18px;top:16px;padding:6px 10px;border-radius:4px;background:#0b1325d9;color:#fff;font:800 12px/1.2 'Plus Jakarta Sans',sans-serif;letter-spacing:1px;}
+@media(max-width:1100px) and (min-width:601px){
+ .tz-market-continuous .tz-market-category-products{--market-tile-art:max(125px,calc((100cqw - 28px)/3));}
+}
+@media(max-width:760px){
+ html body.tz-type-scope .tz-market-continuous .tz-market-card-copy h3{font-size:13px;}
+ .tz-market-continuous .tz-market-card-price strong{font-size:15px;}
+ .tz-market-continuous .tz-market-category-products--large .tz-market-card-art{height:300px;padding:24px 12px;}
+}
+@media(max-width:600px){
+ .tz-market-continuous .tz-market-category-products{--market-tile-art:max(125px,calc((100cqw - 11px)/2));}
+ .tz-market-continuous .tz-market-category-products--large .tz-market-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+ .tz-market-continuous .tz-market-category-products--large .tz-market-card-art{height:240px;}
+ .tz-market-continuous .tz-market-card-copy{min-height:80px;}
+ .tz-market-continuous .tz-market-card--banner .tz-market-card-art{height:200px;}
+ .tz-market-continuous .tz-market-card--banner .tz-market-card-copy{min-height:90px;}
+}
+
+
+
+/* Catálogo: card gris neutro solo en el contenedor visual; título y precio fuera. */
+.tz-market-continuous{--market-card-surface:#181b20;max-width:1760px;}
+.tz-market-continuous .tz-market-category-products .tz-market-product-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 20px;align-items:start;}
+.tz-market-continuous .tz-market-product-grid>.tz-market-card,
+.tz-market-continuous .tz-market-product-grid>.tz-market-card:hover{position:relative;aspect-ratio:auto;height:auto;min-height:0;overflow:visible;border:0;border-radius:0;background:transparent;box-shadow:none;}
+.tz-market-continuous .tz-market-card>.tz-market-select{position:relative;display:flex;flex-direction:column;height:auto;padding:0;}
+.tz-market-continuous .tz-market-category-products .tz-market-card .tz-market-card-art{position:relative;inset:auto;box-sizing:border-box;width:100%;height:auto;min-height:0;aspect-ratio:1/1;margin:0;padding:0;overflow:hidden;border:1px solid #2a2e36;border-radius:12px;background:#181b20;box-shadow:none;}
+.tz-market-art-link{position:absolute;inset:12px;display:flex;align-items:center;justify-content:center;}
+.tz-market-art-link>img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 8px #030b1b55);transition:transform .2s;}
+.tz-market-card:hover .tz-market-art-link>img{transform:scale(1.035);}
+.tz-market-continuous .tz-market-category-products .tz-market-card .tz-market-card-art img{max-height:100%;}
+.tz-market-continuous .tz-market-card .tz-market-pet-media{position:absolute;inset:0;width:100%;height:100%;min-height:0;}
+.tz-market-continuous .tz-market-card .tz-market-card-copy{position:static;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;min-height:0;height:auto;padding:12px 2px 14px;gap:5px;border:0;background:transparent;box-shadow:none;}
+.tz-market-title-link{display:block;max-width:100%;color:#fff;text-decoration:none;}
+html body.tz-type-scope .tz-market-continuous .tz-market-card-copy h3{margin:0;color:#f6f7fb;font:400 17px/1.25 'Thunder Minecraft',monospace!important;overflow-wrap:anywhere;text-shadow:none;}
+.tz-market-continuous .tz-market-card .tz-market-card-price strong{color:#facc15;font-size:18px;line-height:1.25;font-weight:800;}
+/* Los packs conservan el banner a todo el ancho. */
+.tz-market-continuous .tz-market-product-grid>.tz-market-card--banner{grid-column:1/-1;}
+.tz-market-continuous .tz-market-product-grid>.tz-market-card--banner .tz-market-card-art{aspect-ratio:3/1;min-height:180px;}
+.tz-market-card--banner .tz-market-art-link{inset:16px 24px;}
+/* Carrito sobre la esquina de la imagen. */
+.tz-market-quick-cart{position:absolute;top:10px;right:10px;z-index:6;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:42px;height:42px;padding:10px;border:0;border-radius:10px;background:#05080dc7;color:#fff!important;text-decoration:none;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s,background .18s;}
+.tz-market-quick-cart svg{width:22px;height:22px;}
+.tz-market-card:is(:hover,:focus-within) .tz-market-quick-cart{opacity:1;visibility:visible;pointer-events:auto;}
+.tz-market-quick-cart:hover{background:#05080df2;}
+/* Comprar y Regalar sustituyen juntos al precio sin cambiar la altura. */
+.tz-market-price-slot{position:relative;display:grid;align-items:center;width:100%;max-width:none;min-height:46px;height:46px;overflow:visible;}
+.tz-market-price-slot .tz-market-card-price{display:flex;align-items:center;height:100%;margin:0;opacity:1;transform:translateY(0);transition:transform .18s ease,opacity .16s ease;}
+.tz-market-price-actions{position:absolute;inset:0;display:flex;align-items:center;gap:7px;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px);transition:transform .18s ease,opacity .16s ease,visibility .18s;}
+:is(.tz-market-card,.tz-rank-plan):is(:hover,:focus-within) .tz-market-price-slot .tz-market-card-price{opacity:0;transform:translateY(-8px);}
+:is(.tz-market-card,.tz-rank-plan):is(:hover,:focus-within) .tz-market-price-actions{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0);}
+.tz-market-price-buy,.tz-market-gift{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:38px;height:38px;padding:8px 12px;border:1px solid #d6ab10;border-radius:5px;background:var(--market-yellow,#facc15);color:#172338!important;text-decoration:none;font:800 13px/1.3 'Plus Jakarta Sans',sans-serif;cursor:pointer;}
+.tz-market-price-buy{flex:1;min-width:0;}
+.tz-market-gift{flex:0 0 38px;width:38px;padding:8px;}
+.tz-market-gift svg{width:21px;height:21px;}
+.tz-market-price-buy:hover,.tz-market-gift:hover{background:#ffe15c;}
+.tz-market-price-buy:focus-visible,.tz-market-gift:focus-visible,.tz-market-quick-cart:focus-visible{outline:2px solid #facc15;outline-offset:-2px;}
+/* Formulario de destinatario, validado después por Tebex. */
+.tz-market-gift-dialog{width:min(420px,calc(100vw - 32px));padding:26px;border:1px solid #354b68;border-radius:10px;background:#142237;color:#edf4ff;box-shadow:0 24px 70px #0009;}
+.tz-market-gift-dialog::backdrop{background:#040911b8;}
+.tz-market-gift-dialog form{display:flex;flex-direction:column;gap:14px;}
+.tz-market-gift-dialog h2{margin:0;font:700 22px/1.3 'Plus Jakarta Sans',sans-serif;}
+.tz-market-gift-dialog p{margin:0;color:#b8c8df;}
+.tz-market-gift-dialog label{font-size:13px;}
+.tz-market-gift-dialog input{width:100%;box-sizing:border-box;padding:12px;border:1px solid #3c5574;border-radius:5px;background:#0c1728;color:#fff;font:inherit;}
+.tz-market-gift-close{align-self:flex-end;padding:0;border:0;background:none;color:#bdcce0;font-size:26px;cursor:pointer;}
+@media(max-width:1100px){.tz-market-continuous .tz-market-category-products .tz-market-product-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 16px;}}
+@media(max-width:600px){.tz-market-continuous .tz-market-category-products .tz-market-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px;}.tz-market-continuous .tz-market-product-grid>.tz-market-card--banner .tz-market-card-art{aspect-ratio:2/1;min-height:150px;}}
+@media(hover:none),(pointer:coarse){
+ .tz-market-card .tz-market-quick-cart{opacity:1;visibility:visible;pointer-events:auto;}
+ .tz-market-price-slot{display:flex;flex-direction:column;align-items:stretch;gap:7px;height:auto;overflow:visible;}
+ .tz-market-card .tz-market-price-slot .tz-market-card-price,
+ .tz-rank-plan .tz-market-price-slot .tz-market-card-price{opacity:1;transform:none;}
+ .tz-market-card .tz-market-price-actions,
+ .tz-rank-plan .tz-market-price-actions{position:relative;inset:auto;opacity:1;visibility:visible;pointer-events:auto;transform:none;}
+}
+@media(prefers-reduced-motion:reduce){.tz-market-price-actions,.tz-market-price-slot .tz-market-card-price,.tz-market-quick-cart,.tz-market-art-link>img{transition:none;}}
+
+/* Texto más compacto y acciones a todo el ancho de la tarjeta. */
+.tz-market-continuous .tz-market-card .tz-market-card-copy{gap:2px;}
+.tz-market-continuous .tz-market-card .tz-market-price-slot{width:100%;max-width:none;margin-top:6px;}
+.tz-market-continuous .tz-market-card .tz-market-price-slot .tz-market-card-price{align-items:flex-start;padding-top:1px;box-sizing:border-box;}
+/* La tarjeta y su imagen permanecen inmóviles al seleccionar. */
+.tz-market-continuous .tz-market-card,
+.tz-market-continuous .tz-market-card:is(:hover,:focus-within){transform:none;transition:none;}
+.tz-market-continuous .tz-market-card .tz-market-art-link>img,
+.tz-market-continuous .tz-market-card:is(:hover,:focus-within) .tz-market-art-link>img,
+.tz-market-continuous .tz-market-card:is(:hover,:focus-within) .tz-market-card-art>img{transform:none;transition:none;}
+/* Sin rebordeado ni oscurecimiento al pasar el cursor por encima. */
+.tz-market-continuous .tz-market-category-products .tz-market-card .tz-market-card-art{transition:none;}
+.tz-market-continuous .tz-market-category-products .tz-market-card:is(:hover,:focus-within) .tz-market-card-art{
+ background:#181b20;border-color:#2a2e36;box-shadow:none;
+}
+@media(prefers-reduced-motion:reduce){.tz-market-continuous .tz-market-category-products .tz-market-card .tz-market-card-art{transition:none;}}
+
+/* Elevación y zoom suaves, conservando el borde luminoso de selección. */
+.tz-market-continuous .tz-market-card{transition:transform .18s ease;}
+.tz-market-continuous .tz-market-card:is(:hover,:focus-within){transform:translateY(-4px);transition:transform .18s ease;}
+.tz-market-continuous .tz-market-card .tz-market-art-link>img{transition:transform .2s ease;}
+.tz-market-continuous .tz-market-card:is(:hover,:focus-within) .tz-market-art-link>img,
+.tz-market-continuous .tz-market-card:is(:hover,:focus-within) .tz-market-card-art>img{transform:scale(1.035);transition:transform .2s ease;}
+@media(prefers-reduced-motion:reduce){
+ .tz-market-continuous .tz-market-card,
+ .tz-market-continuous .tz-market-card:is(:hover,:focus-within){transform:none;transition:none;}
+ .tz-market-continuous .tz-market-card .tz-market-art-link>img,
+ .tz-market-continuous .tz-market-card:is(:hover,:focus-within) .tz-market-art-link>img,
+ .tz-market-continuous .tz-market-card:is(:hover,:focus-within) .tz-market-card-art>img{transform:none;transition:none;}
+}
+
+/* Una tarjeta para cada familia xN Nombre, con cantidades en la base de la imagen. */
+.tz-market-quantity-options{position:absolute;inset:auto 9px 9px;z-index:5;display:flex;gap:6px;padding:6px;border-radius:7px;background:#0b1426bd;overflow-x:auto;scrollbar-width:thin;}
+.tz-market-quantity-option{flex:1 0 auto;min-width:38px;min-height:32px;padding:6px 9px;border:1px solid #ffffff24;border-radius:5px;background:#192a42;color:#eaf1fc;font:700 12px/1.2 'Plus Jakarta Sans',sans-serif;cursor:pointer;}
+.tz-market-quantity-option:hover{border-color:#fff8;background:#2b4260;}
+.tz-market-quantity-option[aria-pressed="true"]{border-color:#ffed9a;background:#ffdf63;color:#172338;}
+.tz-market-quantity-option:focus-visible{outline:2px solid #fff;outline-offset:1px;}
+.tz-market-continuous .tz-market-card--quantities .tz-market-art-link{bottom:62px;}
+.tz-market-quantity-note{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:31px;margin:2px 0 4px;color:#9eb0c9;font:400 11px/1.4 'Plus Jakarta Sans',sans-serif;}
+.tz-market-quantity-status{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+
+/* Halloween: cabecera panorámica y escenario que se desvanece tras la primera fila. */
+.tz-market-continuous .tz-market-section--halloween{position:relative;isolation:isolate;}
+.tz-market-continuous .tz-market-event-header{position:relative;display:flex;align-items:center;min-height:340px;margin:0 0 -35px;padding:24px 32px 65px;box-sizing:border-box;isolation:auto;}
+.tz-market-event-backdrop{position:absolute;z-index:-1;pointer-events:none;inset:0 0 auto;height:calc(100% + 180px);border-radius:12px 12px 0 0;overflow:hidden;background:radial-gradient(ellipse at 72% 25%,#ffbd4a55,transparent 65%),repeating-linear-gradient(0deg,transparent 0 3px,#4a180609 3px 4px),linear-gradient(125deg,#db5c0e 0%,#fb7b12 52%,#bb3807 100%);mask-image:linear-gradient(#000 0%,#000 45%,#0009 70%,transparent 100%);-webkit-mask-image:linear-gradient(#000 0%,#000 45%,#0009 70%,transparent 100%);}
+.tz-market-event-backdrop::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 28px,#ffe2a659 28px 29px,#ffcf821a 29px 48px,transparent 48px 68px);opacity:.4;mix-blend-mode:soft-light;}
+.tz-market-event-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;width:57%;min-width:0;}
+html body.tz-type-scope .tz-market-continuous .tz-market-event-header h2{display:block;width:100%;max-width:620px;padding:0;margin:0;background:none;box-shadow:none;text-shadow:none;line-height:1;}
+.tz-market-event-title{display:block;width:100%;height:auto;object-fit:contain;filter:brightness(1.08);}
+.tz-market-event-character{position:absolute;z-index:1;right:0;bottom:-25px;width:61%;height:390px;max-width:none;object-fit:contain;object-position:right bottom;pointer-events:none;filter:drop-shadow(0 0 20px #ff8a182b);}
+.tz-market-section--halloween>.tz-market-section-content{position:relative;z-index:2;}
+@media(max-width:1100px) and (min-width:761px){
+ .tz-market-continuous .tz-market-category-products .tz-market-product-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 12px;}
+ .tz-market-continuous .tz-market-event-header{min-height:300px;padding:22px 20px 60px;}
+ .tz-market-event-character{height:335px;}
+}
+@media(max-width:760px){
+ .tz-market-continuous .tz-market-event-header{min-height:280px;padding:22px 16px 60px;margin-bottom:-22px;}
+ .tz-market-event-copy{width:58%;}
+ .tz-market-event-character{height:280px;right:-6px;width:59%;bottom:0;}
+ .tz-market-event-backdrop{height:calc(100% + 140px);}
+
+}
+
+/* Reservar el canal incluso sin desbordamiento: selección y hover tienen siempre el mismo ancho. */
+@media(min-width:761px){
+ .tz-market-continuous .tz-market-side-list{scrollbar-gutter:stable;}
+}
+/* Scroll del lateral discreto: conserva el espacio para evitar saltos al mostrarlo. */
+@media(min-width:761px) and (hover:hover) and (pointer:fine){
+ .tz-market-continuous .tz-market-side-list{scrollbar-color:transparent transparent;}
+ .tz-market-continuous .tz-market-side-list::-webkit-scrollbar-thumb{background:transparent;}
+ .tz-market-continuous .tz-market-side-list::-webkit-scrollbar-track{background:transparent;}
+ .tz-market-continuous .tz-market-sidebar:hover .tz-market-side-list,
+ .tz-market-continuous .tz-market-sidebar:has(:focus-visible) .tz-market-side-list{scrollbar-color:#4a6485 transparent;}
+ .tz-market-continuous .tz-market-sidebar:hover .tz-market-side-list::-webkit-scrollbar-thumb,
+ .tz-market-continuous .tz-market-sidebar:has(:focus-visible) .tz-market-side-list::-webkit-scrollbar-thumb{background:#4a6485;}
+}
+
+/* Categorías abiertas, sin panel y con todo el contenido alineado a la izquierda. */
+.tz-market-continuous .tz-market-sidebar-sticky{box-sizing:border-box;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible;text-align:left;}
+.tz-market-continuous .tz-market-side-nav{padding:18px 10px 14px;text-align:left;}
+.tz-market-continuous .tz-market-side-label{display:block;flex:0 0 auto;margin:0;padding:0 12px 12px;text-align:left;background:transparent;border:0;color:#93a8c4;font:800 14px/1.4 'Plus Jakarta Sans',sans-serif;letter-spacing:1.3px;}
+.tz-market-continuous .tz-market-side-list{padding-right:7px;}
+.tz-market-continuous .tz-market-side-list a{box-sizing:border-box;justify-content:flex-start;gap:11px;min-height:52px;margin:0 0 5px;padding:10px 12px;border:1px solid transparent;border-radius:6px;color:#cedaed;font-size:12px;font-weight:800;text-align:left;text-decoration:none;}
+.tz-market-continuous .tz-market-side-list a:hover,
+.tz-market-continuous .tz-market-side-list a[aria-current]{background:#263a54;border-color:transparent;color:#fff;}
+.tz-market-continuous .tz-market-side-list .tz-market-nav-mark{flex:0 0 36px;width:36px;height:36px;}
+.tz-market-continuous .tz-market-side-list .tz-market-nav-mark img{width:36px;height:36px;}
+@media(max-width:760px){
+ .tz-market-continuous .tz-market-sidebar-sticky{height:auto;max-height:none;}
+ .tz-market-continuous .tz-market-side-nav{padding:18px 0 0;}
+ .tz-market-continuous .tz-market-side-list{justify-content:flex-start;gap:7px;padding:0;}
+ .tz-market-continuous .tz-market-side-list a{margin:0;padding:8px 11px;}
+}
+
+/* Packs compactos: banner de ancho completo centrado y tarjetas debajo. */
+.tz-market-continuous .tz-market-product-grid>.tz-market-card--banner{grid-column:1/-1;}
+.tz-market-continuous .tz-market-category-products .tz-market-card--banner .tz-market-card-art{height:clamp(180px,17vw,220px);min-height:0;aspect-ratio:auto;}
+.tz-market-continuous .tz-market-card--banner .tz-market-art-link{inset:12px 48px 12px 53%;}
+.tz-market-continuous .tz-market-card--banner .tz-market-card-copy{position:absolute;inset:0 46% 0 0;z-index:3;box-sizing:border-box;justify-content:center;flex-direction:column;align-items:flex-start;flex-wrap:nowrap;min-height:0;padding:36px 24px 18px;gap:3px;}
+html body.tz-type-scope .tz-market-continuous .tz-market-card--banner .tz-market-card-copy h3{color:#172338;font-size:clamp(18px,1.6vw,24px);line-height:1.2;}
+.tz-market-continuous .tz-market-card--banner .tz-market-card-price strong{color:#172338;font-size:20px;}
+.tz-market-continuous .tz-market-card--banner .tz-market-price-slot{max-width:260px;}
+.tz-market-continuous .tz-market-card--banner .tz-market-card-pack-label{top:14px;left:24px;}
+@media(max-width:600px){
+ .tz-market-continuous .tz-market-product-grid>.tz-market-card--banner{grid-column:1/-1;}
+ .tz-market-continuous .tz-market-category-products .tz-market-card--banner .tz-market-card-art{height:210px;min-height:0;aspect-ratio:auto;}
+ .tz-market-continuous .tz-market-card--banner .tz-market-card-copy{right:43%;padding:36px 12px 16px;}
+ .tz-market-continuous .tz-market-card--banner .tz-market-art-link{inset:42px 10px 16px 58%;}
+ .tz-market-continuous .tz-market-card--banner .tz-market-card-pack-label{left:12px;}
+}
+
+/* Inicio del catálogo alineado con el título del lateral, sin desplazarlo durante el scroll. */
+@media(min-width:761px){
+ .tz-market-continuous .tz-market-catalog{padding-top:8px;}
+}
+
+/* Misma escala y alineación de paquetes en todas las categorías. Los packs mantienen su banner. */
+.tz-market-continuous .tz-market-section-content{padding-inline:18px;}
+@media(max-width:760px){.tz-market-continuous .tz-market-section-content{padding-inline:8px;}}
+/* Rayas cromáticas tenues por detrás de la imagen, desvanecidas hacia la base. */
+.tz-market-continuous .tz-market-category-products .tz-market-card .tz-market-card-art::before{
+ content:'';position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;
+ background:repeating-linear-gradient(115deg,transparent 0 18px,#a6d1f04d 18px 19px,#999acb0d 19px 32px,transparent 32px 46px);
+ opacity:.15;mask-image:linear-gradient(#000 0%,#000 60%,transparent 100%);-webkit-mask-image:linear-gradient(#000 0%,#000 60%,transparent 100%);
+}
+
+/* Extras de compra: jerarquía secundaria, sin cambiar la cuadrícula ni el tamaño de las imágenes. */
+.tz-market-product-extras{display:flex;flex-direction:column;align-items:flex-start;gap:3px;max-width:100%;margin-top:2px;color:#9baec6;font:400 11px/1.45 'Plus Jakarta Sans',sans-serif;}
+.tz-market-product-extras:has(.tz-market-unit-price){min-height:36px;}
+.tz-market-unit-price{color:#9baec6;font-variant-numeric:tabular-nums;}
+.tz-market-volume-saving{color:#a7d3bd;font-weight:600;}
+.tz-market-billing-note{color:#b5c5d9;}
+.tz-market-continuous .tz-market-content-link{position:absolute;left:14px;bottom:12px;z-index:5;max-width:calc(100% - 28px);color:#92a0b4;font:500 11px/1.4 'Plus Jakarta Sans',sans-serif;text-decoration:underline;text-underline-offset:3px;transition:color .18s ease;}
+.tz-market-continuous .tz-market-card:is(:hover,:focus-within) .tz-market-content-link{color:#fff;}
+.tz-market-continuous .tz-market-card--quantities .tz-market-quantity-options{bottom:37px;}
+.tz-market-continuous .tz-market-card--quantities .tz-market-art-link{bottom:90px;}
+.tz-market-value-badge{position:absolute;top:12px;left:12px;z-index:4;padding:5px 8px;border:1px solid #a6c8b738;border-radius:4px;background:#152b29e8;color:#c6e5d5;font:700 10px/1.3 'Plus Jakarta Sans',sans-serif;pointer-events:none;}
+.tz-market-quantity-option[data-market-best-value]{border-color:#99b7a75e;}
+.tz-market-quantity-option[data-market-best-value][aria-pressed="true"]{border-color:#ffed9a;}
+.tz-market-compare-best{padding:0;border:0;background:transparent;color:#a7d3bd;font:600 10px/1.45 'Plus Jakarta Sans',sans-serif;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
+.tz-market-compare-best:disabled{visibility:hidden;cursor:default;}
+.tz-market-card--quantities .tz-market-product-extras:has(.tz-market-compare-best){min-height:54px;}
+@media(max-width:600px){.tz-market-product-extras{font-size:10px;}.tz-market-value-badge{top:9px;left:9px;font-size:9px;padding:4px 6px;}}
+
+/* Niebla de Halloween detrás de Jack, recortada para no crear scroll horizontal. */
+.tz-market-event-atmosphere{position:absolute;z-index:0;inset:0 0 -65px;overflow:hidden;pointer-events:none;mask-image:linear-gradient(transparent,#000 25%,#000 70%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 25%,#000 70%,transparent);}
+.tz-market-event-fog{position:absolute;inset:20% -18% -5%;background-size:100% 100%;background-repeat:no-repeat;opacity:.3;animation:tzMarketHalloweenFog 13s ease-in-out infinite alternate;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201400%20460%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22smoke%22%20x%3D%22-20%25%22%20y%3D%22-60%25%22%20width%3D%22140%25%22%20height%3D%22220%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.008%20.035%22%20numOctaves%3D%222%22%20seed%3D%227%22%20result%3D%22noise%22%2F%3E%3CfeDisplacementMap%20in%3D%22SourceGraphic%22%20in2%3D%22noise%22%20scale%3D%2234%22%20xChannelSelector%3D%22R%22%20yChannelSelector%3D%22G%22%2F%3E%3CfeGaussianBlur%20stdDeviation%3D%227%22%2F%3E%3C%2Ffilter%3E%3Cfilter%20id%3D%22soft%22%3E%3CfeGaussianBlur%20stdDeviation%3D%2217%22%2F%3E%3C%2Ffilter%3E%3ClinearGradient%20id%3D%22fade%22%3E%3Cstop%20stop-color%3D%22white%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%22.16%22%20stop-color%3D%22white%22%2F%3E%3Cstop%20offset%3D%22.84%22%20stop-color%3D%22white%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22white%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3Cmask%20id%3D%22edge%22%3E%3Cpath%20fill%3D%22url%28%23fade%29%22%20d%3D%22M0%200h1400v460H0z%22%2F%3E%3C%2Fmask%3E%3C%2Fdefs%3E%3Cg%20mask%3D%22url%28%23edge%29%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Cg%20filter%3D%22url%28%23soft%29%22%20stroke%3D%22%23f2dfc9%22%20opacity%3D%22.42%22%3E%3Cpath%20d%3D%22M-100%20330C120%20200%20220%20380%20430%20255S700%20145%20890%20255s350%2020%20610-95%22%20stroke-width%3D%2265%22%2F%3E%3Cpath%20d%3D%22M-100%20420C130%20320%20290%20450%20490%20340s310-80%20500-35%20260-55%20500-10%22%20stroke-width%3D%2255%22%2F%3E%3C%2Fg%3E%3Cg%20filter%3D%22url%28%23smoke%29%22%20stroke%3D%22%23fff1dd%22%3E%3Cpath%20d%3D%22M-80%20300C120%20180%20230%20340%20410%20235S680%20140%20850%20225s360%2045%20620-100%22%20stroke-width%3D%2223%22%20opacity%3D%22.62%22%2F%3E%3Cpath%20d%3D%22M-60%20400C140%20280%20290%20430%20480%20325s290-75%20460-35%20330-60%20500-20%22%20stroke-width%3D%2217%22%20opacity%3D%22.5%22%2F%3E%3Cpath%20d%3D%22M150%20160C330%20110%20350%20220%20510%20175s220-55%20350%200%22%20stroke-width%3D%2212%22%20opacity%3D%22.35%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");}
+.tz-market-event-fog--back{inset:30% -22% -12%;opacity:.16;animation:tzMarketHalloweenFogBack 17s ease-in-out -6s infinite alternate;}
+@keyframes tzMarketHalloweenFog{from{transform:translate3d(-4%,2%,0)}to{transform:translate3d(5%,-2%,0)}}
+@keyframes tzMarketHalloweenFogBack{from{transform:translate3d(4%,-2%,0) scaleX(-1)}to{transform:translate3d(-5%,2%,0) scaleX(-1)}}
+@media(prefers-reduced-motion:reduce){.tz-market-event-fog{animation:none;}}
+
+/* Separadores discretos entre categorías; no alteran la altura ni la selección. */
+@media(min-width:761px){
+ .tz-market-continuous .tz-market-side-list a{position:relative;}
+ .tz-market-continuous .tz-market-side-list a:not(:last-child)::after{content:'';position:absolute;left:12px;right:12px;bottom:-4px;height:1px;background:linear-gradient(90deg,transparent,#93a8c41a 18%,#93a8c41a 82%,transparent);pointer-events:none;}
+}
+
+/* Imágenes de categorías grandes, al borde y atenuadas hasta seleccionarlas. */
+.tz-market-continuous .tz-market-side-list a{position:relative;min-height:62px;padding-left:68px;}
+.tz-market-continuous .tz-market-side-list .tz-market-nav-mark{position:absolute;left:0;top:0;bottom:0;width:60px;height:auto;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:6px 0 0 6px;opacity:.32;transition:opacity .18s ease;}
+.tz-market-continuous .tz-market-side-list .tz-market-nav-mark img{display:block;flex:none;width:94px;height:94px;max-width:none;object-fit:contain;transform:translateX(-9px);}
+.tz-market-continuous .tz-market-side-list a[aria-current] .tz-market-nav-mark{opacity:1;}
+@media(max-width:760px){
+ .tz-market-continuous .tz-market-side-list a{min-height:48px;padding-left:50px;}
+ .tz-market-continuous .tz-market-side-list .tz-market-nav-mark{width:46px;}
+ .tz-market-continuous .tz-market-side-list .tz-market-nav-mark img{width:72px;height:72px;transform:translateX(-7px);}
+}
+@media(prefers-reduced-motion:reduce){.tz-market-continuous .tz-market-side-list .tz-market-nav-mark{transition:none;}}
+
+/* Categorías principales con escenario difuminado; subcategorías con su etiqueta Minecraft. */
+.tz-market-category-stage{position:relative;isolation:isolate;}
+.tz-market-category-stage>.tz-market-section-content{position:relative;z-index:2;}
+.tz-market-continuous .tz-market-category-banner:not(.tz-market-event-header){position:relative;min-height:230px;padding:30px 32px 62px;margin:0 0 -24px;isolation:auto;}
+.tz-market-category-backdrop{position:absolute;inset:0 0 auto;height:calc(100% + 140px);z-index:-1;pointer-events:none;border-radius:12px 12px 0 0;background:repeating-linear-gradient(115deg,transparent 0 28px,#94b8df0b 28px 29px,transparent 29px 60px),radial-gradient(ellipse at 78% 20%,#456a8c66,transparent 65%),linear-gradient(115deg,#1b3048,#17273b);mask-image:linear-gradient(#000 0%,#000 35%,#0008 68%,transparent 100%);-webkit-mask-image:linear-gradient(#000 0%,#000 35%,#0008 68%,transparent 100%);}
+html body.tz-type-scope .tz-market-continuous .tz-market-category-banner:not(.tz-market-event-header) h2{position:relative;z-index:2;max-width:63%;padding:0;background:none;font-size:clamp(25px,3vw,42px);}
+.tz-market-category-banner-image{position:absolute;right:3%;top:0;bottom:0;width:40%;height:100%;object-fit:contain;opacity:.65;pointer-events:none;mask-image:linear-gradient(#000 0%,#000 60%,transparent 100%);-webkit-mask-image:linear-gradient(#000 0%,#000 60%,transparent 100%);}
+.tz-market-subsection{position:relative;margin:0 0 32px;scroll-margin-top:calc(var(--market-header-height,100px) + 18px);}
+.tz-market-subcategory-heading{padding:0 18px;margin:10px 0 18px;}
+html body.tz-type-scope .tz-market-continuous .tz-market-subcategory-heading h3{display:inline-block;width:fit-content;max-width:100%;box-sizing:border-box;margin:0;padding:9px 16px;background:#0008;color:#fff;font:400 clamp(19px,2vw,27px)/1.3 'Thunder Minecraft',monospace!important;letter-spacing:0;text-transform:none;text-shadow:2px 2px #0006;overflow-wrap:anywhere;}
+.tz-market-continuous .tz-market-side-list a.tz-market-side-child{margin-left:14px;min-height:48px;padding-left:54px;font-size:11px;font-weight:600;}
+.tz-market-continuous .tz-market-side-child .tz-market-nav-mark{width:46px;}
+.tz-market-continuous .tz-market-side-child .tz-market-nav-mark img{width:72px;height:72px;transform:translateX(-7px);}
+@media(max-width:760px){
+ .tz-market-continuous .tz-market-category-banner:not(.tz-market-event-header){min-height:180px;padding:22px 16px 50px;}
+ .tz-market-subcategory-heading{padding:0 8px;}
+ .tz-market-continuous .tz-market-side-list a.tz-market-side-child{margin-left:0;}
+}
+
+/* La fila promocionada queda junto al banner, antes de los títulos de subcategoría. */
+.tz-market-continuous .tz-market-featured-products{margin-bottom:32px;}
+.tz-market-featured-empty{min-width:0;visibility:hidden;pointer-events:none;}
+.tz-market-continuous .tz-market-side-list a.tz-market-side-child{min-height:40px;padding:9px 14px 9px 20px;}
+
+/* Un solo margen lateral: las filas destacadas y las subcategorías comparten columnas. */
+.tz-market-continuous .tz-market-subsection>.tz-market-section-content{padding-inline:0;}
+.tz-market-continuous .tz-market-subcategory-heading{padding-inline:0;}
+/* El grupo mantiene el desplegable abierto al pasar del padre a sus subcategorías. */
+.tz-market-nav-group{position:relative;width:100%;min-width:0;}
+.tz-market-nav-children{display:none;}
+.tz-market-nav-group:hover .tz-market-nav-children,
+.tz-market-nav-group:has(:focus-visible) .tz-market-nav-children{display:block;}
+.tz-market-continuous .tz-market-side-list a.is-active-parent{background:#263a54;border-color:transparent;color:#fff;}
+.tz-market-continuous .tz-market-side-list a.is-active-parent .tz-market-nav-mark{opacity:1;}
+.tz-market-continuous .tz-market-side-list a.tz-market-side-child{min-height:48px;margin-left:14px;padding:9px 12px 9px 54px;}
+@media(min-width:761px){
+ .tz-market-nav-group>a::after{content:none!important;}
+ .tz-market-nav-group:not(:last-child)::after{content:'';position:absolute;left:12px;right:12px;bottom:1px;height:1px;background:linear-gradient(90deg,transparent,#93a8c41a 18%,#93a8c41a 82%,transparent);pointer-events:none;}
+}
+@media(hover:none){.tz-market-nav-group:focus-within .tz-market-nav-children{display:block;}}
+
+/* Un único borde izquierdo para recompensas, títulos y botones del sidebar. */
+.tz-market-continuous{padding-top:8px;}
+.tz-market-continuous .tz-market-side-label{padding-left:0;}
+/* El personaje queda recortado dentro del banner; el fondo mantiene su desvanecido. */
+.tz-market-event-character-clip{position:absolute;inset:0;z-index:1;overflow:hidden;border-radius:12px 12px 0 0;pointer-events:none;}
+.tz-market-event-character-clip .tz-market-event-character{top:0;right:0;bottom:0;height:100%;max-height:100%;object-fit:contain;object-position:right center;}
+
+/* Cabeceras panorámicas decorativas: sin enlaces, botones ni interacción. */
+.tz-market-continuous .tz-market-category-banner[data-market-category-banner]{--banner-accent:#e5ac25;--banner-deep:#49320e;position:relative;display:flex;align-items:center;isolation:isolate;overflow:hidden;box-sizing:border-box;width:100%;height:clamp(180px,18vw,238px);min-height:0;margin:0 0 26px;padding:26px 34px;border:0;border-radius:24px;background:#132235;cursor:default;}
+.tz-market-category-banner[data-banner-kind=llaves]{--banner-accent:#46cddd;--banner-deep:#10354e;}
+.tz-market-category-banner[data-banner-kind=cosmeticos]{--banner-accent:#b18df2;--banner-deep:#35234f;}
+.tz-market-category-banner[data-banner-kind=temporada]{--banner-accent:#8aa3ff;--banner-deep:#242b56;}
+.tz-market-category-banner[data-banner-kind=zafiros]{--banner-accent:#46b1ff;--banner-deep:#112e58;}
+.tz-market-category-banner[data-banner-kind=halloween]{--banner-accent:#ff8b21;--banner-deep:#6c240c;}
+.tz-market-category-banner[data-market-category-banner]>.tz-market-category-backdrop,.tz-market-category-banner[data-market-category-banner]>.tz-market-event-backdrop{inset:0;height:100%;z-index:0;border-radius:inherit;mask-image:none;-webkit-mask-image:none;background:radial-gradient(ellipse at 85% 35%,var(--banner-accent),transparent 78%),linear-gradient(110deg,#111b2b,var(--banner-deep));}
+.tz-market-category-banner[data-market-category-banner]>.tz-market-category-backdrop::after,.tz-market-category-banner[data-market-category-banner]>.tz-market-event-backdrop::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0a1225de 0%,#0a12256b 43%,transparent 80%),repeating-linear-gradient(115deg,transparent 0 44px,#fff08 44px 45px,transparent 45px 84px);pointer-events:none;}
+.tz-market-category-banner .tz-market-banner-scene{position:absolute;inset:-4%;width:108%;height:108%;max-width:none;object-fit:cover;opacity:.22;filter:saturate(.65);animation:tzCategoryScene 22s ease-in-out infinite alternate;pointer-events:none;}
+.tz-market-category-banner.tz-market-event-header .tz-market-banner-scene{opacity:.85;filter:saturate(.9);object-position:center 58%;}
+html body.tz-type-scope .tz-market-continuous .tz-market-category-banner[data-market-category-banner]:not(.tz-market-event-header) h2{position:relative;z-index:3;max-width:61%;margin:0;padding:0;color:#fff;background:none;box-shadow:none;font-size:clamp(25px,3vw,44px);line-height:1.25;text-shadow:0 3px 14px #0007;}
+.tz-market-banner-illustration{position:absolute;z-index:1;inset:0 0 0 46%;overflow:hidden;pointer-events:none;}
+.tz-market-banner-art{position:absolute;right:4%;top:-9%;width:77%;height:120%;max-width:none;object-fit:contain;transform:rotate(-9deg);filter:drop-shadow(0 10px 20px #0005);animation:tzCategoryArt 9s ease-in-out infinite alternate;pointer-events:none;}
+.tz-market-banner-echo{position:absolute;right:-17%;top:-46%;width:135%;height:190%;max-width:none;object-fit:contain;opacity:.12;transform:rotate(17deg);pointer-events:none;}
+.tz-market-category-banner[data-market-category-banner] .tz-market-event-copy{position:relative;z-index:3;width:63%;}
+html body.tz-type-scope .tz-market-continuous .tz-market-category-banner[data-market-category-banner].tz-market-event-header h2{max-width:560px;margin:0;}
+.tz-market-category-banner .tz-market-event-title{width:100%;max-width:520px;filter:none;}
+.tz-market-category-banner[data-market-category-banner] .tz-market-event-atmosphere{z-index:2;inset:0;mask-image:linear-gradient(transparent 25%,#000 80%);-webkit-mask-image:linear-gradient(transparent 25%,#000 80%);opacity:.65;}
+.tz-market-banner-bats{position:absolute;z-index:2;inset:0 0 0 57%;pointer-events:none;}
+.tz-market-banner-bats svg{position:absolute;width:88px;height:44px;fill:#180d17;opacity:.8;animation:tzCategoryBat 7s ease-in-out infinite alternate;}
+.tz-market-banner-bats svg:nth-child(1){top:24%;right:22%;transform:rotate(-12deg);}
+.tz-market-banner-bats svg:nth-child(2){top:57%;right:8%;width:56px;animation-delay:-3s;opacity:.6;}
+.tz-market-banner-bats svg:nth-child(3){top:12%;right:3%;width:43px;animation-delay:-5s;opacity:.5;}
+@keyframes tzCategoryScene{from{transform:scale(1) translateX(-.5%);}to{transform:scale(1.025) translateX(.5%);}}
+@keyframes tzCategoryArt{from{transform:translateY(3px) rotate(-9deg);}to{transform:translateY(-5px) rotate(-6deg);}}
+@keyframes tzCategoryBat{from{translate:-7px 3px;rotate:-7deg;}to{translate:8px -5px;rotate:6deg;}}
+/* Las animaciones descansan fuera de pantalla y con la pestaña oculta. */
+[data-market-category-banner] .tz-market-banner-scene,[data-market-category-banner] .tz-market-banner-art,[data-market-category-banner] .tz-market-banner-bats svg,[data-market-category-banner] .tz-market-event-fog{animation-play-state:paused;}
+[data-market-category-banner].is-banner-visible .tz-market-banner-scene,[data-market-category-banner].is-banner-visible .tz-market-banner-art,[data-market-category-banner].is-banner-visible .tz-market-banner-bats svg,[data-market-category-banner].is-banner-visible .tz-market-event-fog{animation-play-state:running;}
+.tz-market-banners-paused [data-market-category-banner] .tz-market-banner-scene,.tz-market-banners-paused [data-market-category-banner] .tz-market-banner-art,.tz-market-banners-paused [data-market-category-banner] .tz-market-banner-bats svg,.tz-market-banners-paused [data-market-category-banner] .tz-market-event-fog{animation-play-state:paused;}
+@media(max-width:760px){.tz-market-continuous .tz-market-category-banner[data-market-category-banner]{height:170px;padding:20px;border-radius:18px;margin-bottom:22px;}.tz-market-banner-illustration{left:48%;}.tz-market-banner-art{right:-2%;width:98%;}.tz-market-banner-bats svg{width:60px;}.tz-market-category-banner .tz-market-event-title{max-width:360px;}}
+@media(prefers-reduced-motion:reduce){.tz-market-category-banner .tz-market-banner-scene,.tz-market-category-banner .tz-market-banner-art,.tz-market-category-banner .tz-market-banner-bats svg,.tz-market-category-banner .tz-market-event-fog{animation:none!important;}}
+
+/* Banners dorados: naranja oscuro a la izquierda, amarillo Thunder a la derecha. */
+.tz-market-category-banner[data-market-category-banner]:not(.tz-market-event-header)>.tz-market-category-backdrop{background:linear-gradient(105deg,#b94708 0%,#ed8707 49%,#facc15 100%);}
+.tz-market-category-banner[data-market-category-banner]:not(.tz-market-event-header)>.tz-market-category-backdrop::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 75% 0%,#fff7bf59,transparent 65%);opacity:1;}
+.tz-market-category-banner[data-market-category-banner]:not(.tz-market-event-header)>.tz-market-category-backdrop::after{background:repeating-linear-gradient(115deg,transparent 0 44px,#fff09 44px 45px,transparent 45px 84px);}
+.tz-market-category-banner[data-market-category-banner]:not(.tz-market-event-header)::after{content:'';position:absolute;z-index:4;top:-40%;bottom:-40%;left:0;width:55%;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,235,.12) 25%,rgba(255,255,255,.52) 50%,rgba(255,255,235,.12) 75%,transparent);transform:translateX(-220%) skewX(-22deg);opacity:0;animation:tzMarketGoldenShine 5.5s ease-in-out infinite;animation-play-state:paused;}
+.tz-market-category-banner[data-market-category-banner].is-banner-visible:not(.tz-market-event-header)::after{animation-play-state:running;}
+.tz-market-banners-paused .tz-market-category-banner[data-market-category-banner]:not(.tz-market-event-header)::after{animation-play-state:paused;}
+@keyframes tzMarketGoldenShine{0%,12%{transform:translateX(-220%) skewX(-22deg);opacity:0;}15%{opacity:1;}36%{transform:translateX(300%) skewX(-22deg);opacity:1;}40%,100%{transform:translateX(300%) skewX(-22deg);opacity:0;}}
+@media(prefers-reduced-motion:reduce){.tz-market-category-banner[data-market-category-banner]:not(.tz-market-event-header)::after{animation:none!important;opacity:0;}}
+
+/* Titulares de banner con la misma Montserrat de RANGOS en la portada. */
+html body.tz-type-scope .tz-market-continuous .tz-market-category-banner[data-market-category-banner]:not(.tz-market-event-header) h2{font-family:'Montserrat',sans-serif!important;font-weight:800!important;line-height:1.12;letter-spacing:-.6px;text-transform:uppercase;}
+/* Eco grande detrás de la ilustración y flotación más visible. */
+.tz-market-banner-illustration .tz-market-banner-echo{right:-20%;top:-55%;width:150%;height:210%;opacity:.1;transform:rotate(17deg);}
+.tz-market-category-banner .tz-market-banner-art{animation-duration:6s;}
+@keyframes tzCategoryArt{from{transform:translate(0,10px) rotate(-10deg);}to{transform:translate(-8px,-12px) rotate(-3deg);}}
+/* Separadores de subcategoría: etiqueta centrada y tenue. */
+.tz-market-continuous .tz-market-subcategory-heading{display:flex;justify-content:center;text-align:center;}
+html body.tz-type-scope .tz-market-continuous .tz-market-subcategory-heading h3{max-width:100%;margin-inline:auto;padding:7px 13px;font-size:clamp(14px,1.4vw,18px);opacity:1;color:#fff;background:#0003;text-shadow:1px 1px 0 #000;}
+
+/* Rangos: imagen cuadrada, características legibles y compra como en los paquetes. */
+.tz-market-continuous .tz-rank-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch;}
+.tz-market-continuous .tz-rank-plan{display:flex;flex-direction:column;min-width:0;margin:0;padding:0;border:0;background:transparent;color:#e5e7eb;box-shadow:none;}
+.tz-rank-plan-surface{display:flex;flex:1;flex-direction:column;min-width:0;padding:14px;border:1px solid #2a2e36;border-radius:12px;background:#181b20;}
+.tz-rank-plan:is(:hover,:focus-within) .tz-rank-plan-surface{background:#181b20;border-color:#2a2e36;}
+.tz-market-continuous .tz-market-category-products .tz-rank-plan .tz-rank-plan-emblem{position:relative;width:100%;height:auto;min-height:0;aspect-ratio:1/1;overflow:hidden;border:0;border-radius:10px;background:#14161a;}
+.tz-market-continuous .tz-rank-plan .tz-rank-plan-emblem>img{position:absolute;inset:12px 12px 36px;width:calc(100% - 24px);height:calc(100% - 48px);max-height:none;object-fit:contain;object-position:center;box-sizing:border-box;}
+.tz-rank-symbol{position:absolute;inset:14% 18% 20%;display:flex;align-items:center;justify-content:center;color:#79c9e6;}
+.tz-rank-symbol svg{display:block;width:100%;height:100%;max-height:220px;}
+.tz-rank-plan--vipplus .tz-rank-symbol{color:#facc15;}
+.tz-rank-plan--mvp .tz-rank-symbol{color:#b998ef;}
+.tz-rank-plan-heading{padding:14px 2px 8px;}
+html body.tz-type-scope .tz-market-continuous .tz-rank-plan-name{margin:0;color:#f6f7fb;font:400 19px/1.3 'Thunder Minecraft',monospace!important;}
+.tz-market-continuous .tz-rank-features{display:flex;flex-direction:column;gap:0;margin:0;padding:0 2px;list-style:none;}
+.tz-market-continuous .tz-rank-features>li{display:grid;grid-template-columns:14px minmax(0,1fr);align-items:start;column-gap:11px;min-height:39px;margin:0;padding:10px 0;border-bottom:1px solid #93a8c414;color:#bfcee1;font:500 13px/1.55 'Plus Jakarta Sans',sans-serif;list-style:none;overflow-wrap:anywhere;box-sizing:border-box;}
+.tz-market-continuous .tz-rank-features>li::marker{content:'';}
+.tz-market-continuous .tz-rank-features>li:last-child{border-bottom:0;}
+.tz-rank-check{color:#facc15;font-size:14px;line-height:1.45;text-align:center;}
+.tz-market-continuous .tz-rank-features>.tz-rank-features-empty{display:block;}
+.tz-rank-plan-footer{margin-top:auto;padding:12px 2px 16px;}
+.tz-market-continuous .tz-rank-plan .tz-market-price-slot{width:100%;max-width:none;margin-top:0;min-height:46px;height:46px;overflow:visible;}
+.tz-market-continuous .tz-rank-plan .tz-rank-price{display:flex;align-items:center;gap:5px;height:100%;padding:0;}
+.tz-market-continuous .tz-rank-plan .tz-rank-price strong{color:#facc15;font-size:21px;line-height:1.2;}
+.tz-rank-period{color:#b3c4da;font:500 12px/1.2 'Plus Jakarta Sans',sans-serif;}
+.tz-rank-actions .tz-rank-buy:disabled{opacity:.55;cursor:not-allowed;}
+.tz-rank-details[aria-disabled=true]{cursor:default;}
+@media(max-width:900px){.tz-market-continuous .tz-rank-grid{gap:16px;}.tz-market-continuous .tz-rank-features>li{font-size:12px;column-gap:8px;}}
+@media(max-width:600px){.tz-market-continuous .tz-rank-grid{grid-template-columns:minmax(0,1fr);gap:26px;}}
+
+/* El visual de los rangos reales abre su contenido, igual que los demás paquetes. */
+.tz-rank-plan[data-market-product] .tz-rank-plan-emblem,.tz-rank-plan[data-market-product] .tz-rank-plan-emblem .tz-market-art-link{cursor:pointer;}
+.tz-rank-plan .tz-rank-plan-emblem .tz-market-art-link{inset:12px 12px 36px;}
+.tz-rank-plan .tz-rank-plan-emblem .tz-market-art-link>img{width:100%;height:100%;object-fit:contain;}
+
+/* Selector de duración junto al nombre, alineado a la derecha. */
+.tz-market-continuous .tz-rank-plan-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.tz-rank-duration{display:flex;align-items:center;flex:0 0 auto;gap:2px;margin-left:auto;padding:3px;border:1px solid #2a2e36;border-radius:5px;background:#14161a;}
+.tz-rank-duration button{padding:6px 7px;border:0;border-radius:3px;background:transparent;color:#91a7c2;font:600 10px/1.3 'Plus Jakarta Sans',sans-serif;white-space:nowrap;cursor:pointer;}
+.tz-rank-duration button[aria-pressed=true]{background:#facc15;color:#111215;font-weight:700;}
+.tz-rank-duration button:hover{color:#fff;}
+.tz-rank-duration button:focus-visible{outline:2px solid #facc15;outline-offset:2px;}
+@media(min-width:601px) and (max-width:1000px){.tz-market-continuous .tz-rank-plan-heading{gap:5px;}.tz-rank-duration button{padding:6px 4px;font-size:9px;}}
+
+@media(min-width:601px) and (max-width:1000px){.tz-market-continuous .tz-rank-plan-heading{flex-wrap:wrap;}}
+
+.tz-rank-plan--lite .tz-rank-symbol{color:#c5d4e6;}
+
+/* Emblemas de rango ligeramente más grandes dentro del mismo recuadro. */
+.tz-market-continuous .tz-market-category-products .tz-rank-plan .tz-rank-plan-emblem img{transform:scale(1.15);transform-origin:center;}
+.tz-market-continuous .tz-market-category-products .tz-rank-plan:is(:hover,:focus-within) .tz-rank-plan-emblem img{transform:scale(1.19);}
+@media(prefers-reduced-motion:reduce){.tz-market-continuous .tz-market-category-products .tz-rank-plan:is(:hover,:focus-within) .tz-rank-plan-emblem img{transform:scale(1.15);}}
+
+/* Sin barrido de resplandor en los banners de categoría. */
+.tz-market-category-banner[data-market-category-banner]:not(.tz-market-event-header)::after{content:none;animation:none;opacity:0;}
+
+/* Gasta, gana usa el mismo recuadro amarillo que las cabeceras de categoría. */
+.tz-market-continuous .tz-market-catalog .tz-rewards-banner.tz-market-category-banner[data-market-category-banner]{display:grid;grid-template-columns:150px 180px minmax(0,1fr);gap:20px;align-items:center;height:auto;min-height:225px;margin:0;padding:24px 46px 24px 30px;border:0;border-radius:24px;background:linear-gradient(105deg,#b94708 0%,#ed8707 49%,#facc15 100%);overflow:hidden;isolation:isolate;cursor:pointer;}
+.tz-rewards-banner.tz-market-category-banner>.tz-market-category-backdrop{z-index:0;}
+.tz-rewards-banner.tz-market-category-banner>.tz-rewards-banner-title,.tz-rewards-banner.tz-market-category-banner>.tz-rewards-banner-pig,.tz-rewards-banner.tz-market-category-banner>.tz-rewards-banner-progress{position:relative;z-index:1;}
+@media(max-width:1100px){.tz-market-continuous .tz-market-catalog .tz-rewards-banner.tz-market-category-banner[data-market-category-banner]{grid-template-columns:125px 140px minmax(0,1fr);gap:14px;padding-inline:24px 44px;}}
+@media(max-width:760px){.tz-market-continuous .tz-market-catalog .tz-rewards-banner.tz-market-category-banner[data-market-category-banner]{grid-template-columns:minmax(0,1fr) 135px;gap:10px 18px;padding:22px 32px;border-radius:18px;min-height:0;}}
+html body.tz-type-scope .tz-market-continuous .tz-market-catalog .tz-rewards-banner.tz-market-category-banner[data-market-category-banner] h2.tz-rewards-banner-title{display:flex;flex-direction:column;max-width:none;width:auto;padding:0;margin:0;color:#3b210a;font:800 clamp(28px,3vw,42px)/1.02 'Montserrat',sans-serif!important;letter-spacing:-1.3px;text-shadow:none;}
+
+/* Compras recientes integradas justo debajo del banner de regalos. */
+.tz-market-recent{min-width:0;width:100%;margin:0 0 25px;}
+html body.tz-type-scope .tz-market-recent .tz-community-row{width:100%;max-width:none;margin:0;padding:0;}
+html body.tz-type-scope .tz-market-recent #tz-recent-purchases{width:100%;min-width:0;margin:0;}
+html body.tz-type-scope .tz-market-recent #tz-recent-purchases .tz-recent-box{gap:16px;padding:10px 0!important;}
+html body.tz-type-scope .tz-market-recent #tz-recent-purchases .tz-recent-headline{font-size:12px;}
+html body.tz-type-scope .tz-market-recent #tz-recent-purchases .tz-recent-subheadline{font-size:10px;}
+.tz-inline-product-options{display:flex;flex-direction:column;gap:14px;padding:16px;color:#dce8f6;}
+.tz-inline-product-options :is(input:not([type=hidden]),select,textarea){max-width:100%;box-sizing:border-box;padding:10px;border:1px solid #405674;border-radius:5px;background:#132137;color:#fff;}
+.tz-inline-product-options :is(button[type=submit],input[type=submit]){padding:11px 18px;border:0;border-radius:5px;background:#facc15;color:#172338;font-weight:700;cursor:pointer;}
+
+/* Composición de regalos: hucha grande, texto a su derecha y objetivos en color. */
+[data-thunder-rewards-context][data-rewards-layout=banner]{container-type:inline-size;}
+.tz-market-continuous .tz-market-catalog .tz-rewards-banner.tz-market-category-banner[data-market-category-banner]{grid-template-columns:200px minmax(130px, .8fr) minmax(0,2fr);gap:18px;min-height:245px;padding:18px 42px 18px 20px;}
+.tz-rewards-banner .tz-rewards-banner-pig{width:100%;height:220px;}
+.tz-rewards-banner-copy{min-width:0;position:relative;z-index:1;}
+.tz-rewards-banner .tz-rewards-banner-message{margin-top:14px;max-width:190px;color:#48280d;font-size:12px;line-height:1.55;}
+.tz-rewards-banner .tz-rewards-banner-milestones img{opacity:1;filter:none;}
+.tz-rewards-banner .tz-rewards-banner-progress{padding-left:0;}
+.tz-rewards-banner .tz-rewards-track{height:8px;background:#71400c59;}
+.tz-rewards-banner .tz-rewards-fill{min-width:3%;background-color:#ffef00;background-image:repeating-linear-gradient(110deg,transparent 0 12px,#ffffff8c 12px 19px,transparent 19px 30px);background-size:30px 100%;animation:tzRewardFlow 1.1s linear infinite;}
+@keyframes tzRewardFlow{from{background-position:0 0;}to{background-position:30px 0;}}
+@container(max-width:720px){.tz-market-continuous .tz-market-catalog .tz-rewards-banner.tz-market-category-banner[data-market-category-banner]{grid-template-columns:170px minmax(0,1fr);gap:8px 18px;padding:18px 34px 20px 18px;min-height:0;}.tz-rewards-banner .tz-rewards-banner-pig{height:180px;}.tz-rewards-banner .tz-rewards-banner-progress{grid-column:1/-1;}.tz-rewards-banner .tz-rewards-banner-message{max-width:none;}}
+@container(max-width:420px){.tz-market-continuous .tz-market-catalog .tz-rewards-banner.tz-market-category-banner[data-market-category-banner]{grid-template-columns:125px minmax(0,1fr);gap:8px 12px;padding-left:12px;}.tz-rewards-banner .tz-rewards-banner-pig{height:160px;}}
+@media(prefers-reduced-motion:reduce){.tz-rewards-banner .tz-rewards-fill{animation:none;}}
+
+/* Más presencia para la hucha y el texto; aire tras el último premio. */
+.tz-market-continuous .tz-market-catalog .tz-rewards-banner.tz-market-category-banner[data-market-category-banner]{grid-template-columns:225px minmax(150px,.9fr) minmax(0,2fr);min-height:270px;padding-right:66px;}
+.tz-rewards-banner .tz-rewards-banner-pig{height:250px;transform:scale(1.08);}
+html body.tz-type-scope .tz-market-continuous .tz-market-catalog .tz-rewards-banner.tz-market-category-banner[data-market-category-banner] h2.tz-rewards-banner-title{font-size:clamp(34px,3.5vw,48px)!important;}
+.tz-rewards-banner .tz-rewards-banner-message{font-size:14px;max-width:220px;}
+.tz-rewards-banner .tz-rewards-banner-milestones strong{font-size:13px;}
+.tz-rewards-banner .tz-rewards-banner-milestones small{font-size:12px;}
+@container(max-width:850px){.tz-market-continuous .tz-market-catalog .tz-rewards-banner.tz-market-category-banner[data-market-category-banner]{grid-template-columns:190px minmax(0,1fr);gap:10px 20px;padding:20px 54px 24px 20px;min-height:0;}.tz-rewards-banner .tz-rewards-banner-pig{height:210px;}.tz-rewards-banner .tz-rewards-banner-progress{grid-column:1/-1;}.tz-rewards-banner .tz-rewards-banner-message{max-width:none;}}
+@container(max-width:420px){.tz-market-continuous .tz-market-catalog .tz-rewards-banner.tz-market-category-banner[data-market-category-banner]{grid-template-columns:140px minmax(0,1fr);gap:10px 12px;padding-left:12px;padding-right:42px;}.tz-rewards-banner .tz-rewards-banner-pig{height:180px;}html body.tz-type-scope .tz-market-continuous .tz-market-catalog .tz-rewards-banner.tz-market-category-banner[data-market-category-banner] h2.tz-rewards-banner-title{font-size:32px!important;}.tz-rewards-banner .tz-rewards-banner-message{font-size:12px;}}
+
+/* El fondo del banner se desvanece detrás de las instrucciones, como el escenario del evento. */
+[data-thunder-rewards-context][data-rewards-layout=banner]{position:relative;isolation:isolate;overflow:visible;}
+.tz-market-continuous .tz-market-catalog .tz-rewards-banner.tz-market-category-banner[data-market-category-banner]{overflow:visible;background:transparent;z-index:0;}
+.tz-market-continuous .tz-market-catalog .tz-rewards-banner.tz-market-category-banner[data-market-category-banner]>.tz-market-category-backdrop{height:calc(100% + 120px);inset:0 0 auto;border-radius:24px 24px 0 0;mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - 170px),transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - 170px),transparent 100%);pointer-events:none;}
+
+/* Hucha principal integrada en el fondo; el sidebar conserva su imagen y tamaño. */
+.tz-rewards-banner .tz-rewards-banner-pig{height:280px;width:118%;margin-left:-9%;transform:scale(1.12);mask-image:linear-gradient(to bottom,#000 0%,#000 62%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 62%,transparent 100%);}
+html body.tz-type-scope .tz-market-continuous .tz-market-catalog .tz-rewards-banner.tz-market-category-banner[data-market-category-banner] h2.tz-rewards-banner-title{font-size:clamp(38px,3.8vw,54px)!important;white-space:nowrap;}
+.tz-market-recent[data-market-recent-purchases]::after{content:'';display:block;height:1px;margin:22px 12px 26px;background:linear-gradient(90deg,transparent,#b7c9df24 18%,#b7c9df24 82%,transparent);}
+@container(max-width:850px){.tz-rewards-banner .tz-rewards-banner-pig{height:245px;}html body.tz-type-scope .tz-market-continuous .tz-market-catalog .tz-rewards-banner.tz-market-category-banner[data-market-category-banner] h2.tz-rewards-banner-title{font-size:44px!important;}}
+@container(max-width:420px){.tz-rewards-banner .tz-rewards-banner-pig{height:210px;}html body.tz-type-scope .tz-market-continuous .tz-market-catalog .tz-rewards-banner.tz-market-category-banner[data-market-category-banner] h2.tz-rewards-banner-title{font-size:34px!important;}}
+
+@container(min-width:851px){.tz-market-continuous .tz-market-catalog .tz-rewards-banner.tz-market-category-banner[data-market-category-banner]{grid-template-columns:225px minmax(230px,1fr) minmax(0,1.8fr);}}
+
+/* Figura contenida en el banner, sin desvanecido; un poco más de aire vertical. */
+.tz-market-continuous .tz-market-catalog .tz-rewards-banner.tz-market-category-banner[data-market-category-banner]{min-height:240px;padding-top:18px;padding-bottom:18px;}
+.tz-rewards-banner.tz-market-category-banner>.tz-rewards-banner-pig{position:absolute;left:0;top:auto;bottom:0;width:280px;height:100%;margin:0;transform:none;object-fit:contain;object-position:left calc(100% + 8px);border-radius:24px 0 0 24px;mask-image:none;-webkit-mask-image:none;}
+.tz-rewards-banner>.tz-rewards-banner-copy{grid-column:2;grid-row:1;}
+.tz-rewards-banner>.tz-rewards-banner-progress{grid-column:3;grid-row:1;}
+@container(max-width:850px){.tz-market-continuous .tz-market-catalog .tz-rewards-banner.tz-market-category-banner[data-market-category-banner]{grid-template-rows:186px auto;row-gap:0;padding-top:10px;padding-bottom:14px;}.tz-rewards-banner.tz-market-category-banner>.tz-rewards-banner-pig{width:220px;height:196px;left:0;top:0;bottom:auto;}.tz-rewards-banner>.tz-rewards-banner-progress{grid-column:1/-1;grid-row:2;}}
+@container(max-width:420px){.tz-rewards-banner.tz-market-category-banner>.tz-rewards-banner-pig{width:165px;height:196px;left:0;top:0;bottom:auto;border-top-left-radius:18px;border-bottom-left-radius:0;}}
+
+/* Halloween: textura detallada de fuego sobre el naranja vivo de la portada. */
+.tz-market-category-banner[data-market-category-banner].tz-market-event-header>.tz-market-event-backdrop{background:linear-gradient(125deg,#FFBF0A 0%,#ff8b08 44%,#FF800A 100%);}
+.tz-market-category-banner.tz-market-event-header .tz-market-banner-scene{display:none;}
+.tz-market-category-banner[data-market-category-banner].tz-market-event-header>.tz-market-event-backdrop::before,
+.tz-market-category-banner[data-market-category-banner].tz-market-event-header>.tz-market-event-backdrop::after{content:'';position:absolute;inset:-9% -6%;pointer-events:none;background-image:var(--tz-halloween-fire-texture);background-repeat:no-repeat;background-position:center 70%;background-size:cover;mix-blend-mode:normal;}
+.tz-market-category-banner[data-market-category-banner].tz-market-event-header>.tz-market-event-backdrop::before{opacity:.86;transform-origin:50% 100%;animation:tzHalloweenFireFar 8s ease-in-out -2.4s infinite alternate;animation-play-state:paused;}
+.tz-market-category-banner[data-market-category-banner].tz-market-event-header>.tz-market-event-backdrop::after{inset:-12% -8%;opacity:.3;transform-origin:50% 100%;mix-blend-mode:screen;animation:tzHalloweenFireNear 6.6s ease-in-out -1.7s infinite alternate;animation-play-state:paused;}
+.tz-market-category-banner.tz-market-event-header .tz-market-event-atmosphere{display:none;}
+@keyframes tzHalloweenFireFar{0%{transform:translate3d(-2%,3%,0) scale(1.03,.96);opacity:.76;}50%{transform:translate3d(1%,-1%,0) scale(1.06,1.04);opacity:.9;}100%{transform:translate3d(2%,1%,0) scale(1.02,1);opacity:.82;}}
+@keyframes tzHalloweenFireNear{0%{transform:translate3d(3%,4%,0) scale(-1.08,1.02);opacity:.2;}55%{transform:translate3d(-2%,-2%,0) scale(-1.03,1.1);opacity:.36;}100%{transform:translate3d(-3%,2%,0) scale(-1.06,1.04);opacity:.26;}}
+.tz-market-category-banner[data-market-category-banner].tz-market-event-header.is-banner-visible>.tz-market-event-backdrop::before,
+.tz-market-category-banner[data-market-category-banner].tz-market-event-header.is-banner-visible>.tz-market-event-backdrop::after{animation-play-state:running;}
+.tz-market-banners-paused .tz-market-category-banner[data-market-category-banner].tz-market-event-header>.tz-market-event-backdrop::before,
+.tz-market-banners-paused .tz-market-category-banner[data-market-category-banner].tz-market-event-header>.tz-market-event-backdrop::after{animation-play-state:paused;}
+@media(prefers-reduced-motion:reduce){.tz-market-category-banner[data-market-category-banner].tz-market-event-header>.tz-market-event-backdrop::before,.tz-market-category-banner[data-market-category-banner].tz-market-event-header>.tz-market-event-backdrop::after{animation:none;transform:none;}.tz-market-category-banner[data-market-category-banner].tz-market-event-header>.tz-market-event-backdrop::after{opacity:.2;}}
+
+/* Cabecera dentro de la tienda, justo antes del sidebar y del catálogo. */
+html body.tz-type-scope .tz-market>.tz-catalog-heading{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:180px;margin:0 0 24px;padding:24px 20px;overflow:hidden;background:var(--color-surface-base,#090d16);}
+.tz-catalog-heading-background{position:absolute;inset:0;z-index:-2;display:block;width:100%;height:100%;object-fit:cover;object-position:center 38%;pointer-events:none;}
+.tz-catalog-heading::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,#090d1622 0%,#090d1644 45%,var(--color-surface-base,#090d16) 100%);pointer-events:none;}
+html body.tz-type-scope .tz-market>.tz-catalog-heading h1{display:block;max-width:100%;margin:0;padding:12px 22px;background:#0007;color:#fff;font:400 clamp(24px,3vw,36px)/1.25 'Thunder Minecraft',monospace!important;letter-spacing:0;text-align:center;text-shadow:2px 2px 0 #0008;overflow-wrap:anywhere;}
+@media(max-width:760px){html body.tz-type-scope .tz-market>.tz-catalog-heading{min-height:140px;margin-bottom:18px;padding:22px 16px;}}
+
+/* Catálogo centrado y compacto sin sidebar de categorías. */
+html body.tz-type-scope .tz-market.tz-market-continuous{box-sizing:border-box;width:100%;max-width:1080px;margin-inline:auto;padding-inline:20px;}
+.tz-market-continuous .tz-market-section-heading.tz-market-category-title-only{display:flex;align-items:center;justify-content:center;text-align:center;margin:12px 0 4px;padding:0;background:none;border:0;box-shadow:none;}
+html body.tz-type-scope .tz-market-continuous .tz-market-section-heading.tz-market-category-title-only h2{display:inline-block;margin:0 auto;padding:0;background:transparent;border:0;color:#fff;font-family:'Thunder Minecraft',monospace!important;font-size:clamp(32px,3.4vw,44px);font-weight:400!important;line-height:1.1;letter-spacing:.05em;text-transform:uppercase;text-shadow:none;text-align:center;}
+.tz-market-trust{max-width:1080px;margin-inline:auto;padding-inline:20px;}
+.tz-market-continuous .tz-market-layout{grid-template-columns:minmax(0,1fr);gap:24px;}
+@media(min-width:761px){
+ .tz-market-continuous .tz-market-layout{grid-template-columns:minmax(0,1fr);gap:24px;}
+}
+@media(min-width:761px) and (max-width:1100px){.tz-market-continuous .tz-market-layout{grid-template-columns:minmax(0,1fr);gap:20px;}}
+.tz-market-continuous .tz-market-side-label{padding-bottom:10px;font-size:13px;letter-spacing:1.1px;}
+.tz-market-continuous .tz-market-section-content{padding-inline:6px;}
+.tz-market-continuous .tz-market-category-products .tz-market-product-grid{gap:18px 16px;}
+.tz-market-continuous .tz-market-card:not(.tz-market-card--banner) .tz-market-art-link{inset:6px;}
+.tz-market-continuous .tz-market-card:not(.tz-market-card--banner) .tz-market-card-copy{padding:10px 2px 12px;}
+/* Conservar los nombres accesibles y las anclas, sin título ni hueco visual entre filas. */
+.tz-market-continuous .tz-market-subcategory-heading{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap;}
+.tz-market-continuous .tz-market-subsection{margin-bottom:18px;}
+.tz-market-continuous .tz-market-subsection:last-child{margin-bottom:0;}
+.tz-market-continuous .tz-market-section-content>.tz-market-category-products+.tz-market-subsection{margin-top:18px;}
+@media(max-width:760px){html body.tz-type-scope .tz-market.tz-market-continuous{padding-inline:12px;}.tz-market-continuous .tz-market-section-content{padding-inline:0;}}
+@media(max-width:600px){.tz-market-continuous .tz-market-category-products .tz-market-product-grid{gap:16px 12px;}}
+
+/* Gasta y gana: sección propia y cuatro recompensas con la cuadrícula del catálogo. */
+.tz-market-continuous [data-thunder-rewards-context].tz-reward-category{margin:0 0 24px;padding:0;border:0;}
+.tz-reward-category .tz-reward-category-summary{margin:12px 6px 0;color:#9badc4;font:400 12px/1.6 'Plus Jakarta Sans',sans-serif;}
+.tz-market-continuous .tz-market-category-products .tz-rewards-tier-grid{grid-template-columns:repeat(4,minmax(0,1fr));}
+.tz-reward-package{--reward-image-hue:0deg;}
+.tz-reward-package[data-reward-tier=diamond][data-reward-image-fallback=gold]{--reward-image-hue:135deg;}
+.tz-market-continuous .tz-reward-package .tz-reward-package-open{padding:0;border:0;background:transparent;cursor:pointer;}
+.tz-market-continuous .tz-reward-package .tz-reward-package-image{opacity:.85;filter:hue-rotate(var(--reward-image-hue)) drop-shadow(0 10px 8px #030b1b55);transition:opacity .18s ease,transform .2s ease;}
+.tz-market-continuous .tz-reward-package.is-unlocked .tz-reward-package-image{opacity:1;}
+.tz-reward-tier-number{position:absolute;top:13px;left:13px;z-index:4;color:#c0d0e3;font:700 10px/1.4 'Plus Jakarta Sans',sans-serif;letter-spacing:1px;pointer-events:none;}
+.tz-reward-tier-badge{position:absolute;top:10px;right:10px;z-index:4;display:flex;align-items:center;gap:6px;max-width:70%;padding:7px 9px;border-radius:7px;background:#090d16d9;color:#b9c9de;font:600 10px/1.3 'Plus Jakarta Sans',sans-serif;pointer-events:none;}
+.tz-reward-tier-badge svg{width:14px;height:14px;flex:none;}
+.tz-reward-package.is-unlocked .tz-reward-tier-badge{color:var(--reward-tier-color,#ffcf00);}
+.tz-market-continuous .tz-reward-package .tz-market-content-link{padding:0;border:0;background:transparent;cursor:pointer;}
+.tz-market-continuous .tz-reward-package .tz-market-card-copy{gap:7px;}
+.tz-reward-tier-message{margin:0;color:#9badc4;font:400 12px/1.5 'Plus Jakarta Sans',sans-serif;}
+.tz-reward-package.is-current .tz-reward-tier-message{color:var(--reward-tier-color,#ffcf00);}
+.tz-reward-tier-progress{width:100%;height:4px;overflow:hidden;border-radius:4px;background:#293b52;}
+.tz-reward-tier-fill{height:100%;width:0;background:var(--reward-tier-color,#ffcf00);}
+.tz-reward-package button:focus-visible{outline:2px solid #facc15;outline-offset:-3px;}
+.tz-rewards-dialog [data-reward-tier-detail][hidden]{display:none!important;}
+/* Acceso separado de CATEGORÍAS, con el mismo tamaño, icono recortado y selección. */
+.tz-market-continuous [data-thunder-rewards-context].tz-rewards-navigation{margin:0;padding:0 7px 0 0;}
+.tz-market-continuous .tz-rewards-navigation::after{margin:12px 0;}
+.tz-market-continuous .tz-rewards-side-link{position:relative;display:flex;align-items:center;box-sizing:border-box;width:100%;min-height:50px;margin:0;padding:8px 10px 8px 58px;border:1px solid transparent;border-radius:6px;color:#cedaed;font:800 11.5px/1.35 'Plus Jakarta Sans',sans-serif;text-align:left;text-decoration:none;}
+.tz-market-continuous .tz-rewards-side-link .tz-market-nav-mark{position:absolute;left:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;width:50px;overflow:hidden;border-radius:6px 0 0 6px;opacity:.32;transition:opacity .18s ease;}
+.tz-market-continuous .tz-rewards-side-link .tz-market-nav-mark img{display:block;flex:none;width:78px;height:78px;max-width:none;object-fit:contain;transform:translateX(-7px);}
+.tz-market-continuous .tz-rewards-side-link:hover,.tz-market-continuous .tz-rewards-side-link[aria-current]{background:#263a54;color:#fff;}
+.tz-market-continuous .tz-rewards-side-link[aria-current] .tz-market-nav-mark{opacity:1;}
+.tz-rewards-side-link:focus-visible{outline:2px solid #facc15;outline-offset:-2px;}
+@media(max-width:1100px){.tz-market-continuous .tz-market-category-products .tz-rewards-tier-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(prefers-reduced-motion:reduce){.tz-market-continuous .tz-reward-package .tz-reward-package-image,.tz-market-continuous .tz-rewards-side-link .tz-market-nav-mark{transition:none;}}
+
+@media(max-width:420px){.tz-reward-tier-badge span{display:none;}.tz-reward-tier-badge{gap:0;}}
+
+/* RECOMPENSAS: encabezado independiente y cerdo orientado hacia el contenido. */
+html body.tz-type-scope .tz-rewards-navigation .tz-rewards-side-title{margin:0 0 10px;padding:0;color:#91a6c4;font:800 13px/1.35 'Plus Jakarta Sans',sans-serif;letter-spacing:1px;}
+.tz-market-continuous .tz-rewards-side-link .tz-market-nav-mark img{transform:translateX(-7px) scaleX(-1);}
+.tz-market-continuous .tz-rewards-side-link:hover .tz-market-nav-mark{opacity:1;}
+/* Botones con relieve: amarillo de la tienda, base dorada y pulsación corta. */
+.tz-market .tz-market-price-slot{overflow:visible;}
+.tz-market .tz-market-price-actions{padding-bottom:4px;box-sizing:border-box;}
+html body.tz-type-scope :is(.tz-market-buy,.tz-market-gift){position:relative;min-height:34px;border:0;border-radius:8px;background:#ffcf00;color:#172338!important;box-shadow:inset 0 2px 0 #fff7,0 4px 0 #b88a00,0 6px 10px #0002;transform:translateY(0);transition:transform .14s ease,box-shadow .14s ease,background-color .14s ease;cursor:pointer;}
+html body.tz-type-scope :is(.tz-market-buy,.tz-market-gift):hover{background:#ffdb34;box-shadow:inset 0 2px 0 #fff8,0 6px 0 #b88a00,0 9px 14px #0003;transform:translateY(-2px);}
+html body.tz-type-scope :is(.tz-market-buy,.tz-market-gift):active{background:#f9c900;box-shadow:inset 0 1px 0 #fff4,0 1px 0 #a87d00;transform:translateY(3px);}
+html body.tz-type-scope :is(.tz-market-buy,.tz-market-gift):focus-visible{outline:2px solid #fff4b3;outline-offset:4px;}
+html body.tz-type-scope :is(.tz-market-buy,.tz-market-gift):is(:disabled,[aria-disabled=true]){cursor:default;transform:none;box-shadow:none;}
+.tz-market-quick-cart{isolation:isolate;touch-action:manipulation;cursor:pointer;}
+.tz-market-quick-cart svg{pointer-events:none;}
+.tz-market-quick-cart[aria-busy=true]{cursor:progress;opacity:.65;}
+@media(prefers-reduced-motion:reduce){html body.tz-type-scope :is(.tz-market-buy,.tz-market-gift){transition:none;}html body.tz-type-scope :is(.tz-market-buy,.tz-market-gift):is(:hover,:active){transform:none;}}
+
+/* Catálogo directo, subcategorías siempre desplegadas. */
+.tz-catalog-heading{display:none!important;}
+.tz-market-continuous .tz-market-nav-group .tz-market-nav-children{display:block;}
+/* Botones de paquetes con relieve amarillo original y pulsación al pasar el cursor. */
+html body.tz-type-scope :is(.tz-market-buy,.tz-market-gift,.tz-market-quick-cart){border:0;border-radius:8px;background:#ffcf00;color:#172338!important;box-shadow:inset 0 2px 0 #fff7,0 4px 0 #b88a00,0 6px 10px #0002;transform:translateY(0);transition:transform .14s ease,box-shadow .14s ease,background-color .14s ease;cursor:pointer;}
+html body.tz-type-scope :is(.tz-market-buy,.tz-market-gift,.tz-market-quick-cart):hover{background:#ffdb34;box-shadow:inset 0 1px 0 #fff7,0 1px 0 #b88a00,0 3px 6px #0002;transform:translateY(3px);}
+html body.tz-type-scope :is(.tz-market-buy,.tz-market-gift,.tz-market-quick-cart):active{background:#f9c900;box-shadow:inset 0 1px 0 #fff4;transform:translateY(4px);}
+html body.tz-type-scope :is(#tz-main-header, .tz-store-topbar) #tzOpenCartBtn{padding:7px 10px;}
+html body.tz-type-scope :is(#tz-main-header, .tz-store-topbar) #tzOpenCartBtn :is(.tz-nav-cart-user,.tz-nav-cart-price,svg){color:#172338!important;}
+html body.tz-type-scope :is(.tz-market-buy,.tz-market-gift,.tz-market-quick-cart,#tzOpenCartBtn):is(:disabled,[aria-disabled=true]){transform:none;box-shadow:none;cursor:default;}
+/* Los niveles siguientes quedan bloqueados; el nivel en progreso destaca sin alterar el importe real. */
+.tz-reward-package.is-inactive{opacity:.42;filter:saturate(.25);}
+.tz-reward-package.is-inactive.is-unlocked{opacity:.6;filter:saturate(.55);}
+.tz-reward-package.is-progressing .tz-reward-tier-progress{height:5px;}
+.tz-reward-package.is-progressing .tz-reward-tier-fill{min-width:8%;background-color:#ffcf00;background-image:repeating-linear-gradient(110deg,transparent 0 8px,#fff7 8px 13px,transparent 13px 22px);background-size:44px 100%;animation:tzRewardProgressFlow 1.4s linear infinite;}
+@keyframes tzRewardProgressFlow{to{background-position:44px 0;}}
+@media(prefers-reduced-motion:reduce){html body.tz-type-scope :is(.tz-market-buy,.tz-market-gift,.tz-market-quick-cart,#tzOpenCartBtn){transition:none;}html body.tz-type-scope :is(.tz-market-buy,.tz-market-gift,.tz-market-quick-cart,#tzOpenCartBtn):is(:hover,:active){transform:none;}.tz-reward-package.is-progressing .tz-reward-tier-fill{animation:none;}}

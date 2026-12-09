@@ -1,0 +1,5 @@
+<section class="tz-market-section" id="market-category-{{ tzMarketCategory.id|escape }}" data-market-section data-market-url="/category/{{ tzMarketCategory.slug ? tzMarketCategory.slug|escape : tzMarketCategory.id|escape }}" aria-labelledby="market-title-{{ tzMarketCategory.id|escape }}">
+<header class="tz-market-section-heading"><div><span class="tz-market-section-kicker">{{ store.name|escape }}</span><h2 id="market-title-{{ tzMarketCategory.id|escape }}">{{ tzMarketCategory.name|escape }}</h2></div><a href="/category/{{ tzMarketCategory.slug ? tzMarketCategory.slug|escape : tzMarketCategory.id|escape }}">Ver categoría <span aria-hidden="true">↗</span></a></header>
+<div class="tz-market-section-content" data-market-section-content aria-busy="true"><div class="tz-market-loading" role="status">Cargando paquetes…</div></div>
+<noscript><a href="/category/{{ tzMarketCategory.slug ? tzMarketCategory.slug|escape : tzMarketCategory.id|escape }}">Abrir {{ tzMarketCategory.name|escape }}</a></noscript>
+</section>

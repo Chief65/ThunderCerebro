@@ -1,0 +1,9 @@
+{%- set tzMediaImage = package.image.url -%}
+{%- set tzHasMediaImage = false -%}
+{%- for tzMedia in package.media -%}
+  {%- if tzMedia.type == 'image' and tzMedia.url and (not tzHasMediaImage or tzMedia.featured) -%}
+    {%- set tzMediaImage = tzMedia.url -%}
+    {%- set tzHasMediaImage = true -%}
+  {%- endif -%}
+{%- endfor -%}
+{{- tzMediaImage -}}

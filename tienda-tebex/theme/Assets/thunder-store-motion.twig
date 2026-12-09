@@ -1,0 +1,139 @@
+<style>
+/* El carrusel continuo conserva su visibilidad al salir y volver al viewport.
+   Su entrada solo desplaza el contenedor, sin ocultarlo ni aplicar filtros. */
+html.tz-motion-ready .tz-community-row { opacity: 1 !important; }
+</style>
+<script>
+(function () {
+  'use strict';
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduceMotion.matches || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
+  // El timeout solo abre la visibilidad; no impide inicializar con una carga lenta.
+  if (window.tzMotionBootGuard) clearTimeout(window.tzMotionBootGuard);
+  var bootWasLate = !!window.tzMotionFailedOpen;
+  var running = new Map();
+  var revealed = new WeakSet();
+  var registered = new WeakSet();
+  function playCustom(el) {
+    if (!el.matches) return;
+    if (el.matches('.tz-trust-card')) el.classList.add('tz-illustration-play');
+    if (el.matches('.tz-trust-heading h2')) el.classList.add('tz-title-shine');
+  }
+  function resetCustom(el) {
+    if (el.classList) el.classList.remove('tz-illustration-play', 'tz-title-shine');
+  }
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      var el = entry.target;
+      if (!entry.isIntersecting) {
+        // Reiniciar solo cuando ha salido por completo, sin saltos mientras se ve.
+        if (revealed.has(el)) {
+          var active = running.get(el);
+          if (active) active.cancel();
+          revealed.delete(el);
+          resetCustom(el);
+          // Conservar la visibilidad: la siguiente entrada repite WAAPI sin ocultar el contenido.
+          el.setAttribute('data-tz-motion-seen', '');
+        }
+        return;
+      }
+      if (entry.intersectionRatio < .08 || revealed.has(el)) return;
+      revealed.add(el);
+      if (reduceMotion.matches || document.hidden) {
+        el.setAttribute('data-tz-motion-seen', '');
+        return;
+      }
+      var delay = Number(el.getAttribute('data-tz-motion-delay')) || 0;
+      var kind = el.getAttribute('data-tz-motion');
+      var isFeatured = kind === 'featured-card';
+      var from = isFeatured ? '0 22px' : kind === 'card' ? '0 18px' : kind === 'block-right' ? '16px 0' : kind === 'title' ? '-20px 0' : '-16px 0';
+      // Independent translate preserves the book's rotation, mirrors and hover transforms.
+      var isCarousel = el.matches('.tz-community-row');
+      var firstLateReveal = bootWasLate && !el.hasAttribute('data-tz-motion-seen');
+      var frames = (isCarousel || firstLateReveal) ? [
+        { translate:from }, { translate:'0 0' }
+      ] : [
+        { opacity:0, translate:from }, { opacity:1, translate:'0 0' }
+      ];
+      if (isFeatured) {
+        frames = firstLateReveal ? [{translate:from,scale:.985},{translate:'0 0',scale:1}] : [{opacity:0,translate:from,scale:.985},{opacity:1,translate:'0 0',scale:1}];
+      }
+      var animation;
+      try { animation = el.animate(frames, { duration:isFeatured ? 650 : kind === 'title' ? 460 : 520, delay:delay,
+        easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards' });
+      } catch (error) {
+        el.setAttribute('data-tz-motion-seen', '');
+        document.documentElement.classList.remove('tz-motion-ready');
+        return;
+      }
+      // Retirar el estado inicial solo después de preparar la animación.
+      el.setAttribute('data-tz-motion-seen', '');
+      running.set(el, animation);
+      playCustom(el);
+      // Realce de luz gradual, sin cambiar el recorrido ni la velocidad de la entrada.
+      var accent = kind !== 'card' && !isFeatured && !isCarousel ? el.animate([
+        { filter:'brightness(1) saturate(1)' },
+        { filter:'brightness(1.12) saturate(1.05)', offset:.62 },
+        { filter:'brightness(1) saturate(1)' }
+      ], { duration:isFeatured ? 650 : kind === 'title' ? 460 : 520, delay:delay,
+        easing:'ease-in-out' }) : null;
+      function clear() {
+        if (accent) accent.cancel();
+        if (running.get(el) === animation) running.delete(el);
+      }
+      animation.onfinish = clear;
+      animation.oncancel = clear;
+    });
+  }, { threshold:[0,0.08], rootMargin:'0px' });
+
+  function watch(selector, kind, stagger, maxDelay, scope) {
+    (scope || document).querySelectorAll(selector).forEach(function (el, index) {
+      if (registered.has(el)) return;
+      registered.add(el);
+      el.setAttribute('data-tz-motion', el.matches('.tz-entry-event-feature') ? 'featured-card' : kind);
+      el.setAttribute('data-tz-motion-delay', String(Math.min(index * stagger, maxDelay)));
+      observer.observe(el);
+    });
+  }
+  watch('.tz-store-sky-title h1, .tz-choose-category-title, .tz-category-heading h1, .tz-market-category-header h1', 'title', 50, 50);
+  watch('.tz-main-categories > .tz-entry-category', 'card', 55, 165);
+  watch('.tz-community-row', 'block', 0, 0);
+  watch('.tz-market-hero', 'block-right', 0, 0);
+  watch('.tz-market-category-description', 'block', 0, 0);
+  // Los paquetes permanecen visibles, sin apariciones al recorrer el catálogo.
+  document.querySelectorAll('.tz-trust-heading').forEach(function (heading) {
+    Array.from(heading.children).forEach(function (el, index) {
+      el.setAttribute('data-tz-motion', 'title');
+      el.setAttribute('data-tz-motion-delay', String(index * 55));
+      observer.observe(el);
+    });
+  });
+  watch('.tz-trust-card', 'block', 70, 140);
+  var middleTrust = document.querySelector('.tz-trust-card:nth-child(2)');
+  if (middleTrust) middleTrust.setAttribute('data-tz-motion', 'block-right');
+  watch('.tz-faq-item', 'block', 45, 135);
+  watch('.tz-faq-help', 'block', 0, 0);
+  window.tzMotionInitialized = true;
+
+  // Keyboard and pointer users can interact immediately during an entrance.
+  function finishAt(event) {
+    running.forEach(function (animation, el) {
+      if (el === event.target || el.contains(event.target)) {
+        try { animation.finish(); } catch (error) { animation.cancel(); }
+      }
+    });
+  }
+  document.addEventListener('focusin', finishAt);
+  document.addEventListener('pointerdown', finishAt, { passive:true });
+  function stopMotion() {
+    if (!reduceMotion.matches) return;
+    document.documentElement.classList.remove('tz-motion-ready');
+    observer.disconnect();
+    document.querySelectorAll('.tz-illustration-play, .tz-title-shine').forEach(resetCustom);
+    running.forEach(function (animation) { animation.cancel(); });
+    running.clear();
+  }
+  if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', stopMotion);
+
+})();
+</script>

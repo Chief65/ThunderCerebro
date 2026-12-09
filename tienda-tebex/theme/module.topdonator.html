@@ -1,0 +1,14 @@
+{# Top Customer nativo: conservar el widget y exponer sus datos a Patrons. #}
+<div class="widget widget-top-donator" data-tz-top-customer
+     data-has-customer="{% if module.donor %}true{% else %}false{% endif %}"
+     data-nick="{% if module.donor %}{{ module.ign|escape }}{% endif %}"
+     data-period="{{ module.period|escape }}">
+  <h4>{{ module.header|escape }}</h4>
+  {% if module.donor %}
+    <div class="top-donator"{% if module.period == 'monthly' %} data-thunder-monthly-donor data-nick="{{ module.ign|escape }}"{% endif %}>
+      <img class="avatar" src="{{ module.skin|escape }}" alt="" loading="lazy">
+      <span class="username">{{ module.ign|escape }}</span>
+      {% if module.displayAmount %}<span class="amount">{{ module.total|escape }}</span>{% endif %}
+    </div>
+  {% endif %}
+</div>

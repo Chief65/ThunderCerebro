@@ -1,0 +1,38 @@
+<aside class="tz-market-sidebar" aria-label="Categorías de la tienda">
+<div class="tz-market-sidebar-sticky">
+<nav class="tz-market-side-nav" aria-label="Categorías de la tienda"><span class="tz-market-side-label">CATEGORÍAS</span><div class="tz-market-side-list" tabindex="0" role="group" aria-label="Lista de categorías">
+{# Halloween/Eventos va primero, enlazando siempre a una categoría real. #}
+{% for tzNavPass in [0,1] %}
+{% for tzParent in store.categories %}
+{% set tzParentName = tzParent.name|lower %}
+{% set tzParentHalloween = 'halloween' in tzParentName or 'hallowen' in tzParentName or 'evento' in tzParentName %}
+{% if (tzNavPass == 0 and tzParentHalloween) or (tzNavPass == 1 and not tzParentHalloween) %}
+<a data-market-jump="market-category-{{ tzParent.id|escape }}" href="#market-category-{{ tzParent.id|escape }}"{% if category.id == tzParent.id and tzMarketCategoryPage %} aria-current="page"{% endif %}>{% set tzNavIconName = tzParent.name|lower %}
+{% set tzNavImage = 'otros.png' %}
+{% if 'llave' in tzNavIconName or 'key' in tzNavIconName %}{% set tzNavImage = 'llaves.png' %}
+{% elseif 'halloween' in tzNavIconName or 'hallowen' in tzNavIconName or 'evento' in tzNavIconName %}{% set tzNavImage = 'jack-halloween.png' %}
+{% elseif 'temporada' in tzNavIconName or 'pase' in tzNavIconName or 'season' in tzNavIconName %}{% set tzNavImage = 'temporada.png' %}
+{% elseif 'pack' in tzNavIconName or 'paquete' in tzNavIconName or 'oferta' in tzNavIconName %}{% set tzNavImage = 'ofertas.png' %}
+{% elseif 'rango' in tzNavIconName or 'rank' in tzNavIconName or 'vip' in tzNavIconName %}{% set tzNavImage = 'rangos.png' %}
+{% elseif 'zafiro' in tzNavIconName or 'gema' in tzNavIconName or 'moneda' in tzNavIconName %}{% set tzNavImage = 'zafiros.png' %}
+{% elseif 'cosm' in tzNavIconName or 'estilo' in tzNavIconName %}{% set tzNavImage = 'cosmeticos.png' %}{% endif %}
+<span class="tz-market-nav-mark" aria-hidden="true"><img src="{{ asset(tzNavImage) }}" width="36" height="36" alt="" loading="lazy" decoding="async"></span><span>{% if tzParentHalloween %}Halloween{% else %}{{ tzParent.name|escape }}{% endif %}</span></a>
+{% endif %}
+{% for tzChild in tzParent.subcategories %}
+{% set tzChildName = tzChild.name|lower %}
+{% set tzChildHalloween = 'halloween' in tzChildName or 'hallowen' in tzChildName or 'evento' in tzChildName %}
+{% if (tzNavPass == 0 and tzChildHalloween) or (tzNavPass == 1 and not tzChildHalloween) %}
+<a class="tz-market-side-child" data-market-jump="market-category-{{ tzChild.id|escape }}" href="#market-category-{{ tzChild.id|escape }}"{% if category.id == tzChild.id and tzMarketCategoryPage %} aria-current="page"{% endif %}>{% set tzNavIconName = tzChild.name|lower %}
+{% set tzNavImage = 'otros.png' %}
+{% if 'llave' in tzNavIconName or 'key' in tzNavIconName %}{% set tzNavImage = 'llaves.png' %}
+{% elseif 'halloween' in tzNavIconName or 'hallowen' in tzNavIconName or 'evento' in tzNavIconName %}{% set tzNavImage = 'jack-halloween.png' %}
+{% elseif 'temporada' in tzNavIconName or 'pase' in tzNavIconName or 'season' in tzNavIconName %}{% set tzNavImage = 'temporada.png' %}
+{% elseif 'pack' in tzNavIconName or 'paquete' in tzNavIconName or 'oferta' in tzNavIconName %}{% set tzNavImage = 'ofertas.png' %}
+{% elseif 'rango' in tzNavIconName or 'rank' in tzNavIconName or 'vip' in tzNavIconName %}{% set tzNavImage = 'rangos.png' %}
+{% elseif 'zafiro' in tzNavIconName or 'gema' in tzNavIconName or 'moneda' in tzNavIconName %}{% set tzNavImage = 'zafiros.png' %}
+{% elseif 'cosm' in tzNavIconName or 'estilo' in tzNavIconName %}{% set tzNavImage = 'cosmeticos.png' %}{% endif %}
+<span class="tz-market-nav-mark" aria-hidden="true"><img src="{{ asset(tzNavImage) }}" width="36" height="36" alt="" loading="lazy" decoding="async"></span><span>{% if tzChildHalloween %}Halloween{% else %}{{ tzChild.name|escape }}{% endif %}</span></a>
+{% endif %}{% endfor %}
+{% endfor %}{% endfor %}
+{% if store.categories|length == 0 %}<p class="tz-market-nav-empty">Próximamente nuevas categorías.</p>{% endif %}
+</div></nav></div></aside>

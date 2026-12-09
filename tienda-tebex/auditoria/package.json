@@ -1,0 +1,1 @@
+{"name":"thundermc-verificacion","version":"1.0.0","private":true,"scripts":{"test":"node verificar.cjs"},"devDependencies":{"jsdom":"26.1.0","twig":"1.17.1","postcss":"8.5.33"}}

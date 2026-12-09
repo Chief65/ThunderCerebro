@@ -1,0 +1,82 @@
+<style>
+/* Footer gris oscuro neutro ThunderMC. Alcance exclusivo del componente. */
+html body.tz-type-scope footer.tf-footer.tm-footer {
+  position: relative; isolation: isolate; width: 100%;
+  margin: 5rem 0 0; padding: 0; border: 0; border-top: 1px solid #2a2e36; border-radius: 0;
+  background: #14161a !important; background-image: none !important;
+  color: #cbd5e1 !important;
+  font-family: var(--th-font, 'Plus Jakarta Sans', system-ui, sans-serif);
+}
+.tm-footer, .tm-footer * { box-sizing: border-box; }
+html body.tz-type-scope footer.tm-footer :is(h2,h3,p,a,span) { color: inherit !important; }
+html body.tz-type-scope footer.tm-footer::before,
+html body.tz-type-scope footer.tm-footer::after { content: none !important; }
+.tm-footer .tm-footer-grid {
+  max-width: 82rem; margin: 0 auto; padding: 4.5rem 2rem 4rem;
+  display: grid; grid-template-columns: minmax(0,2.3fr) minmax(0,1.4fr) minmax(0,.8fr);
+  gap: 3rem;
+}
+.tm-footer .tm-footer-logo { display: block; width: 12rem; max-width: 100%; height: auto; margin: 0 0 1.75rem; }
+.tm-footer .tm-footer-title { margin: 0 0 .65rem; font-size: clamp(1.35rem,1.5vw,1.8rem); line-height: 1.25; font-weight: 800; letter-spacing: -.03em; }
+.tm-footer .tm-footer-disclaimer { max-width: 54ch; margin: 0 0 1.5rem; font-size: .8125rem; line-height: 1.75; }
+.tm-footer .tm-footer-heading { margin: .2rem 0 1.1rem; font-size: 1.1rem; line-height: 1.4; font-weight: 800; }
+.tm-footer .tm-footer-links { display: flex; flex-direction: column; align-items: flex-start; gap: .15rem; margin: 0; padding: 0; list-style: none; }
+.tm-footer .tm-footer-links a {
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 2.6rem;
+  padding: .35rem 0; font-size: .9375rem; line-height: 1.5; text-decoration: none;
+}
+.tm-footer .tm-footer-links a:hover { text-decoration: underline; text-underline-offset: .25em; }
+html body.tz-type-scope footer.tm-footer :is(a,button):focus-visible {
+  outline: 3px solid #facc15 !important; outline-offset: 4px !important;
+  box-shadow: 0 0 0 2px #14161a !important;
+}
+.tm-footer .tm-footer-privacy { padding: .35rem 0; border: 0; background: none; color: inherit; font: inherit; font-size: .8125rem; text-decoration: underline; cursor: pointer; }
+/* Color de la franja legal nativa de Tebex, sin duplicar su contenido. */
+html body.tz-type-scope {
+  --tebex-legal-footer-background-color: #0d0e11;
+  --tebex-legal-footer-text-color: #9ca3af;
+  --tebex-legal-footer-logo-color: #cbd5e1;
+  --tebex-legal-footer-border-color: #2a2e36;
+}
+@media (max-width: 1050px) {
+  .tm-footer .tm-footer-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2rem; }
+  .tm-footer .tm-footer-brand { grid-column: 1 / -1; }
+  .tm-footer .tm-footer-disclaimer { max-width: 70ch; }
+}
+@media (max-width: 620px) {
+  .tm-footer .tm-footer-grid { grid-template-columns: minmax(0,1fr); padding: 3rem 1.5rem; gap: 2rem; }
+  .tm-footer .tm-footer-brand { grid-column: auto; }
+  .tm-footer .tm-footer-logo { width: 11rem; }
+}
+html body.tz-type-scope footer.tm-footer :is(.tm-footer-title,.tm-footer-heading) { color: #f8fafc !important; }
+/* Mismos pictogramas SVG que en la cabecera. */
+.tm-footer .tm-footer-links svg { display:block; width:20px; height:20px; flex:0 0 20px; fill:currentColor; }
+.tm-footer .tm-footer-disclaimer > span { display:block; font:inherit; }
+</style>
+<footer class="tz-footer tf-footer tm-footer" aria-label="ThunderMC, enlaces y soporte">
+  <div class="tm-footer-grid">
+    <div class="tm-footer-brand">
+      <img class="tm-footer-logo" src="{{ asset('thunder_full_logo.png') }}" alt="ThunderMC" width="515" height="150" loading="lazy" decoding="async">
+      <h2 class="tm-footer-title">ThunderMC © 2026</h2>
+      <p class="tm-footer-disclaimer"><span>No es un producto oficial de Minecraft ni está</span> <span>aprobado o asociado con Mojang o Microsoft.</span></p>
+    </div>
+    <nav aria-labelledby="tm-legal-title">
+      <h3 class="tm-footer-heading" id="tm-legal-title">Documentos legales</h3>
+      <ul class="tm-footer-links">
+        <li><a href="/terms/checkout">Términos y condiciones</a></li>
+        <li><a href="/terms/privacy">Política de privacidad</a></li>
+        <li><a href="/terms/impressum">Aviso legal</a></li>
+      </ul>
+      {% if store.googleAnalytics %}<button type="button" class="tm-footer-privacy" data-privacy-settings>Preferencias de privacidad</button>{% endif %}
+    </nav>
+    <nav aria-labelledby="tm-social-title">
+      <h3 class="tm-footer-heading" id="tm-social-title">Síguenos</h3>
+      <ul class="tm-footer-links">
+        <li><a href="https://discord.gg/Ufmxdy8Dye" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.211.375-.445.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.108 13.108 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.099.246.197.373.291a.077.077 0 0 1-.006.128c-.598.35-1.22.649-1.873.892a.077.077 0 0 0-.04.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.418 2.157-2.418 1.211 0 2.176 1.095 2.157 2.418 0 1.334-.955 2.419-2.157 2.419zm7.975 0c-1.184 0-2.157-1.085-2.157-2.419 0-1.333.954-2.418 2.157-2.418 1.211 0 2.176 1.095 2.157 2.418 0 1.334-.946 2.419-2.157 2.419z"/></svg>Discord</a></li>
+        <li><a href="https://www.youtube.com/@somosthundermc" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.121 2.136c1.872.505 9.377.505 9.377.505s7.505 0 9.376-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube</a></li>
+        <li><a href="https://www.tiktok.com/@somosthundermc_?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.321 5.562a5.124 5.124 0 0 1-3.088-4.687H12.67v14.125a2.97 2.97 0 1 1-2.561-2.941V8.44a6.596 6.596 0 1 0 6.124 6.56V7.833a8.718 8.718 0 0 0 5.105 1.641V5.912a5.13 5.13 0 0 1-2.017-.35z"/></svg>TikTok</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+

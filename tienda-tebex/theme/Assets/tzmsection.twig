@@ -1,0 +1,15 @@
+{% set tzMarketSectionReady = tzMarketCategory.id == category.id or tzMarketCategory.packages is defined %}
+<section class="tz-market-section" id="market-category-{{ tzMarketCategory.id|escape }}" data-market-section{% if tzMarketSectionReady %} data-market-load-state="ready"{% endif %} data-market-url="/category/{{ tzMarketCategory.slug ? tzMarketCategory.slug|escape : tzMarketCategory.id|escape }}" aria-labelledby="market-title-{{ tzMarketCategory.id|escape }}">
+<header class="tz-market-section-heading"><h2 id="market-title-{{ tzMarketCategory.id|escape }}">{% if tzIsHalloween %}Halloween{% else %}{{ tzMarketCategory.name|escape }}{% endif %}</h2></header>
+{% if tzMarketCategory.id == category.id and category.description %}<div class="tz-market-category-description">{{ category.description|raw }}</div>{% endif %}
+<div class="tz-market-section-content" data-market-section-content aria-busy="{% if tzMarketSectionReady %}false{% else %}true{% endif %}">
+{% if tzMarketCategory.id == category.id %}
+  {% include 'thunder-market-cards.twig' with {category: category} %}
+{% elseif tzMarketCategory.packages is defined %}
+  {% include 'thunder-market-cards.twig' with {category: tzMarketCategory, tzIsTiered: false, tier: false} %}
+{% else %}
+  <p role="status" data-market-loading>Los paquetes se cargarán al llegar a esta categoría.</p>
+{% endif %}
+</div>
+<noscript><a href="/category/{{ tzMarketCategory.slug ? tzMarketCategory.slug|escape : tzMarketCategory.id|escape }}">Abrir {{ tzMarketCategory.name|escape }}</a></noscript>
+</section>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ThunderPets 3D Viewer</title>
+  <style>
+    /* En embed no hay ningún fondo blanco entre Tebex y el lienzo. */
+    html.embed, html.embed body, html.embed #canvas-container, html.embed canvas {
+      background: transparent !important; background-color: transparent !important;
+    }
+    html { color-scheme: normal; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: #f3f4f6;
+      user-select: none;
+    }
+    body.standalone {
+      background: radial-gradient(circle at 50% 45%, #1e2230 0%, #0d0f17 100%);
+    }
+    #canvas-container {
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+    #canvas-container:active { cursor: grabbing; }
+
+    .hud-top {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .hud-top > * { pointer-events: auto; }
+
+    .pet-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .btn {
+      background: rgba(17, 20, 30, 0.78);
+      border: 1px solid rgba(254, 235, 0, 0.25);
+      color: #e5e7eb;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: #feeb00; color: #ffffff; }
+    .btn.active {
+      background: rgba(254, 235, 0, 0.16);
+      border-color: #feeb00;
+      color: #feeb00;
+    }
+
+    .controls-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .skin-input {
+      background: rgba(17, 20, 30, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      width: 130px;
+      outline: none;
+    }
+    .skin-input:focus { border-color: #feeb00; }
+
+    .hud-bottom {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(13, 15, 23, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      color: #9ca3af;
+      pointer-events: none;
+      white-space: nowrap;
+      backdrop-filter: blur(4px);
+    }
+    #canvas-container canvas {display:block;width:100%;height:100%;}
+    #viewer-status {position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:24px;text-align:center;font-size:13px;color:#d6e1f0;background:rgba(9,13,22,.28);z-index:5;}
+    .no-script {position:fixed;inset:40% 20px;text-align:center;}
+    .btn:disabled {opacity:.6;cursor:default;}
+    .hidden { display: none !important; }
+  </style>
+<script>if(new URLSearchParams(location.search).get('embed')==='1')document.documentElement.classList.add('embed');</script>
+</head>
+<body>
+  <div id="canvas-container" role="img" aria-label="Vista previa de mascota"></div>
+  <div id="viewer-status" role="status" aria-live="polite"><span id="viewer-status-text">Cargando mascota…</span><button id="viewer-retry" class="btn hidden" type="button">Reintentar</button></div>
+  <noscript><p class="no-script">Activa JavaScript para ver la mascota.</p></noscript>
+
+  <div class="hud-top">
+    <div id="pet-tabs" class="pet-tabs"></div>
+    <div class="controls-right">
+      <div id="skin-box" class="hidden" style="display:flex; gap:4px;">
+        <input id="skin-nick" class="skin-input" type="text" placeholder="Tu nick MC..." />
+        <button id="btn-skin" class="btn">Probar</button>
+      </div>
+      <button id="btn-autorotate" class="btn active" title="Auto-rotar">⟳ 360°</button>
+    </div>
+  </div>
+
+  <div class="hud-bottom">Arrastra para rotar 360° · Rueda para zoom</div>
+
+  <script src="./boot.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{% set tzMarketPackages = [] %}
+{% if category.packages is defined and category.packages %}
+  {% set tzMarketPackages = category.packages %}
+{% endif %}
+{% set tzMarketCategoryName = category.name|lower %}
+{% set tzMarketIsOffers = 'oferta' in tzMarketCategoryName or 'pack' in tzMarketCategoryName or 'paquete' in tzMarketCategoryName %}
+<div class="tz-market-category-products{% if tzMarketIsOffers %} tz-market-category-products--offers{% endif %}" data-market-catalog data-market-category-id="{{ category.id|escape }}" data-market-category-name="{{ category.name|escape }}">
+<div class="tz-market-product-grid">
+{% for package in tzMarketPackages %}
+{% set tzMarketImage %}{% include 'thunder-package-image.twig' %}{% endset %}
+{% if not tzMarketImage or (package.image.uploaded is defined and not package.image.uploaded and package.media|length == 0) %}{% set tzMarketImage = asset('thunder-treasure-clean.webp') %}{% endif %}
+{% set tzCardPetSettings %}{% include 'thunder-pets-config.twig' %}{% endset %}
+{% set tzCardPetParts = tzCardPetSettings|split('|') %}
+{% set tzCardHasPet = tzCardPetParts[0] and tzCardPetParts[1] %}
+{% set tzMarketPrice %}{% include 'tzmprice.twig' %}{% endset %}
+{% set tzMarketAction = '/package/' ~ package.id %}{% set tzMarketRemote = true %}
+{% if tzIsTiered and tier and tier.package_id != package.id and tier.downgrade_package_id != package.id %}{% set tzMarketAction = '/tier/quote?category=' ~ category.id ~ '&package=' ~ package.id %}{% set tzMarketRemote = false %}{% endif %}
+<article class="tz-market-card{% if loop.first %} tz-market-card-featured{% endif %}" data-market-discount="{% if package.discount.applied %}true{% else %}false{% endif %}" data-market-product="{{ package.id|escape }}" data-market-name="{{ package.name|escape }}" data-market-image="{{ tzMarketImage|escape }}" data-market-price="{{ tzMarketPrice|escape }}" data-market-category="{{ category.name|escape }}" data-market-action="{{ tzMarketAction|escape }}" data-market-remote="{% if tzMarketRemote %}true{% else %}false{% endif %}" data-market-billing="{% if tzIsTiered and tier and tier.package_id == package.id %}Rango actual{% elseif tzIsTiered and tier and tier.downgrade_package_id == package.id %}Cambio pendiente{% elseif package.type == 'subscription' %}Suscripción · consulta las condiciones{% elseif package.type == 'both' %}Compra única o suscripción{% else %}Compra única{% endif %}">
+{% if tzCardHasPet %}<div class="tz-market-select">{% else %}
+<a class="tz-market-select{% if tzMarketRemote %} triplezone__toogle--modal{% endif %}" data-market-select href="{{ tzMarketAction|escape }}"{% if tzMarketRemote %} data-remote="{{ tzMarketAction|escape }}"{% endif %} aria-label="Ver {{ package.name|escape }}">{% endif %}
+<div class="tz-market-card-art{% if tzCardHasPet %} tz-market-pet-art{% endif %}">
+<span class="tz-market-card-category">{{ category.name|escape }}</span>{% if package.discount.applied %}<span class="tz-market-card-sale">OFERTA</span>{% endif %}
+{% if tzCardHasPet %}
+<div class="tz-market-pet-media" data-pet-media data-pet-catalog data-pet-id="{{ tzCardPetParts[0]|escape }}" data-pet-base="{{ tzCardPetParts[1]|escape }}"{% if tzCardPetParts[0] == 'mini_guerrero' and basket.ign %} data-pet-skin="{{ basket.ign|escape }}"{% endif %}>
+  <div data-pet-fallback><a class="{% if tzMarketRemote %}triplezone__toogle--modal{% endif %}" data-market-select href="{{ tzMarketAction|escape }}"{% if tzMarketRemote %} data-remote="{{ tzMarketAction|escape }}"{% endif %} aria-label="Ver {{ package.name|escape }}"><img src="{{ tzMarketImage|escape }}" alt="{{ package.name|escape }}" width="360" height="300" loading="lazy" decoding="async"></a></div>
+  <iframe data-pet-frame allowtransparency="true" style="background:transparent!important;color-scheme:normal" title="Vista interactiva de {{ package.name|escape }}" width="100%" height="300" loading="lazy" sandbox="allow-scripts allow-same-origin" referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
+  <button type="button" class="tz-market-pet-toggle" data-pet-toggle hidden>Ver 3D</button>
+</div>
+{% else %}<img src="{{ tzMarketImage|escape }}" alt="" width="360" height="300" loading="lazy" decoding="async"><span class="tz-market-card-hint">Ver paquete <span aria-hidden="true">↗</span></span>{% endif %}
+</div>
+{% if tzCardHasPet %}<a class="tz-market-card-copy{% if tzMarketRemote %} triplezone__toogle--modal{% endif %}" data-market-select href="{{ tzMarketAction|escape }}"{% if tzMarketRemote %} data-remote="{{ tzMarketAction|escape }}"{% endif %}>{% else %}<div class="tz-market-card-copy">{% endif %}
+<h3>{{ package.name|escape }}</h3><div class="tz-market-card-price">{% if package.discount.applied %}<del>{{ package.discount.original|money }} {{ basket.currency|escape }}</del>{% endif %}<strong>{{ tzMarketPrice|escape }}</strong></div>
+{% if tzCardHasPet %}</a></div>{% else %}</div></a>{% endif %}
+<template data-market-description>{% if package.description %}{{ package.description|raw }}{% else %}<p>Revisa el contenido y las condiciones de este paquete en su ficha.</p>{% endif %}</template>
+</article>
+{% else %}
+<p class="tz-market-empty" role="status">No hay paquetes disponibles en esta categoría.</p>
+{% endfor %}
+</div>
+</div>

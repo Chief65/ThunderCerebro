@@ -1,0 +1,19 @@
+<aside class="tz-market-preview" aria-label="Vista previa del producto">
+<div class="tz-market-preview-sticky">
+<div class="tz-market-preview-top"><span>VISTA PREVIA</span><span class="tz-market-preview-currency">{{ basket.currency|escape }}</span></div>
+<div class="tz-market-scene">
+<div class="tz-market-scene-lines" aria-hidden="true"></div><div class="tz-market-scene-orbit" aria-hidden="true"></div><div class="tz-market-pedestal" aria-hidden="true"></div>
+<img class="tz-market-player" data-market-player src="{% if basket.ign %}https://mc-heads.net/player/{{ basket.ign|escape('url') }}{% else %}{{ asset('market-player-fallback.svg') }}{% endif %}" data-fallback="{{ asset('market-player-fallback.svg') }}" alt="{% if basket.ign %}Personaje de {{ basket.ign|escape }}{% else %}Personaje de invitado{% endif %}" width="280" height="540" decoding="async">
+<div class="tz-market-item-plinth" aria-hidden="true"></div><img class="tz-market-preview-item" data-market-preview-image hidden alt="" width="280" height="280" decoding="async">
+<span class="tz-market-scene-caption">TU JUGADOR · TU AVENTURA</span>
+</div>
+<div class="tz-market-player-name"><span class="tz-market-player-dot" aria-hidden="true"></span><span>{% if basket.ign %}{{ basket.ign|escape }}{% else %}Invitado{% endif %}</span>{% if not basket.ign %}<a href="/login" data-open-login>Usar mi skin</a>{% endif %}</div>
+<div class="tz-market-selected">
+<span class="tz-market-selected-category" data-market-preview-category>EXPLORA LA TIENDA</span>
+<h2 data-market-preview-name>Elige tu próximo paquete</h2>
+<div class="tz-market-preview-description" data-market-preview-description><p>Selecciona un paquete de la derecha para ver su imagen, contenido y precio.</p></div>
+<div class="tz-market-preview-bottom"><div><strong data-market-preview-price>—</strong><span class="tz-market-preview-billing" data-market-preview-billing></span></div><a class="tz-market-detail" data-market-detail hidden href="/">Ver paquete <span aria-hidden="true">↗</span></a></div>
+<p class="tz-market-preview-status" data-market-preview-status role="status" aria-live="polite"></p>
+</div>
+</div>
+</aside>

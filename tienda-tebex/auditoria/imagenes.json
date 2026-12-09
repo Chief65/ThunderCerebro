@@ -1,0 +1,42 @@
+[
+  {
+    "file": "rewards-pig",
+    "before": 1419474,
+    "after": 681890
+  },
+  {
+    "file": "rewards-banner-pig",
+    "before": 1410632,
+    "after": 704306
+  },
+  {
+    "file": "reward-gift-bronze",
+    "before": 1303854,
+    "after": 685160
+  },
+  {
+    "file": "reward-gift-silver",
+    "before": 1318456,
+    "after": 650086
+  },
+  {
+    "file": "reward-gift-gold",
+    "before": 1374232,
+    "after": 734362
+  },
+  {
+    "file": "rank-lite",
+    "before": 612340,
+    "after": 353146
+  },
+  {
+    "file": "rank-vip",
+    "before": 544579,
+    "after": 320504
+  },
+  {
+    "file": "rank-mvp",
+    "before": 959058,
+    "after": 581440
+  }
+]

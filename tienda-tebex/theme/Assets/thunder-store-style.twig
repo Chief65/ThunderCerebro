@@ -1,0 +1,1915 @@
+<style>
+.tz-recent-purchases-strip {
+    max-width: 1400px;
+    width: 100%;
+    margin: 20px auto 0 auto;
+    padding: 0 32px;
+    box-sizing: border-box;
+  }
+  .tz-recent-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 36px;
+    padding: 14px 0;
+    background: transparent;
+    border: none;
+    box-sizing: border-box;
+  }
+  .tz-recent-left-static {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+    padding-right: 28px;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .tz-recent-cart-icon-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .tz-recent-cart-icon-wrap i {
+    font-size: 44px;
+    color: #94a3b8;
+    line-height: 1;
+  }
+  .tz-recent-info-text { display: flex; flex-direction: column; gap: 4px; }
+  .tz-recent-headline { font-family: 'Plus Jakarta Sans', 'Be Vietnam Pro', sans-serif; font-size: 15px; font-weight: 800; color: #ffffff; letter-spacing: 0.6px; text-transform: uppercase; }
+  .tz-recent-subheadline { font-family: 'Be Vietnam Pro', sans-serif; font-size: 13px; font-weight: 500; color: #94a3b8; }
+  
+  .tz-recent-ticker {
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    mask-image: linear-gradient(to right, transparent 0%, black 3%, black 97%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 3%, black 97%, transparent 100%);
+  }
+  .tz-recent-ticker-track {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    animation: tzRecentScroll 80s linear infinite;
+    will-change: transform;
+    padding: 10px 0;
+  }
+  .tz-recent-ticker-track:hover { animation-play-state: paused; }
+  @keyframes tzRecentScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .tz-purchase-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 6px 16px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    font-family: 'Be Vietnam Pro', 'Poppins', sans-serif;
+    color: #ffffff;
+    white-space: nowrap;
+    box-shadow: none;
+    flex-shrink: 0;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+  }
+  .tz-purchase-pill:hover {
+    transform: translateY(-2px);
+    background: transparent;
+    opacity: 0.9;
+  }
+  .tz-pp-avatar {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5));
+    image-rendering: pixelated;
+  }
+  .tz-pp-content {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .tz-pp-name {
+    font-weight: 800;
+    font-size: 14px;
+    color: #ffffff;
+    line-height: 1.2;
+  }
+  .tz-pp-item {
+    color: #94a3b8;
+    font-weight: 600;
+  }
+  .tz-pp-price {
+    color: #facc15;
+    font-weight: 800;
+  }
+  @media (max-width: 860px) {
+    .tz-recent-box { flex-direction: column; align-items: flex-start; gap: 14px; }
+    .tz-recent-left-static { border-right: none; padding-right: 0; }
+    .tz-recent-ticker { width: 100%; }
+  }
+  .body--with-sidebar {
+    background: transparent !important;
+    min-height: 100vh;
+    padding: 56px 0 80px 0 !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (max-width: 1180px) {
+  }
+  .tz-card {
+    position: relative;
+    background: #0d121f;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    text-align: left;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    overflow: hidden;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 420px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+  }
+  .tz-card:hover {
+    transform: translateY(-6px);
+    background: #111827;
+    border-color: rgba(250, 204, 21, 0.35);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+  }
+  .tz-card-image-wrap {
+    height: 200px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: radial-gradient(circle at 50% 60%, rgba(250, 204, 21, 0.05) 0%, rgba(9, 13, 22, 0.95) 75%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .tz-card-image-wrap::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+    opacity: 0.8;
+    pointer-events: none;
+  }
+  .tz-card-image-wrap img {
+    max-height: 145px;
+    max-width: 80%;
+    object-fit: contain;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.55));
+  }
+  .tz-card:hover .tz-card-image-wrap img {
+    transform: scale(1.08) translateY(-4px);
+  }
+  .tz-card-info-box {
+    padding: 20px 22px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    justify-content: space-between;
+    background: transparent;
+  }
+  .tz-card-top-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+  .tz-card-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.2px;
+    margin: 0;
+    text-transform: uppercase;
+    line-height: 1.25;
+    transition: color 0.15s ease;
+  }
+  .tz-card:hover .tz-card-title {
+    color: #facc15;
+  }
+  .tz-card-desc-snippet {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 12.5px;
+    color: #94a3b8;
+    margin: 0;
+    line-height: 1.45;
+  }
+
+  .tz-card-bottom-row {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: auto;
+  }
+  .tz-card-price-box {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .tz-price-tag-label {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+  .tz-price-values {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .tz-price-old {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 13px;
+    color: #64748b;
+    text-decoration: line-through;
+    font-weight: 600;
+  }
+  .tz-price-current {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: #facc15;
+    letter-spacing: -0.3px;
+  }
+  .tz-discount-pill {
+    position: absolute;
+    bottom: 12px; left: 12px;
+    background: rgba(34, 197, 94, 0.15);
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    backdrop-filter: blur(8px);
+    color: #4ade80;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 10.5px; font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 6px;
+    z-index: 5;
+  }
+  .tz-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+  }
+  .tz-btn-buy {
+    flex: 1;
+    height: 42px;
+    background: #facc15;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    border-radius: 10px;
+    color: #0b0f19;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: none !important;
+    text-decoration: none;
+  }
+  .tz-btn-buy i { font-size: 16px; }
+  .tz-btn-buy:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3) !important;
+    opacity: 0.95;
+  }
+  .tz-btn-buy:active {
+    transform: translateY(0);
+  }
+
+  @media (max-width: 960px) {
+  }
+
+  @media (max-width: 900px) {
+  }
+
+  @media (max-width: 768px) {
+
+    .tz-recent-box {
+      flex-direction: column !important;
+      gap: 12px !important;
+      padding: 12px 14px !important;
+    }
+    .tz-recent-left-static {
+      width: 100%;
+      justify-content: center;
+      text-align: center;
+    }
+    .tz-card {
+      min-height: auto !important;
+    }
+  }
+
+  @media (max-width: 480px) {
+
+  }
+  html body.tz-type-scope .tz-store-sky-title {
+    position:relative; isolation:isolate; display:flex; align-items:center; justify-content:center; padding:26px 20px; box-sizing:border-box;
+    background:var(--color-surface-base,#090d16); overflow:hidden;
+  }
+  html body.tz-type-scope .tz-store-sky-title::before { position:absolute; inset:0; z-index:-1; pointer-events:none;
+    background:linear-gradient(to bottom,rgba(9,13,22,.28),rgba(9,13,22,.45) 55%,#090d16),
+      url("{{ asset('thunder-night-clouds.png') }}") center -9rem / max(100%,80rem) auto no-repeat;
+    opacity:.52;
+  }
+  html body.tz-type-scope .tz-store-sky-title h1 {
+    margin:0; text-align:center;
+  }
+  @media(max-width:780px) {
+    html body.tz-type-scope .tz-store-sky-title { min-height:104px; padding:22px 16px; }
+    html body.tz-type-scope .tz-store-sky-title::before { background-position:center, center -5.5rem; background-size:auto,64rem auto; }
+  }
+
+@font-face {
+  font-family: 'Thunder Badge Pixel';
+  src: url('data:font/woff;base64,d09GRgABAAAAAARQAAoAAAAACkAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABPUy8yAAABZAAAAC4AAABgRQBED2NtYXAAAAG0AAAAWAAAAHQCcQHMZ2x5ZgAAAigAAAElAAAFrq2kviloZWFkAAAA9AAAADYAAAA2LwXX5mhoZWEAAAEsAAAAHwAAACQFFgIBaG10eAAAAZQAAAAdAAAAMBg4AABsb2NhAAACDAAAABoAAAAaCiEI121heHAAAAFMAAAAGAAAACAAHQBCbmFtZQAAA1AAAAC0AAABs+oTA39wb3N0AAAEBAAAAEsAAACSEitpOgABAAAAAQAAFcvfDl8PPPUAAwPoAAAAAOb9yiUAAAAA5v3KJQAAAAAB9AK8AAAAAwACAAAAAAAAeJxjYGRgYFb4b8HAwBTBwMCQwviFASiCAngATA4DHAB4nGNgZGBg4GFwYBBgAAEmBjQAAAlVAGB4nGNgZmJlnMDAysDCQBgwInPsgQBIKTDkMSv8t2BgYFZgOIGmXoGBAQCkUgSVAAB4nGOKYGBggmKGEwg2DDN+gdI6QDyBgQEAgUQFTAAAAHicY2BgYGJgYGAGYhEgyQimWRgSgLQQgwBQhIlBgcGfIYQhkSGNIZMhhyHv/3+gHEwsGSb2//X/zf/X/l/GwPB/1v95/6eDTYIALjiLk4ENaDYHADXJFi8AAAAAAEAApADJASQBcAHTAikCZQKoAtcC1wAAeJyVVEsOgjAUHDCKESMaYli4cMHChQsXxLhw4TU8QA/gUTiQB+gBOAprY6H0Qz8pvOalaQN982amRQoWURt/sUCCFBlyFDjhjBIXXIFDdS8LIxOWR0eSUVB9Eb+1fTWwD9S/ocIDT7yAXEOwnJHiHwng1xAS1Wz+BObGQE89SQhWXR8gRh89e4cAU+xwVkkyknFGojbAiJcPUy3XnpMLPcx1982oY6EkD2yDqC0nhXTT0QQUG9DZyszxVzRoY/I1xVtdchDKNGSKs7j+ikjbWqwJ7CZ5YuQIl/I+5CPhnfj1TWkFEzPHuumx1h7GJcZkSN+bQuXRVvS3UZSX9yYNcORkR1Tz3g9iXwWNA1VedL/u3wHq6F763/Vy2q+n3qcYf8OvdyUAAAB4nJWNTQqCUBSFP38watCkUTV5o2YONGgBLiBE3IDg4yWIA0Fw1A5aQWtqT13tQT8k1B1cvnPOPVxgwRmHYRxW4x7GZSbqwR5rNpZ9tuwtB+IfJXX8uTg7jGWXJRfLHjFXyz4HbpYDYsfLT11T6lYlRWm0Sqte15k2XV20NhmDVz/6UlFTndAG5JzoaCjRtCgSCmEjSpFS0QvVZLKN3NWSfnaejan76Mcv6u8/4XvjDkbOU0p4nGNgYsAPeBgYGJkYmRlZGFkZ2RjZGTkYORm5GLkZedhL8zINDExNILSJG4Q2s4TSplDaFUpD1ZkZQmkzKG0MpZ0htJEBAEFTF9EA') format('woff');
+  font-style: normal; font-weight: 400; font-display: swap;
+}
+  html body.tz-type-scope .tz-store-sky-title { padding:32px 20px 18px; }
+  html body.tz-type-scope .tz-store-sky-title h1 {
+    display:inline-block; margin:0; padding:10px 24px;
+    background:rgba(0,0,0,.48); border:0; border-radius:0;
+    font-family:'Thunder Badge Pixel',monospace !important; font-weight:400 !important; font-synthesis:none;
+    color:#fff !important; letter-spacing:0; line-height:1.2;
+    text-shadow:2px 2px 0 rgba(0,0,0,.55);
+  }
+  html body.tz-type-scope #tz-recent-purchases { margin:0 auto 22px; padding:0 24px;
+  }
+  html body.tz-type-scope #tz-recent-purchases[hidden] { display:none !important; }
+  html body.tz-type-scope #tz-recent-purchases .tz-recent-box { gap:18px; padding:6px 0 !important; }
+  html body.tz-type-scope #tz-recent-purchases .tz-recent-left-static { gap:9px; padding-right:18px; }
+  html body.tz-type-scope #tz-recent-purchases .tz-recent-headline { letter-spacing:.4px; }
+  html body.tz-type-scope #tz-recent-purchases .tz-recent-ticker-track { padding:4px 0; gap:12px; }
+  html body.tz-type-scope #tz-recent-purchases .tz-purchase-pill { gap:8px; padding:3px 8px; }
+  @media(max-width:1000px) {
+  }
+  @media(max-width:600px) {
+    html body.tz-type-scope #tz-recent-purchases { padding:0 16px; margin-bottom:18px; }
+    html body.tz-type-scope #tz-recent-purchases .tz-recent-box { flex-direction:column !important; gap:6px !important; }
+    html body.tz-type-scope #tz-recent-purchases .tz-recent-left-static { border-right:0; padding-right:0; }
+    html body.tz-type-scope #tz-recent-purchases .tz-recent-ticker { flex:auto; width:100%; }
+  }
+  @media(prefers-reduced-motion:reduce) { }
+  html body.tz-type-scope .tz-store-intro { position:relative; isolation:isolate; padding-bottom:64px; }
+  html body.tz-type-scope .tz-store-intro::before {
+    content:''; position:absolute; inset:0; left:50%; width:100vw; transform:translateX(-50%);
+    z-index:-1; pointer-events:none;
+    background:url("{{ asset('thunder-night-clouds.png') }}") center 1rem / max(100%,80rem) auto no-repeat;
+    -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 68%,transparent 100%);
+    mask-image:linear-gradient(to bottom,#000 0%,#000 68%,transparent 100%);
+  }
+  html body.tz-type-scope .tz-store-sky-title { background:transparent; }
+  html body.tz-type-scope .tz-store-sky-title::before { content:none; display:none; }
+  @keyframes tz-offer-float {
+    0%,100% { transform:translateY(0) rotate(-1deg); }
+    50% { transform:translateY(-9px) rotate(1deg); }
+  }
+  @media(max-width:1000px) {
+  }
+  @media(max-width:600px) {
+    html body.tz-type-scope .tz-store-intro { padding-bottom:48px; }
+    html body.tz-type-scope .tz-store-intro::before { background-position:center 2rem; background-size:auto 100%; }
+  }
+  @media(prefers-reduced-motion:reduce) {
+  }
+  @media(max-width:800px) {
+  }
+  @media(max-width:600px) {
+  }
+  html body.tz-type-scope .tz-store-intro { margin-top:0; }
+  html body.tz-type-scope .tz-store-intro::before {
+    top:-2px; background-position:center top;
+  }
+  @media(max-width:800px) {
+  }
+  @media(max-width:600px) {
+    html body.tz-type-scope .tz-store-intro::before { background-position:center top; }
+  }
+
+  html body.tz-type-scope .tz-store-intro::before { opacity:.24; }
+  @media(max-width:800px) {
+  }
+  @media(prefers-reduced-motion:reduce) {
+  }
+
+  @font-face {
+    font-family:'Thunder Minecraft';
+    src:url("{{ asset('minecraft.woff2') }}") format('woff2'),
+        url("{{ asset('minecraft.woff') }}") format('woff');
+    font-style:normal; font-weight:400; font-display:swap;
+  }
+  html body.tz-type-scope .tz-store-sky-title h1,
+  html body.tz-type-scope #store-catalog-section .tz-section-header h2 {
+    display:inline-block; width:auto; max-width:100%; box-sizing:border-box;
+    padding:12px 26px; margin:0; border:0; border-radius:0;
+    background:rgba(0,0,0,.48); color:#fff !important;
+    font-family:'Thunder Minecraft',monospace !important; font-weight:400 !important;
+    font-synthesis:none; text-shadow:2px 2px 0 rgba(0,0,0,.55);
+    line-height:1.25; letter-spacing:0; text-transform:none;
+  }
+  html body.tz-type-scope .tz-store-sky-title h1 { font-size:clamp(2.2rem,4vw,3rem) !important; }
+  html body.tz-type-scope .tz-store-sky-title { min-height:154px; }
+  html body.tz-type-scope #tz-recent-purchases { margin:26px auto 0; }
+  @media(max-width:800px) {
+  }
+  @media(max-width:600px) {
+    html body.tz-type-scope .tz-store-sky-title h1 { padding:10px 20px; font-size:2.15rem !important; }
+  }
+  html body.tz-type-scope #tz-recent-purchases { max-width:1200px; margin:28px auto 0; }
+  html body.tz-type-scope #tz-recent-purchases .tz-recent-box { gap:24px; padding:10px 0 !important; }
+  html body.tz-type-scope #tz-recent-purchases .tz-recent-cart-icon-wrap i { font-size:32px; }
+  html body.tz-type-scope #tz-recent-purchases .tz-recent-headline { font-size:13px !important; }
+  html body.tz-type-scope #tz-recent-purchases .tz-recent-subheadline { font-size:11px !important; }
+  html body.tz-type-scope #tz-recent-purchases .tz-recent-ticker-track { gap:16px; padding:6px 0; }
+  html body.tz-type-scope #tz-recent-purchases .tz-purchase-pill { gap:10px; padding:5px 10px; }
+  html body.tz-type-scope #tz-recent-purchases :is(.tz-pp-item,.tz-pp-price) { font-size:12px !important; }
+  html body.tz-type-scope #tzHomeLoginForm { width:100%; }
+  html body.tz-type-scope #tzHomeLoginForm label { display:block; margin-bottom:8px; color:#f8fafc; font-size:13px; font-weight:600; text-align:left; }
+  html body.tz-type-scope .tz-home-login-fields :is(input,button):focus-visible { outline:2px solid #facc15; outline-offset:3px; }
+  html body.tz-type-scope #tzHomeLoginHelp { margin:10px 0 0; color:#bac8dc; font-size:11px; line-height:1.5; text-align:left; }
+  @media(max-width:600px) {
+  }
+  html body.tz-type-scope .tz-store-intro { display:flow-root; margin-top:0; padding-top:28px; }
+  html body.tz-type-scope .tz-store-intro::before { top:0; bottom:0; background-position:center top; background-size:cover; }
+  html body.tz-type-scope .tz-main-categories {
+    display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px;
+    max-width:1120px; padding:0 24px; margin:0 auto 42px; box-sizing:border-box;
+  }
+  html body.tz-type-scope .tz-entry-category {
+    position:relative; isolation:isolate; overflow:hidden; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:18px; padding:22px 16px;
+    box-sizing:border-box; border:0; border-radius:12px; text-align:center; text-decoration:none;
+    background:radial-gradient(ellipse at 50% 65%,rgba(130,190,58,.18),transparent 65%),linear-gradient(145deg,#132f23,#23462c); transition:transform .2s ease;
+  }
+  html body.tz-type-scope .tz-entry-category-title {
+    position:relative; z-index:2; font-family:'Montserrat',sans-serif !important;
+    font-size:17px; font-weight:800; line-height:1.3;
+  }
+  html body.tz-type-scope .tz-entry-category-image {
+    display:block; z-index:1;
+    filter:drop-shadow(0 9px 12px rgba(0,0,0,.2)); transition:transform .25s ease;
+  }
+  html body.tz-type-scope .tz-entry-category-echo {
+    position:absolute; z-index:0; max-width:none;
+    left:50%; top:48%; object-fit:contain;
+    transform:translate(-50%,-50%) rotate(-18deg); pointer-events:none;
+  }
+  html body.tz-type-scope .tz-entry-category:hover { transform:translateY(-3px); }
+  html body.tz-type-scope .tz-entry-category:focus-visible { outline:2px solid #facc15; outline-offset:4px; }
+  html body.tz-type-scope #tz-limited-pass { margin-top:94px; scroll-margin-top:145px; }
+  @media(max-width:850px) {
+    html body.tz-type-scope .tz-main-categories { grid-template-columns:repeat(2,minmax(0,1fr)); max-width:650px; gap:14px; }
+  }
+  @media(max-width:600px) {
+    html body.tz-type-scope .tz-store-intro { padding-top:20px; }
+    html body.tz-type-scope .tz-main-categories { padding:0 16px; gap:12px; margin-bottom:32px; }
+    html body.tz-type-scope .tz-entry-category { gap:12px; padding:18px 10px; }
+    html body.tz-type-scope .tz-entry-category-title { font-size:14px; }
+    html body.tz-type-scope #tz-limited-pass { margin-top:68px; }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    html body.tz-type-scope .tz-entry-category,html body.tz-type-scope .tz-entry-category-image { transition:none; }
+    html body.tz-type-scope .tz-entry-category:hover,html body.tz-type-scope .tz-entry-category:hover .tz-entry-category-image { transform:none; }
+  }
+  html body.tz-type-scope .tz-choose-category-title {
+    width:fit-content; max-width:calc(100% - 40px); box-sizing:border-box;
+    margin:6px auto 26px; padding:12px 22px;
+    border:0; border-radius:0; background:rgba(0,0,0,.48);
+    color:#fff !important; text-align:center;
+    font-family:'Thunder Minecraft',monospace !important;
+    font-size:clamp(1.4rem,3vw,1.8rem); font-weight:400 !important;
+    font-synthesis:none; text-shadow:2px 2px 0 rgba(0,0,0,.55);
+    line-height:1.25; letter-spacing:0; text-transform:none;
+  }
+  html body.tz-type-scope .tz-choose-category-title span {
+    font-family:inherit !important; font-weight:inherit !important;
+  }
+  html body.tz-type-scope .tz-main-categories { margin-bottom:0; }
+  html body.tz-type-scope .tz-entry-category { padding:26px 16px; gap:24px; background:#facc15; color:#0b0f19;
+  }
+  html body.tz-type-scope .tz-entry-category:hover { background:#fde047; }
+  html body.tz-type-scope .tz-entry-category-title { color:#0b0f19; }
+  html body.tz-type-scope .tz-entry-category-echo { filter:brightness(.25); opacity:.12; }
+  html body.tz-type-scope #tz-recent-purchases { margin:18px auto 34px; }
+  @media(max-width:600px) {
+    html body.tz-type-scope .tz-choose-category-title { margin-bottom:20px; }
+    html body.tz-type-scope .tz-entry-category { padding:22px 12px; gap:18px; }
+    html body.tz-type-scope #tz-recent-purchases { margin:14px auto 28px; }
+  }
+
+  html body.tz-type-scope .tz-choose-category-title { display:flex; align-items:center; justify-content:center; gap:11px; }
+  html body.tz-type-scope .tz-choose-category-title svg { flex-shrink:0; }
+  html body.tz-type-scope .tz-entry-category { background:linear-gradient(145deg,#efae4b 0%,#f5c55d 55%,#f6d476 100%); }
+  html body.tz-type-scope .tz-entry-category:hover { background:linear-gradient(145deg,#f4b95c,#f9d47c); }
+  html body.tz-type-scope .tz-entry-category.tz-entry-season { gap:12px; background:radial-gradient(ellipse at 50% 65%,rgba(130,190,58,.18),transparent 65%),linear-gradient(145deg,#132f23,#23462c); color:#e4f3ce; }
+  html body.tz-type-scope .tz-entry-category.tz-entry-season:hover { background:linear-gradient(145deg,#193d2c,#2c5534); }
+  html body.tz-type-scope .tz-entry-season .tz-entry-category-title { color:#e4f3ce; }
+  html body.tz-type-scope .tz-entry-season .tz-entry-category-echo { filter:none; }
+  html body.tz-type-scope .tz-entry-pass-countdown { position:relative; z-index:2; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; width:100%; }
+  html body.tz-type-scope .tz-entry-pass-countdown > span { display:flex; flex-direction:column; align-items:center; gap:4px; padding:7px 3px; border-radius:4px; background:rgba(0,0,0,.26); }
+  html body.tz-type-scope .tz-entry-pass-countdown strong { color:#fff; line-height:1; font-variant-numeric:tabular-nums; }
+  html body.tz-type-scope .tz-entry-pass-countdown small { color:#c7dcb3; font-weight:700; }
+  html body.tz-type-scope .tz-entry-season-status { position:relative; z-index:2; font-size:10px; color:#e4f3ce; }
+  html body.tz-type-scope .tz-entry-season-status:empty { display:none; }
+  @media(max-width:600px) {
+    html body.tz-type-scope .tz-entry-category.tz-entry-season { gap:10px; padding:20px 10px; }
+    html body.tz-type-scope .tz-entry-pass-countdown { gap:3px; }
+  }
+  /* EDITAR COLORES DE LAS TARJETAS DE CATEGORIAS:
+     el siguiente fondo controla Rangos, Zafiros y Estilo; la regla :hover,
+     justo debajo, controla su color al pasar el cursor. Cambiar solo los HEX. */
+  html body.tz-type-scope .tz-entry-category:not(.tz-entry-season) {
+    background:radial-gradient(ellipse at 70% 18%,rgba(255,237,117,.65),transparent 58%),
+      radial-gradient(ellipse at 20% 90%,rgba(235,87,8,.35),transparent 65%),
+      linear-gradient(145deg,#ff9b16 0%,#ffc329 48%,#ffdb45 100%);
+  }
+  html body.tz-type-scope .tz-entry-category:not(.tz-entry-season)::before {
+    content:''; position:absolute; inset:0; z-index:0; border-radius:inherit; pointer-events:none;
+    background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(100,40,0,.055) 3px 4px),
+      linear-gradient(120deg,rgba(255,255,255,.10),transparent 50%,rgba(153,55,0,.08));
+  }
+  html body.tz-type-scope .tz-entry-category:not(.tz-entry-season):hover {
+    background:radial-gradient(ellipse at 70% 18%,rgba(255,244,160,.7),transparent 58%),
+      radial-gradient(ellipse at 20% 90%,rgba(235,87,8,.3),transparent 65%),
+      linear-gradient(145deg,#ffaa22 0%,#ffd13d 48%,#ffe263 100%);
+  }
+  html body.tz-type-scope .tz-entry-category { justify-content:flex-start; padding-bottom:142px; }
+  html body.tz-type-scope .tz-entry-category-image {
+    position:absolute; left:12px; bottom:9px;
+  }
+  html body.tz-type-scope .tz-entry-category-echo { left:64%; top:57%; }
+  @media(max-width:600px) {
+    html body.tz-type-scope .tz-entry-category { padding-bottom:125px; }
+    html body.tz-type-scope .tz-entry-category-image { left:8px; bottom:8px; }
+    html body.tz-type-scope .tz-entry-category.tz-entry-season { padding-bottom:125px; }
+  }
+  html body.tz-type-scope .tz-entry-category { min-height:410px; padding-bottom:250px; }
+  html body.tz-type-scope .tz-entry-category.tz-entry-season { padding-bottom:250px; }
+  html body.tz-type-scope .tz-entry-category-image {
+    width:310px; height:auto; max-width:none; left:-56px; bottom:-24px;
+    object-fit:contain; object-position:left bottom;
+  }
+  html body.tz-type-scope .tz-entry-season .tz-entry-category-image { width:300px; height:auto; left:-56px; bottom:-18px; }
+  html body.tz-type-scope .tz-entry-vip .tz-entry-category-image { width:275px; height:auto; left:-4px; bottom:-4px; }
+  html body.tz-type-scope .tz-entry-category-echo { width:340px; height:340px; left:70%; top:60%; }
+  html body.tz-type-scope .tz-entry-category:not(.tz-entry-season) {
+    background:radial-gradient(ellipse at 75% 12%,rgba(255,186,115,.50),transparent 60%),
+      radial-gradient(ellipse at 15% 95%,rgba(171,17,71,.28),transparent 65%),
+      linear-gradient(145deg,#ff873d 0%,#ff6548 48%,#ef426b 100%);
+  }
+  html body.tz-type-scope .tz-entry-category:not(.tz-entry-season):hover {
+    background:radial-gradient(ellipse at 75% 12%,rgba(255,197,144,.55),transparent 60%),
+      linear-gradient(145deg,#ff964f,#ff7257 48%,#fa527b);
+  }
+  @media(max-width:600px) {
+    html body.tz-type-scope .tz-entry-category { min-height:350px; padding-bottom:200px; }
+    html body.tz-type-scope .tz-entry-category.tz-entry-season { padding-bottom:200px; }
+    html body.tz-type-scope .tz-entry-category-image { width:230px; height:auto; left:-41px; bottom:-18px; }
+    html body.tz-type-scope .tz-entry-season .tz-entry-category-image { width:230px; height:auto; left:-43px; bottom:-14px; }
+    html body.tz-type-scope .tz-entry-vip .tz-entry-category-image { width:215px; height:auto; left:-4px; bottom:-4px; }
+    html body.tz-type-scope .tz-entry-category-echo { width:285px; height:285px; }
+  }
+  html body.tz-type-scope .tz-entry-category {
+    --art-width:310px; --art-left:-66px; --art-bottom:-32px;
+    --art-clear-left:55.5px; --art-clear-bottom:23.9px;
+  }
+  html body.tz-type-scope .tz-entry-category.tz-entry-season {
+    --art-width:300px; --art-left:-67px; --art-bottom:-26px;
+    --art-clear-left:56.3px; --art-clear-bottom:17.9px;
+  }
+  html body.tz-type-scope .tz-entry-category.tz-entry-vip {
+    --art-width:275px; --art-left:-42px; --art-bottom:-28px;
+    --art-clear-left:0px; --art-clear-bottom:0px;
+  }
+  html body.tz-type-scope .tz-entry-category .tz-entry-category-image {
+    position:absolute; width:var(--art-width); height:auto; max-width:none;
+    left:var(--art-left); bottom:var(--art-bottom); top:auto;
+    filter:none !important; transform:none !important; object-fit:contain;
+  }
+  html body.tz-type-scope .tz-entry-category .tz-entry-category-echo {
+    position:absolute; width:calc(var(--art-width) * 1.35); height:auto; max-width:none;
+    left:calc(var(--art-left) - var(--art-clear-left) * .35);
+    bottom:calc(var(--art-bottom) - var(--art-clear-bottom) * .35); top:auto;
+    transform:none !important; filter:none !important; opacity:.12; object-fit:contain;
+  }
+  html body.tz-type-scope .tz-entry-category:hover .tz-entry-category-image { transform:none !important; }
+  html body.tz-type-scope .tz-entry-category:not(.tz-entry-season) {
+    background:radial-gradient(ellipse at 70% 20%,rgba(245,124,44,.15),transparent 65%),linear-gradient(145deg,#71301c,#99451f);
+  }
+  html body.tz-type-scope .tz-entry-category:not(.tz-entry-season):hover {
+    background:radial-gradient(ellipse at 70% 20%,rgba(245,124,44,.18),transparent 65%),linear-gradient(145deg,#803820,#a54c25);
+  }
+  html body.tz-type-scope .tz-entry-category:not(.tz-entry-season) .tz-entry-category-echo { opacity:.12; filter:none !important; }
+  html body.tz-type-scope .tz-entry-pass-countdown { max-width:190px; gap:4px; }
+  html body.tz-type-scope .tz-entry-pass-countdown > span { padding:5px 3px; gap:3px; }
+  html body.tz-type-scope .tz-entry-pass-countdown strong { font-size:14px; }
+  html body.tz-type-scope .tz-entry-pass-countdown small { font-size:7px; }
+  @media(max-width:600px) {
+    html body.tz-type-scope .tz-entry-category {
+      --art-width:230px; --art-left:-49px; --art-bottom:-25px;
+      --art-clear-left:41.2px; --art-clear-bottom:17.8px;
+    }
+    html body.tz-type-scope .tz-entry-category.tz-entry-season {
+      --art-width:230px; --art-left:-51px; --art-bottom:-22px;
+      --art-clear-left:43.2px; --art-clear-bottom:13.7px;
+    }
+    html body.tz-type-scope .tz-entry-category.tz-entry-vip {
+      --art-width:215px; --art-left:-33px; --art-bottom:-22px;
+      --art-clear-left:0px; --art-clear-bottom:0px;
+    }
+    html body.tz-type-scope .tz-entry-pass-countdown strong { font-size:12px; }
+  }
+  html body.tz-type-scope .tz-entry-category:not(.tz-entry-season) {
+    background:
+      /* Brillo suave: el último número (.32) controla su opacidad. */
+      radial-gradient(ellipse at 70% 15%,rgba(255,241,166,.20),transparent 65%),
+      /* Fondo normal: amarillo principal Thunder, transición dorada y naranja cálido. */
+      linear-gradient(145deg,#FACC15 0%,#F5B414 52%,#E99312 100%);
+  }
+  html body.tz-type-scope .tz-entry-category:not(.tz-entry-season):hover {
+    background:
+      /* Brillo cuando pasas el cursor por encima de la tarjeta. */
+      radial-gradient(ellipse at 70% 15%,rgba(255,246,195,.24),transparent 65%),
+      /* Colores del fondo al pasar el cursor. */
+      linear-gradient(145deg,#FDE047 0%,#FACC15 52%,#F1A51A 100%);
+  }
+  html body.tz-type-scope .tz-entry-category:not(.tz-entry-season) .tz-entry-category-title {
+    color:#0B0F19;
+    text-shadow:none;
+  }
+  html body.tz-type-scope .tz-entry-category:not(.tz-entry-season)::after {
+    content:''; position:absolute; top:-40%; bottom:-40%; left:0; width:55%;
+    z-index:3; pointer-events:none;
+    background:linear-gradient(90deg,transparent,rgba(255,255,235,.12) 25%,rgba(255,255,255,.52) 50%,rgba(255,255,235,.12) 75%,transparent);
+    transform:translateX(-220%) skewX(-22deg); opacity:0;
+    animation:tz-category-shine 5.5s ease-in-out infinite;
+  }
+  @keyframes tz-category-shine {
+    0%,12% { transform:translateX(-220%) skewX(-22deg); opacity:0; }
+    15% { opacity:1; }
+    36% { transform:translateX(300%) skewX(-22deg); opacity:1; }
+    40%,100% { transform:translateX(300%) skewX(-22deg); opacity:0; }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    html body.tz-type-scope .tz-entry-category:not(.tz-entry-season)::after {
+      animation:none; opacity:0;
+    }
+  }
+  html body.tz-type-scope .tz-community-row {
+    display:block; max-width:1200px; height:80px; margin:18px auto 34px;
+    padding:0 24px; box-sizing:border-box; overflow-x:auto; overflow-y:hidden;
+  }
+  html body.tz-type-scope .tz-community-row #tz-recent-purchases {
+    width:100%; min-width:480px; max-width:none; height:70px; margin:0; padding:0;
+  }
+  html body.tz-type-scope .tz-community-row #tz-recent-purchases .tz-recent-box {
+    display:flex; flex-direction:row !important; flex-wrap:nowrap !important;
+    align-items:center; justify-content:flex-start; height:70px;
+    gap:18px !important; padding:6px 0 !important;
+  }
+  html body.tz-type-scope .tz-community-row #tz-recent-purchases .tz-recent-left-static {
+    flex:0 0 auto; width:auto; justify-content:flex-start; text-align:left;
+    padding-right:18px; border-right:1px solid rgba(255,255,255,.08);
+  }
+  html body.tz-type-scope .tz-community-row #tz-recent-purchases .tz-recent-ticker {
+    flex:1 1 0%; width:auto; min-width:0;
+  }
+  @media(max-width:600px) {
+    html body.tz-type-scope .tz-community-row { padding:0 16px; margin:14px auto 28px; }
+  }
+  html body.tz-type-scope .tz-main-categories .tz-entry-category {
+    --art-width:330px; --art-left:-99px; --art-bottom:-75px;
+    --art-clear-left:55.5px; --art-clear-bottom:23.9px;
+    height:410px; min-height:410px; padding-bottom:250px;
+  }
+  html body.tz-type-scope .tz-main-categories .tz-entry-category .tz-entry-category-image {
+    height:var(--art-width); object-fit:contain; object-position:left bottom;
+  }
+  html body.tz-type-scope .tz-main-categories .tz-entry-category .tz-entry-category-echo {
+    height:calc(var(--art-width) * 1.35); object-fit:contain; object-position:left bottom;
+  }
+  @media(max-width:600px) {
+    html body.tz-type-scope .tz-main-categories .tz-entry-category {
+      --art-width:245px; --art-left:-74px; --art-bottom:-57px;
+      --art-clear-left:41.2px; --art-clear-bottom:17.8px;
+      height:350px; min-height:350px; padding-bottom:200px;
+    }
+  }
+  html body.tz-type-scope .tz-main-categories .tz-entry-season .tz-entry-pass-countdown {
+    align-self:flex-start; margin-left:0; margin-right:auto;
+  }
+  html body.tz-type-scope .tz-main-categories .tz-entry-category .tz-entry-category-title {
+    display:block; align-self:flex-start; width:100%; margin:0;
+    font-size:34px; line-height:1.05; text-align:left; letter-spacing:-.5px;
+  }
+  html body.tz-type-scope .tz-main-categories .tz-entry-season { gap:12px; }
+  html body.tz-type-scope .tz-main-categories .tz-entry-season .tz-entry-category-title {
+    font-size:28px;
+  }
+  @media(max-width:600px) {
+    html body.tz-type-scope .tz-main-categories .tz-entry-category .tz-entry-category-title {
+      font-size:24px;
+    }
+    html body.tz-type-scope .tz-main-categories .tz-entry-season .tz-entry-category-title {
+      font-size:20px;
+    }
+  }
+  html body.tz-type-scope .tz-main-categories .tz-entry-category[data-target="cat-otros"] {
+    --art-width:330px; --art-left:-99px; --art-bottom:-87px;
+  }
+  @media(max-width:600px) {
+    html body.tz-type-scope .tz-main-categories .tz-entry-category[data-target="cat-otros"] {
+      --art-width:245px; --art-left:-74px; --art-bottom:-67px;
+    }
+  }
+  html body.tz-type-scope .tz-entry-category[data-target="cat-otros"] .tz-entry-category-image,
+  html body.tz-type-scope .tz-entry-category[data-target="cat-otros"] .tz-entry-category-echo {
+    scale:1 1;
+    rotate:-21deg; transform-origin:center center;
+  }
+  html body.tz-type-scope .tz-main-categories .tz-entry-category[data-target="cat-otros"] .tz-entry-category-echo {
+    width:var(--art-width); height:var(--art-width);
+    left:var(--art-left); bottom:var(--art-bottom);
+    scale:1.55 1.55; transform-origin:center center;
+    opacity:.12; filter:none !important;
+  }
+  html body.tz-type-scope .tz-entry-category[data-target="cat-zafiros"] .tz-entry-category-image,
+  html body.tz-type-scope .tz-entry-category[data-target="cat-zafiros"] .tz-entry-category-echo {
+    scale:-1 1;
+  }
+  html body.tz-type-scope .tz-trust { margin:46px auto 0; padding:0 24px 52px; box-sizing:border-box;
+  }
+  html body.tz-type-scope .tz-trust-heading { text-align:center; margin-bottom:24px; }
+  html body.tz-type-scope .tz-trust-heading > span {
+    display:block; color:#facc15; font-size:10px; font-weight:800; letter-spacing:1.5px;
+  }
+  html body.tz-type-scope .tz-trust-heading h2 {
+    margin:9px 0; color:#fff;
+  }
+  html body.tz-type-scope .tz-trust-heading p { margin:0; font-size:13px; color:#aab7ca; line-height:1.6; }
+  html body.tz-type-scope .tz-trust-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+  html body.tz-type-scope .tz-trust-card {
+    display:flex; flex-direction:column; align-items:flex-start; min-width:0;
+    padding:22px 24px 24px; border:1px solid rgba(246,204,83,.16);
+    background:linear-gradient(145deg,rgba(20,32,51,.96),rgba(9,16,29,.98));
+    box-shadow:0 10px 26px rgba(0,0,0,.12); text-align:left;
+  }
+  html body.tz-type-scope .tz-trust-art { width:135px; height:90px; margin:0 0 18px; }
+  html body.tz-type-scope .tz-trust-art svg { display:block; width:100%; height:100%; }
+  html body.tz-type-scope .tz-trust-card h3 {
+    margin:0 0 10px; color:#fff; font-family:'Montserrat',sans-serif !important;
+    font-size:18px; font-weight:800; line-height:1.3;
+  }
+  html body.tz-type-scope .tz-trust-card p { margin:0 0 20px; color:#afbdd0; font-size:13px; line-height:1.75; }
+  html body.tz-type-scope .tz-trust-detail,
+  html body.tz-type-scope .tz-trust-support { margin-top:auto; color:#f3d77c; font-size:11px; line-height:1.5; }
+  html body.tz-type-scope .tz-trust-support {
+    display:inline-flex; align-items:center; gap:10px; padding:8px 12px;
+    border:1px solid rgba(250,204,21,.35); border-radius:5px; text-decoration:none; font-weight:700;
+  }
+  html body.tz-type-scope .tz-trust-support:hover { background:#facc15; color:#0b0f19; }
+  html body.tz-type-scope .tz-trust-support:focus-visible { outline:2px solid #facc15; outline-offset:4px; }
+  html body.tz-type-scope .tz-catalog-dialog {
+    width:min(1120px,calc(100% - 32px)); max-width:none; max-height:85vh; box-sizing:border-box;
+    padding:22px; border:1px solid #30445f; border-radius:12px; background:#0b1321; color:#fff;
+  }
+  html body.tz-type-scope .tz-catalog-dialog::backdrop { background:rgba(0,0,0,.78); }
+  html body.tz-type-scope .tz-catalog-dialog:not([open]),
+  html body.tz-type-scope .tz-catalog-dialog [hidden] { display:none !important; }
+  html body.tz-type-scope .tz-catalog-dialog-head { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+  html body.tz-type-scope .tz-catalog-dialog-head h2 { margin:0; color:#fff; font-size:22px; }
+  html body.tz-type-scope .tz-catalog-dialog-head form { margin:0; }
+  html body.tz-type-scope .tz-catalog-dialog-head button { border:0; background:transparent; color:#fff; font-size:30px; cursor:pointer; padding:0 6px; }
+  html body.tz-type-scope .tz-catalog-dialog-head button:focus-visible { outline:2px solid #facc15; outline-offset:3px; }
+  html body.tz-type-scope .tz-catalog-dialog #store-catalog-section { padding:20px 0 0 !important; }
+  @media(max-width:760px) {
+    html body.tz-type-scope .tz-trust-grid { grid-template-columns:1fr; }
+    html body.tz-type-scope .tz-trust-card { padding:20px; }
+    html body.tz-type-scope .tz-trust-art { width:105px; height:70px; margin-bottom:14px; }
+    html body.tz-type-scope .tz-trust { padding:0 16px 36px; margin-top:30px; }
+    html body.tz-type-scope .tz-catalog-dialog { padding:18px; }
+  }
+  html body.tz-type-scope .tz-trust-heading h2 {
+    display:inline-block; max-width:100%; box-sizing:border-box;
+    padding:10px 20px; background:rgba(0,0,0,.48); border-radius:0;
+    font-family:'Thunder Minecraft',monospace !important; font-weight:400 !important;
+    font-synthesis:none; text-shadow:2px 2px 0 rgba(0,0,0,.55); letter-spacing:0;
+    font-size:clamp(25px,3vw,32px); line-height:1.25;
+  }
+  html body.tz-type-scope .tz-trust-card {
+    border-radius:8px; border-top:2px solid rgba(250,204,21,.45);
+    background:linear-gradient(145deg,rgba(20,32,51,.96),rgba(9,16,29,.98));
+  }
+  html body.tz-type-scope .tz-trust { padding-bottom:24px; }
+  html body.tz-type-scope .tz-faq {
+    width:100%; max-width:1120px; margin:20px auto 0; padding:0 24px 54px;
+    box-sizing:border-box;
+  }
+  html body.tz-type-scope .tz-faq-list { max-width:900px; margin:0 auto; display:grid; gap:10px; }
+  html body.tz-type-scope .tz-faq-item {
+    border:1px solid #26344a; border-radius:6px; overflow:hidden;
+    background:linear-gradient(135deg,rgba(17,28,46,.98),rgba(9,16,29,.98));
+  }
+  html body.tz-type-scope .tz-faq-item summary {
+    display:flex; justify-content:space-between; align-items:center; gap:20px;
+    padding:19px 22px; color:#eef3fb; font-size:14px; font-weight:700;
+    line-height:1.5; cursor:pointer; list-style:none;
+  }
+  html body.tz-type-scope .tz-faq-item summary::-webkit-details-marker { display:none; }
+  html body.tz-type-scope .tz-faq-item summary:hover { color:#facc15; background:rgba(250,204,21,.035); }
+  html body.tz-type-scope .tz-faq-item summary:focus-visible { outline:2px solid #facc15; outline-offset:-3px; }
+  html body.tz-type-scope .tz-faq-item[open] { border-color:rgba(250,204,21,.45); }
+  html body.tz-type-scope .tz-faq-item[open] summary { color:#facc15; }
+  html body.tz-type-scope .tz-faq-toggle { position:relative; width:14px; height:14px; flex:0 0 14px; color:#facc15; }
+  html body.tz-type-scope .tz-faq-toggle::before,
+  html body.tz-type-scope .tz-faq-toggle::after { content:''; position:absolute; background:currentColor; }
+  html body.tz-type-scope .tz-faq-toggle::before { width:14px; height:2px; left:0; top:6px; }
+  html body.tz-type-scope .tz-faq-toggle::after { width:2px; height:14px; left:6px; top:0; }
+  html body.tz-type-scope .tz-faq-item[open] .tz-faq-toggle::after { display:none; }
+  html body.tz-type-scope .tz-faq-answer { padding:0 22px 20px; }
+  html body.tz-type-scope .tz-faq-answer p { margin:0; color:#afbdd0; font-size:13px; line-height:1.8; }
+  html body.tz-type-scope .tz-faq-answer a { color:#f4d56e; text-decoration:underline; text-underline-offset:3px; }
+  html body.tz-type-scope .tz-faq-answer a:focus-visible { outline:2px solid #facc15; outline-offset:3px; }
+  html body.tz-type-scope .tz-faq-help { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:12px; margin:22px 0 0; }
+  html body.tz-type-scope .tz-faq-help p { margin:0; color:#aab7ca; font-size:12px; }
+  html body.tz-type-scope .tz-faq-help .tz-trust-support { margin:0; }
+  @media(max-width:600px) {
+    html body.tz-type-scope .tz-faq { padding:0 16px 36px; margin-top:16px; }
+    html body.tz-type-scope .tz-faq-item summary { padding:16px; gap:14px; font-size:13px; }
+    html body.tz-type-scope .tz-faq-answer { padding:0 16px 16px; }
+    html body.tz-type-scope .tz-trust-heading h2 { padding:9px 14px; }
+  }
+
+  html body.tz-type-scope .tz-community-row { position:relative; z-index:2; }
+  html body.tz-type-scope #tz-recent-track.tz-recent-empty {
+    display:flex; animation:none; white-space:normal; color:#aab7ca; font-size:12px;
+  }
+  html body.tz-type-scope .tz-trust-card {
+    transition:translate .22s ease, border-color .22s ease, box-shadow .22s ease;
+  }
+  @media(hover:hover) and (pointer:fine) {
+    html body.tz-type-scope .tz-trust-card:hover {
+      translate:0 -3px; border-color:rgba(250,204,21,.36);
+      box-shadow:0 14px 28px rgba(0,0,0,.18);
+    }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    html body.tz-type-scope [data-tz-motion] { translate:none !important; opacity:1 !important; }
+    html body.tz-type-scope .tz-trust-card { transition:none; }
+    html body.tz-type-scope .tz-trust-card:hover { translate:none; }
+  }
+
+  html body.tz-type-scope .tz-faq-item[open] .tz-faq-answer {
+    animation:tz-faq-answer-in .22s ease-out;
+  }
+  @keyframes tz-faq-answer-in {
+    from { opacity:0; translate:-6px 0; }
+    to { opacity:1; translate:0 0; }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    html body.tz-type-scope .tz-faq-item[open] .tz-faq-answer { animation:none; }
+  }
+  html body.tz-type-scope .tz-trust .tz-trust-grid {
+    grid-template-columns:minmax(0,1fr); gap:56px; margin-top:40px;
+  }
+  html body.tz-type-scope .tz-trust .tz-trust-card {
+    display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+    align-items:center; gap:48px; padding:12px 0;
+    border:0; border-radius:0; background:none; box-shadow:none;
+  }
+  html body.tz-type-scope .tz-trust .tz-trust-card:hover {
+    translate:none; border-color:transparent; box-shadow:none;
+  }
+  html body.tz-type-scope .tz-trust-copy {
+    display:flex; flex-direction:column; align-items:flex-start; min-width:0;
+  }
+  html body.tz-type-scope .tz-trust .tz-trust-card h3 {
+    font-family:'Montserrat',sans-serif !important; font-weight:800 !important;
+    text-transform:none; letter-spacing:0; color:#facc15;
+    margin:0 0 14px; text-shadow:none;
+  }
+  html body.tz-type-scope .tz-trust .tz-trust-card p {
+    margin:0 0 22px; color:#bfcbdb;
+  }
+  html body.tz-type-scope .tz-trust .tz-trust-detail {
+    display:block; margin:0; color:#e0c66d; font-size:12px; line-height:1.6;
+    padding-left:12px; border-left:2px solid #facc15;
+  }
+  html body.tz-type-scope .tz-trust .tz-trust-art {
+    position:relative; isolation:isolate; margin:0;
+    overflow:visible;
+  }
+  html body.tz-type-scope .tz-trust .tz-trust-art::before {
+    content:''; position:absolute; inset:24px 4px 12px; z-index:-1;
+    background:linear-gradient(145deg,#FACC15 0%,#F5B414 52%,#E99312 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.22);
+  }
+  html body.tz-type-scope .tz-trust .tz-trust-art svg {
+    display:block; position:absolute; top:-17px; left:-8px; max-width:none;
+    filter:drop-shadow(0 14px 12px rgba(0,0,0,.27));
+  }
+  html body.tz-type-scope .tz-trust .tz-trust-card:nth-child(2) .tz-trust-art svg {
+    rotate:5deg;
+  }
+  html body.tz-type-scope .tz-trust .tz-trust-card:nth-child(3) .tz-trust-art svg {
+    rotate:-4deg;
+  }
+  html body.tz-type-scope .tz-trust .tz-trust-support {
+    display:inline-flex; margin:0; padding:13px 20px; border:1px solid #ffe581;
+    border-radius:7px; background:#facc15; color:#172033;
+    box-shadow:0 5px 0 #aa6b0c,0 10px 20px rgba(0,0,0,.18); font-weight:800; transition:background .18s ease,box-shadow .18s ease;
+  }
+  html body.tz-type-scope .tz-trust .tz-trust-support:hover {
+    background:#fde047; box-shadow:0 5px 0 #aa6b0c,0 12px 24px rgba(0,0,0,.22);
+  }
+  html body.tz-type-scope .tz-trust .tz-trust-support:active {
+    translate:0 2px; box-shadow:0 3px 0 #aa6b0c;
+  }
+  @media(max-width:760px) {
+    html body.tz-type-scope .tz-trust .tz-trust-grid { gap:44px; margin-top:30px; }
+    html body.tz-type-scope .tz-trust .tz-trust-card {
+      grid-template-columns:minmax(0,1fr); gap:24px; padding:0;
+    }
+    html body.tz-type-scope .tz-trust .tz-trust-art {
+      width:100%; justify-self:center;
+    }
+    html body.tz-type-scope .tz-trust .tz-trust-card p { font-size:14px; }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    html body.tz-type-scope .tz-trust .tz-trust-support { transition:none; }
+  }
+  html body.tz-type-scope .tz-trust .tz-trust-card { grid-template-areas:"copy art"; }
+  html body.tz-type-scope .tz-trust .tz-trust-copy { grid-area:copy; }
+  html body.tz-type-scope .tz-trust .tz-trust-art { grid-area:art; }
+  html body.tz-type-scope .tz-trust .tz-trust-card:nth-child(2) { grid-template-areas:"art copy"; }
+  html body.tz-type-scope .tz-trust .tz-trust-card:nth-child(2) .tz-trust-copy {
+    align-items:flex-end; text-align:right;
+  }
+  html body.tz-type-scope .tz-trust .tz-trust-card:nth-child(2) .tz-trust-detail {
+    padding-left:0; padding-right:12px; border-left:0; border-right:2px solid #facc15;
+  }
+  @media(max-width:760px) {
+    html body.tz-type-scope .tz-trust .tz-trust-card,
+    html body.tz-type-scope .tz-trust .tz-trust-card:nth-child(2) { grid-template-areas:"copy" "art"; }
+    html body.tz-type-scope .tz-trust .tz-trust-card:nth-child(2) .tz-trust-copy {
+      align-items:flex-start; text-align:left;
+    }
+    html body.tz-type-scope .tz-trust .tz-trust-card:nth-child(2) .tz-trust-detail {
+      padding-left:12px; padding-right:0; border-left:2px solid #facc15; border-right:0;
+    }
+  }
+  html body.tz-type-scope .tz-trust {
+    padding:32px 32px 40px;
+    background:linear-gradient(145deg,#18263a 0%,#132033 100%);
+    border:1px solid rgba(148,163,184,.14);
+  }
+  @media(max-width:760px) {
+    html body.tz-type-scope .tz-trust { padding:26px 20px 32px;
+    }
+  }
+  html body.tz-type-scope .tz-trust {
+    width:100%; max-width:1120px; padding:32px 24px 40px;
+    background:#18263a; border:0; border-radius:0;
+    box-shadow:0 0 0 100vmax #18263a; clip-path:inset(0 -100vmax);
+  }
+  html body.tz-type-scope .tz-trust .tz-trust-grid {
+    display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:28px; margin-top:24px; align-items:stretch;
+  }
+  html body.tz-type-scope .tz-trust .tz-trust-card,
+  html body.tz-type-scope .tz-trust .tz-trust-card:nth-child(2) {
+    display:flex; flex-direction:column; align-items:stretch; gap:18px;
+    padding:0; min-width:0; text-align:left;
+  }
+  html body.tz-type-scope .tz-trust .tz-trust-copy,
+  html body.tz-type-scope .tz-trust .tz-trust-card:nth-child(2) .tz-trust-copy {
+    order:2; flex:1; align-items:flex-start; text-align:left;
+  }
+  html body.tz-type-scope .tz-trust .tz-trust-art {
+    order:1; width:100%; max-width:none; height:145px; margin:0;
+  }
+  html body.tz-type-scope .tz-trust .tz-trust-art::before {
+    inset:16px 4px 6px; border-radius:8px;
+  }
+  html body.tz-type-scope .tz-trust .tz-trust-art svg {
+    top:-10px; left:-4px; width:calc(100% + 8px); height:calc(100% + 20px);
+  }
+  html body.tz-type-scope .tz-trust .tz-trust-card h3 {
+    font-size:20px; line-height:1.3; min-height:2.6em; margin:0 0 10px;
+  }
+  html body.tz-type-scope .tz-trust .tz-trust-card p {
+    font-size:13px; line-height:1.75; margin:0 0 18px;
+  }
+  html body.tz-type-scope .tz-trust .tz-trust-detail,
+  html body.tz-type-scope .tz-trust .tz-trust-card:nth-child(2) .tz-trust-detail {
+    margin-top:auto; padding-left:10px; padding-right:0;
+    border-left:2px solid #facc15; border-right:0; font-size:11px;
+  }
+  html body.tz-type-scope .tz-trust .tz-trust-support {
+    margin-top:auto; padding:10px 14px; font-size:12px;
+  }
+  @media(max-width:760px) {
+    html body.tz-type-scope .tz-trust { width:100%; padding:26px 20px 32px; }
+    html body.tz-type-scope .tz-trust .tz-trust-grid { grid-template-columns:1fr; gap:32px; }
+    html body.tz-type-scope .tz-trust .tz-trust-art { max-width:360px; align-self:center; height:145px; }
+    html body.tz-type-scope .tz-trust .tz-trust-card h3 { min-height:0; }
+  }
+  html body.tz-type-scope .tz-faq { margin-top:46px; padding-top:32px; }
+  html body.tz-type-scope .tz-home-transition {
+    position:relative; height:0; width:100%; pointer-events:none;
+  }
+  html body.tz-type-scope .tz-home-transition::before {
+    content:''; position:absolute; left:0; right:0; top:-16px; height:64px;
+    background:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.30) 38%,rgba(0,0,0,.66) 80%,#090d16 100%);
+  }
+  html body.tz-type-scope .tz-pay-card,
+  html body.tz-type-scope .tz-lock-shackle,
+  html body.tz-type-scope .tz-talk-bubble {
+    transform-box:fill-box; transform-origin:center;
+  }
+  html body.tz-type-scope .tz-illustration-play .tz-pay-card {
+    animation:tz-card-payment 1.35s cubic-bezier(.22,1,.36,1) .2s both;
+  }
+  @keyframes tz-card-payment {
+    0% { translate:-10px -5px; rotate:-7deg; }
+    38%,55% { translate:20px 12px; rotate:7deg; }
+    100% { translate:0 0; rotate:0deg; }
+  }
+  html body.tz-type-scope .tz-lock-shackle { transform-origin:90% 100%; }
+  html body.tz-type-scope .tz-illustration-play .tz-lock-shackle {
+    animation:tz-lock-close 1.1s cubic-bezier(.22,1,.36,1) .2s both;
+  }
+  @keyframes tz-lock-close {
+    0%,20% { translate:0 -9px; rotate:-13deg; }
+    60% { translate:0 1px; rotate:0deg; }
+    82%,100% { translate:0 0; rotate:0deg; }
+  }
+  html body.tz-type-scope .tz-illustration-play .tz-talk-bubble {
+    animation:tz-bubble-greet 1.25s cubic-bezier(.22,1,.36,1) .16s both;
+  }
+  @keyframes tz-bubble-greet {
+    0% { translate:0 6px; rotate:-4deg; }
+    46% { translate:0 -4px; rotate:2deg; }
+    100% { translate:0 0; rotate:0deg; }
+  }
+  html body.tz-type-scope .tz-illustration-play .tz-talk-dot {
+    animation:tz-typing-dot .25s ease-out both;
+  }
+  html body.tz-type-scope .tz-illustration-play .tz-talk-dot-1 { animation-delay:.38s; }
+  html body.tz-type-scope .tz-illustration-play .tz-talk-dot-2 { animation-delay:.64s; }
+  html body.tz-type-scope .tz-illustration-play .tz-talk-dot-3 { animation-delay:.90s; }
+  @keyframes tz-typing-dot {
+    from { opacity:0; } to { opacity:1; }
+  }
+  html body.tz-type-scope .tz-trust-heading h2 { position:relative; overflow:hidden; }
+  html body.tz-type-scope .tz-trust-heading h2::after {
+    content:''; position:absolute; top:-35%; bottom:-35%; left:0; width:38%;
+    pointer-events:none; opacity:0;
+    background:linear-gradient(90deg,transparent,rgba(255,246,193,.40),transparent);
+  }
+  html body.tz-type-scope .tz-trust-heading h2.tz-title-shine::after {
+    animation:tz-heading-shine 1s ease-in-out .15s both;
+  }
+  html body.tz-type-scope .tz-trust-heading h2.tz-title-shine {
+    animation:tz-heading-glow 1s ease-in-out .15s;
+  }
+  @keyframes tz-heading-shine {
+    0% { transform:translateX(-180%) skewX(-20deg); opacity:0; }
+    22% { opacity:.65; }
+    80% { opacity:.35; }
+    100% { transform:translateX(380%) skewX(-20deg); opacity:0; }
+  }
+  @keyframes tz-heading-glow {
+    0%,100% { text-shadow:2px 2px 0 rgba(0,0,0,.55); }
+    50% { text-shadow:2px 2px 0 rgba(0,0,0,.55),0 0 12px rgba(250,204,21,.30); }
+  }
+  @media(max-width:760px) {
+    html body.tz-type-scope .tz-faq { margin-top:30px; padding-top:26px; }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    html body.tz-type-scope .tz-illustration-play .tz-pay-card,
+    html body.tz-type-scope .tz-illustration-play .tz-lock-shackle,
+    html body.tz-type-scope .tz-illustration-play .tz-talk-bubble,
+    html body.tz-type-scope .tz-illustration-play .tz-talk-dot,
+    html body.tz-type-scope .tz-trust-heading h2.tz-title-shine,
+    html body.tz-type-scope .tz-trust-heading h2.tz-title-shine::after { animation:none; }
+    html body.tz-type-scope .tz-talk-dot { opacity:1; }
+  }
+  html body.tz-type-scope .tz-store-intro {
+    --section-space:64px;
+    padding-bottom:0;
+  }
+  html body.tz-type-scope .tz-trust,
+  html body.tz-type-scope .tz-faq {
+    margin:0 auto;
+    padding-top:var(--section-space);
+    padding-bottom:var(--section-space);
+  }
+  html body.tz-type-scope .tz-trust > :last-child,
+  html body.tz-type-scope .tz-faq > :last-child { margin-bottom:0; }
+  @media(max-width:760px) {
+    html body.tz-type-scope .tz-store-intro { --section-space:40px; }
+  }
+  html body.tz-type-scope .tz-faq { padding-bottom:14px; }
+  @media(max-width:760px) {
+    html body.tz-type-scope .tz-faq { padding-bottom:7px; }
+  }
+  html body.tz-type-scope #tz-recent-purchases .tz-recent-ticker-track {
+    --tz-recent-gap:16px;
+    display:flex; width:max-content; max-width:none;
+    gap:0 !important; padding-left:0; padding-right:0;
+  }
+  html body.tz-type-scope #tz-recent-purchases .tz-recent-loop-group {
+    display:flex; flex:0 0 auto; align-items:center; width:max-content;
+    gap:var(--tz-recent-gap); padding-right:var(--tz-recent-gap);
+    box-sizing:content-box;
+  }
+  html body.tz-type-scope .tz-category-main { max-width:1120px; margin:0 auto; padding:0 24px 30px; box-sizing:border-box; }
+  html body.tz-type-scope .tz-category-back {
+    display:inline-flex; align-items:center; gap:9px; padding:10px 15px; border:1px solid #34445b;
+    border-radius:6px; background:#111c2e; color:#f8fafc; font-size:13px; font-weight:700; text-decoration:none;
+  }
+  html body.tz-type-scope .tz-category-back:hover { border-color:#facc15; color:#facc15; }
+  html body.tz-type-scope .tz-category-back:focus-visible { outline:2px solid #facc15; outline-offset:3px; }
+  html body.tz-type-scope .tz-category-heading { display:flow-root; text-align:center; margin:0; }
+  html body.tz-type-scope .tz-category-title-row {
+    position:relative; width:fit-content; max-width:calc(100% - 72px); margin:6px auto 26px;
+  }
+  html body.tz-type-scope .tz-category-heading h1 {
+    display:block; max-width:100%; box-sizing:border-box; margin:0; padding:12px 22px;
+    border:0; border-radius:0; background:rgba(0,0,0,.48); color:#fff;
+    font-family:'Thunder Minecraft',monospace !important;
+    font-size:clamp(1.4rem,3vw,1.8rem); font-weight:400 !important;
+    font-synthesis:none; text-shadow:2px 2px 0 rgba(0,0,0,.55);
+    line-height:1.25; letter-spacing:0; text-transform:none;
+  }
+  html body.tz-type-scope .tz-category-back-icon {
+    position:absolute; right:calc(100% + 10px); top:50%; transform:translateY(-50%);
+    display:inline-flex; align-items:center; justify-content:center;
+    width:36px; height:36px; padding:0; border:0; border-radius:0;
+    background:transparent; box-shadow:none; color:#f8fafc; text-decoration:none;
+  }
+  html body.tz-type-scope .tz-category-back-icon:hover { color:#facc15; }
+  html body.tz-type-scope .tz-category-back-icon:focus-visible { outline:2px solid #facc15; outline-offset:3px; }
+  @media(max-width:600px) {
+    html body.tz-type-scope .tz-category-title-row { margin-bottom:20px; }
+  }
+  html body.tz-type-scope .tz-category-description { max-width:780px; margin:16px auto 0; color:#b7c4d7; font-size:14px; line-height:1.7; }
+  html body.tz-type-scope .tz-category-products-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+  html body.tz-type-scope .tz-category-products-grid .tz-card { min-width:0; }
+  html body.tz-type-scope .tz-category-products-grid .tz-card-image-wrap img { max-width:100%; }
+  html body.tz-type-scope .tz-category-page .tz-trust { margin-top:0; }
+  html body.tz-type-scope .tz-vip-category-options { display:flex; flex-wrap:wrap; gap:12px; padding-top:20px; }
+  @media(max-width:850px) { html body.tz-type-scope .tz-category-products-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media(max-width:560px) {
+    html body.tz-type-scope .tz-category-main { padding:0 16px 24px; }
+    html body.tz-type-scope .tz-category-products-grid { grid-template-columns:minmax(0,1fr); gap:18px; }
+  }
+
+  html body.tz-type-scope .tz-category-main .store-products-tiered { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+  html body.tz-type-scope .tz-category-main .store-product-tiered { min-width:0; padding:20px; background:#111e32; border:1px solid #2c3c54; border-radius:10px; }
+  html body.tz-type-scope .tz-category-main .store-product-tiered > .image { display:block; width:100%; height:210px; object-fit:contain; }
+  html body.tz-type-scope .tz-category-main .store-product-tiered .product-title { color:#fff; font-size:20px; }
+  html body.tz-type-scope .tz-category-main .store-product-tiered .descr { color:#b7c4d7; font-size:13px; line-height:1.7; }
+  @media(max-width:850px) { html body.tz-type-scope .tz-category-main .store-products-tiered { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media(max-width:560px) { html body.tz-type-scope .tz-category-main .store-products-tiered { grid-template-columns:minmax(0,1fr); } }
+  html body.tz-type-scope .tz-main-categories .tz-entry-category-copy {
+    display:flex; flex-direction:column; align-items:flex-start; gap:6px;
+    position:relative; z-index:2; width:100%; text-align:left;
+  }
+  html body.tz-type-scope .tz-main-categories .tz-entry-category-subtitle {
+    display:block; color:#493711; font-family:'Montserrat',sans-serif !important;
+    font-size:12px; font-weight:600; line-height:1.5; letter-spacing:0; text-transform:none;
+  }
+  @media(max-width:600px) {
+    html body.tz-type-scope .tz-main-categories .tz-entry-category-copy { gap:5px; }
+    html body.tz-type-scope .tz-main-categories .tz-entry-category-subtitle { font-size:11px; }
+  }
+  html body.tz-type-scope .tz-rank-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; align-items:start; margin:24px 0 32px; }
+  html body.tz-type-scope .tz-rank-card { position:relative; display:flex; flex-direction:column; min-width:0; padding:0; overflow:hidden; border:0 !important; border-radius:10px; background:#111d30; box-shadow:none !important; color:#e7edf5; cursor:pointer; transition:transform .2s ease; }
+  html body.tz-type-scope .tz-rank-card::before { content:none; }
+  html body.tz-type-scope .tz-rank-card:hover { transform:translateY(-3px); border:0 !important; box-shadow:none !important; }
+  html body.tz-type-scope .tz-rank-card-heading { position:relative; z-index:2; padding:24px; text-align:left; }
+  html body.tz-type-scope .tz-rank-card h2 { margin:0; color:#f8fafc; font-family:'Thunder Minecraft',monospace !important; font-size:34px; font-weight:400; line-height:1.1; text-shadow:none; overflow-wrap:anywhere; }
+  html body.tz-type-scope .tz-rank-art { position:absolute; z-index:1; inset:0; height:auto; margin:0; background:none; pointer-events:none; }
+  html body.tz-type-scope .tz-rank-art img { position:absolute; display:block; width:calc(100% - 32px); max-width:275px; height:220px; left:50%; bottom:8px; transform:translateX(-50%); object-fit:contain; filter:none; }
+  html body.tz-type-scope .tz-rank-price-group { display:flex; flex-direction:column; align-items:flex-start; gap:5px; min-width:0; padding:0; border:0; }
+  html body.tz-type-scope .tz-rank-price { display:block; color:#ffdb68; font:800 clamp(26px,3vw,34px)/1.25 'Montserrat',sans-serif; overflow-wrap:anywhere; }
+  html body.tz-type-scope .tz-rank-price > span { font-size:.48em; font-weight:700; }
+  html body.tz-type-scope .tz-rank-old-price { color:#b7c4d7; font:500 12px/1.5 'Montserrat',sans-serif; }
+  html body.tz-type-scope .tz-rank-benefits { padding-top:14px; }
+  html body.tz-type-scope .tz-rank-benefits h3 { margin:0 0 12px; color:#fff; font:700 13px/1.5 'Montserrat',sans-serif; }
+  html body.tz-type-scope .tz-rank-catalogue-copy { min-width:0; color:#cbd5e1; font:400 13px/1.8 'Montserrat',sans-serif; overflow-wrap:anywhere; }
+  html body.tz-type-scope .tz-rank-catalogue-copy > :first-child { margin-top:0; }
+  html body.tz-type-scope .tz-rank-catalogue-copy > :last-child { margin-bottom:0; }
+  html body.tz-type-scope .tz-rank-catalogue-copy p { margin:0 0 12px; }
+  html body.tz-type-scope .tz-rank-catalogue-copy ul, html body.tz-type-scope .tz-rank-catalogue-copy ol { margin:0; padding-left:20px; }
+  html body.tz-type-scope .tz-rank-catalogue-copy li { margin:0 0 8px; padding-left:3px; }
+  html body.tz-type-scope .tz-rank-catalogue-copy li::marker { color:#facc15; }
+  html body.tz-type-scope .tz-rank-catalogue-copy img, html body.tz-type-scope .tz-rank-catalogue-copy video { max-width:100%; height:auto; }
+  html body.tz-type-scope .tz-rank-catalogue-copy table { width:100%; table-layout:fixed; }
+  html body.tz-type-scope .tz-rank-catalogue-copy pre { max-width:100%; overflow-x:auto; white-space:pre-wrap; }
+  html body.tz-type-scope .tz-rank-catalogue-copy a, html body.tz-type-scope .tz-rank-table a { color:#ffdc79; text-decoration:underline; text-underline-offset:3px; }
+  html body.tz-type-scope .tz-rank-card-actions { display:flex; flex-direction:column; gap:0; padding-top:18px; margin-top:0; }
+  html body.tz-type-scope .tz-rank-cta { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; box-sizing:border-box; min-height:46px; padding:11px 16px; border:1px solid #f8d44b; border-bottom:4px solid #b78309; border-radius:4px; background:#facc15; box-shadow:none; color:#0b0f19; text-decoration:none; font:800 13px/1.5 'Montserrat',sans-serif; letter-spacing:.3px; text-transform:uppercase; transition:background-color .18s,border-color .18s; overflow-wrap:anywhere; }
+  html body.tz-type-scope .tz-rank-cta:hover { color:#0b0f19; background:#fde047; border-bottom-color:#c5940c; filter:none; }
+  html body.tz-type-scope .tz-rank-card a:focus-visible, html body.tz-type-scope .tz-rank-card button:focus-visible, html body.tz-type-scope .tz-rank-table-scroll:focus-visible, html body.tz-type-scope .tz-rank-table a:focus-visible, html body.tz-type-scope #tzRankComparison:focus-visible { outline:2px solid #ffdc79; outline-offset:4px; }
+  html body.tz-type-scope .tz-rank-card .product-actions { display:flex; flex-direction:column; gap:10px; margin:0; }
+  html body.tz-type-scope .tz-rank-card .product-actions .price { display:none; }
+  html body.tz-type-scope .tz-rank-card .product-actions > a, html body.tz-type-scope .tz-rank-card .product-actions > button { box-sizing:border-box; min-height:48px; padding:14px 17px; border:1px solid #ffd76b; border-radius:6px; background:#f7c84f; color:#2d210b; font:700 13px/1.5 'Montserrat',sans-serif; text-align:center; text-decoration:none; white-space:normal; }
+  html body.tz-type-scope .tz-rank-card .product-actions [disabled] { opacity:.65; cursor:default; }
+  html body.tz-type-scope .tz-rank-card .product-actions [hidden] { display:none !important; }
+  html body.tz-type-scope .tz-rank-empty { padding:40px 0; text-align:center; color:#bdc9d9; }
+  @media(max-width:940px) { html body.tz-type-scope .tz-rank-grid { grid-template-columns:minmax(0,1fr); max-width:560px; margin-left:auto; margin-right:auto; } }
+  @media(max-width:560px) {
+    html body.tz-type-scope .tz-rank-body { display:flex; flex-direction:column; flex:0 0 auto; min-width:0; padding:20px 22px 18px; }
+  }
+  @media(prefers-reduced-motion:reduce) { html body.tz-type-scope .tz-rank-card, html body.tz-type-scope .tz-rank-cta { transition:none; } }
+  html body.tz-type-scope .tz-rank-visual {
+    position:relative; isolation:isolate; height:290px; overflow:hidden; flex:0 0 auto;
+    background:
+      radial-gradient(ellipse 32% 100% at 50% -12%,rgba(177,211,255,.20),transparent 78%),
+      radial-gradient(ellipse 58% 55% at 50% 52%,rgba(75,119,173,.30),transparent 78%),
+      linear-gradient(135deg,#16263d 0%,#102035 48%,#091321 100%);
+  }
+  html body.tz-type-scope .tz-rank-floor {
+    position:absolute; left:0; right:0; bottom:0; height:76px; z-index:0;
+    transform:none; border:0; box-shadow:none; pointer-events:none;
+    background:
+      radial-gradient(ellipse 45% 36% at 50% 66%,rgba(3,8,16,.62),transparent 83%),
+      radial-gradient(ellipse 65% 90% at 50% 0%,rgba(92,139,197,.19),transparent 75%),
+      linear-gradient(to top,#091321,rgba(9,19,33,0));
+  }
+  html body.tz-type-scope .tz-rank-art .tz-rank-art-echo {
+    display:block; width:371px; max-width:none; height:297px; left:50%; bottom:8px; opacity:.12;
+    filter:brightness(0); transform:translateX(-50%); transform-origin:center bottom;
+  }
+  html body.tz-type-scope .tz-rank-art .tz-rank-art-main { z-index:1; }
+  html body.tz-type-scope .tz-rank-body { display:flex; flex-direction:column; flex:1; min-width:0; padding:24px; }
+  html body.tz-type-scope .tz-rank-price > .tz-rank-period { color:#c3cede; font-size:14px; font-weight:500; white-space:nowrap; }
+  html body.tz-type-scope .tz-rank-benefits > ul { margin:0; padding-left:20px; }
+  html body.tz-type-scope .tz-rank-recommended .tz-rank-visual::after {
+    content:''; position:absolute; top:-40%; bottom:-40%; left:0; width:55%; z-index:3; pointer-events:none;
+    background:linear-gradient(90deg,transparent,rgba(255,255,235,.12) 25%,rgba(255,255,255,.52) 50%,rgba(255,255,235,.12) 75%,transparent);
+    transform:translateX(-220%) skewX(-22deg); opacity:0; animation:tz-category-shine 5.5s ease-in-out infinite;
+  }
+  @media(max-width:560px) { html body.tz-type-scope .tz-rank-visual { height:270px; } }
+  @media(prefers-reduced-motion:reduce) { html body.tz-type-scope .tz-rank-recommended .tz-rank-visual::after { animation:none; opacity:0; } }
+  html body.tz-type-scope .tz-rank-visual::before {
+    content:''; position:absolute; inset:0; z-index:0; pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='64' viewBox='0 0 120 64'%3E%3Cpath d='M0 0H120M0 32H120M0 64H120M60 0V32M0 32V64M120 32V64' fill='none' stroke='%237d99bd' stroke-opacity='.085' stroke-width='1'/%3E%3C/svg%3E");
+    background-size:120px 64px;
+    mask-image:linear-gradient(to bottom,rgba(0,0,0,.55),#000 35%,rgba(0,0,0,.25));
+  }
+  html body.tz-type-scope .tz-rank-art .tz-rank-art-main { filter:drop-shadow(0 9px 7px rgba(0,0,0,.22)); }
+  html body.tz-type-scope .tz-rank-benefits > ul { list-style:none; padding-left:0; }
+  html body.tz-type-scope .tz-rank-benefits > ul > li { position:relative; list-style:none; padding-left:23px; }
+  html body.tz-type-scope .tz-rank-benefits > ul > li::before {
+    content:'✓'; position:absolute; left:0; top:0; color:#4ade80; font:700 15px/1.6 sans-serif;
+  }
+
+  html body.tz-type-scope .tz-rank-benefits > ul > li:last-child { margin-bottom:0; }
+  html body.tz-type-scope .tz-rank-cta:active { background:#edbd0e; box-shadow:none; }
+  @media(prefers-reduced-motion:reduce) { html body.tz-type-scope .tz-rank-card:hover { transform:none; } }
+  html body.tz-type-scope .tz-rank-cta::after { content:''; position:absolute; inset:0; z-index:4; cursor:pointer; }
+  html body.tz-type-scope .tz-rank-card-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; }
+  html body.tz-type-scope .tz-rank-card-heading h2 { min-width:0; }
+  html body.tz-type-scope .tz-rank-renewal { color:#bdc9d9; font:400 11px/1.6 'Montserrat',sans-serif; }
+  @media(max-width:400px) {
+    html body.tz-type-scope .tz-rank-card-heading { padding:22px 18px; }
+    html body.tz-type-scope .tz-rank-card-heading h2 { font-size:28px; }
+    }
+  html body.tz-type-scope .tz-rank-recommended .tz-rank-card-heading { padding-right:82px; }
+  html body.tz-type-scope .tz-rank-sticker {
+    position:absolute; top:20px; right:16px; z-index:3; display:grid; place-items:center;
+    width:52px; height:29px; transform:rotate(6deg); pointer-events:none;
+    background:#dc343c; color:#fff; border:0; border-bottom:2px solid #a91f2b;
+    clip-path:polygon(4px 0,100% 0,100% calc(100% - 4px),calc(100% - 4px) 100%,0 100%,0 4px);
+    font:400 14px/1 'Thunder Minecraft',monospace !important;
+    letter-spacing:0; text-shadow:none; box-shadow:none; filter:none;
+  }
+  @media(max-width:400px) {
+    html body.tz-type-scope .tz-rank-sticker { top:20px; right:14px; width:46px; height:27px; font-size:12px !important; }
+  }
+  html body.tz-type-scope .tz-sapphire-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; margin:24px 0 20px; align-items:stretch; }
+  html body.tz-type-scope .tz-sapphire-card .tz-rank-visual { height:265px; }
+  html body.tz-type-scope .tz-sapphire-card .tz-rank-card-heading { padding:22px 18px; }
+  html body.tz-type-scope .tz-sapphire-card .tz-rank-card-heading h2 { font-size:28px; }
+  html body.tz-type-scope .tz-sapphire-card .tz-sapphire-total { display:block; font:400 28px/1.1 'Thunder Minecraft',monospace !important; letter-spacing:0; }
+  html body.tz-type-scope .tz-sapphire-card .tz-sapphire-unit { display:block; margin-top:8px; font:400 14px/1.2 'Thunder Minecraft',monospace !important; letter-spacing:0; }
+  html body.tz-type-scope .tz-sapphire-card .tz-rank-art-main { height:175px; max-width:220px; bottom:12px; }
+  html body.tz-type-scope .tz-sapphire-card .tz-rank-art-echo { height:236px; width:297px; bottom:12px; }
+  html body.tz-type-scope .tz-sapphire-card .tz-rank-body { padding:20px 18px 18px; }
+  html body.tz-type-scope .tz-sapphire-card .tz-rank-price { font-size:28px; }
+  html body.tz-type-scope .tz-sapphire-card .tz-rank-card-actions { margin-top:auto; }
+  html body.tz-type-scope .tz-sapphire-breakdown { display:flex; flex-wrap:wrap; align-items:center; gap:5px 8px; min-height:32px; padding-bottom:10px; color:#c3cede; font:500 11px/1.7 'Montserrat',sans-serif; }
+  html body.tz-type-scope .tz-sapphire-card .tz-sapphire-sticker { top:20px; right:12px; width:82px; height:28px; font:800 9px/1.2 'Montserrat',sans-serif !important; }
+  html body.tz-type-scope .tz-sapphire-purchase-info { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 24px; margin:0 0 32px; padding:16px 0; color:#bdc9d9; font:400 12px/1.8 'Montserrat',sans-serif; }
+  html body.tz-type-scope .tz-sapphire-purchase-info p { flex:1 1 400px; margin:0; }
+  html body.tz-type-scope .tz-sapphire-purchase-info a { color:#ffdb68; text-decoration:underline; text-underline-offset:4px; }
+  html body.tz-type-scope .tz-sapphire-purchase-info a:focus-visible { outline:2px solid #ffdb68; outline-offset:4px; }
+  @media(max-width:1100px) { html body.tz-type-scope .tz-sapphire-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media(max-width:600px) { html body.tz-type-scope .tz-sapphire-grid { grid-template-columns:minmax(0,1fr); max-width:440px; margin-left:auto; margin-right:auto; } }
+  html body.tz-type-scope .tz-sapphire-card .tz-sapphire-bonus-sticker { background:#dc343c; color:#fff; border-bottom-color:#a91f2b; }
+  html body.tz-type-scope .tz-sapphire-card .tz-sapphire-hot { top:57px; right:18px; width:52px; height:27px; font-size:13px !important; }
+  html body.tz-type-scope .tz-style-collection {
+    display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); margin:24px 0 22px; isolation:isolate;
+    background:radial-gradient(ellipse 25% 100% at 28% -12%,rgba(177,211,255,.20),transparent 78%),radial-gradient(ellipse 40% 65% at 28% 52%,rgba(75,119,173,.30),transparent 78%),linear-gradient(135deg,#16263d,#102035 48%,#091321);
+  }
+  html body.tz-type-scope .tz-style-collection::before {
+    content:''; position:absolute; inset:0; z-index:0; pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='64' viewBox='0 0 120 64'%3E%3Cpath d='M0 0H120M0 32H120M0 64H120M60 0V32M0 32V64M120 32V64' fill='none' stroke='%237d99bd' stroke-opacity='.085' stroke-width='1'/%3E%3C/svg%3E");
+  }
+  html body.tz-type-scope .tz-style-collection .tz-rank-visual { z-index:1; height:100%; min-height:290px; background:none; }
+  html body.tz-type-scope .tz-style-collection .tz-rank-visual::before { content:none; }
+  html body.tz-type-scope .tz-style-collection .tz-rank-art-main { width:calc(100% - 30px); max-width:520px; height:calc(100% - 24px); max-height:310px; bottom:12px; }
+  html body.tz-type-scope .tz-style-collection .tz-rank-body { position:relative; z-index:1; display:flex; flex-direction:column; justify-content:center; padding:26px 28px 26px 12px; background:none; }
+  html body.tz-type-scope .tz-style-collection-label { color:#ffdb68; font:700 10px/1.6 'Montserrat',sans-serif; letter-spacing:1.5px; }
+  html body.tz-type-scope .tz-style-collection h2 { margin:9px 0 14px; font-size:clamp(20px,2.5vw,29px); line-height:1.3; }
+  html body.tz-type-scope .tz-style-collection .tz-rank-price-group { margin-top:0; }
+  html body.tz-type-scope .tz-style-collection .tz-rank-card-actions { padding-top:14px; }
+  html body.tz-type-scope .tz-style-contents { margin-bottom:14px; color:#c3cede; font:400 12px/1.6 'Montserrat',sans-serif; }
+  html body.tz-type-scope .tz-style-contents h3 { margin:0 0 5px; color:#f8fafc; font:700 12px/1.6 'Montserrat',sans-serif; }
+  html body.tz-type-scope .tz-style-contents ul { margin:0; padding-left:17px; }
+  html body.tz-type-scope .tz-style-contents li { margin-bottom:3px; overflow-wrap:anywhere; }
+  html body.tz-type-scope .tz-style-contents li::marker { color:#facc15; }
+  html body.tz-type-scope .tz-style-pieces { min-width:0; margin:0 0 32px; }
+  html body.tz-type-scope .tz-style-pieces > h2 { margin:22px 0 12px; color:#f8fafc; font:700 16px/1.4 'Montserrat',sans-serif; }
+  html body.tz-type-scope .tz-style-grid { display:grid; grid-auto-flow:column; grid-auto-columns:180px; grid-template-columns:none; gap:14px; align-items:stretch; max-width:100%; overflow-x:auto; padding:4px 0 12px; }
+  html body.tz-type-scope .tz-style-grid:focus-visible { outline:2px solid #ffdb68; outline-offset:3px; }
+  html body.tz-type-scope .tz-style-piece { border-radius:7px; }
+  html body.tz-type-scope .tz-style-piece .tz-rank-visual { height:128px; }
+  html body.tz-type-scope .tz-style-piece .tz-rank-art-main { height:112px; max-width:155px; bottom:6px; }
+  html body.tz-type-scope .tz-style-piece .tz-rank-floor { height:40px; }
+  html body.tz-type-scope .tz-style-piece .tz-rank-body { display:flex; flex-direction:column; flex:1; padding:12px; }
+  html body.tz-type-scope .tz-style-piece h3 { min-height:2.6em; margin:0 0 9px; color:#f8fafc; font:400 16px/1.3 'Thunder Minecraft',monospace !important; overflow-wrap:anywhere; }
+  html body.tz-type-scope .tz-style-piece .tz-rank-price { font-size:20px; }
+  html body.tz-type-scope .tz-style-piece .tz-rank-price-group { margin-top:auto; }
+  html body.tz-type-scope .tz-style-piece .tz-rank-card-actions { padding-top:11px; }
+  html body.tz-type-scope .tz-style-piece .tz-rank-cta { min-height:34px; padding:7px 8px; gap:6px; font-size:10px; letter-spacing:0; }
+  @media(max-width:760px) {
+    html body.tz-type-scope .tz-style-collection { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+    html body.tz-type-scope .tz-style-collection .tz-rank-body { padding:22px 20px 22px 8px; }
+  }
+  @media(max-width:560px) {
+    html body.tz-type-scope .tz-style-collection { grid-template-columns:minmax(0,2fr) minmax(0,3fr); }
+    html body.tz-type-scope .tz-style-collection .tz-rank-visual { min-height:240px; }
+    html body.tz-type-scope .tz-style-collection .tz-rank-art-main { width:calc(100% - 12px); }
+    html body.tz-type-scope .tz-style-collection .tz-rank-body { padding:18px 14px 18px 4px; }
+    html body.tz-type-scope .tz-style-collection h2 { font-size:18px; }
+    html body.tz-type-scope .tz-style-collection .tz-rank-price { font-size:24px; }
+    html body.tz-type-scope .tz-style-collection .tz-rank-cta { padding:10px 8px; gap:5px; font-size:10px; }
+    html body.tz-type-scope .tz-style-grid { grid-auto-columns:160px; gap:12px; }
+  }
+  html body.tz-type-scope #tz-recent-purchases .tz-purchase-pill {
+    display:grid; grid-template-columns:48px max-content; align-items:center; justify-content:start;
+    gap:10px; height:54px; padding:0 10px; box-sizing:border-box; text-align:left;
+  }
+  html body.tz-type-scope #tz-recent-purchases .tz-pp-avatar {
+    display:block; width:48px; height:48px; margin:0; object-fit:contain; object-position:center;
+    align-self:center; filter:none;
+  }
+  html body.tz-type-scope #tz-recent-purchases .tz-pp-content {
+    display:grid; grid-template-columns:max-content; justify-items:start; align-content:center;
+    gap:1px; margin:0; padding:0; text-align:left;
+  }
+  html body.tz-type-scope #tz-recent-purchases .tz-pp-content > span {
+    display:block; margin:0; padding:0; text-align:left; white-space:nowrap; line-height:14px;
+  }
+  html body.tz-type-scope #tz-recent-purchases .tz-pp-name { font-size:12px !important; line-height:16px; }
+  html body.tz-type-scope #tz-recent-purchases .tz-pp-item,
+  html body.tz-type-scope #tz-recent-purchases .tz-pp-price { font-size:11px !important; line-height:14px; }
+  html body.tz-type-scope .tz-season-page { min-width:0; }
+  html body.tz-type-scope .tz-season-page [hidden] { display:none !important; }
+  html body.tz-type-scope .tz-season-banner { cursor:default; }
+  html body.tz-type-scope .tz-season-banner:hover { transform:none; }
+  html body.tz-type-scope .tz-season-banner .tz-rank-body { padding:26px 28px 26px 12px; }
+  html body.tz-type-scope .tz-season-banner .tz-rank-visual { min-height:320px; }
+  html body.tz-type-scope .tz-season-banner h2 { margin-bottom:12px; }
+  html body.tz-type-scope .tz-season-tagline,
+  html body.tz-type-scope .tz-season-summary { margin:0 0 14px; color:#c3cede; font:400 13px/1.7 'Montserrat',sans-serif; overflow-wrap:anywhere; }
+  html body.tz-type-scope .tz-season-dates { display:grid; gap:3px; margin:0 0 15px; color:#bdc9d9; font:500 11px/1.7 'Montserrat',sans-serif; overflow-wrap:anywhere; }
+  html body.tz-type-scope .tz-season-zone { font-size:10px; }
+  html body.tz-type-scope .tz-season-state:empty,
+  html body.tz-type-scope .tz-season-remaining:empty { display:none; }
+  html body.tz-type-scope .tz-season-remaining { color:#ffdb68; font-weight:700; font-variant-numeric:tabular-nums; }
+  html body.tz-type-scope .tz-season-state { color:#d2dbe8; }
+  html body.tz-type-scope .tz-season-page .tz-rank-renewal { margin:7px 0 0; }
+  html body.tz-type-scope .tz-season-buy-control { margin-top:16px; }
+  html body.tz-type-scope .tz-season-page .tz-rank-cta { cursor:pointer; }
+  html body.tz-type-scope .tz-season-page .tz-rank-cta::after { content:none; }
+  html body.tz-type-scope .tz-season-locked { display:block; width:100%; min-height:46px; box-sizing:border-box; padding:11px 15px; border:1px solid #34445b; border-radius:4px; background:#203047; color:#bdc9d9; font:600 12px/1.6 'Montserrat',sans-serif; cursor:default; }
+  html body.tz-type-scope .tz-season-secondary { display:inline-block; align-self:flex-start; min-height:44px; box-sizing:border-box; padding:14px 0 4px; color:#ffdb68; font:600 12px/1.6 'Montserrat',sans-serif; text-decoration:underline; text-underline-offset:4px; }
+  html body.tz-type-scope .tz-season-section { margin:40px 0; min-width:0; }
+  html body.tz-type-scope .tz-season-section > h2 { margin:0 0 20px; color:#f8fafc; font:400 clamp(20px,2.6vw,26px)/1.4 'Thunder Minecraft',monospace !important; scroll-margin-top:24px; }
+  html body.tz-type-scope .tz-season-featured-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; }
+  html body.tz-type-scope .tz-season-featured-card { cursor:default; }
+  html body.tz-type-scope .tz-season-featured-card:hover { transform:none; }
+  html body.tz-type-scope .tz-season-featured-card .tz-rank-visual { height:185px; }
+  html body.tz-type-scope .tz-season-featured-card .tz-rank-art-main { height:160px; max-width:220px; bottom:8px; }
+  html body.tz-type-scope .tz-season-featured-card .tz-rank-body { padding:18px; }
+  html body.tz-type-scope .tz-season-featured-card h3 { margin:10px 0 8px; color:#f8fafc; font:700 15px/1.5 'Montserrat',sans-serif; overflow-wrap:anywhere; }
+  html body.tz-type-scope .tz-season-featured-card p { margin:6px 0 0; color:#bdc9d9; font:400 11px/1.7 'Montserrat',sans-serif; }
+  html body.tz-type-scope .tz-season-track-label { display:block; color:#e7edf5; font:700 10px/1.6 'Montserrat',sans-serif; }
+  html body.tz-type-scope .tz-season-track-label.is-premium { color:#ffdb68; }
+  html body.tz-type-scope .tz-season-preview { margin-top:10px; color:#bdc9d9; font:400 12px/1.7 'Montserrat',sans-serif; }
+  html body.tz-type-scope .tz-season-preview summary { box-sizing:border-box; min-height:44px; padding:12px 0; color:#ffdb68; cursor:pointer; }
+  html body.tz-type-scope .tz-season-track { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; align-items:stretch; }
+  html body.tz-type-scope .tz-season-level { display:grid; grid-template-rows:auto 1fr 1fr; grid-row:span 3; min-width:0; overflow:hidden; border:1px solid #2c3c54; border-radius:7px; background:#111d30; }
+  @supports(grid-template-rows:subgrid) { html body.tz-type-scope .tz-season-level { grid-template-rows:subgrid; row-gap:0; } }
+  html body.tz-type-scope .tz-season-level > header { padding:12px; text-align:center; background:#203047; }
+  html body.tz-type-scope .tz-season-level > header h3 { margin:0; color:#f8fafc; font:700 13px/1.5 'Montserrat',sans-serif; }
+  html body.tz-type-scope .tz-season-level > header p { margin:5px 0 0; color:#c3cede; font:400 10px/1.6 'Montserrat',sans-serif; overflow-wrap:anywhere; }
+  html body.tz-type-scope .tz-season-track-cell { min-width:0; padding:14px 12px; border-top:1px solid #2c3c54; text-align:center; }
+  html body.tz-type-scope .tz-season-track-cell.is-premium { background:rgba(250,204,21,.04); }
+  html body.tz-type-scope .tz-season-track-cell h4 { margin:0 0 10px; color:#e7edf5; font:700 11px/1.5 'Montserrat',sans-serif; }
+  html body.tz-type-scope .tz-season-track-cell.is-premium h4 { color:#ffdb68; }
+  html body.tz-type-scope .tz-season-reward { display:flex; flex-direction:column; align-items:center; gap:6px; margin:0 0 13px; }
+  html body.tz-type-scope .tz-season-reward:last-child { margin-bottom:0; }
+  html body.tz-type-scope .tz-season-reward img { display:block; width:72px; height:72px; max-width:100%; object-fit:contain; }
+  html body.tz-type-scope .tz-season-reward-name { color:#e7edf5; font:500 11px/1.7 'Montserrat',sans-serif; overflow-wrap:anywhere; }
+  html body.tz-type-scope .tz-season-reward-quantity { color:#ffdb68; font:700 11px/1.5 'Montserrat',sans-serif; }
+  html body.tz-type-scope .tz-season-no-reward { margin:20px 0; color:#bdc9d9; font:400 11px/1.7 'Montserrat',sans-serif; }
+  html body.tz-type-scope .tz-season-pagination { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-top:18px; }
+  html body.tz-type-scope .tz-season-pagination button { min-height:44px; padding:10px 16px; border:1px solid #34445b; border-radius:4px; background:#203047; color:#f8fafc; font:700 12px/1.6 'Montserrat',sans-serif; cursor:pointer; }
+  html body.tz-type-scope .tz-season-pagination button:hover:not(:disabled) { background:#263850; }
+  html body.tz-type-scope .tz-season-pagination button:disabled { color:#bdc9d9; opacity:.55; cursor:default; }
+  html body.tz-type-scope .tz-season-pagination > span { color:#bdc9d9; font:500 11px/1.6 'Montserrat',sans-serif; }
+  html body.tz-type-scope .tz-season-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; margin:0; padding:0; list-style:none; }
+  html body.tz-type-scope .tz-season-steps > li { display:flex; align-items:flex-start; gap:12px; min-width:0; padding:18px; border-radius:7px; background:#111d30; }
+  html body.tz-type-scope .tz-season-steps > li > span { display:grid; place-items:center; flex:0 0 30px; height:30px; background:#203047; color:#ffdb68; font:400 19px/1 'Thunder Minecraft',monospace !important; }
+  html body.tz-type-scope .tz-season-steps h3 { margin:0 0 6px; color:#f8fafc; font:700 13px/1.5 'Montserrat',sans-serif; }
+  html body.tz-type-scope .tz-season-steps p { margin:0; color:#bdc9d9; font:400 12px/1.7 'Montserrat',sans-serif; overflow-wrap:anywhere; }
+  html body.tz-type-scope .tz-season-condition { border-top:1px solid #2c3c54; color:#bdc9d9; font:400 13px/1.8 'Montserrat',sans-serif; }
+  html body.tz-type-scope .tz-season-condition summary { min-height:44px; box-sizing:border-box; padding:14px 4px; color:#f8fafc; font-weight:600; cursor:pointer; }
+  html body.tz-type-scope .tz-season-condition p { margin:0; padding:0 4px 18px; overflow-wrap:anywhere; }
+  html body.tz-type-scope .tz-season-help,
+  html body.tz-type-scope .tz-season-catalogue-note { color:#bdc9d9; font:400 12px/1.8 'Montserrat',sans-serif; }
+  html body.tz-type-scope .tz-season-help a { color:#ffdb68; text-decoration:underline; text-underline-offset:4px; }
+  html body.tz-type-scope .tz-season-final { display:flex; align-items:center; justify-content:space-between; gap:24px; margin:36px 0 32px; padding:24px; border-radius:8px; background:#18263a; }
+  html body.tz-type-scope .tz-season-final h2 { margin:7px 0 0; color:#f8fafc; font:400 22px/1.4 'Thunder Minecraft',monospace !important; overflow-wrap:anywhere; }
+  html body.tz-type-scope .tz-season-final p { margin:8px 0 0; color:#bdc9d9; font:400 11px/1.7 'Montserrat',sans-serif; overflow-wrap:anywhere; }
+  html body.tz-type-scope .tz-season-final-actions { flex:0 1 300px; min-width:0; }
+  html body.tz-type-scope .tz-season-final-actions .tz-rank-price { font-size:28px; }
+  html body.tz-type-scope .tz-season-page :is(a,button,summary):focus-visible,
+  html body.tz-type-scope #tzSeasonRewards:focus-visible { outline:2px solid #ffdb68; outline-offset:3px; }
+  @media(max-width:1100px) {
+    html body.tz-type-scope .tz-season-featured-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    html body.tz-type-scope .tz-season-track { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  }
+  @media(max-width:760px) {
+    html body.tz-type-scope .tz-season-banner { grid-template-columns:minmax(0,1fr); }
+    html body.tz-type-scope .tz-season-banner .tz-rank-visual { height:230px; min-height:0; }
+    html body.tz-type-scope .tz-season-banner .tz-rank-body { padding:24px; }
+    html body.tz-type-scope .tz-season-track { display:block; }
+    html body.tz-type-scope .tz-season-level { display:block; margin-bottom:16px; }
+    html body.tz-type-scope .tz-season-track-cell { display:block; text-align:left; }
+    html body.tz-type-scope .tz-season-reward { flex-direction:row; justify-content:flex-start; text-align:left; }
+    html body.tz-type-scope .tz-season-reward img { flex:0 0 56px; width:56px; height:56px; }
+    html body.tz-type-scope .tz-season-reward-quantity { flex:0 0 auto; }
+    html body.tz-type-scope .tz-season-steps { grid-template-columns:minmax(0,1fr); gap:12px; }
+    html body.tz-type-scope .tz-season-final { flex-direction:column; align-items:stretch; }
+    html body.tz-type-scope .tz-season-final-actions { flex:none; }
+  }
+  @media(max-width:400px) {
+    html body.tz-type-scope .tz-season-featured-grid { grid-template-columns:minmax(0,1fr); }
+    html body.tz-type-scope .tz-season-pagination { justify-content:flex-start; }
+    html body.tz-type-scope .tz-season-pagination > span { order:3; flex-basis:100%; }
+  }
+  html body.tz-type-scope .tz-rank-cta:disabled,
+  html body.tz-type-scope .tz-btn-buy:disabled { cursor:not-allowed; opacity:.55; }
+</style>
+
+<style>
+
+  /* Portada: cinco cards mayores en una única fila de escritorio. */
+  html body.tz-type-scope .tz-main-categories { grid-template-columns:repeat(5,minmax(0,1fr));max-width:1720px;gap:16px;padding:0 28px; }
+  html body.tz-type-scope .tz-main-categories>.tz-entry-category { min-height:425px; }
+  html body.tz-type-scope .tz-entry-full-catalog .tz-entry-category-title { text-transform:none; }
+  .tz-entry-full-art {position:absolute;left:6%;bottom:14px;width:88%;height:auto;max-height:240px;filter:drop-shadow(0 15px 10px #030b1f66);transition:transform .2s;}
+  .tz-entry-full-catalog:hover .tz-entry-full-art {transform:translateY(-5px);}
+  @media(max-width:1200px) and (min-width:761px){html body.tz-type-scope .tz-main-categories {display:flex;overflow-x:auto;gap:15px;max-width:none;scroll-snap-type:x proximity;scrollbar-width:thin;padding-bottom:12px;}html body.tz-type-scope .tz-main-categories>.tz-entry-category {flex:0 0 270px;scroll-snap-align:start;}}
+  @media(max-width:760px){html body.tz-type-scope .tz-main-categories {grid-template-columns:repeat(2,minmax(0,1fr));max-width:700px;gap:12px;padding:0 16px;}html body.tz-type-scope .tz-main-categories>.tz-entry-category {min-height:315px;}html body.tz-type-scope .tz-main-categories>.tz-entry-full-catalog {grid-column:1/-1;min-height:250px;}.tz-entry-full-art {width:190px;left:auto;right:10px;bottom:10px;}}
+
+</style>
+
+<style>
+  /* Portada 1 + 3 + 1: Packs, banner de Eventos y Catalogo Completo. */
+  html body.tz-type-scope nav.tz-home-featured-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible;scroll-snap-type:none;}
+  html body.tz-type-scope nav.tz-home-featured-row>.tz-entry-event-feature{grid-column:2/span 3;align-items:center;justify-content:center;padding:35px;text-align:center;}
+  html body.tz-type-scope nav.tz-home-featured-row>.tz-entry-full-catalog{grid-column:5;}
+  html body.tz-type-scope nav.tz-home-featured-row>.tz-entry-event-feature .tz-entry-category-title{font-size:clamp(30px,4vw,56px);}
+  html body.tz-type-scope nav.tz-home-featured-row>.tz-entry-event-feature .tz-entry-pass-countdown{max-width:330px;align-self:center;margin:0 auto;gap:8px;}
+  html body.tz-type-scope nav.tz-home-featured-row>.tz-entry-event-feature .tz-entry-pass-countdown strong{font-size:23px;}
+  @media(max-width:760px){html body.tz-type-scope nav.tz-home-featured-row{grid-template-columns:repeat(2,minmax(0,1fr));}html body.tz-type-scope nav.tz-home-featured-row>.tz-entry-event-feature{order:-1;grid-column:1/-1;min-height:275px;padding:28px;}html body.tz-type-scope nav.tz-home-featured-row>.tz-entry-full-catalog{grid-column:auto;min-height:315px;}html body.tz-type-scope nav.tz-home-featured-row .tz-entry-full-art{width:88%;right:auto;left:6%;}}
+</style>
+
+<style>
+  /* Packs reutiliza los zafiros en espejo; catálogo usa el libro original. */
+  html body.tz-type-scope #tzStyleCategoryLink .tz-entry-category-image,
+  html body.tz-type-scope #tzStyleCategoryLink .tz-entry-category-echo{transform:scaleX(-1)!important;}
+  html body.tz-type-scope nav.tz-home-featured-row>.tz-entry-event-feature .tz-entry-season-status{align-self:center;text-align:center;}
+</style>
+
+<style>
+  /* Eventos: título arriba y centrado; naranja Halloween con trama y telarañas sutiles. */
+  html body.tz-type-scope nav.tz-home-featured-row>.tz-entry-event-feature,
+  html body.tz-type-scope nav.tz-home-featured-row>.tz-entry-event-feature:hover{
+    justify-content:flex-start;align-items:center;text-align:center;
+    background:radial-gradient(ellipse at 50% 0,rgba(255,206,105,.38),transparent 65%),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20900%20420%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%233b1407%22%20stroke-width%3D%221.2%22%20opacity%3D%22.18%22%3E%3Cpath%20d%3D%22M0%200L190%200M0%200L175%2070M0%200L130%20130M0%200L65%20175M0%200V190M35%200Q35%2018%2032%2013Q23%2031%2024%2024Q10%2038%2012%2032Q3%2035%200%2035M75%200Q74%2031%2069%2028Q53%2064%2053%2053Q24%2083%2027%2069Q6%2075%200%2075M120%200Q116%2049%20111%2044Q82%20103%2085%2085Q38%20128%2043%20111Q8%20119%200%20120M170%200Q161%2071%20157%2063Q113%20145%20120%20120Q54%20178%2061%20157Q11%20169%200%20170%22%2F%3E%3Cpath%20d%3D%22M900%20420L750%20420M900%20420L765%20360M900%20420L800%20320M900%20420L845%20275M900%20420V260M860%20420Q865%20397%20866%20406Q876%20385%20876%20396Q888%20381%20886%20386Q895%20380%20900%20380M810%20420Q818%20374%20817%20383Q839%20346%20836%20356Q870%20323%20863%20337Q889%20328%20900%20330%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/100% 100% no-repeat,repeating-linear-gradient(0deg,transparent 0 3px,rgba(65,19,4,.035) 3px 4px),linear-gradient(135deg,#ed8a22 0%,#d66616 52%,#9d3c15 100%);
+  }
+  html body.tz-type-scope nav.tz-home-featured-row>.tz-entry-event-feature .tz-entry-category-title{color:#fff0d4;text-shadow:2px 2px 0 rgba(73,23,6,.4);}
+</style>
+
+<style>
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-entry-category-title{display:block;align-self:center;width:100%;margin:0;text-align:center;font-family:'Montserrat',sans-serif!important;font-weight:400!important;font-size:clamp(44px,5vw,72px);line-height:1.15;letter-spacing:1px;text-transform:none;}
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-entry-pass-countdown{align-self:center;margin:4px auto 0;}
+</style>
+
+<style>
+  /* Halloween: título naranja luminoso y contador integrado, sin placas. */
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink{gap:3px;}
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-entry-category-title{color:#ffb329;-webkit-text-stroke:1.1px #682207;text-shadow:0 3px 0 #682207,0 0 15px rgba(255,177,38,.25);}
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-entry-pass-countdown{margin:0 auto;gap:10px;}
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-entry-pass-countdown>span{background:transparent;border:0;box-shadow:none;padding:2px 3px;gap:2px;}
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink .tz-entry-pass-countdown strong{color:#fff4d7;text-shadow:0 2px 2px #64230999;}
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink .tz-entry-pass-countdown small{color:#ffe6b7;text-shadow:0 1px 1px #64230999;}
+</style>
+
+<style>
+  /* Variante plana y compacta: título limpio y contador 12d 13h 15m 12s. */
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-entry-category-title{font-family:'Montserrat',sans-serif!important;font-weight:800!important;font-size:clamp(32px,4vw,54px);line-height:1.15;letter-spacing:1.5px;color:#ffd078;text-transform:uppercase;-webkit-text-stroke:0!important;text-shadow:none!important;filter:none;}
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-entry-pass-countdown{display:inline-flex;flex-wrap:nowrap;align-items:baseline;justify-content:center;width:auto;max-width:100%;gap:14px;margin:4px auto 0;}
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-entry-pass-countdown>span{display:inline-flex;flex-direction:row;align-items:baseline;justify-content:center;gap:0;padding:0;margin:0;border:0;background:none;box-shadow:none;white-space:nowrap;}
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink .tz-entry-pass-countdown strong,
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink .tz-entry-pass-countdown small{display:inline;color:#fff1d2;font:600 22px/1.3 'Plus Jakarta Sans',sans-serif;font-variant-numeric:tabular-nums;letter-spacing:0;text-transform:none;text-shadow:none!important;box-shadow:none!important;-webkit-text-stroke:0!important;filter:none!important;}
+  @media(max-width:760px){html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-entry-pass-countdown{gap:11px;}html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink .tz-entry-pass-countdown strong,html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink .tz-entry-pass-countdown small{font-size:19px;}}
+</style>
+
+<style>
+  /* Render central: reserva espacio para el título y el contador. */
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-halloween-render{
+    position:absolute;z-index:1;left:50%;bottom:0;transform:translateX(-50%);display:block;
+    width:min(86%,660px);height:calc(100% - 145px);max-width:none;object-fit:contain;object-position:center bottom;
+    margin:0;padding:0;border:0;background:transparent;box-shadow:none;pointer-events:none;
+  }
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-entry-category-title,
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-entry-pass-countdown,
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-entry-season-status{position:relative;z-index:2;}
+  @media(max-width:760px){html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-halloween-render{width:94%;height:calc(100% - 104px);}}
+</style>
+
+<style>
+  /* Halloween integrado en la estética Minecraft, sin relieve en las letras. */
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink{padding-top:24px;}
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-entry-category-title{font-family:'Thunder Minecraft',monospace!important;font-weight:400!important;font-size:clamp(30px,3.4vw,48px);line-height:1.18;letter-spacing:0;text-transform:none;-webkit-text-stroke:0!important;text-shadow:none!important;}
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-entry-pass-countdown{width:fit-content;margin:6px auto 0;padding:8px 16px;border:0;border-radius:0;background:rgba(0,0,0,.58);box-shadow:none;gap:12px;}
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink .tz-entry-pass-countdown strong,
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink .tz-entry-pass-countdown small{font-family:'Thunder Minecraft',monospace!important;font-size:18px;line-height:1.2;font-weight:400!important;letter-spacing:0;text-shadow:none!important;}
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-halloween-render{width:min(94%,760px);height:calc(100% - 110px);bottom:-15px;}
+  @media(max-width:760px){html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink{padding-top:22px;}html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-halloween-render{width:98%;height:calc(100% - 90px);bottom:-12px;}html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-entry-pass-countdown{padding:7px 12px;gap:10px;}html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink .tz-entry-pass-countdown strong,html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink .tz-entry-pass-countdown small{font-size:16px;}}
+</style>
+
+<style>
+  /* Halloween: título vivo sobre un cielo oscuro y bruma cálida. */
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink,
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink:hover{
+    gap:0;
+    background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20900%20420%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23cf7b31%22%20stroke-width%3D%221.2%22%20opacity%3D%22.18%22%3E%3Cpath%20d%3D%22M0%200L190%200M0%200L175%2070M0%200L130%20130M0%200L65%20175M0%200V190M35%200Q35%2018%2032%2013Q23%2031%2024%2024Q10%2038%2012%2032Q3%2035%200%2035M75%200Q74%2031%2069%2028Q53%2064%2053%2053Q24%2083%2027%2069Q6%2075%200%2075M120%200Q116%2049%20111%2044Q82%20103%2085%2085Q38%20128%2043%20111Q8%20119%200%20120M170%200Q161%2071%20157%2063Q113%20145%20120%20120Q54%20178%2061%20157Q11%20169%200%20170%22%2F%3E%3Cpath%20d%3D%22M900%20420L750%20420M900%20420L765%20360M900%20420L800%20320M900%20420L845%20275M900%20420V260M860%20420Q865%20397%20866%20406Q876%20385%20876%20396Q888%20381%20886%20386Q895%20380%20900%20380M810%20420Q818%20374%20817%20383Q839%20346%20836%20356Q870%20323%20863%20337Q889%20328%20900%20330%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/100% 100% no-repeat,
+      radial-gradient(ellipse at 50% 100%,rgba(212,74,10,.4),transparent 65%),
+      linear-gradient(180deg,rgba(17,10,29,.4),rgba(5,9,20,.88)),
+      url("{{ asset('thunder-night-clouds.png') }}") center/cover no-repeat,
+      linear-gradient(135deg,#35203e,#101625 65%,#301b29);
+  }
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-entry-category-title{color:#ff8a00;text-transform:uppercase!important;line-height:1.08;}
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-entry-pass-countdown{margin-top:0;background:rgba(0,0,0,.64);}
+</style>
+
+<style>
+  /* Fondo naranja obligatorio: textura oscura ligera sin apagar el color principal. */
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink,
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink:hover{
+    background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20900%20420%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%233b1407%22%20stroke-width%3D%221.2%22%20opacity%3D%22.18%22%3E%3Cpath%20d%3D%22M0%200L190%200M0%200L175%2070M0%200L130%20130M0%200L65%20175M0%200V190M35%200Q35%2018%2032%2013Q23%2031%2024%2024Q10%2038%2012%2032Q3%2035%200%2035M75%200Q74%2031%2069%2028Q53%2064%2053%2053Q24%2083%2027%2069Q6%2075%200%2075M120%200Q116%2049%20111%2044Q82%20103%2085%2085Q38%20128%2043%20111Q8%20119%200%20120M170%200Q161%2071%20157%2063Q113%20145%20120%20120Q54%20178%2061%20157Q11%20169%200%20170%22%2F%3E%3Cpath%20d%3D%22M900%20420L750%20420M900%20420L765%20360M900%20420L800%20320M900%20420L845%20275M900%20420V260M860%20420Q865%20397%20866%20406Q876%20385%20876%20396Q888%20381%20886%20386Q895%20380%20900%20380M810%20420Q818%20374%20817%20383Q839%20346%20836%20356Q870%20323%20863%20337Q889%20328%20900%20330%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/100% 100% no-repeat,
+      radial-gradient(ellipse at 50% 80%,rgba(255,165,46,.3),transparent 70%),
+      repeating-linear-gradient(0deg,transparent 0 3px,rgba(74,24,6,.035) 3px 4px),
+      linear-gradient(135deg,#c45b16 0%,#a94310 52%,#b84e13 100%);
+  }
+  @media(min-width:761px){
+    html body.tz-type-scope nav.tz-home-featured-row{grid-template-columns:minmax(0,1fr) minmax(0,2.3fr) minmax(0,1fr);}
+    html body.tz-type-scope nav.tz-home-featured-row>.tz-entry-event-feature{grid-column:2;}
+    html body.tz-type-scope nav.tz-home-featured-row>.tz-entry-full-catalog{grid-column:3;}
+  }
+</style>
+
+<style>
+  /* Los laterales conservan su ancho original: el recorte central queda libre a los extremos. */
+  @media(min-width:761px){
+    html body.tz-type-scope nav.tz-home-featured-row{
+      grid-template-columns:calc(20% - 12.8px) calc(52% - 1.28px) calc(20% - 12.8px);
+      justify-content:center;gap:16px;
+    }
+  }
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink,
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink:hover{
+    background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20900%20420%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%233b1407%22%20stroke-width%3D%221.2%22%20opacity%3D%22.18%22%3E%3Cpath%20d%3D%22M0%200L190%200M0%200L175%2070M0%200L130%20130M0%200L65%20175M0%200V190M35%200Q35%2018%2032%2013Q23%2031%2024%2024Q10%2038%2012%2032Q3%2035%200%2035M75%200Q74%2031%2069%2028Q53%2064%2053%2053Q24%2083%2027%2069Q6%2075%200%2075M120%200Q116%2049%20111%2044Q82%20103%2085%2085Q38%20128%2043%20111Q8%20119%200%20120M170%200Q161%2071%20157%2063Q113%20145%20120%20120Q54%20178%2061%20157Q11%20169%200%20170%22%2F%3E%3Cpath%20d%3D%22M900%20420L750%20420M900%20420L765%20360M900%20420L800%20320M900%20420L845%20275M900%20420V260M860%20420Q865%20397%20866%20406Q876%20385%20876%20396Q888%20381%20886%20386Q895%20380%20900%20380M810%20420Q818%20374%20817%20383Q839%20346%20836%20356Q870%20323%20863%20337Q889%20328%20900%20330%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/100% 100% no-repeat,
+      linear-gradient(180deg,rgba(62,13,0,.22),transparent 40%),
+      radial-gradient(ellipse at 50% 85%,rgba(255,186,54,.42),transparent 65%),
+      repeating-linear-gradient(0deg,transparent 0 3px,rgba(74,24,6,.035) 3px 4px),
+      linear-gradient(125deg,#db5c0e 0%,#fb7b12 52%,#bb3807 100%);
+  }
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-halloween-render{
+    filter:drop-shadow(0 0 10px rgba(255,210,102,.45)) drop-shadow(0 0 25px rgba(255,137,24,.22));
+  }
+</style>
+
+<style>
+  /* Título coherente con las cards laterales y contador limpio y legible. */
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-entry-category-title{font-family:'Montserrat',sans-serif!important;font-weight:800!important;color:#0b0f19;font-size:clamp(34px,4vw,52px);line-height:1.1;text-transform:uppercase!important;}
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink .tz-entry-pass-countdown strong,
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink .tz-entry-pass-countdown small{font-family:'Plus Jakarta Sans',sans-serif!important;font-weight:600!important;font-size:17px;line-height:1.4;font-variant-numeric:tabular-nums;}
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-halloween-render-echo{position:absolute;z-index:0;display:block;left:50%;bottom:-58px;transform:translateX(-50%);width:min(118%,950px);height:calc(100% - 25px);max-width:none;object-fit:contain;object-position:center bottom;opacity:.11;filter:none;pointer-events:none;}
+  .tz-home-catalog-bar{display:flex;align-items:center;gap:20px;width:calc(92% - 46.4px);max-width:1536px;margin:25px auto 20px;padding:12px 0;box-sizing:border-box;}
+  .tz-home-catalog-label{display:inline-flex;align-items:center;gap:10px;flex:0 0 auto;color:#e7effb;font:600 14px/1.5 'Plus Jakarta Sans',sans-serif;text-decoration:none;}
+  .tz-home-catalog-label:hover{color:#facc15;}
+  .tz-home-catalog-label svg{color:#facc15;flex-shrink:0;}
+  .tz-home-catalog-divider{display:block;flex:0 0 1px;width:1px;height:27px;background:#a6bdd233;}
+  .tz-home-category-shortcuts{display:flex;align-items:center;flex-wrap:nowrap;gap:10px;min-width:0;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#3c526f transparent;padding:4px;}
+  .tz-home-category-shortcuts>a{display:grid;place-items:center;flex:0 0 39px;width:39px;height:39px;border:1px solid transparent;border-radius:5px;background:transparent;color:#a8bed8;text-decoration:none;transition:background .18s,color .18s;}
+  .tz-home-category-shortcuts>a:hover{background:#ffffff0d;color:#facc15;}
+  .tz-home-category-shortcuts>a:focus-visible,.tz-home-catalog-label:focus-visible{outline:2px solid #facc15;outline-offset:2px;}
+  .tz-home-category-icon{display:flex;align-items:center;justify-content:center;}
+  .tz-home-category-icon svg{display:block;width:23px;height:23px;}
+  .tz-home-category-empty{color:#8da3bf;font:400 12px/1.5 'Plus Jakarta Sans',sans-serif;}
+  @media(max-width:760px){.tz-home-catalog-bar{width:calc(100% - 32px);max-width:668px;gap:12px;margin-top:18px;margin-bottom:14px;}.tz-home-catalog-label{font-size:12px;gap:7px;}.tz-home-category-shortcuts{gap:5px;}.tz-home-category-shortcuts>a{flex-basis:35px;width:35px;height:35px;}html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink .tz-entry-pass-countdown strong,html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink .tz-entry-pass-countdown small{font-size:16px;}}
+</style>
+
+<style>
+  /* Accesos de categoría grandes, con icono cuadrado y nombre siempre visible. */
+  .tz-home-catalog-bar{align-items:center;gap:22px;}
+  .tz-home-catalog-divider{height:76px;}
+  .tz-home-category-shortcuts{flex:1 1 0%;display:flex;justify-content:space-between;gap:14px;padding:5px;}
+  .tz-home-category-shortcuts>a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;flex:1 0 100px;min-width:100px;width:auto;height:120px;padding:12px;border:1px solid #30445e;border-radius:4px;background:#13233a;box-sizing:border-box;}
+  .tz-home-category-shortcuts>a:hover{background:#1e3552;color:#facc15;border-color:#65714b;}
+  .tz-home-category-shortcuts .tz-home-category-icon{display:grid;place-items:center;width:58px;height:58px;flex:0 0 58px;border-radius:3px;background:#203954;color:#ffda70;}
+  .tz-home-category-shortcuts .tz-home-category-icon svg{width:39px;height:39px;}
+  .tz-home-category-name{display:block;width:100%;color:#e4edf9;font:600 12px/1.4 'Plus Jakarta Sans',sans-serif;text-align:center;overflow-wrap:anywhere;}
+  .tz-home-category-shortcuts>a:hover .tz-home-category-name{color:#ffdf82;}
+  @media(max-width:760px){.tz-home-catalog-bar{gap:12px;}.tz-home-catalog-divider{height:65px;}.tz-home-category-shortcuts{gap:9px;}.tz-home-category-shortcuts>a{flex:1 0 96px;min-width:96px;height:110px;padding:10px;gap:8px;}.tz-home-category-shortcuts .tz-home-category-icon{width:50px;height:50px;flex-basis:50px;}.tz-home-category-shortcuts .tz-home-category-icon svg{width:33px;height:33px;}.tz-home-category-name{font-size:11px;}}
+</style>
+
+<style>
+  /* Categorías integradas con la estética de botones Thunder, sin doble recuadro. */
+  .tz-home-catalog-bar{display:block;margin-bottom:16px;}
+  .tz-home-category-shortcuts{gap:13px;padding:4px 2px;}
+  .tz-home-category-shortcuts>a{position:relative;display:flex;flex-direction:row;justify-content:center;align-items:center;flex:1 0 140px;min-width:140px;width:auto;height:76px;padding:14px 18px;gap:12px;border:1px solid #38506d;border-bottom:3px solid #0a1628;border-radius:3px;background:linear-gradient(145deg,#1b304b,#14253d);box-shadow:inset 0 1px 0 #a5c0e416;transition:transform .18s,background .18s,border-color .18s;}
+  .tz-home-category-shortcuts>a:hover{transform:translateY(-2px);background:linear-gradient(145deg,#263f5c,#1a304a);border-color:#7f713d;border-bottom-color:#0a1628;}
+  .tz-home-category-shortcuts .tz-home-category-icon{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;background:transparent;border:0;border-radius:0;color:#facc15;}
+  .tz-home-category-shortcuts .tz-home-category-icon svg{width:32px;height:32px;}
+  .tz-home-category-name{width:auto;color:#e5edf9;font:800 12px/1.5 'Montserrat',sans-serif;text-align:left;text-transform:uppercase;letter-spacing:.4px;}
+  .tz-home-store-cta{display:flex;align-items:center;justify-content:center;min-height:135px;margin:8px 0 24px;padding:28px 24px;box-sizing:border-box;background:#18263a;box-shadow:0 0 0 100vmax #18263a;clip-path:inset(0 -100vmax);}
+  html body.tz-type-scope .tz-home-store-cta-button{display:flex;align-items:center;justify-content:center;width:min(410px,100%);min-height:64px;padding:17px 30px;border:1px solid #ffde74;border-bottom:4px solid #a97a0a;border-radius:3px;background:linear-gradient(145deg,#ffdb45,#facc15);color:#111c2d;font:400 23px/1.2 'Thunder Minecraft',monospace;text-decoration:none;text-align:center;letter-spacing:0;text-transform:uppercase;cursor:pointer;transition:background .18s,transform .18s;}
+  html body.tz-type-scope .tz-home-store-cta-button:hover{background:#ffe366;transform:translateY(-2px);}
+  html body.tz-type-scope .tz-home-store-cta-button:focus-visible{outline:2px solid #fff1b4;outline-offset:4px;}
+  html body.tz-type-scope .tz-home-store-cta-button:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+  @media(max-width:760px){.tz-home-category-shortcuts{gap:9px;}.tz-home-category-shortcuts>a{flex-basis:145px;min-width:145px;height:68px;padding:12px;gap:9px;}.tz-home-category-shortcuts .tz-home-category-icon{flex-basis:34px;width:34px;height:34px;}.tz-home-category-shortcuts .tz-home-category-icon svg{width:29px;height:29px;}.tz-home-category-name{font-size:11px;}.tz-home-store-cta{min-height:120px;padding:25px 20px;margin-bottom:20px;}html body.tz-type-scope .tz-home-store-cta-button{min-height:59px;font-size:21px;}}
+  @media(prefers-reduced-motion:reduce){.tz-home-category-shortcuts>a,html body.tz-type-scope .tz-home-store-cta-button{transition:none;}}
+</style>
+
+<style>
+  /* Niebla con volutas definidas: textura estática, desplazamiento por composición. */
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink::before,
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink::after{
+    content:'';position:absolute;inset:28% -33% -18%;pointer-events:none;border:0;border-radius:0;
+    background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201400%20460%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22smoke%22%20x%3D%22-20%25%22%20y%3D%22-60%25%22%20width%3D%22140%25%22%20height%3D%22220%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.008%20.035%22%20numOctaves%3D%222%22%20seed%3D%227%22%20result%3D%22noise%22%2F%3E%3CfeDisplacementMap%20in%3D%22SourceGraphic%22%20in2%3D%22noise%22%20scale%3D%2234%22%20xChannelSelector%3D%22R%22%20yChannelSelector%3D%22G%22%2F%3E%3CfeGaussianBlur%20stdDeviation%3D%227%22%2F%3E%3C%2Ffilter%3E%3Cfilter%20id%3D%22soft%22%3E%3CfeGaussianBlur%20stdDeviation%3D%2217%22%2F%3E%3C%2Ffilter%3E%3ClinearGradient%20id%3D%22fade%22%3E%3Cstop%20stop-color%3D%22white%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%22.16%22%20stop-color%3D%22white%22%2F%3E%3Cstop%20offset%3D%22.84%22%20stop-color%3D%22white%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22white%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3Cmask%20id%3D%22edge%22%3E%3Cpath%20fill%3D%22url%28%23fade%29%22%20d%3D%22M0%200h1400v460H0z%22%2F%3E%3C%2Fmask%3E%3C%2Fdefs%3E%3Cg%20mask%3D%22url%28%23edge%29%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Cg%20filter%3D%22url%28%23soft%29%22%20stroke%3D%22%23f2dfc9%22%20opacity%3D%22.42%22%3E%3Cpath%20d%3D%22M-100%20330C120%20200%20220%20380%20430%20255S700%20145%20890%20255s350%2020%20610-95%22%20stroke-width%3D%2265%22%2F%3E%3Cpath%20d%3D%22M-100%20420C130%20320%20290%20450%20490%20340s310-80%20500-35%20260-55%20500-10%22%20stroke-width%3D%2255%22%2F%3E%3C%2Fg%3E%3Cg%20filter%3D%22url%28%23smoke%29%22%20stroke%3D%22%23fff1dd%22%3E%3Cpath%20d%3D%22M-80%20300C120%20180%20230%20340%20410%20235S680%20140%20850%20225s360%2045%20620-100%22%20stroke-width%3D%2223%22%20opacity%3D%22.62%22%2F%3E%3Cpath%20d%3D%22M-60%20400C140%20280%20290%20430%20480%20325s290-75%20460-35%20330-60%20500-20%22%20stroke-width%3D%2217%22%20opacity%3D%22.5%22%2F%3E%3Cpath%20d%3D%22M150%20160C330%20110%20350%20220%20510%20175s220-55%20350%200%22%20stroke-width%3D%2212%22%20opacity%3D%22.35%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-size:100% 100%;background-repeat:no-repeat;
+    filter:none;mix-blend-mode:screen;transform-origin:center;will-change:transform;
+  }
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink::before{
+    z-index:0;opacity:.62;animation:tzHalloweenFogLeft 9s ease-in-out -3s infinite alternate;
+  }
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink::after{
+    z-index:1;opacity:.38;animation:tzHalloweenFogRight 13s ease-in-out -7s infinite alternate;
+  }
+  @keyframes tzHalloweenFogLeft{from{transform:translate3d(-11%,3%,0) scale(1.02)}to{transform:translate3d(12%,-3%,0) scale(1.08)}}
+  @keyframes tzHalloweenFogRight{from{transform:translate3d(13%,-3%,0) scaleX(-1)}to{transform:translate3d(-12%,4%,0) scaleX(-1)}}
+  @media(prefers-reduced-motion:reduce){html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink::before,html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink::after{animation:none;will-change:auto;}}
+</style>
+
+<style>
+  /* La niebla y el eco quedan al fondo; Jack se superpone ligeramente al contador. */
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink::before,
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink::after{z-index:0;}
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-halloween-render-echo{z-index:0;}
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-entry-category-title,
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-entry-pass-countdown{z-index:2;}
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-halloween-render{z-index:3;width:min(100%,850px);height:calc(100% - 50px);bottom:-30px;}
+  /* Cuadrados reales con texto completo, sin elipsis ni recortes. */
+  .tz-home-category-shortcuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));align-items:stretch;justify-content:space-between;gap:18px;overflow:visible;padding:5px;}
+  .tz-home-category-shortcuts>a{display:flex;flex-direction:column;justify-content:center;align-items:center;justify-self:center;gap:12px;flex:none;width:100%;max-width:164px;min-width:0;height:auto;min-height:0;aspect-ratio:1;padding:18px 12px;box-sizing:border-box;overflow:visible;border-radius:3px;}
+  .tz-home-category-shortcuts .tz-home-category-icon{flex:0 0 42px;width:42px;height:42px;}
+  .tz-home-category-shortcuts .tz-home-category-icon svg{width:36px;height:36px;}
+  .tz-home-category-name{display:block;width:100%;max-width:100%;height:auto;min-height:0;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;word-break:normal;line-height:1.45;text-align:center;}
+  /* CTA editorial con el mismo encabezado Minecraft de los apartados de la tienda. */
+  .tz-home-store-cta{flex-direction:column;gap:18px;min-height:0;padding:38px 24px 40px;text-align:center;}
+  html body.tz-type-scope .tz-home-store-cta>h2{display:inline-block;max-width:100%;margin:0;padding:11px 22px;background:rgba(0,0,0,.48);color:#fff;font-family:'Thunder Minecraft',monospace!important;font-size:clamp(1.4rem,3vw,1.8rem);font-weight:400!important;line-height:1.25;letter-spacing:0;text-transform:none;text-shadow:2px 2px 0 #0006;box-sizing:border-box;}
+  .tz-home-store-cta>p{max-width:640px;margin:0;color:#c1cee0;font:400 14px/1.8 'Plus Jakarta Sans',sans-serif;}
+  .tz-home-store-cta>.tz-home-store-cta-button{margin-top:3px;}
+  @media(max-width:760px){html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-halloween-render{width:100%;height:calc(100% - 42px);bottom:-24px;}.tz-home-category-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}.tz-home-category-shortcuts>a{flex:none;max-width:none;min-width:0;width:100%;height:auto;aspect-ratio:1;padding:15px 10px;gap:10px;}.tz-home-category-name{font-size:11px;}.tz-home-store-cta{padding:30px 20px 32px;gap:16px;}.tz-home-store-cta>p{font-size:12px;}}
+</style>
+
+<style>
+  /* Alturas explícitas: el contenido no puede alargar una de las tres cards. */
+  html body.tz-type-scope nav.tz-home-featured-row>.tz-entry-category{height:425px;min-height:425px;max-height:425px;box-sizing:border-box;align-self:stretch;}
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-entry-category-title{font-family:'Thunder Haunted',fantasy!important;font-weight:400!important;font-synthesis:none;font-size:clamp(38px,4.5vw,60px);line-height:1.1;letter-spacing:1px;text-transform:uppercase!important;}
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-entry-pass-countdown{position:absolute;z-index:4;left:20px;bottom:18px;right:auto;top:auto;display:inline-flex;align-items:center;justify-content:flex-start;width:auto;max-width:calc(100% - 40px);margin:0;padding:7px 10px;gap:7px;background:rgba(0,0,0,.6);}
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink .tz-entry-pass-countdown strong,
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink .tz-entry-pass-countdown small{font-family:'Plus Jakarta Sans',sans-serif!important;font-weight:600!important;font-size:13px;line-height:1.3;color:#fff0d0;}
+  .tz-countdown-clock{display:block;flex:0 0 16px;width:16px;height:16px;color:#ffdc87;}
+  @media(max-width:760px){html body.tz-type-scope nav.tz-home-featured-row>.tz-entry-category{height:350px;min-height:350px;max-height:350px;}html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-entry-pass-countdown{left:14px;bottom:14px;max-width:calc(100% - 28px);padding:6px 8px;gap:6px;}html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink .tz-entry-pass-countdown strong,html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink .tz-entry-pass-countdown small{font-size:12px;}}
+</style>
+
+<style>
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-entry-category-title{font-size:clamp(48px,5.6vw,78px);font-weight:700!important;font-synthesis:weight;-webkit-text-stroke:.45px currentColor;line-height:1.05;}
+  @media(max-width:760px){html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-entry-category-title{font-size:clamp(42px,8vw,58px);}}
+</style>
+
+<style>
+  /* Fuente gótica de trazos limpios y grosor natural. */
+  html body.tz-type-scope nav.tz-home-featured-row>.tz-entry-category{height:400px;min-height:400px;max-height:400px;}
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-entry-category-title{font-family:'Thunder Haunted',fantasy!important;font-size:clamp(56px,6.4vw,88px);font-weight:400!important;font-synthesis:none;-webkit-text-stroke:0!important;text-shadow:none!important;line-height:1;letter-spacing:1px;}
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-entry-pass-countdown{position:relative;order:-1;z-index:4;left:auto;right:auto;top:auto;bottom:auto;align-self:center;justify-content:center;margin:0 auto 8px;padding:0;border:0;background:transparent;box-shadow:none;gap:7px;}
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink .tz-entry-pass-countdown strong,
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink .tz-entry-pass-countdown small{color:#ffc17e;font-size:14px;font-weight:600!important;}
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink .tz-countdown-clock{color:#ffc17e;width:15px;height:15px;flex-basis:15px;}
+  @media(max-width:760px){html body.tz-type-scope nav.tz-home-featured-row>.tz-entry-category{height:330px;min-height:330px;max-height:330px;}html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-entry-category-title{font-size:clamp(48px,9vw,66px);}html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-entry-pass-countdown{margin:0 auto 6px;padding:0;}}
+</style>
+
+<style>
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-entry-category-title{margin-top:-7px;font-weight:400!important;font-synthesis:none;-webkit-text-stroke:0!important;letter-spacing:0;}
+</style>
+
+<style>
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-entry-category-title{font-size:clamp(38px,5.4vw,88px);}
+  @media(max-width:760px){html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-entry-category-title{font-size:clamp(30px,8vw,64px);}}
+</style>
+
+<style>
+  /* Título PNG: proporción original, transparencia y texto alternativo accesible. */
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-entry-category-title{display:flex;align-items:center;justify-content:center;width:100%;height:110px;min-height:0;margin-top:-7px;font-size:0!important;line-height:0;letter-spacing:0;}
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink .tz-halloween-title-image{display:block;width:auto;height:110px;max-width:100%;object-fit:contain;object-position:center;margin:0;padding:0;border:0;background:transparent;box-shadow:none;filter:none;pointer-events:none;}
+  @media(max-width:760px){html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-entry-category-title{height:86px;}html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink .tz-halloween-title-image{height:86px;}}
+</style>
+
+<style>
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-entry-pass-countdown{margin-bottom:0;}
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-entry-category-title{height:158px;margin-top:-10px;}
+  html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink .tz-halloween-title-image{height:158px;}
+  @media(max-width:760px){html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink>.tz-entry-category-title{height:120px;margin-top:-8px;}html body.tz-type-scope nav.tz-home-featured-row>#tzSeasonCategoryLink .tz-halloween-title-image{height:120px;}}
+</style>
+
+<style>
+  /* Imagen de ejemplo de los botones: cambia el asset para personalizarla. */
+  .tz-home-category-shortcuts>a{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:0;}
+  .tz-home-category-shortcuts>a::before{content:'';position:absolute;z-index:0;inset:0;background:url("{{ asset('thunder-treasure-clean.webp') }}") center/cover no-repeat;opacity:.16;pointer-events:none;transition:opacity .18s,transform .25s;}
+  .tz-home-category-shortcuts>a:hover::before{opacity:.22;transform:scale(1.035);}
+  .tz-home-category-shortcuts .tz-home-category-name,
+  .tz-home-category-shortcuts>a:hover .tz-home-category-name{position:relative;z-index:1;display:block;width:100%;max-width:100%;color:#fff!important;text-align:center;white-space:normal;overflow:visible;overflow-wrap:anywhere;}
+  @media(prefers-reduced-motion:reduce){.tz-home-category-shortcuts>a::before{transition:none;}}
+</style>
+
+<style>
+  /* Fondo directo con el PNG de Jack ya utilizado en la portada. */
+  .tz-home-category-shortcuts>a::before{content:none!important;background:none;}
+  .tz-home-category-shortcuts>a>.tz-home-category-background{display:block;position:absolute;z-index:0;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 50%;opacity:.28;pointer-events:none;border:0;border-radius:0;margin:0;padding:0;filter:none;transition:opacity .18s,transform .25s;}
+  .tz-home-category-shortcuts>a:hover>.tz-home-category-background{opacity:.36;transform:scale(1.035);}
+  .tz-home-category-shortcuts .tz-home-category-name{font-size:14px;}
+  @media(max-width:760px){.tz-home-category-shortcuts .tz-home-category-name{font-size:13px;}}
+  @media(prefers-reduced-motion:reduce){.tz-home-category-shortcuts>a>.tz-home-category-background{transition:none;}}
+</style>
+
+<style>
+  /* Accesos de texto Minecraft: sin imagen, cuadrados ni recuadros interiores. */
+  .tz-home-category-shortcuts{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;overflow:visible;padding:4px;}
+  .tz-home-category-shortcuts>a{display:inline-flex;align-items:center;justify-content:center;flex:0 1 auto;width:auto;max-width:100%;min-width:0;height:auto;min-height:44px;aspect-ratio:auto;padding:10px 18px;gap:0;border:0;border-radius:0;box-shadow:none;background:rgba(0,0,0,.5);text-decoration:none;overflow:visible;transition:background .18s,transform .18s;}
+  .tz-home-category-shortcuts>a:hover{background:rgba(0,0,0,.7);border:0;box-shadow:none;transform:translateY(-2px);}
+  .tz-home-category-shortcuts .tz-home-category-name{width:auto;color:#fff!important;font-family:'Thunder Minecraft',monospace!important;font-weight:400!important;font-size:16px;line-height:1.35;letter-spacing:0;text-transform:none;text-shadow:2px 2px 0 #0006;white-space:normal;overflow-wrap:anywhere;text-align:center;}
+  @media(max-width:760px){.tz-home-category-shortcuts{display:flex;gap:9px;}.tz-home-category-shortcuts>a{width:auto;min-width:0;max-width:100%;height:auto;min-height:40px;aspect-ratio:auto;flex:0 1 auto;padding:9px 13px;}.tz-home-category-shortcuts .tz-home-category-name{font-size:14px;}}
+</style>
+
+<style>
+  /* Cofre superpuesto a cada etiqueta de categoría. Asset: cofre.png */
+  .tz-home-category-shortcuts{column-gap:20px;row-gap:24px;padding-top:4px;}
+  .tz-home-category-shortcuts>a{position:relative;isolation:isolate;min-width:180px;min-height:60px;margin-top:92px;padding:14px 24px;overflow:visible;}
+  .tz-home-category-shortcuts .tz-home-category-name{position:relative;z-index:3;font-size:20px;line-height:1.35;}
+  .tz-home-category-shortcuts>a>.tz-home-category-chest{position:absolute;z-index:2;display:block;left:50%;bottom:calc(100% - 8px);width:112px;height:100px;max-width:none;object-fit:contain;object-position:center bottom;transform:translateX(-50%);margin:0;border:0;padding:0;background:transparent;pointer-events:none;filter:drop-shadow(0 8px 7px #0005);}
+  @media(max-width:760px){.tz-home-category-shortcuts{column-gap:12px;row-gap:18px;}.tz-home-category-shortcuts>a{min-width:min(144px,100%);min-height:54px;margin-top:78px;padding:12px 16px;}.tz-home-category-shortcuts .tz-home-category-name{font-size:18px;}.tz-home-category-shortcuts>a>.tz-home-category-chest{width:96px;height:86px;}}
+</style>
+
+<style>
+  /* Una sola fila: mantener legibles los rótulos y reservar sitio al cofre. */
+  .tz-home-category-shortcuts{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(min-content,1fr);justify-content:normal;align-items:start;gap:12px;overflow-x:auto;overflow-y:hidden;padding:96px 4px 8px;scrollbar-width:thin;}
+  .tz-home-category-shortcuts>a{display:flex;flex:none;min-width:0;width:100%;max-width:none;min-height:60px;height:auto;aspect-ratio:auto;margin-top:0;padding:14px 10px;box-sizing:border-box;}
+  .tz-home-category-shortcuts .tz-home-category-name{width:auto;max-width:none;white-space:nowrap;overflow-wrap:normal;word-break:normal;font-size:clamp(14px,1.3vw,20px);}
+  .tz-home-category-shortcuts>a>.tz-home-category-chest{bottom:calc(100% - 14px);width:min(112px,100%);height:100px;pointer-events:auto;cursor:pointer;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 70%,rgba(0,0,0,.75) 85%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 70%,rgba(0,0,0,.75) 85%,transparent 100%);}
+  @media(max-width:760px){.tz-home-category-shortcuts{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(min-content,1fr);gap:9px;padding-top:82px;}.tz-home-category-shortcuts>a{flex:none;width:100%;min-width:0;height:auto;min-height:54px;margin-top:0;padding:12px 10px;}.tz-home-category-shortcuts .tz-home-category-name{font-size:14px;white-space:nowrap;}.tz-home-category-shortcuts>a>.tz-home-category-chest{width:min(96px,100%);height:86px;}}
+
+  /* Imágenes discretas en reposo; color completo al seleccionar la categoría. */
+  .tz-home-category-shortcuts>a>.tz-home-category-chest {
+    filter: brightness(.48) drop-shadow(0 8px 7px #0005);
+    transition: filter .22s ease;
+  }
+  .tz-home-category-shortcuts>a:hover>.tz-home-category-chest,
+  .tz-home-category-shortcuts>a:focus-visible>.tz-home-category-chest {
+    filter: brightness(1) drop-shadow(0 8px 7px #0005);
+  }
+  @media(prefers-reduced-motion:reduce) {
+    .tz-home-category-shortcuts>a>.tz-home-category-chest { transition:none; }
+  }
+  /* El texto acompaña a la imagen: apagado en reposo y blanco al seleccionar. */
+  .tz-home-category-shortcuts>a>.tz-home-category-name {
+    opacity:.48; transition:opacity .22s ease;
+  }
+  .tz-home-category-shortcuts>a:hover>.tz-home-category-name,
+  .tz-home-category-shortcuts>a:focus-visible>.tz-home-category-name {opacity:1;}
+  @media(prefers-reduced-motion:reduce) {
+    .tz-home-category-shortcuts>a>.tz-home-category-name {transition:none;}
+  }
+</style>
+
+<style>
+  /* Banner de tienda: contenido a la izquierda y render saliente a la derecha. */
+  .tz-home-store-cta {
+    position:relative;isolation:isolate;display:flex;flex-direction:row;align-items:center;
+    justify-content:flex-start;min-height:320px;margin:70px 0 44px;padding:44px 48px;
+    border:1px solid #354c68;border-bottom:5px solid #0c1523;border-radius:14px;
+    background:linear-gradient(115deg,#223953 0%,#182b43 58%,#112036 100%);
+    box-shadow:0 16px 30px #0004;clip-path:none;overflow:visible;text-align:left;gap:0;
+  }
+  .tz-home-store-cta::before {
+    content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+    background:repeating-linear-gradient(0deg,transparent 0 3px,#b8d7ff05 3px 4px),
+    radial-gradient(ellipse at 82% 48%,#facc1517,transparent 52%);
+  }
+  .tz-home-store-cta-copy {position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;width:57%;min-width:0;gap:16px;}
+  .tz-home-store-cta-kicker {color:#facc15;font:800 12px/1.4 'Plus Jakarta Sans',sans-serif;letter-spacing:2px;}
+  html body.tz-type-scope .tz-home-store-cta-copy h2 {
+    display:inline-block;width:fit-content;max-width:100%;margin:0;padding:10px 16px;
+    background:#0008;color:#fff;font:400 clamp(26px,2.6vw,36px)/1.25 'Thunder Minecraft',monospace!important;
+    text-shadow:2px 2px #0006;letter-spacing:0;box-sizing:border-box;overflow-wrap:anywhere;
+  }
+  .tz-home-store-cta-copy p {max-width:530px;margin:0;color:#d2deed;font:500 15px/1.8 'Plus Jakarta Sans',sans-serif;}
+  html body.tz-type-scope .tz-home-store-cta .tz-home-store-cta-button {
+    display:inline-flex;justify-content:center;align-items:center;gap:20px;width:fit-content;max-width:100%;
+    min-height:58px;margin-top:8px;padding:16px 28px;border-radius:7px;
+    font:800 16px/1.4 'Plus Jakarta Sans',sans-serif;box-sizing:border-box;
+  }
+  .tz-home-store-cta-button svg {flex-shrink:0;}
+  .tz-home-store-cta-art {
+    position:absolute;z-index:1;right:2%;top:50%;transform:translateY(-54%);
+    display:block;width:43%;height:calc(100% + 90px);max-width:500px;object-fit:contain;
+    object-position:center;filter:drop-shadow(0 18px 15px #02071166);pointer-events:none;
+  }
+  @media(min-width:601px) and (max-width:1000px) {
+    .tz-home-store-cta {padding:32px;min-height:310px;}
+    .tz-home-store-cta-copy {width:59%;}
+    .tz-home-store-cta-art {right:0;width:40%;}
+  }
+  @media(max-width:600px) {
+    .tz-home-store-cta {min-height:0;margin:55px 0 30px;padding:215px 24px 28px;border-radius:11px;}
+    .tz-home-store-cta-copy {width:100%;gap:13px;}
+    .tz-home-store-cta-art {top:-38px;right:50%;transform:translateX(50%);width:250px;max-width:85%;height:245px;}
+    .tz-home-store-cta-copy p {font-size:14px;}
+    html body.tz-type-scope .tz-home-store-cta .tz-home-store-cta-button {width:100%;padding-inline:18px;}
+  }
+</style>

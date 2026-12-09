@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+{% set tzMarketPageCategory = category %}
+{% block head_extra %}{% include 'thunder-store-head.twig' %}{% endblock %}
+{% block content %}
+{# Respuesta de datos interna. El único catálogo público está en /tienda. #}
+{% include 'thunder-store-style.twig' %}
+<link rel="stylesheet" href="{{ asset('thunder-market.css') }}">
+<main data-market-root data-market-fragment-page data-market-current-category="{{ tzMarketPageCategory.id|escape }}">
+  {% set tzMarketCategory = tzMarketPageCategory %}
+  {% set tzIsHalloween = 'halloween' in tzMarketCategory.name|lower or 'hallowen' in tzMarketCategory.name|lower or 'evento' in tzMarketCategory.name|lower %}
+  {% include 'tzmsection.twig' with {category: tzMarketPageCategory} %}
+</main>
+<script>
+(function(){
+ var source=document.querySelector('[data-market-fragment-page]');
+ var target=new URL('/',location.origin);target.search=location.search;
+ target.searchParams.delete('catalog');
+ target.hash='market-category-'+source.dataset.marketCurrentCategory;
+ location.replace(target.href);
+})();
+</script>
+<noscript><a href="/">Ver tienda completa</a></noscript>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'layout.html' %}
+{% block head_extra %}<meta name="robots" content="noindex, follow">{% endblock %}
+{% block content %}
+<style>.tz-catalog-login{min-height:65vh;display:flex;align-items:center;justify-content:center;padding:36px 20px;color:#dce8f6;}</style>
+{% set tzCatalogUser = basket.ign ? basket.ign : basket.username %}
+{% if tzCatalogUser %}
+ <main class="tz-catalog-login" data-thunder-confirmed-user="{{ tzCatalogUser|escape }}">
+  <div class="tz-login-modal-box"><h1 class="tz-login-title">Ya estás identificado</h1><p>{{ tzCatalogUser|escape }}</p><a class="tz-login-submit-btn" href="/" data-catalog-continue>Entrar en la tienda</a></div>
+ </main>
+{% elseif external %}
+ <main class="tz-catalog-login"><div class="tz-login-modal-box"><h1 class="tz-login-title">Identifícate</h1><a href="{{ url|escape }}" class="tz-login-submit-btn">Continuar con {{ provider|escape }}</a></div></main>
+{% else %}
+ {% set tzCatalogNativeLogin = true %}
+ {% include 'thunder-catalog-login.twig' %}
+{% endif %}
+{% endblock %}

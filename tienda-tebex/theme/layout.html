@@ -1,0 +1,601 @@
+{% extends "config.twig" %}
+
+{% block layout %}
+
+    {# Theme Version: 5.4.1  #}
+
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{{ store.name|escape }} | {{ page.title|escape }}</title>
+
+        {# SEO #}
+        {% if page.category == "checkout" %}
+        <meta name="robots" content="noindex, nofollow">
+        {% else %}<meta name="robots" content="index, follow, max-image-preview:large">{% endif %}
+        {% block head_extra %}{% endblock %}
+        {# Open Graph: usa property= (estándar) en lugar de name= #}
+        <meta property="og:type" content="website">
+        <meta property="og:locale" content="es_ES">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta name="twitter:card" content="summary_large_image">
+
+        <meta property="og:site_name" content="{{ store.name|escape }}">
+        {% set tzCanonicalParts = path()|split('?') %}
+        <meta property="og:url" content="{{ tzCanonicalParts[0]|escape }}">
+        <meta property="og:title" content="{{ store.name|escape }} | {{ __(page.title)|escape }}">
+        <meta property="og:image" content="{{ config("og-image")|escape }}">
+        <meta property="og:image:alt" content="{{ store.name|escape }} | {{ __(page.title)|escape }}">
+        <meta property="og:description" content="{{ config("site-description")|escape }}">
+        <meta name="description" content="{{ config("site-description")|escape }}">
+
+        {# Twitter / X Card Tags Completos #}
+        <meta name="twitter:title" content="{{ store.name|escape }} | {{ __(page.title)|escape }}">
+        <meta name="twitter:description" content="{{ config("site-description")|escape }}">
+        <meta name="twitter:image" content="{{ config("og-image")|escape }}">
+        <meta name="twitter:site" content="@ThunderMC_es">
+
+        {# Canonical Tag — evita penalización por contenido duplicado en variantes de URL #}
+        <link rel="canonical" href="{{ tzCanonicalParts[0]|escape }}">
+
+        <link rel="shortcut icon" href="{{ asset('favicon.png') }}">
+        <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
+        <meta name="theme-color" content="{{ config("theme-color") }}">
+        {# SEO end #}
+
+        {# Preconnect a dominios críticos — reduce latencia DNS en primera carga #}
+        <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="preconnect" href="https://dunb17ur4ymx4.cloudfront.net" crossorigin>
+        <link rel="preconnect" href="https://minotar.net" crossorigin>
+        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+
+{# Colors from config.php #}
+        {{ colors }}
+
+        {% include 'externals_assets.twig' %}
+
+{% if page.category == "checkout" and config("cordarium") == "enabled" %}
+            <script src="https://app.cordarium.com/cdn/tebex-widget/index.js" crossorigin type="module" defer></script>
+            <link href="https://app.cordarium.com/cdn/tebex-widget/style.css" rel="stylesheet">
+        {% endif %}
+
+        <style>
+            {{ store.css|raw }}
+            #particles-js {
+                position: absolute;
+                width: 100%;
+                margin: 0 auto;
+                left: 0;
+                right: 0;
+                margin-left: auto;
+                margin-right: auto;
+                pointer-events: none;
+            {% if config("background-size") == "height" %}
+                height: var(--height-image);
+            {% else %}
+                position: fixed;
+            {% endif %}
+            }
+            .rank__table__grid__col img {
+                max-width: clamp(5.813rem,-4.28rem + 14.81vw,8.313rem);
+                margin-bottom: 10px;
+                height: 100px;
+                object-fit: contain;
+            }
+            .rank__table__grid__col--title {
+                text-align: center;
+            }
+            button#pay-with-cordarium {
+                border-radius: 5px;
+                font-weight: 700;
+                width: 100%;
+                text-decoration: none;
+                text-shadow: 0 2px 2px rgba(0,0,0,.1);
+                padding: 24px 20px;
+                font-size: 1rem;
+                background: var(--green-button);
+                box-shadow: none;
+            }
+            .modal__content__box .package__modal__side__header__content__description img {
+                max-height: 164px;
+                object-fit: contain;
+            }
+            .checkout__page .cryptoButton, .checkout__page button#pay-with-cordarium {
+                display: none;
+            }
+            {% if config("trademark") == "disabled" %}
+            .footer-triplezone {
+                justify-content: center;
+            }
+            .footer-copyright {
+                text-align: center;
+            }
+            {% endif %}
+            body {
+                background-color: #0c0e12 !important;
+                color: var(--primary-text-color);
+                font-family: 'Be Vietnam Pro', var(--font-family), sans-serif;
+                margin: 0;
+                padding: 0;
+                overflow-x: hidden;
+            }
+            .triplezone-wrapper {
+                max-width: 100% !important;
+                margin: 0 auto;
+                padding: 0;
+                position: relative;
+                overflow-x: clip;
+            }
+
+            /* Reseteo Completo del Modal de Paquete ThunderMC */
+            dialog.modal[data-modal-type="package"] {
+                padding: 0 !important;
+                margin: auto !important;
+                border: 0 !important;
+                outline: none !important;
+                background: transparent !important;
+                color: inherit !important;
+                max-width: 960px !important;
+                width: 90vw !important;
+                max-height: 85vh !important;
+                height: auto !important;
+                border-radius: 20px !important;
+                box-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.9) !important;
+                overflow: hidden !important;
+                inset: 0 !important;
+                position: fixed !important;
+            }
+            dialog.modal[data-modal-type="package"]:focus-visible {
+                outline: none !important;
+                border: 0 !important;
+            }
+            dialog.modal[data-modal-type="package"]::backdrop {
+                background: rgba(4, 7, 13, 0.82) !important;
+                backdrop-filter: blur(8px) !important;
+                -webkit-backdrop-filter: blur(8px) !important;
+            }
+            dialog.modal[data-modal-type="package"] .modal__content__box {
+                padding: 0 !important;
+                margin: 0 !important;
+                background: transparent !important;
+                border: 0 !important;
+                outline: none !important;
+                width: 100% !important;
+                height: 100% !important;
+                max-width: 100% !important;
+                border-radius: 20px !important;
+            }
+            /* Toast Popup de Producto Añadido (ThunderMC) */
+            .tz-added-popup-toast {
+                position: fixed;
+                bottom: 28px;
+                right: 28px;
+                z-index: 100000;
+                background: #0d121f;
+                border: 1px solid rgba(250, 204, 21, 0.4);
+                border-radius: 16px;
+                padding: 16px 20px;
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7), 0 0 20px rgba(250, 204, 21, 0.15);
+                display: flex;
+                align-items: center;
+                gap: 16px;
+                max-width: 400px;
+                transform: translateY(120%);
+                opacity: 0;
+                transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+                box-sizing: border-box;
+                font-family: 'Plus Jakarta Sans', sans-serif;
+            }
+            .tz-added-popup-toast.is-show {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            .tz-added-popup-thumb {
+                width: 48px;
+                height: 48px;
+                object-fit: contain;
+                filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5));
+                flex-shrink: 0;
+            }
+            .tz-added-popup-body {
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+                flex: 1;
+            }
+            .tz-added-popup-status {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                color: #4ade80;
+                font-size: 11px;
+                font-weight: 800;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+            .tz-added-popup-title {
+                color: #ffffff;
+                font-size: 14px;
+                font-weight: 800;
+                margin: 0;
+                line-height: 1.2;
+            }
+            .tz-added-popup-price {
+                color: #facc15;
+                font-size: 12px;
+                font-weight: 700;
+            }
+            .tz-added-popup-close {
+                background: none;
+                border: none;
+                color: #94a3b8;
+                font-size: 18px;
+                cursor: pointer;
+                padding: 4px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: color 0.15s ease;
+            }
+            .tz-added-popup-close:hover {
+                color: #f87171;
+            }
+            @media (max-width: 600px) {
+                .tz-added-popup-toast {
+                    left: 14px;
+                    right: 14px;
+                    bottom: 16px;
+                    max-width: none;
+                }
+            }
+        </style>
+
+        <script defer src="https://js.tebex.io/v/1.js"></script>
+        
+        <script>
+            window.tzShowAddedPopup = function(title, imgSrc, price) {
+                var existing = document.getElementById('tzAddedToastPopup');
+                if (existing) existing.remove();
+
+                var toast = document.createElement('div');
+                toast.className = 'tz-added-popup-toast';
+                toast.id = 'tzAddedToastPopup';
+                toast.setAttribute('role', 'status');
+                if (imgSrc) {
+                    try {
+                        var imageURL = new URL(imgSrc, window.location.href);
+                        if (imageURL.protocol === 'https:' || imageURL.origin === window.location.origin) {
+                            var image = document.createElement('img');
+                            image.className = 'tz-added-popup-thumb'; image.alt = ''; image.src = imageURL.href;
+                            toast.appendChild(image);
+                        }
+                    } catch (error) { /* Text notification remains available. */ }
+                }
+                var body = document.createElement('div'); body.className = 'tz-added-popup-body';
+                var status = document.createElement('span'); status.className = 'tz-added-popup-status';
+                status.textContent = 'Carrito actualizado'; body.appendChild(status);
+                var heading = document.createElement('h4'); heading.className = 'tz-added-popup-title';
+                heading.textContent = title || 'Paquete'; body.appendChild(heading);
+                if (price) { var amount = document.createElement('span'); amount.className = 'tz-added-popup-price'; amount.textContent = price; body.appendChild(amount); }
+                toast.appendChild(body);
+                var dismiss = document.createElement('button'); dismiss.type = 'button';
+                dismiss.className = 'tz-added-popup-close'; dismiss.setAttribute('aria-label', 'Cerrar'); dismiss.textContent = '×';
+                toast.appendChild(dismiss);
+
+                document.body.appendChild(toast);
+
+                setTimeout(function() { toast.classList.add('is-show'); }, 20);
+
+                var closeBtn = toast.querySelector('.tz-added-popup-close');
+                if (closeBtn) {
+                    closeBtn.addEventListener('click', function() {
+                        toast.classList.remove('is-show');
+                        setTimeout(function() { toast.remove(); }, 350);
+                    });
+                }
+
+                setTimeout(function() {
+                    if (toast && toast.parentNode) {
+                        toast.classList.remove('is-show');
+                        setTimeout(function() { toast.remove(); }, 350);
+                    }
+                }, 4500);
+            };
+
+        </script>
+
+        <link rel="stylesheet" href="{{ asset('thunder-typography.css') }}">
+        <link rel="stylesheet" href="{{ asset('thunder-colors.css') }}">
+        <link rel="stylesheet" href="{{ asset('thunder-colors-theme.css') }}">
+        <style>
+        /* Halo radial amarillo sutil desde arriba sobre fondo negro carbón. */
+        html body.tz-type-scope.de-entry-page {
+            background: radial-gradient(ellipse 65% 360px at 50% 0%, rgba(250,204,21,.16), rgba(234,179,8,.06) 55%, transparent 78%),
+                        #0c0e12 !important;
+        }
+        /* Oculta las ilustraciones decorativas de ejemplo de ambos lados. */
+        html body.tz-type-scope .tf-footer .tf-decoration,
+        html body.tz-type-scope .tf-footer .tf-float {
+            display: none !important;
+        }
+        @media (max-width: 780px) {
+            html body.tz-type-scope.de-entry-page {
+                --th-cloud-offset: -5.5rem;
+                background-size: auto, 64rem auto, auto !important;
+            }
+        }
+        </style>
+    </head>
+
+    <body class="{% block page_shell_class %}tz-type-scope{% endblock %}">
+
+    {% if page.category != "checkout" %}
+        {# Subsuelo exclusivo del footer; zona central sin textura. #}
+<style>
+html body.tz-type-scope .triplezone-wrapper {
+  position: relative; isolation: isolate;
+}
+html body.tz-type-scope .tf-footer.tf-footer {
+  background: linear-gradient(to bottom, #0d0e11 0%, rgba(20,22,26,.82) 25%, rgba(13,14,17,.65) 75%, #0d0e11 100%),
+              url("{{ asset('thunder-footer-subsoil.webp') }}") center bottom / cover no-repeat,
+              #14161a !important;
+}
+/* Sin ilustraciones de objetos a los lados ni en las esquinas del footer. */
+html body.tz-type-scope .tf-footer::before,
+html body.tz-type-scope .tf-footer::after { content: none !important; display: none !important; }
+</style>
+
+    {% endif %}
+
+    {% if config("particles") == "enabled" and config("background-size") == "fullscreen" %}
+        <div id="particles-js"></div>
+    {% endif %}
+
+    {% if config("store_theme") == "christmas" %}
+        <ul class="lightrope"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul>
+    {% endif %}
+
+    {% block site_header %}
+    {% include 'layout.header.twig' %}
+    {% include 'layout.login_modal.twig' %}
+    {% include 'layout.basket.twig' %}
+    {% endblock %}
+
+    <div class="triplezone-wrapper">
+
+        <div class="notification">
+
+            {% if page.message.display %}<p class="tz-platform-message" data-tz-message role="alert">{{ page.message.text|escape }}</p>{% endif %}
+
+        </div>
+
+        {# Las páginas legales nativas comparten el mismo marco de lectura.
+           Se conserva íntegro el contenido que proporciona Tebex. #}
+        {% set tzLegalPath = path()|split('?') %}
+        {% set tzIsLegalPage = '/terms/' in tzLegalPath[0] %}
+        {% if tzIsLegalPage %}
+        <style>
+          /* Los documentos legales no muestran módulos de compras recientes.
+             Este bloque solo se incluye en /terms/; la portada conserva su carrusel. */
+          body.tz-type-scope :is(.triplezone__modules, #tz-recent-purchases,
+            #tz-tebex-modules-raw, .widget-recent, .purchases,
+            [data-module-type="recentPayments"]) { display: none !important; }
+          .tz-legal-page {
+            width: calc(100% - 40px); max-width: 1000px; margin: 40px auto 64px;
+            padding: clamp(22px, 4vw, 48px); box-sizing: border-box;
+            background: #111e32; border: 1px solid #263951; border-radius: 12px;
+            color: #cbd5e1; font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            font-size: 15px; line-height: 1.8; text-align: left;
+            overflow-wrap: anywhere;
+          }
+          .tz-legal-page *, .tz-legal-page *::before, .tz-legal-page *::after { box-sizing: border-box; }
+          .tz-legal-page :is(.tz-cms-page-wrap, .tz-cms-content-card, .container, .triplezone-main-content) {
+            width: 100% !important; min-width: 0; max-width: none !important;
+            margin: 0 !important; padding: 0 !important; float: none;
+            background: transparent !important; border: 0 !important; box-shadow: none !important;
+          }
+          .tz-legal-page .tz-cms-grid { display: block; }
+          .tz-legal-page .tz-cms-sidebar { display: none; }
+          .tz-legal-page .tz-cms-header-row { flex-wrap: wrap; gap: 20px; }
+          .tz-legal-page :is(p, li, div, span, td, th, address) {
+            color: inherit; font-family: inherit; font-size: inherit; line-height: inherit;
+            text-align: left; white-space: normal;
+          }
+          .tz-legal-page :is(h1, h2, h3, h4, h5, h6) {
+            color: #f8fafc !important; font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important;
+            font-weight: 800; line-height: 1.35 !important; letter-spacing: -.02em;
+            text-transform: none; white-space: normal; text-wrap: balance;
+          }
+          .tz-legal-page h1 { font-size: clamp(25px, 3.5vw, 36px) !important; margin: 0 0 28px; }
+          .tz-legal-page h2 { font-size: 22px !important; margin: 32px 0 14px; }
+          .tz-legal-page h3 { font-size: 18px !important; margin: 26px 0 12px; }
+          .tz-legal-page :is(h4, h5, h6) { font-size: 16px !important; margin: 24px 0 10px; }
+          .tz-legal-page p { margin: 0 0 18px; }
+          .tz-legal-page :is(ul, ol) { display: block; margin: 16px 0 22px; padding-left: 1.65em; list-style-position: outside; }
+          .tz-legal-page ul { list-style-type: disc; }
+          .tz-legal-page ol { list-style-type: decimal; }
+          .tz-legal-page li { display: list-item; margin: 10px 0; padding-left: .25em; }
+          .tz-legal-page li::marker { color: #facc15; font-weight: 700; }
+          .tz-legal-page li > :is(ul, ol) { margin-block: 10px; }
+          .tz-legal-page a { color: #facc15; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+          .tz-legal-page a:hover { color: #fde68a; }
+          .tz-legal-page a:focus-visible { outline: 2px solid #facc15; outline-offset: 4px; }
+          .tz-legal-page :is(strong, b) { color: #f8fafc; font-weight: 700; }
+          .tz-legal-page hr { height: 1px; margin: 28px 0; border: 0; background: #304259; }
+          .tz-legal-page blockquote { margin: 20px 0; padding: 12px 20px; border-left: 3px solid #facc15; background: #0c1728; }
+          .tz-legal-page table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin: 20px 0; }
+          .tz-legal-page :is(td, th) { padding: 12px; border: 1px solid #304259; vertical-align: top; }
+          .tz-legal-page th { background: #192b44; font-weight: 700; }
+          .tz-legal-page img { max-width: 100%; height: auto; }
+          .tz-legal-page pre { max-width: 100%; overflow-x: auto; }
+          @media (max-width: 600px) {
+            .tz-legal-page { width: calc(100% - 24px); margin: 24px auto 40px; padding: 22px 18px; font-size: 14px; }
+            .tz-legal-page h2 { font-size: 20px !important; }
+          }
+        </style>
+        <div class="tz-legal-page">
+        {% endif %}
+        {% block content %}{% endblock %}
+        {% if tzIsLegalPage %}</div>{% endif %}
+
+    </div>
+
+    {% if store.googleAnalytics %}
+    <section id="tzAnalyticsConsent" hidden data-analytics-id="{{ store.googleAnalytics|escape }}" aria-label="Preferencias de privacidad" class="tz-consent-banner">
+      <p>¿Permites cookies de analítica para ayudarnos a mejorar la tienda? Puedes rechazar sin afectar a tu compra. <a href="/terms/privacy">Privacidad</a></p>
+      <button type="button" data-consent="no">Rechazar analítica</button>
+      <button type="button" data-consent="yes">Aceptar analítica</button>
+    </section>
+    <script defer src="{{ asset('privacy.js') }}"></script>
+    {% endif %}
+    {% block site_footer %}{% include 'layout.footer.twig' %}{% endblock %}
+
+    <dialog class="modal" data-modal-type="package" aria-label="Detalles del paquete">
+        <div class="modal__content__box" style="width: 100%; height: 100%;">
+        </div>
+    </dialog>
+
+    <dialog class="modal" data-loading-modal data-modal-type="crypto" style="--max-width: 33rem;">
+        <div class="modal__loading">
+            <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2 25C2 37.7026 12.2974 48 25 48C37.7026 48 48 37.7026 48 25C48 12.2974 37.7026 2 25 2"
+                      stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+        </div>
+        <div class="modal__content">
+            <button class="modal__content--close" aria-label="Cerrar Modal">
+                <i aria-hidden="true" class="mdi mdi-window-close"></i>
+            </button>
+            <div class="modal__content__box">
+                <div class="modal__content__box__steps">
+
+                    <div class="modal__content__box__steps__title">
+                        <h2>Cómo pagar con Criptomonedas</h2>
+                    </div>
+
+                    <div class="modal__content__box__steps__step">
+                        <p class="step__title">Paso 1.</p>
+                        <p><span>Visita</span> el Exchange de Criptomonedas de {{ store.name|escape }}</p>
+                    </div>
+
+                    <div class="modal__content__box__steps__step">
+                        <p class="step__title">Paso 2.</p>
+                        <p>Elige tu criptomoneda y compra <span>{{basket.price|money }} {{ basket.currency }}</span> de crédito en la tienda</p>
+                    </div>
+
+                    <div class="modal__content__box__steps__step">
+                        <p class="step__title">Paso 3.</p>
+                        <p>Canjea tu código de crédito al pagar</p>
+                    </div>
+
+                    <a href="{{ config("cryptoWidgetURL") }}" target="_blank" rel="noopener">Visitar Exchange <span class="mdi mdi-arrow-right-thin" aria-hidden="true"></span></a>
+
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    {% if config("category_navigation") == "modal" %}
+
+        {% set searchWithoutLogging %}
+            {% if config("searchOnStore") == "disabled" %}
+                {% if not basket.ign %}
+                    data-login-category data-izimodal-open="#modal-login"
+                {% endif %}
+            {% endif %}
+        {% endset %}
+
+        <dialog class="modal" data-loading-modal data-modal-type="categorySelector">
+            <div class="modal__loading">
+                <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2 25C2 37.7026 12.2974 48 25 48C37.7026 48 48 37.7026 48 25C48 12.2974 37.7026 2 25 2" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <div class="modal__content">
+                <button class="modal__content--close" aria-label="Cerrar Modal">
+                    <i aria-hidden="true" class="mdi mdi-window-close"></i>
+                </button>
+                <div class="modal__content__box">
+
+                    <div class="modal__content__box__categoryModal">
+                        <h3>{{ lang.select_category }}</h3>
+                        <ul>
+                            {% for category in store.categories %}
+                            {% if category.id != 3342755 and category.name|lower != 'ofertas' and category.name|lower != '¡ofertas!' and category.slug != 'ofertas' %}
+
+                                {# Get first subcategory URL #}
+
+                                {% set categoryURL = '' %}
+
+                                {% for subcategory in category.subcategories %}
+                                    {% if categoryURL == '' %}
+                                        {% set categoryURL = '/category/' ~ subcategory.id %}
+                                    {% endif %}
+                                {% endfor %}
+
+                                {% if not categoryURL %}
+                                    {% set categoryURL = '/category/' ~ category.id %}
+                                {% endif %}
+
+                                <li class="{% if category.active %}active-dropdown{% endif %}">
+
+                                    <a {{ searchWithoutLogging | raw }} href="{{ categoryURL }}" class="{% if category.active %}link__active{% endif %}">
+                                        {% set hasIcon = config("icon-#{category.id}") != "" %}
+                                        {% if hasIcon %}
+                                            <img src="{{ config("icon-#{category.id}") }}" />
+                                        {% endif %}
+                                        {{ category.name|escape }}
+                                    </a>
+                                </li>
+
+
+
+                            {% endif %}
+                            {% endfor %}
+
+                            {% for page in store.pages %}
+                                <li class="{% if page.active %}active-dropdown{% endif %}">
+                                    <a href="/{{ page.slug|escape }}" class="{% if page.active %}link__active{% endif %}">
+
+                                        {% set hasIcon = config("icon-#{page.slug}") != "" %}
+                                        {% if hasIcon %}
+                                            <img src="{{ config("icon-#{page.slug}") }}" />
+                                        {% endif %}
+
+                                        {{ page.title|escape }}
+                                    </a>
+                                </li>
+                            {% endfor %}
+
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </dialog>
+    {% endif %}
+
+    {% include 'externals_scripts.twig' %}
+    {% include 'app.twig' %}
+
+    {# Server-rendered display values; no monetary arithmetic or hand-written JSON. #}
+    <div id="tz-basket-state" hidden data-user="{{ basket.ign|escape }}"
+         data-total-display="{{ basket.price|money }} {{ basket.currency }}" data-ident="{{ basket.ident }}"
+         data-total-raw="{{ basket.price|escape }}" data-currency="{{ basket.currency|escape }}">
+      {% for package in basket.packages %}
+        <span data-basket-package="{{ package.id }}" data-quantity="{{ package.quantity }}"></span>
+      {% endfor %}
+    </div>
+
+
+{# El pie legal lo incorpora Tebex. No insertar una segunda copia ni registrar su componente aquí. #}
+
+    </body>
+
+    </html>
+{% endblock %}

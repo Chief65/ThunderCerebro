@@ -1,0 +1,75 @@
+{% extends "layout.html" %}
+{% block head_extra %}{% include 'thunder-store-head.twig' %}{% endblock %}
+{% block content %}
+{% set tzCmsPath = path()|split('?') %}
+{% set tzCmsSegments = tzCmsPath[0]|split('/') %}
+{% if page.slug == 'tienda' or 'tienda' in tzCmsSegments %}
+{% include 'thunder-catalog-page.twig' %}
+
+{% else %}
+{% set tzCmsHasSky = page.slug == 'jugar' or 'jugar' in tzCmsSegments or page.slug == 'about' or 'about' in tzCmsSegments or page.slug == 'patrons' or 'patrons' in tzCmsSegments or page.slug == 'help' or 'help' in tzCmsSegments %}
+{% if tzCmsHasSky %}
+<style>
+  /* La misma textura de cielo de la portada, conservando los márgenes de cada página. */
+  html body.tz-type-scope .tz-store-intro.tz-cms-sky { padding-top:0; padding-bottom:0; margin:0; }
+  /* Títulos de páginas: misma fuente real y recuadro que las categorías. */
+  html body.tz-type-scope .tz-cms-sky :is(.tp-heading, .ta-heading, .tpa-heading, .ts-heading) h1 {
+    display: block; width: fit-content; max-width: 100%; box-sizing: border-box;
+    margin: 10px auto 14px; padding: 12px 22px;
+    border: 0; border-radius: 0; background: rgba(0,0,0,.48); color: #fff;
+    font-family: 'Thunder Minecraft', monospace !important;
+    font-size: clamp(1.4rem,3vw,1.8rem) !important;
+    font-weight: 400 !important; font-style: normal !important;
+    font-synthesis: none; text-shadow: 2px 2px 0 rgba(0,0,0,.55);
+    line-height: 1.25 !important; letter-spacing: 0; text-transform: none;
+    overflow-wrap: anywhere;
+  }
+  /* Regreso al inicio, con la misma flecha de las categorías. */
+  html body.tz-type-scope .tz-cms-sky .tz-info-title-row {
+    position:relative; width:fit-content; max-width:calc(100% - 72px); margin:10px auto 14px;
+  }
+  html body.tz-type-scope .tz-cms-sky .tz-info-title-row h1 { margin:0; }
+  html body.tz-type-scope .tz-cms-sky .tz-info-back {
+    position:absolute; right:calc(100% + 10px); top:50%; transform:translateY(-50%);
+    display:inline-flex; align-items:center; justify-content:center;
+    width:40px; height:40px; padding:0; border:0; border-radius:0;
+    background:transparent; box-shadow:none; color:#f8fafc; text-decoration:none;
+  }
+  html body.tz-type-scope .tz-cms-sky .tz-info-back:hover { color:#facc15; }
+  html body.tz-type-scope .tz-cms-sky .tz-info-back:focus-visible { outline:2px solid #facc15; outline-offset:3px; }
+  html body.tz-type-scope .tz-cms-sky .tz-info-back svg { display:block; width:30px; height:30px; overflow:visible; }
+</style>
+{% set tzCmsBackArrow %}<a class="tz-info-back" href="/" aria-label="Volver al inicio" title="Volver al inicio"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false"><path d="M12 4H9v3H6v3H3v3h3v3h3v3h3M4 13h17v2h5v6h-3v4h-4v3h-4"/></svg></a>{% endset %}
+<div class="tz-store-intro tz-cms-sky">
+{% endif %}
+{% if page.slug == 'jugar' or 'jugar' in tzCmsSegments %}
+  {% include 'thunder-play.twig' %}
+{% elseif page.slug == 'about' or 'about' in tzCmsSegments %}
+  {% include 'thunder-about.twig' %}
+{% elseif page.slug == 'patrons' or 'patrons' in tzCmsSegments %}
+  {% include 'thunder-patrons.twig' %}
+{% elseif page.slug == 'help' or 'help' in tzCmsSegments %}
+  {% include 'thunder-support.twig' %}
+{% else %}
+<style>
+.tz-cms-generic { max-width:980px; margin:36px auto 52px; padding:0 24px; }
+.tz-cms-generic header { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-bottom:24px; }
+.tz-cms-generic h1 { margin:0; color:#f3f6fc; font-size:28px; line-height:1.3; }
+.tz-cms-generic a { color:#facc15; text-decoration:underline; text-underline-offset:3px; }
+.tz-cms-generic .tz-cms-content-card { max-width:none; padding:28px; border:1px solid #293d58; border-radius:12px; background:#111e32; color:#b9c8db; font-size:15px; line-height:1.8; overflow-wrap:anywhere; }
+.tz-cms-generic .tz-cms-content-card :is(h2,h3,h4) { color:#f1f5fb; margin:24px 0 12px; line-height:1.4; }
+.tz-cms-generic .tz-cms-content-card :is(ul,ol) { padding-left:1.5em; margin:16px 0; }
+.tz-cms-generic .tz-cms-content-card li { margin:8px 0; }
+.tz-cms-generic img { max-width:100%; height:auto; }
+@media(max-width:600px) { .tz-cms-generic { padding:0 16px; margin:24px auto 36px; } .tz-cms-generic .tz-cms-content-card { padding:22px 18px; } }
+</style>
+<main class="tz-cms-generic" aria-labelledby="tzCmsGenericTitle">
+  <header><h1 id="tzCmsGenericTitle">{{ page.title|escape }}</h1><a href="/">Volver a la tienda</a></header>
+  <div class="tz-cms-content-card">
+    {% if page.content %}{{ page.content|raw }}{% else %}<p>Esta página todavía no tiene contenido publicado. Si necesitas ayuda, <a href="https://discord.gg/Ufmxdy8Dye" target="_blank" rel="noopener noreferrer">contacta con soporte en Discord</a>.</p>{% endif %}
+  </div>
+</main>
+{% endif %}
+{% if tzCmsHasSky %}</div>{% endif %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,29 @@
+{# Formulario visible minimalista: alternador Java/Bedrock con prefijo '.' en Bedrock. #}
+<main class="tz-catalog-login" data-thunder-catalog-login data-bedrock-prefix="." aria-labelledby="tzCatalogLoginTitle">
+ <div class="tz-login-modal-box tz-catalog-login-box">
+  <div class="tz-login-header">
+   <h1 class="tz-login-title" id="tzCatalogLoginTitle">Inicia sesión</h1>
+  </div>
+  {% if page.message.display %}<p class="tz-catalog-login-error" role="alert">{{ page.message.text|escape }}</p>{% endif %}
+  <form method="post"{% if not tzCatalogNativeLogin %} action="/login"{% endif %} id="tzCatalogLoginForm">
+   <input type="hidden" name="is_bedrock" value="0" data-catalog-bedrock>
+   <div class="tz-login-input-group">
+    <span class="tz-login-bedrock-prefix" data-catalog-prefix hidden>.</span>
+    <label for="tzCatalogNick" class="tz-visually-hidden">Nombre de usuario de Minecraft</label>
+    <input type="text" name="ign" id="tzCatalogNick" class="tz-login-input" placeholder="Introduce tu nick de Minecraft" required autocomplete="off" autocapitalize="none" spellcheck="false">
+   </div>
+   <div class="tz-login-actions-row">
+    <button class="tz-login-submit-btn" type="submit">ENTRAR</button>
+    <button type="button" class="tz-platform-toggle" data-catalog-platform-toggle aria-pressed="false">Java</button>
+   </div>
+  </form>
+ </div>
+</main>
+<style>
+.tz-catalog-login{min-height:55vh;display:flex;align-items:center;justify-content:center;padding:36px 20px;color:#e5e7eb;}
+.tz-catalog-login .tz-catalog-login-box{margin:auto;animation:none;}
+.tz-catalog-login [data-catalog-prefix][hidden]{display:none!important;}
+.tz-catalog-login [data-catalog-prefix]:not([hidden]){display:block;}
+.tz-catalog-login-error{color:#fda4af;font:400 13px/1.6 'Plus Jakarta Sans',sans-serif;}
+.tz-catalog-login .tz-login-submit-btn:disabled{opacity:.65;cursor:wait;}
+</style>

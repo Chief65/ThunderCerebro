@@ -1,0 +1,132 @@
+{% include 'thunder-store-style.twig' %}
+<style>
+html body.tz-type-scope .tpa-page { max-width:1120px; margin:0 auto; padding:40px 24px 64px; }
+.tpa-page, .tpa-page * { box-sizing:border-box; }
+.tpa-heading { text-align:center; max-width:650px; margin:0 auto 28px; }
+.tpa-eyebrow { color:#facc15; font-size:11px; font-weight:800; letter-spacing:1.4px; text-transform:uppercase; }
+.tpa-heading h1 { margin:10px 0 12px; color:#fff; font:400 clamp(28px,4vw,40px)/1.3 'Thunder Minecraft',sans-serif !important; }
+.tpa-heading p { margin:0; color:#adbed4; font-size:14px; line-height:1.8; }
+.tpa-panel { padding:30px; border:1px solid #293d58; border-radius:16px; background:radial-gradient(ellipse at 50% 0,rgba(58,86,124,.2),transparent 65%),#111e32; }
+.tpa-panel-heading { text-align:center; margin-bottom:28px; }
+.tpa-panel-heading h2 { margin:0 0 9px; color:#f3f6fc; font-size:23px; font-weight:800; }
+.tpa-panel-heading p { margin:0; color:#aebed4; font-size:13px; line-height:1.8; }
+.tpa-grid { display:block; max-width:740px; margin:0 auto; }
+.tpa-patron { --patron-metal:#f6cc53; --patron-rgb:246,204,83; position:relative; min-width:0; padding:26px 20px 23px; border:1px solid #2e415b; border-bottom:4px solid #0b1525; border-radius:12px; background:linear-gradient(180deg,#182a43,#101d30); text-align:center; }
+.tpa-patron-1 { display:grid; grid-template-columns:210px minmax(0,1fr); gap:32px; align-items:center; padding:30px; text-align:left; background:radial-gradient(ellipse at 50% 12%,rgba(246,204,83,.09),transparent 66%),linear-gradient(180deg,#1a2d47,#101d30); }
+.tpa-crown { position:relative; display:block; width:54px; height:43px; margin:0 auto 16px; color:var(--patron-metal); }
+.tpa-crown svg { display:block; width:100%; height:100%; }
+.tpa-patron-1 .tpa-crown::after { content:''; position:absolute; inset:0; background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.85) 49%,transparent 66%); clip-path:polygon(0 10%,25% 32%,50% 0,75% 32%,100% 10%,86% 84%,14% 84%); animation:tpaCrownShine 5s ease-in-out infinite; opacity:0; }
+@keyframes tpaCrownShine { 0%,65% { transform:translateX(-100%); opacity:0; } 72% { opacity:.85; } 84%,100% { transform:translateX(100%); opacity:0; } }
+.tpa-avatar { position:relative; display:flex; justify-content:center; align-items:flex-end; height:135px; margin-bottom:18px; overflow:hidden; border-radius:9px; background:radial-gradient(ellipse at 50% 85%,rgba(var(--patron-rgb),.12),transparent 68%); }
+.tpa-patron-1 .tpa-avatar { height:165px; margin-bottom:0; }
+.tpa-patron-1 .tpa-avatar img { width:160px; height:160px; }
+.tpa-avatar [hidden] { display:none !important; }
+.tpa-feature-copy p { margin:14px 0 0; color:#aebed4; font-size:13px; line-height:1.8; }
+.tpa-avatar img { display:block; width:132px; height:132px; object-fit:contain; image-rendering:pixelated; filter:drop-shadow(0 7px 6px rgba(0,0,0,.25)); }
+.tpa-placeholder { display:block; width:100px; height:118px; color:#2d4360; }
+.tpa-position { display:block; margin-bottom:9px; color:var(--patron-metal); font:400 17px/1.4 'Thunder Minecraft',monospace !important; }
+.tpa-name { margin:0; color:#f0f5fc; font-size:clamp(22px,3vw,30px); font-weight:800; line-height:1.5; overflow-wrap:anywhere; }
+.tpa-name-pending { color:#8ea2bd; font-size:14px; font-weight:600; }
+.tpa-empty-note { margin:23px 0 0; color:#9cafc8; font-size:12px; line-height:1.8; text-align:center; }
+.tpa-thanks { display:flex; align-items:center; justify-content:space-between; gap:24px; margin-top:26px; padding:25px 28px; background:#101d30; border:1px solid #293d58; border-radius:12px; }
+.tpa-thanks h2 { margin:0 0 8px; color:#f2f5fb; font-size:20px; font-weight:800; }
+.tpa-thanks p { max-width:65ch; margin:0; color:#adbed4; font-size:13px; line-height:1.8; }
+.tpa-actions { display:flex; flex-wrap:wrap; align-items:center; gap:14px; flex-shrink:0; }
+.tpa-button { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:11px 18px; border-bottom:4px solid #a77b0c; border-radius:7px; background:#facc15; color:#142034; font-size:12px; font-weight:800; text-decoration:none; }
+.tpa-button:hover { background:#ffda42; }
+.tpa-link { color:#facc15; font-size:12px; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+.tpa-page a:focus-visible { outline:2px solid #facc15; outline-offset:4px; }
+@media(max-width:850px) { .tpa-thanks { flex-direction:column; align-items:flex-start; gap:20px; } }
+@media(max-width:600px) {
+  html body.tz-type-scope .tpa-page { padding:28px 16px 44px; }
+  .tpa-panel { padding:23px 17px; }
+  .tpa-patron-1 { display:block; text-align:center; }
+  .tpa-patron { max-width:400px; width:100%; margin:0 auto; padding:23px; }
+  .tpa-patron-1 .tpa-avatar, .tpa-avatar { height:125px; }
+  .tpa-panel-heading h2 { font-size:21px; }
+  .tpa-thanks { padding:23px; }
+}
+@media(prefers-reduced-motion:reduce) { .tpa-patron-1 .tpa-crown::after { animation:none; display:none; } }
+</style>
+<main class="tpa-page" aria-labelledby="tpaTitle">
+  <header class="tpa-heading">
+    <span class="tpa-eyebrow">El apoyo de nuestra comunidad</span>
+    <div class="tz-info-title-row">{{ tzCmsBackArrow|raw }}<h1 id="tpaTitle">Patrons</h1></div>
+    <p>Un reconocimiento a quienes apoyan ThunderMC a través de la tienda. Gracias por formar parte de esta aventura.</p>
+  </header>
+  <section class="tpa-panel" aria-labelledby="tpaFeaturedTitle">
+    <header class="tpa-panel-heading">
+      <h2 id="tpaFeaturedTitle">Nuestro Patron destacado</h2>
+      <p>Un reconocimiento a quien más ha apoyado la tienda en el periodo seleccionado.</p>
+    </header>
+    <div class="tpa-grid">
+      <article class="tpa-patron tpa-patron-1" aria-labelledby="tpaFeaturedName">
+        <div>
+          <span class="tpa-crown" aria-hidden="true"><svg viewBox="0 0 60 46" fill="currentColor"><path d="M3 8l14 10L30 3l13 15L57 8l-7 30H10z"/><path d="M11 41h38v4H11z"/><path d="M14 31h32v3H14z" fill="#0b1525" opacity=".22"/></svg></span>
+          <div class="tpa-avatar" aria-hidden="true">
+            <img data-tpa-skin width="160" height="160" alt="" decoding="async" hidden>
+            <svg class="tpa-placeholder" data-tpa-placeholder viewBox="0 0 100 118" fill="currentColor"><path d="M29 5h42v42H29zM22 54h56v64H22zM3 57h15v61H3zM82 57h15v61H82z"/></svg>
+          </div>
+        </div>
+        <div class="tpa-feature-copy">
+          <span class="tpa-position">TOP 1</span>
+          <h3 class="tpa-name" id="tpaFeaturedName">Por anunciar</h3>
+          <p data-tpa-period>El Patron destacado aparecerá aquí cuando haya datos disponibles.</p>
+        </div>
+      </article>
+    </div>
+    <noscript><p class="tpa-empty-note">Activa JavaScript para ver el Patron destacado de Tebex.</p></noscript>
+  </section>
+  <section class="tpa-thanks" aria-labelledby="tpaThanksTitle">
+    <div><h2 id="tpaThanksTitle">Cada apoyo cuenta</h2><p>Tu presencia en el servidor y en la comunidad también forma parte de ThunderMC. Comparte tu aventura con nosotros y descubre lo que ofrece la tienda.</p></div>
+    <div class="tpa-actions"><a class="tpa-button" href="/">Explorar la tienda</a><a class="tpa-link" href="https://discord.gg/Ufmxdy8Dye" target="_blank" rel="noopener noreferrer">Ir a Discord</a></div>
+  </section>
+</main>
+
+{# Única fuente: módulo oficial Top Customer, configurado en Webstore → Sidebar. #}
+<div id="tpaModulesSource" hidden inert aria-hidden="true" style="display:none!important">{{ modules|raw }}</div>
+<script>
+(function () {
+  'use strict';
+  var source = document.getElementById('tpaModulesSource');
+  var root = document.querySelector('.tpa-page');
+  if (!source || !root) return;
+  var name = root.querySelector('#tpaFeaturedName');
+  var image = root.querySelector('[data-tpa-skin]');
+  var placeholder = root.querySelector('[data-tpa-placeholder]');
+  var period = root.querySelector('[data-tpa-period]');
+  var signature = '';
+  var periods = {
+    hourly: 'de esta hora', daily: 'de hoy', weekly: 'de esta semana',
+    monthly: 'de este mes', yearly: 'de este año'
+  };
+  function render() {
+    var modules = Array.from(source.querySelectorAll('[data-tz-top-customer]'));
+    var customers = modules.filter(function (item) {
+      return item.getAttribute('data-has-customer') === 'true' && (item.getAttribute('data-nick') || '').trim();
+    });
+    // Si hay varios módulos, preferir el mensual; no mezclar periodos ni importes.
+    var selected = customers.find(function (item) { return item.getAttribute('data-period') === 'monthly'; }) || customers[0];
+    var nick = selected ? selected.getAttribute('data-nick').trim() : '';
+    var timeframe = selected ? selected.getAttribute('data-period') : '';
+    var nextSignature = JSON.stringify([nick, timeframe]);
+    if (signature === nextSignature) return;
+    signature = nextSignature;
+    name.textContent = nick || 'Por anunciar';
+    image.hidden = true;
+    placeholder.hidden = false;
+    if (!nick) {
+      image.removeAttribute('src');
+      period.textContent = 'El Patron destacado aparecerá aquí cuando haya datos disponibles.';
+      return;
+    }
+    period.textContent = 'Mayor contribuidor ' + (periods[timeframe] || 'del periodo seleccionado') + '. ¡Gracias por apoyar ThunderMC!';
+    image.onload = function () { image.hidden = false; placeholder.hidden = true; };
+    image.onerror = function () { image.hidden = true; placeholder.hidden = false; };
+    image.src = 'https://minotar.net/bust/' + encodeURIComponent(nick.replace(/^\./, '')) + '/160';
+  }
+  render();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render, {once:true});
+  if (window.MutationObserver) new MutationObserver(render).observe(source, {childList:true, subtree:true, attributes:true});
+})();
+</script>

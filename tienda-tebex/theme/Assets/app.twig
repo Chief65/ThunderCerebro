@@ -1,0 +1,50 @@
+{# Controladores activos. Las compras y el login no dependen de librerías CDN. #}
+<link rel="stylesheet" href="{{ asset('thunder-chatcolors.css') }}">
+<script>
+{% include 'thunder-store-links.js' %}
+/* El catálogo comienza directamente con Gasta y gana. Limpiar también cabeceras antiguas. */
+(function(){
+ function removeCatalogHeading(){if(document.querySelector('[data-market-root]'))document.querySelectorAll('.tz-catalog-heading').forEach(function(node){node.remove();});}
+ window.thunderEnsureCatalogHeading=removeCatalogHeading;
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',removeCatalogHeading,{once:true});else removeCatalogHeading();
+ document.addEventListener('thunder:catalog-updated',removeCatalogHeading);
+})();
+window.thunderSkinFallback = "{{ asset('guest-head-flat.svg')|escape('js') }}";
+{% include 'thunder-skins.js' %}
+{% include 'thunder-account-avatar.js' %}
+{% include 'function.guestCart.js' %}
+{% include 'function.productModal.js' %}
+{% include 'function.checkout.js' %}
+{% include 'function.loginModal.js' %}
+</script>
+
+{# Arranque de la tienda dentro de la plantilla de vista previa: no depende de URLs de Assets JS. #}
+{% set tzAppPath = path()|split('?') %}
+{% set tzAppSegments = tzAppPath[0]|split('/') %}
+{% if page.category == 'index' or tzAppPath[0] == '/' or tzAppPath[0] == '' or page.slug == 'tienda' or 'tienda' in tzAppSegments %}
+<script>
+(function(){
+function startThunderCatalog(){
+  var root=document.querySelector('[data-market-root]');
+  if(!root || root.dataset.marketBootStarted)return;
+  root.dataset.marketBootStarted='true';
+{# URLs de texturas del visor; se resuelven en la vista previa de Tebex. #}
+window.thunderChatColorsAssets = {
+ background: "{{ asset('chatcolors-world.png')|escape('js') }}",
+ "chatfont-ascii.png": "{{ asset('chatfont-ascii.png')|escape('js') }}",
+ "chatfont-accented.png": "{{ asset('chatfont-accented.png')|escape('js') }}",
+ "chatfont-nonlatin-european.png": "{{ asset('chatfont-nonlatin-european.png')|escape('js') }}"
+};
+{% include 'thunder-chatcolors.js' %}
+{% include 'thunder-auras.js' %}
+{% include 'thunder-tags.js' %}
+{% include 'thunder-glows.js' %}
+{% include 'thunder-trails.js' %}
+{% include 'thunder-market-api.js' %}
+{% include 'thunder-market.js' %}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startThunderCatalog,{once:true});
+else startThunderCatalog();
+})();
+</script>
+{% endif %}

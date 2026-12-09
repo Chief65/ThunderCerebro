@@ -1,0 +1,116 @@
+{% include 'thunder-store-style.twig' %}
+<style>
+html body.tz-type-scope .ts-page { max-width:1120px; margin:0 auto; padding:40px 24px 64px; }
+.ts-page, .ts-page * { box-sizing:border-box; }
+.ts-heading { text-align:center; margin:0 auto 28px; max-width:650px; }
+.ts-eyebrow { color:#facc15; font-size:11px; font-weight:800; letter-spacing:1.4px; text-transform:uppercase; }
+.ts-heading h1 { margin:10px 0 12px; color:#fff; font:400 clamp(28px,4vw,38px)/1.3 'Thunder Minecraft',sans-serif !important; }
+.ts-heading p { margin:0; color:#adbed4; font-size:14px; line-height:1.8; }
+.ts-hero { display:grid; grid-template-columns:1fr auto; align-items:center; gap:32px; padding:32px 36px; border:1px solid #2b405d; border-radius:16px; background:radial-gradient(ellipse at 100% 0,rgba(63,96,139,.2),transparent 65%),#13233a; }
+.ts-hero-main { display:flex; align-items:center; gap:24px; }
+.ts-headphones { display:flex; align-items:center; justify-content:center; width:88px; height:88px; flex:0 0 88px; border-radius:18px; background:rgba(250,204,21,.08); color:#facc15; box-shadow:0 4px 0 rgba(0,0,0,.18); }
+.ts-headphones svg { width:52px; height:52px; }
+.ts-hero h2 { margin:0 0 10px; color:#f3f6fc; font-size:25px; font-weight:800; line-height:1.3; }
+.ts-hero p { max-width:55ch; margin:0; color:#b2c2d8; font-size:13px; line-height:1.85; }
+.ts-cta { display:flex; flex-direction:column; align-items:center; gap:10px; }
+.ts-button { display:inline-flex; align-items:center; justify-content:center; gap:9px; min-height:46px; padding:12px 22px; border:0; border-bottom:4px solid #a77b0c; border-radius:7px; background:#facc15; color:#142034; font-size:12px; font-weight:800; text-decoration:none; text-align:center; }
+.ts-button:hover { background:#ffda42; }
+.ts-button svg { width:19px; height:19px; }
+.ts-cta small { color:#92a7c2; font-size:11px; }
+.ts-section { margin-top:32px; }
+.ts-section > h2 { margin:0 0 18px; color:#f2f6fc; font-size:22px; font-weight:800; line-height:1.4; }
+.ts-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.ts-card { display:flex; flex-direction:column; padding:24px; border:1px solid #293d58; border-bottom:4px solid #0b1525; border-radius:12px; background:#111f34; }
+.ts-card-icon { display:flex; align-items:center; justify-content:center; width:42px; height:42px; margin-bottom:16px; border-radius:10px; background:#1c314d; color:#facc15; }
+.ts-card-icon svg { width:24px; height:24px; }
+.ts-card h3 { margin:0 0 10px; color:#f2f6fc; font-size:17px; font-weight:800; line-height:1.4; }
+.ts-card p { margin:0 0 18px; color:#acbdd4; font-size:13px; line-height:1.85; }
+.ts-link { color:#facc15; font-size:12px; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+.ts-card .ts-link { margin-top:auto; align-self:flex-start; }
+.ts-prepare { display:grid; grid-template-columns:1fr 1fr; gap:32px; margin-top:26px; padding:28px 30px; background:#0f1c2f; border:1px solid #293d58; border-radius:12px; }
+.ts-prepare h2 { margin:0 0 12px; color:#f2f6fc; font-size:21px; font-weight:800; }
+.ts-prepare p { margin:0; color:#adbed4; font-size:13px; line-height:1.85; }
+.ts-checklist { display:grid; gap:13px; list-style:none; padding:0; margin:0; }
+.ts-checklist li { display:flex; align-items:flex-start; gap:10px; color:#b5c5da; font-size:13px; line-height:1.7; }
+.ts-checklist svg { flex:0 0 18px; width:18px; height:18px; margin-top:2px; color:#facc15; }
+.ts-checklist strong { color:#eef3fb; }
+.ts-privacy { margin-top:14px !important; color:#8fa5c1 !important; font-size:12px !important; }
+.ts-faq { display:grid; gap:10px; }
+.ts-faq details { border:1px solid #2b405b; border-radius:9px; background:#132238; overflow:hidden; }
+.ts-faq summary { display:flex; align-items:center; justify-content:space-between; gap:18px; padding:18px 20px; list-style:none; color:#eaf0fa; font-size:14px; font-weight:700; cursor:pointer; line-height:1.5; }
+.ts-faq summary::-webkit-details-marker { display:none; }
+.ts-faq summary::after { content:''; flex:0 0 8px; width:8px; height:8px; border-right:1.5px solid #facc15; border-bottom:1.5px solid #facc15; transform:rotate(45deg); }
+.ts-faq details[open] summary { color:#facc15; }
+.ts-faq details[open] summary::after { transform:rotate(225deg); }
+.ts-faq details p { margin:0; padding:0 20px 20px; color:#adbed4; font-size:13px; line-height:1.85; }
+.ts-page :is(a,summary):focus-visible { outline:2px solid #facc15; outline-offset:3px; }
+.ts-faq summary:focus-visible { outline-offset:-3px; }
+@media(max-width:850px) {
+  .ts-hero { grid-template-columns:minmax(0,1fr); gap:22px; }
+  .ts-cta { align-items:flex-start; padding-left:112px; }
+  .ts-grid { grid-template-columns:minmax(0,1fr); gap:12px; }
+  .ts-prepare { grid-template-columns:minmax(0,1fr); gap:22px; }
+}
+@media(max-width:600px) {
+  html body.tz-type-scope .ts-page { padding:28px 16px 44px; }
+  .ts-hero { padding:25px 22px; }
+  .ts-hero-main { flex-direction:column; align-items:flex-start; gap:20px; }
+  .ts-headphones { width:64px; height:64px; flex-basis:64px; border-radius:13px; }
+  .ts-headphones svg { width:38px; height:38px; }
+  .ts-hero h2 { font-size:23px; }
+  .ts-cta { padding:0; }
+  .ts-card { padding:22px; }
+  .ts-prepare { padding:24px 22px; }
+  .ts-section > h2 { font-size:20px; }
+}
+</style>
+<main class="ts-page" aria-labelledby="tsTitle">
+  <header class="ts-heading">
+    <span class="ts-eyebrow">Estamos para ayudarte</span>
+    <div class="tz-info-title-row">{{ tzCmsBackArrow|raw }}<h1 id="tsTitle">Soporte</h1></div>
+    <p>Resuelve tus dudas sobre ThunderMC, la tienda o cómo entrar a jugar.</p>
+  </header>
+  <section class="ts-hero" aria-labelledby="tsDiscordTitle">
+    <div class="ts-hero-main">
+      <div class="ts-headphones" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="11" width="4" height="9" rx="1.5"/><rect x="17" y="11" width="4" height="9" rx="1.5"/></svg></div>
+      <div><h2 id="tsDiscordTitle">Hablemos en Discord</h2><p>Contacta con el equipo a través de nuestro Discord oficial. Cuéntanos qué necesitas y aporta los detalles de tu consulta para que podamos revisar tu caso.</p></div>
+    </div>
+    <div class="ts-cta"><a class="ts-button" href="https://discord.gg/Ufmxdy8Dye" target="_blank" rel="noopener noreferrer">Contactar con soporte <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><small>Se abre nuestro Discord oficial</small></div>
+  </section>
+  <section class="ts-section" aria-labelledby="tsTopicsTitle">
+    <h2 id="tsTopicsTitle">¿En qué podemos ayudarte?</h2>
+    <div class="ts-grid">
+      <article class="ts-card">
+        <span class="ts-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></svg></span>
+        <h3>Compras y entregas</h3><p>Si tu paquete no aparece, comprueba que el pago esté confirmado y que el nick del pedido sea correcto. Ten a mano el recibo de Tebex para consultar el caso.</p>
+        <a class="ts-link" href="https://discord.gg/Ufmxdy8Dye" target="_blank" rel="noopener noreferrer">Consultar una compra →</a>
+      </article>
+      <article class="ts-card">
+        <span class="ts-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="13" rx="1"/><path d="M9 16v4m6-4v4M6 21h12"/></svg></span>
+        <h3>Entrar al servidor</h3><p>Revisa la dirección y el puerto de tu edición de Minecraft. En nuestra guía encontrarás los pasos para conectar desde Java o Bedrock.</p>
+        <a class="ts-link" href="/jugar">Ver cómo conectarme →</a>
+      </article>
+      <article class="ts-card">
+        <span class="ts-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H9l-5 4zM8 8h8M8 12h5"/></svg></span>
+        <h3>Dudas y otros problemas</h3><p>¿Quieres saber qué incluye un paquete o necesitas ayuda con algo del servidor? Explícanos tu consulta en Discord antes de tomar una decisión.</p>
+        <a class="ts-link" href="https://discord.gg/Ufmxdy8Dye" target="_blank" rel="noopener noreferrer">Resolver mi duda →</a>
+      </article>
+    </div>
+  </section>
+  <section class="ts-prepare" aria-labelledby="tsPrepareTitle">
+    <div><h2 id="tsPrepareTitle">Antes de escribirnos</h2><p>Un mensaje con la información completa nos ayuda a entender qué ha ocurrido. Si es un fallo de conexión, incluye tu edición de Minecraft, la versión y el mensaje de error.</p><p class="ts-privacy">No compartas contraseñas ni los datos completos de tu tarjeta. Los detalles de una compra deben enviarse por los canales de soporte indicados por el equipo.</p></div>
+    <ul class="ts-checklist">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg><span><strong>Tu nick de Minecraft</strong><br>El nombre usado en el servidor o en el pedido.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg><span><strong>Qué ha pasado</strong><br>Describe el problema y adjunta una captura si ayuda.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg><span><strong>Si consultas una compra</strong><br>Indica el paquete y la referencia de la transacción del recibo de Tebex.</span></li>
+    </ul>
+  </section>
+  <section class="ts-section" aria-labelledby="tsQuestionsTitle">
+    <h2 id="tsQuestionsTitle">Respuestas rápidas</h2>
+    <div class="ts-faq">
+      <details><summary>¿Cuánto tarda en llegar mi compra?</summary><p>El pedido se procesa una vez confirmado el pago. El tiempo puede variar según el método utilizado y el estado del servidor. Revisa las instrucciones del paquete y el correo de confirmación; si sigue sin aparecer, contacta con soporte en Discord.</p></details>
+      <details><summary>He escrito mal mi nick al comprar. ¿Qué hago?</summary><p>Contacta con soporte e indica el nick del pedido, el nombre correcto y la referencia de la transacción. El equipo revisará tu caso; no necesitas repetir la compra para solicitar ayuda.</p></details>
+      <details><summary>¿Puedo preguntar antes de comprar?</summary><p>Sí. Revisa primero la ficha del paquete y, si algo no te queda claro, consúltalo en nuestro Discord antes de finalizar la compra.</p></details>
+    </div>
+  </section>
+</main>

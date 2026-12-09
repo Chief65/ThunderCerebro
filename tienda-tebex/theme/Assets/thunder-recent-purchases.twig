@@ -1,0 +1,158 @@
+<style>
+html body.tz-type-scope #tz-recent-purchases .tz-pp-avatar-window{display:block;width:48px;height:48px;overflow:hidden;align-self:center;}
+html body.tz-type-scope #tz-recent-purchases .tz-pp-avatar-window .tz-pp-avatar{width:48px;height:48px;object-fit:contain;object-position:center top;}
+html body.tz-type-scope #tz-recent-purchases .tz-pp-avatar-window .tz-pp-avatar--full{height:96px;object-fit:fill;}
+</style>
+<div class="tz-community-row">
+
+<!-- ══════ COMPRAS RECIENTES (CARRUSEL SUPERIOR AUTÓNOMO TEBEX) ══════ -->
+<div class="tz-recent-purchases-strip" id="tz-recent-purchases">
+  <div class="tz-recent-box">
+    <div class="tz-recent-left-static">
+      <div class="tz-recent-cart-icon-wrap">
+        <i class="mdi mdi-cart-check"></i>
+      </div>
+      <div class="tz-recent-info-text">
+        <span class="tz-recent-headline">COMPRAS RECIENTES</span>
+        <span class="tz-recent-subheadline">Todos ellos han apoyado nuestro servidor</span>
+      </div>
+    </div>
+    <div class="tz-recent-ticker">
+      <div class="tz-recent-ticker-track" id="tz-recent-track">
+        <!-- Poblado dinámicamente desde el backend oficial de Tebex -->
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /tz-community-row -->
+
+
+<div id="tz-tebex-modules-raw" inert style="position: absolute; left: -9999px; top: -9999px; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none;" aria-hidden="true">
+  {{ modules|raw }}
+</div>
+<script>
+{% include 'thunder-skins.js' %}
+(function() {
+  function parseTebexPurchases() {
+    var list = [];
+    var rawContainer = document.getElementById('tz-tebex-modules-raw');
+    var scope = rawContainer;
+    if (!scope) return list;
+    var items = scope.querySelectorAll('.widget-recent .purchase, .purchases .purchase, .purchase, [data-module-type="recentPayments"] .payment-pr');
+    
+    if (items.length > 0) {
+      items.forEach(function(item) {
+        var userEl = item.querySelector('.username, .ign, h6');
+        var ign = userEl ? userEl.textContent.trim() : '';
+        var priceEl = item.querySelector('.price');
+        var price = priceEl ? priceEl.textContent.trim() : '';
+
+        var pEl = item.querySelector('.payment-item, p');
+        var pkg = '';
+        if (pEl) {
+          var clone = pEl.cloneNode(true);
+          var sep = clone.querySelector('.sep');
+          if (sep) sep.remove();
+          var pr = clone.querySelector('.price');
+          if (pr) pr.remove();
+          pkg = clone.textContent.trim();
+        }
+
+        if (!ign) {
+          var img = item.querySelector('img.avatar, img');
+          if (img) {
+            var alt = (img.getAttribute('alt') || '').trim();
+            if (alt && /^(?:\.)?[A-Za-z0-9_ ]{1,32}$/.test(alt) && !/^(avatar|skin|player|image)$/i.test(alt)) ign = alt;
+            if (!ign && img.src) {
+              var m = img.src.match(/(?:avatar|bust|helm|body)\/([^/?]+)/);
+              if (m && m[1]) { try { ign = decodeURIComponent(m[1]); } catch (error) { ign = ''; } }
+            }
+          }
+        }
+
+        if (ign && ign !== '') {
+          list.push({
+            nick: ign,
+            avatar: (item.querySelector('img.avatar, img') || {}).src || '',
+            item: pkg || 'Compra en Tienda',
+            price: price || ''
+          });
+        }
+      });
+    }
+    return list;
+  }
+
+  function createPill(p) {
+    var pill = document.createElement('div'); pill.className = 'tz-purchase-pill';
+    var avatar = document.createElement('img'); avatar.className = 'tz-pp-avatar'; avatar.alt = ''; avatar.setAttribute('loading','eager'); avatar.setAttribute('decoding','async'); avatar.width = 48; avatar.height = 48;
+    // Una resolución por jugador, compartida entre todas las copias del carrusel.
+    var nativeURL=p.avatar,identity=p.nick;avatar.src="{{ asset('guest-head-flat.svg')|escape('js') }}";
+    window.thunderSkins.load(identity,{kind:'avatar',nativeURL:nativeURL,fallback:"{{ asset('guest-head-flat.svg')|escape('js') }}"}).then(function(image){if(image && avatar.isConnected)avatar.src=image.src;});
+    var avatarWindow=document.createElement('span');avatarWindow.className='tz-pp-avatar-window';avatarWindow.setAttribute('aria-hidden','true');avatarWindow.appendChild(avatar);pill.appendChild(avatarWindow);
+    var body = document.createElement('div'); body.className = 'tz-pp-content';
+    [['tz-pp-name', p.nick], ['tz-pp-item', p.item], ['tz-pp-price', p.price]].forEach(function (pair) {
+      var span = document.createElement('span'); span.className = pair[0]; span.textContent = pair[1]; body.appendChild(span);
+    });
+    pill.appendChild(body); return pill;
+  }
+
+  function renderPurchases() {
+    var track = document.getElementById('tz-recent-track');
+    if (!track) return;
+    var purchases = parseTebexPurchases();
+    var strip = document.getElementById('tz-recent-purchases');
+    if (strip) strip.hidden = false;
+    var viewport = track.parentElement ? Math.ceil(track.parentElement.clientWidth/100)*100 : 0;
+    var fontStatus = document.fonts ? document.fonts.status : 'loaded';
+    var signature = JSON.stringify([purchases, viewport, fontStatus]);
+    if (track.getAttribute('data-purchases') === signature) return;
+    track.setAttribute('data-purchases', signature);
+    track.classList.toggle('tz-recent-empty', purchases.length === 0);
+    track.replaceChildren();
+    if (purchases.length === 0) {
+      var empty = document.createElement('span');
+      empty.textContent = 'Las compras recientes aparecerán aquí.';
+      track.appendChild(empty);
+      return;
+    }
+    // Dos grupos idénticos: el espacio final pertenece al grupo, no al track.
+    // Así el -50% coincide exactamente con el inicio de la segunda copia.
+    var group = document.createElement('div');
+    group.className = 'tz-recent-loop-group';
+    purchases.forEach(function (purchase) { group.appendChild(createPill(purchase)); });
+    track.appendChild(group);
+    // Si hay pocas compras, repetir el patrón hasta cubrir la ventana visible.
+    var patternWidth = group.getBoundingClientRect().width;
+    var repeats = patternWidth > 0 ? Math.min(32, Math.max(1, Math.ceil((viewport + 1) / patternWidth))) : 1;
+    for (var cycle = 1; cycle < repeats; cycle++) {
+      purchases.forEach(function (purchase) {
+        var pill = createPill(purchase);
+        pill.setAttribute('aria-hidden', 'true');
+        group.appendChild(pill);
+      });
+    }
+    var duplicate = document.createElement('div');duplicate.className='tz-recent-loop-group';for(var copy=0;copy<repeats;copy++)purchases.forEach(function(p){duplicate.appendChild(createPill(p));});
+    duplicate.setAttribute('aria-hidden', 'true');
+    track.appendChild(duplicate);
+  }
+
+  var scheduled = false;
+  function scheduleRender() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(function () { scheduled = false; renderPurchases(); });
+  }
+  renderPurchases();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', scheduleRender, {once:true});
+  }
+  var ticker = document.querySelector('#tz-recent-purchases .tz-recent-ticker');
+  if (ticker && window.ResizeObserver) new ResizeObserver(scheduleRender).observe(ticker);
+  else window.addEventListener('resize', scheduleRender, {passive:true});
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleRender);
+  var raw = document.getElementById('tz-tebex-modules-raw');
+  if (raw) new MutationObserver(scheduleRender).observe(raw, { childList:true, subtree:true, characterData:true });
+})();
+</script>

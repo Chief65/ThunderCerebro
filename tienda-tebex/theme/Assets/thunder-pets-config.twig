@@ -1,0 +1,22 @@
+{#- URL HTTPS real del visor publicado, sin query ni fragmento. Vacía: conservar imagen. -#}
+{%- set tzPetViewerBaseUrl = 'https://cosmeticos.thundermc.es/' -%}
+
+{#- Coincidencia exacta: prefijo Mascota, espacio y nombre registrado. -#}
+{%- set tzPetByPackageName = {
+  'Mascota Jack': 'calabaza_flotante',
+  'Mascota Jack Calabaza': 'calabaza_flotante',
+  'Mascota Mini Guerrero': 'mini_guerrero',
+  'Mascota Ghostface': 'ghostface',
+  'Mascota Michael Myers': 'michael_myers'
+} -%}
+{%- if tzPetExportRegistry -%}
+<template data-market-pet-registry data-pet-base="{{ tzPetViewerBaseUrl|escape }}">{%- for tzPetName,tzPetValue in tzPetByPackageName -%}<span data-package-name="{{ tzPetName|escape }}" data-pet-id="{{ tzPetValue|escape }}"></span>{%- endfor -%}</template>
+{%- else -%}
+{%- set tzPetId = '' -%}
+{%- if tzPetByPackageName[package.name] is defined -%}
+  {%- set tzPetId = tzPetByPackageName[package.name] -%}
+{%- endif -%}
+
+{{- tzPetId -}}|{{- tzPetViewerBaseUrl -}}
+
+{%- endif -%}

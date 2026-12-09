@@ -1,0 +1,568 @@
+/* ThunderMC · aplicación cromática 1.0.
+   Cargar después de thunder-typography.css y thunder-colors.css.
+   Solo colores y señales de estado: no cambia layout, tipografía, iconos ni lógica.
+   !important se limita a propiedades visuales para vencer HEX inline y CSS de V3.
+*/
+:root {
+  color-scheme: dark;
+  --main-color: var(--color-action-primary-bg);
+  --background-color: var(--color-surface-base);
+  --second-background: var(--color-surface-card);
+  --third-background: var(--color-surface-raised);
+  --fourth-background: var(--color-surface-inset);
+  --primary-text-color: var(--color-text-primary);
+  --secondary-text-color: var(--color-text-secondary);
+  --focus-text-color: var(--color-link);
+  --cold-color: var(--color-link);
+  --price-normal: var(--color-price);
+  --price-sale: var(--color-price-discount);
+  --price-original: var(--color-price-original);
+  --error-color: var(--color-danger-fg);
+  --green-button: var(--color-action-primary-bg);
+  --light-green: var(--color-action-primary-hover-bg);
+  --disable-button: var(--color-disabled-bg);
+  --hover-buy: var(--color-action-primary-hover-bg);
+  --hover-sell: var(--color-action-danger-hover-bg);
+  --hover-info: var(--color-info-icon);
+  --package-border: var(--color-border-subtle);
+  --filter-shadow: var(--color-glow-brand);
+  --gradient-shadow: var(--color-glow-brand);
+  --gift-color: var(--color-link);
+  --gift-background: var(--color-selected-bg);
+  --gift-accent-color: var(--color-selected-fg);
+  --gift-text-color: var(--color-text-on-bright);
+  --th-text: var(--color-text-primary);
+  --th-muted: var(--color-text-muted);
+  --th-accent: var(--color-link);
+  --th-on-accent: var(--color-text-on-bright);
+  --tebex-legal-footer-background-color: var(--color-surface-inset);
+  --tebex-legal-footer-text-color: var(--color-text-secondary);
+  --tebex-legal-footer-logo-color: var(--color-text-secondary);
+  --tebex-legal-footer-border-color: var(--color-border-subtle);
+}
+
+html body.tz-type-scope, .package__modal.package__modal { color: var(--color-text-primary) !important; background-color: var(--color-surface-base) !important; }
+html body.tz-type-scope.de-entry-page {
+  background: radial-gradient(ellipse at 10% 20%, var(--color-info-bg), transparent 48%), radial-gradient(ellipse at 90% 60%, var(--color-glow-brand), transparent 42%), var(--color-surface-base) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-navbar-v2) {
+  background: var(--color-surface-base) !important;
+  box-shadow: 0 4px 24px var(--color-shadow) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-nav-dropdown-menu,.tz-cart-drawer,.tz-login-modal-box,.package__modal__side) {
+  background: var(--color-surface-raised) !important;
+  border-color: var(--color-border-subtle) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-store-layout,.tz-card,.tz-card.tz-card-vip,.tz-card.tz-card-highlight,.tz-checkout-card-block,.tz-checkout-player-card,.tz-checkout-coupon-box,.tz-checkout-summary-card,.tz-cms-content-card,.tz-widget-card,.tz-contenido-box,.de-login-panel,.tz-cart-item-card,.tz-cart-drawer-header,.tz-cart-drawer-footer) {
+  background: var(--color-surface-card) !important;
+  border-color: var(--color-border-subtle) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-card:hover,.tz-card.tz-card-vip:hover,.tz-card.tz-card-highlight:hover,.tz-cart-item-card:hover) {
+  background: var(--color-surface-hover) !important;
+  border-color: var(--color-border-control) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-card.tz-card-highlight) {
+  border-color: var(--color-selected-indicator) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-checkout-item-row,.tz-user-target-box,.tz-cd-unit,.tz-ip-box,.tz-faq-item,.tz-platform-tabs,.tz-categories-vertical-menu) {
+  background: var(--color-surface-inset) !important;
+  border-color: var(--color-border-subtle) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-promo-banner-card) {
+  background: var(--color-surface-card) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-promo-tag,.tz-modal-category-badge,.de-platform-pill,.tz-cms-highlight-box) {
+  background: var(--color-selected-bg) !important;
+  color: var(--color-selected-fg) !important;
+  border-color: var(--color-selected-indicator) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-cart-drawer-overlay,.tz-login-modal-overlay) {
+  background: var(--color-overlay-scrim) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-card,.tz-card.tz-card-vip,.tz-card.tz-card-highlight,.tz-login-modal-box,.tz-store-layout) {
+  box-shadow: 0 12px 36px var(--color-shadow) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-cart-drawer) {
+  box-shadow: -10px 0 40px var(--color-shadow-strong) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.de-button,.tz-btn-buy,.tz-btn-checkout,.tz-cart-checkout-btn,.tz-login-submit-btn,.tz-checkout-pay-btn,.tz-slide-cta,.tz-promo-badge-action,.tf-action:not(.tf-action-secondary),.cta[cta-type="buy"]) {
+  background: var(--color-action-primary-bg) !important;
+  color: var(--color-action-primary-fg) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-cta-green,.tz-cta-purple,.tz-cta-royal-red) {
+  background: var(--color-action-primary-bg) !important;
+  color: var(--color-action-primary-fg) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.de-official-badge) {
+  background: var(--color-action-primary-bg) !important;
+  color: var(--color-action-primary-fg) !important;
+  border-color: transparent !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(:is(.de-button,.tz-btn-buy,.tz-btn-checkout,.tz-cart-checkout-btn,.tz-login-submit-btn,.tz-checkout-pay-btn,.tz-slide-cta,.tz-promo-badge-action,.tf-action:not(.tf-action-secondary),.cta[cta-type="buy"]):not(:disabled):not([aria-disabled="true"]):hover) {
+  background: var(--color-action-primary-hover-bg) !important;
+  color: var(--color-action-primary-fg) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(:is(.de-button,.tz-btn-buy,.tz-btn-checkout,.tz-cart-checkout-btn,.tz-login-submit-btn,.tz-checkout-pay-btn,.tz-slide-cta,.tz-promo-badge-action,.tf-action:not(.tf-action-secondary),.cta[cta-type="buy"]):not(:disabled):not([aria-disabled="true"]):active) {
+  background: var(--color-action-primary-pressed-bg) !important;
+  color: var(--color-action-primary-fg) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) .tz-slide-cta::before,
+:is(html body.tz-type-scope, .package__modal.package__modal) .tz-cart-checkout-btn::before {
+  background: none !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-btn-info,.tz-btn-add-cart,.tz-nav-discord,.tz-discord-widget-btn,.tz-nav-cart:not(#tzOpenCartBtn):not(.tz-header-account-control),.tz-nav-login-btn,.tz-nav-user-logged,.tz-cart-logout,.tz-cart-close-btn,.tz-login-close-btn,.tz-close-btn,.tz-cms-back-btn,.tz-coupon-btn,.tf-action-secondary,.tf-social,.tz-ip-btn) {
+  background: var(--color-action-secondary-bg) !important;
+  color: var(--color-action-secondary-fg) !important;
+  border-color: var(--color-border-control) !important;
+  box-shadow: none !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-btn-info,.tz-btn-add-cart,.tz-nav-discord,.tz-discord-widget-btn,.tz-nav-cart:not(#tzOpenCartBtn):not(.tz-header-account-control),.tz-nav-login-btn,.tz-nav-user-logged,.tz-cart-logout,.tz-cart-close-btn,.tz-login-close-btn,.tz-close-btn,.tz-cms-back-btn,.tz-coupon-btn,.tf-action-secondary,.tf-social,.tz-ip-btn) {
+  outline: 1px solid var(--color-border-control) !important;
+  outline-offset: -1px !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(:is(.tz-btn-info,.tz-btn-add-cart,.tz-nav-discord,.tz-discord-widget-btn,.tz-nav-cart:not(#tzOpenCartBtn):not(.tz-header-account-control),.tz-nav-login-btn,.tz-nav-user-logged,.tz-cart-logout,.tz-cart-close-btn,.tz-login-close-btn,.tz-close-btn,.tz-cms-back-btn,.tz-coupon-btn,.tf-action-secondary,.tf-social,.tz-ip-btn):not(:disabled):hover) {
+  background: var(--color-action-secondary-hover-bg) !important;
+  color: var(--color-action-secondary-fg) !important;
+  border-color: var(--color-border-control) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(:is(.tz-btn-info,.tz-btn-add-cart,.tz-nav-discord,.tz-discord-widget-btn,.tz-nav-cart:not(#tzOpenCartBtn):not(.tz-header-account-control),.tz-nav-login-btn,.tz-nav-user-logged,.tz-cart-logout,.tz-cart-close-btn,.tz-login-close-btn,.tz-close-btn,.tz-cms-back-btn,.tz-coupon-btn,.tf-action-secondary,.tf-social,.tz-ip-btn):not(:disabled):active) {
+  background: var(--color-action-secondary-pressed-bg) !important;
+  color: var(--color-action-secondary-fg) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-btn-add-cart i,.tz-nav-cart-icon,.tf-action-secondary i) {
+  color: inherit !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tf-social:hover) {
+  background: var(--color-action-primary-bg) !important;
+  color: var(--color-action-primary-fg) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-announcement-bar,.tz-announcement-slide,.tz-announcement-slide i,.tz-badge-popular) {
+  background: var(--color-action-primary-bg) !important;
+  color: var(--color-action-primary-fg) !important;
+  box-shadow: none !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-timer-badge) {
+  background: var(--color-text-on-bright) !important;
+  color: var(--color-link) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.de-edition-java) {
+  background: var(--color-platform-java-bg) !important;
+  color: var(--color-platform-java-fg) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.de-edition-java:is(:hover,:focus-visible)) {
+  background: var(--color-platform-java-hover-bg) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.de-edition-java:active) {
+  background: var(--color-platform-java-pressed-bg) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.de-edition-bedrock) {
+  background: var(--color-platform-bedrock-bg) !important;
+  color: var(--color-platform-bedrock-fg) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.de-edition-bedrock:is(:hover,:focus-visible)) {
+  background: var(--color-platform-bedrock-hover-bg) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.de-edition-bedrock:active) {
+  background: var(--color-platform-bedrock-pressed-bg) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.de-edition :is(.de-edition-content,.de-edition-label,.de-edition-devices,strong)) {
+  color: inherit !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-slide-title,.de-entry-title,.tz-card-title,.tz-promo-title,.tz-recent-headline,.tz-pp-name,.tz-catalog-brand-title,.tz-section-title-box h2,.tz-category-section-title,.tz-cart-title,.tz-cart-item-name,.tz-cart-empty-title,.tz-login-title,.tz-nav-cart-user,.tz-nav-user-name,.tz-nav-dd-title,.tz-checkout-page-title,.tz-checkout-block-title,.tz-checkout-item-name,.tz-checkout-player-name,.tz-cms-page-title,.tz-cms-content-card h2,.tz-cms-content-card h3,.tz-widget-title,.tz-faq-question,.tz-modal-pkg-name,.tz-user-target-name,.tz-contenido-box strong,.de-field-label,.tf-studio-brand) {
+  color: var(--color-text-primary) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-slide-sub,.tz-promo-sub,.tz-card-desc-snippet,.tz-card-perks-list li,.tz-checkout-item-unit-price,.tz-terms-label,.tz-summary-calc-row,.tz-cms-content-card,.tz-contenido-box,.tz-contenido-box li,.tz-faq-answer,.tz-nav-link,.tz-nav-dropdown-link,.de-intro,.tf-copy,.tf-links a,.tf-studio-note) {
+  color: var(--color-text-secondary) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-price-tag-label,.tz-price-old,.tz-cart-user-tag,.tz-cart-item-meta,.tz-cart-summary-line,.tz-cart-empty-desc,.tz-cart-total-label,.tz-cart-secure-badge,.tz-login-subtitle,.tz-recent-subheadline,.tz-pp-item,.tz-nav-dd-sub,.tz-nav-cart-price,.tz-cd-lbl,.tz-cd-sep,.tz-countdown-label,.tz-section-badge-info,.tz-checkout-count-badge,.tz-checkout-trust-footer,.tz-checkout-switch-user,.tz-net-label,.tz-trust-item,.de-help,.de-submit-hint,.de-preview-status,.de-entry-signoff,.de-change-platform,.tz-checkout-back-link,.tf-bottom p,.tf-privacy) {
+  color: var(--color-text-muted) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-price-current,.tz-pkg-price) {
+  color: var(--color-price) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-cart-total-value,.tz-cart-item-price,.tz-summary-calc-row.final-total .total-amount,.tz-modal-price-val,.tz-pp-price,.tz-nav-cart-price .tz-val,.tz-cd-num) {
+  color: var(--color-price-discount) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-price-old) {
+  color: var(--color-price-original) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-card-perks-list li i,.tz-user-target-badge,.tz-checkout-player-status,.tz-cart-secure-badge i,.tz-checkout-trust-footer i),
+:is(html body.tz-type-scope, .package__modal.package__modal) .tz-contenido-box li::before {
+  color: var(--color-success-icon) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-checkout-player-status .dot,.tz-cart-user-tag .status-dot) {
+  background: var(--color-success-icon) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-badge-bonus,.tz-discount-pill,.tz-modal-price-pill) {
+  background: var(--color-success-bg) !important;
+  color: var(--color-success-fg) !important;
+  border-color: var(--color-success-border) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-badge-anchor) {
+  background: var(--color-surface-inset) !important;
+  color: var(--color-rank-mega) !important;
+  border-color: var(--color-rank-mega) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-card-vip-lite .tz-card-perks-list li i) {
+  color: var(--color-rank-lite) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-card-vip-star .tz-card-perks-list li i) {
+  color: var(--color-rank-star) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-card-vip-mega .tz-card-perks-list li i) {
+  color: var(--color-rank-mega) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-vip-column:has(.tz-card-vip-lite) .tz-vip-outer-title) {
+  color: var(--color-rank-lite) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-card.tz-card-vip-lite .tz-card-vip-image-wrap) {
+  background: var(--color-rank-lite) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-vip-column:has(.tz-card-vip-lite) .tz-discount-pill) {
+  background: var(--color-rank-lite) !important;
+  color: var(--color-text-on-bright) !important;
+  border-color: transparent !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-vip-column:has(.tz-card-vip-star) .tz-vip-outer-title) {
+  color: var(--color-rank-star) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-card.tz-card-vip-star .tz-card-vip-image-wrap) {
+  background: var(--color-rank-star) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-vip-column:has(.tz-card-vip-mega) .tz-vip-outer-title) {
+  color: var(--color-rank-mega) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-card.tz-card-vip-mega .tz-card-vip-image-wrap) {
+  background: var(--color-rank-mega) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-vip-column:has(.tz-card-vip-mega) .tz-discount-pill) {
+  background: var(--color-rank-mega) !important;
+  color: var(--color-text-on-bright) !important;
+  border-color: transparent !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-cat-card-title,.tz-net-label,.tz-cart-empty-icon,.tz-recent-cart-icon-wrap i,.tz-catalog-brand-icon) {
+  color: var(--color-text-secondary) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-cat-card-item:hover .tz-cat-card-title,.tz-section-title-box i,.tz-widget-title i,.tz-cms-hl-icon,.tz-ip-text,.tz-ip-btn,.tz-cms-badge) {
+  color: var(--color-link) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-net-val,.tz-checkout-qty-val,.tz-faq-question,.tz-cms-hl-title) {
+  color: var(--color-text-primary) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) .tz-slider-dot::after {
+  background: var(--color-border-control) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) .tz-slider-dot.active::after {
+  background: var(--color-selected-indicator) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-hero-nav-btn,.tz-slider-btn,.tz-checkout-qty-btn,.tz-catalog-mobile-toggle) {
+  background: var(--color-surface-inset) !important;
+  color: var(--color-text-secondary) !important;
+  border-color: var(--color-border-control) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-hero-nav-btn:hover,.tz-slider-btn:hover,.tz-checkout-qty-btn:hover,.tz-catalog-mobile-toggle:hover) {
+  background: var(--color-surface-hover) !important;
+  color: var(--color-link) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-consent-banner) {
+  background: var(--color-surface-raised) !important;
+  color: var(--color-text-primary) !important;
+  border-color: var(--color-border-control) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-consent-banner button) {
+  background: var(--color-action-secondary-bg) !important;
+  color: var(--color-action-secondary-fg) !important;
+  border-color: var(--color-border-control) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-consent-banner a) {
+  color: var(--color-link) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-platform-message) {
+  background: var(--color-info-bg) !important;
+  color: var(--color-info-fg) !important;
+  border-color: var(--color-info-border) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tf-copy-feedback) {
+  color: var(--color-selected-fg) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.list__second__category--link,.triplezone__second--dropdown) {
+  background: var(--color-surface-card) !important;
+  color: var(--color-text-secondary) !important;
+  border-color: var(--color-border-subtle) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.list__second__category--link:hover,.triplezone__second--dropdown a:hover) {
+  background: var(--color-surface-hover) !important;
+  color: var(--color-link) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.list__second--nav.active .list__second__category--link,.list__second--nav.active-dropdown .list__second__category--link) {
+  background: var(--color-selected-bg) !important;
+  color: var(--color-selected-fg) !important;
+  border-color: var(--color-selected-indicator) !important;
+  text-decoration-line: underline !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-cms-content-card a,.tz-contenido-box a) {
+  color: var(--color-link) !important;
+  text-decoration-color: var(--color-link) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-cms-content-card a:visited,.tz-contenido-box a:visited) {
+  color: var(--color-link-visited) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-cms-content-card a:hover,.tz-contenido-box a:hover,.tz-nav-link:hover,.tz-nav-dropdown-link:hover,.tf-links a:hover,.tf-privacy:hover,.de-change-platform:hover,.tz-checkout-back-link:hover) {
+  color: var(--color-link-hover) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-nav-dropdown-link:hover,.tz-faq-item.active,.tz-cat-vertical-item:hover) {
+  background: var(--color-selected-bg) !important;
+  color: var(--color-selected-fg) !important;
+  border-color: var(--color-selected-indicator) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) .tz-nav-link::after {
+  background: var(--color-selected-indicator) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-tab-btn) {
+  background: var(--color-action-ghost-bg) !important;
+  color: var(--color-text-secondary) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-tab-btn.is-active,.tz-cat-vertical-item[aria-current],.tz-cat-link[aria-current]) {
+  background: var(--color-selected-bg) !important;
+  color: var(--color-selected-fg) !important;
+  border-color: var(--color-selected-indicator) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-tab-btn.is-active:hover) {
+  background: var(--color-selected-hover-bg) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-tab-btn.is-active) {
+  text-decoration-line: underline !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-login-input,.tz-gift-input,.tz-coupon-input,.tz-checkout-qty-control,.tz-checkout-qty-val,.de-input-wrap) {
+  background: var(--color-input-bg) !important;
+  color: var(--color-input-fg) !important;
+  border-color: var(--color-input-border) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) .tz-login-input::placeholder,
+:is(html body.tz-type-scope, .package__modal.package__modal) .tz-gift-input::placeholder,
+:is(html body.tz-type-scope, .package__modal.package__modal) .tz-coupon-input::placeholder,
+:is(html body.tz-type-scope, .package__modal.package__modal) .de-input-wrap input::placeholder {
+  color: var(--color-input-placeholder) !important;
+  opacity: 1 !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.de-input-wrap input) {
+  color: var(--color-input-fg) !important;
+  background: transparent !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.de-input-wrap:focus-within) {
+  border-color: var(--color-focus-ring) !important;
+  box-shadow: 0 0 0 3px var(--color-focus-gap) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(#de-prefix,.tz-login-bedrock-prefix,.tz-login-input-icon,.tf-heading,.tf-studio-brand span,.tf-submit-hint svg) {
+  color: var(--color-link) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-terms-label input[type="checkbox"]) {
+  background: var(--color-input-bg) !important;
+  border-color: var(--color-input-border) !important;
+  accent-color: var(--color-selected-indicator) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-terms-label input[type="checkbox"]:checked) {
+  background: var(--color-selected-indicator) !important;
+  border-color: var(--color-selected-indicator) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) .tz-terms-label input[type="checkbox"]:checked::after {
+  color: var(--color-text-on-bright) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-checkout-item-remove-btn,.tz-cart-item-remove) {
+  background: var(--color-action-ghost-bg) !important;
+  color: var(--color-danger-icon) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tz-checkout-item-remove-btn:hover,.tz-cart-item-remove:hover) {
+  background: var(--color-danger-bg) !important;
+  color: var(--color-danger-fg) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.de-error,.notification .error,.alert-danger) {
+  background: var(--color-danger-bg) !important;
+  color: var(--color-danger-fg) !important;
+  border-color: var(--color-danger-border) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.notification .success,.alert-success) {
+  background: var(--color-success-bg) !important;
+  color: var(--color-success-fg) !important;
+  border-color: var(--color-success-border) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tf-footer) {
+  --tf-surface: var(--color-surface-footer) !important;
+  --tf-bottom: var(--color-surface-inset) !important;
+  --tf-text: var(--color-text-secondary) !important;
+  --tf-gold: var(--color-link) !important;
+  background: var(--color-surface-footer) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tf-crest) {
+  background: var(--color-action-primary-bg) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tf-crest-inner,.tf-bottom) {
+  background: var(--color-surface-inset) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.tf-curve) {
+  fill: var(--color-surface-footer) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(:is(a,button,input,select,textarea,summary,[tabindex]):focus-visible) {
+  outline: 3px solid var(--color-focus-ring) !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 3px var(--color-focus-gap) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(:is(input,textarea)[readonly]) {
+  background: var(--color-input-readonly-bg) !important;
+  color: var(--color-input-fg) !important;
+  border-color: var(--color-input-border) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(:is(input,textarea,select)[aria-invalid="true"]) {
+  border-color: var(--color-input-invalid-border) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(.de-input-wrap:has(input[aria-invalid="true"])) {
+  border-color: var(--color-input-invalid-border) !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(:is(.de-button,.tz-btn-buy,.tz-btn-checkout,.tz-cart-checkout-btn,.tz-login-submit-btn,.tz-checkout-pay-btn,.tz-slide-cta,.tz-promo-badge-action,.tf-action:not(.tf-action-secondary),.cta[cta-type="buy"],.tz-btn-info,.tz-btn-add-cart,.tz-nav-discord,.tz-discord-widget-btn,.tz-nav-cart,.tz-nav-login-btn,.tz-nav-user-logged,.tz-cart-logout,.tz-cart-close-btn,.tz-login-close-btn,.tz-close-btn,.tz-cms-back-btn,.tz-coupon-btn,.tf-action-secondary,.tf-social,.tz-ip-btn,.tz-login-input,.tz-gift-input,.tz-coupon-input):disabled) {
+  background: var(--color-disabled-bg) !important;
+  color: var(--color-disabled-fg) !important;
+  border-color: var(--color-disabled-border) !important;
+  opacity: 1 !important;
+  box-shadow: none !important;
+}
+
+:is(html body.tz-type-scope, .package__modal.package__modal) :is(form[aria-busy="true"] .de-button:disabled,button[aria-busy="true"]:disabled) {
+  background: var(--color-action-primary-bg) !important;
+  color: var(--color-action-primary-fg) !important;
+  opacity: 1 !important;
+}
+
+@media(forced-colors: active) {
+  html body.tz-type-scope :is(.de-edition,.tz-btn-buy,.tz-btn-info,.tz-cart-checkout-btn,.tz-login-submit-btn,.de-input-wrap,.tf-action) { border: 1px solid ButtonText !important; }
+  html body.tz-type-scope :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible,
+  .package__modal.package__modal :is(a,button,input,select,textarea):focus-visible { outline: 3px solid Highlight !important; box-shadow: none !important; }
+}
+
+/* Scrollbar global fino adaptado a la paleta oscura/azul de ThunderMC. */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0c0e12;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #2c3340, #232833);
+  border-radius: 999px;
+  border: 1px solid #0c0e12;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #facc15, #eab308);
+}
+::-webkit-scrollbar-thumb:active {
+  background: #ffcf00;
+}
+::-webkit-scrollbar-corner {
+  background: #0c0e12;
+}
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #2c3340 #0c0e12;
+  }
+}

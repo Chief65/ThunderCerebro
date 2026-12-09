@@ -1,0 +1,770 @@
+{
+  "theme/Assets/app.twig": {
+    "bytes": 2776,
+    "sha256": "be0cb2d76cce8bd6c62823179fea7c820224792c009fe77b87ef1258412b0fa6"
+  },
+  "theme/Assets/banner_tienda_oficial.jpg": {
+    "bytes": 538431,
+    "sha256": "12d6eec46ba84a0a2d2ed0104b3914a34e86ee4aa8ec15dae098761921f9304e"
+  },
+  "theme/Assets/bedrock_block.png": {
+    "bytes": 805703,
+    "sha256": "6802d4cdf5b20db995a8b5edf4ce725eb12fb3e5dd28125ac7f7151c74277c8a"
+  },
+  "theme/Assets/card-rock-grass.png": {
+    "bytes": 1131049,
+    "sha256": "3f11b15166ec8683e4b0bad846c0d432d30b4bd7b4fa926b13df726cbcae29f2"
+  },
+  "theme/Assets/cat_club_vip.webp": {
+    "bytes": 3614,
+    "sha256": "8da4af009fc29ce2102526e9ccb152937c82112f62fb455e3b19b02a2d20707d"
+  },
+  "theme/Assets/cat_icon_bag.png": {
+    "bytes": 6525,
+    "sha256": "a03d53d66518973cced6f2c21db7fd44a9bf9c3af327017bc4309f675b02dd1e"
+  },
+  "theme/Assets/cat_llaves.webp": {
+    "bytes": 3194,
+    "sha256": "184eda299578f761c39bb8dad11389f4168896d36805c8871d602e257c64c4fc"
+  },
+  "theme/Assets/cat_otros.webp": {
+    "bytes": 3940,
+    "sha256": "c99a88691b837ed61a0bd9d760e60f30e5497ab71c45da47c78a81acb01642bc"
+  },
+  "theme/Assets/cat_packs.webp": {
+    "bytes": 4060,
+    "sha256": "31742842059f973308c3d7bcfca7ea2f57fd003b0b8cd3369b69b854fdd1e3e8"
+  },
+  "theme/Assets/cat_rangos.webp": {
+    "bytes": 4686,
+    "sha256": "3743f774b57916c9270537936cece601301ebffc3bcb3eda90318e118d6bff1f"
+  },
+  "theme/Assets/cat_sample_icon.png": {
+    "bytes": 6525,
+    "sha256": "a03d53d66518973cced6f2c21db7fd44a9bf9c3af327017bc4309f675b02dd1e"
+  },
+  "theme/Assets/catalog-header-winter.webp": {
+    "bytes": 125182,
+    "sha256": "82995d6192a6dd2a67eb66f029cc9b7d1067b750b72ed37d4f76c21a45c3d53c"
+  },
+  "theme/Assets/category/tiered.html": {
+    "bytes": 119,
+    "sha256": "c7e6b50a81ba53a6627469c93c24cb2e7fb50fe10af6e98bfeceaa1af1d31d22"
+  },
+  "theme/Assets/chatcolors-world.png": {
+    "bytes": 821644,
+    "sha256": "e972ce606bac0af5f8c63b97dc21887d00edaa5309183cc3d317cd7d702ff2e0"
+  },
+  "theme/Assets/chatfont-accented.png": {
+    "bytes": 7694,
+    "sha256": "b9088c6e0496eba5df8733848a9d034381e5a656da08a6f70b9a77d178a0d0ba"
+  },
+  "theme/Assets/chatfont-ascii.png": {
+    "bytes": 810,
+    "sha256": "e8646f1ed1f4bfd597d262cca3d8fac88ceaaa62807bbd5e607b2e3fe41c928a"
+  },
+  "theme/Assets/chatfont-nonlatin-european.png": {
+    "bytes": 4867,
+    "sha256": "21e91bd394e0790da5db58c99d6f89712977930d6f746fb298824f73c47e7027"
+  },
+  "theme/Assets/config.twig": {
+    "bytes": 1741,
+    "sha256": "c4b588089cf78c2ebcbbc2959ff7099c5aed5024db25d9907f925f7c488be6dc"
+  },
+  "theme/Assets/constants.twig": {
+    "bytes": 1492,
+    "sha256": "d56a8180aa2adc911f184d8d739fa0d09b44aec2c7e96b8302756802b9481ab1"
+  },
+  "theme/Assets/demo-cofre.webp": {
+    "bytes": 65486,
+    "sha256": "f97beca602dac739c80aa0f584fe67954027124f417cb7b336183f52ee713e32"
+  },
+  "theme/Assets/demo-llaves.png": {
+    "bytes": 125315,
+    "sha256": "dc26adecf34c290eab214818c6aac17dff1fcb0b72ac0e53086b65c6bd59b0c6"
+  },
+  "theme/Assets/demo-rango.webp": {
+    "bytes": 23268,
+    "sha256": "3a72fe0d6d9fbd78107c7d2c118e3be1264fbae7b2b708e92ec0be1d09bd0b6d"
+  },
+  "theme/Assets/discount.twig": {
+    "bytes": 212,
+    "sha256": "acbb6d4b50f872317ef815ec32833a4cf0682bd3ca40fe2a003a5160425c44e8"
+  },
+  "theme/Assets/externals_assets.twig": {
+    "bytes": 619,
+    "sha256": "11d9e9c29a9c05c2197fd185a3811d7ad05cfdbf6635e1914b35b88e797568e2"
+  },
+  "theme/Assets/externals_scripts.twig": {
+    "bytes": 2530,
+    "sha256": "3cd72f7834fcdb5d5159d84c71e29d7c7321422a4a4d28a445627ec463c0d765"
+  },
+  "theme/Assets/favicon.png": {
+    "bytes": 778210,
+    "sha256": "1f6e6b4f919a26754db051ba780601433d86c880f01f2c49a03b11dca18f2e10"
+  },
+  "theme/Assets/footer.twig": {
+    "bytes": 825,
+    "sha256": "9f22799b9a3d552c3025ad8b36519d744dded6075f213a90be312fde18c2fe41"
+  },
+  "theme/Assets/function.checkout.js": {
+    "bytes": 2205,
+    "sha256": "3476016bdf012f3f548f50726d48fd48ad24b09376454893f946a1dda247a754"
+  },
+  "theme/Assets/function.guestCart.js": {
+    "bytes": 16535,
+    "sha256": "9f89299d6f4bf59a68fd66a10cc31d4c775fc14c9767ae1fbf2622da46c3351d"
+  },
+  "theme/Assets/function.loginModal.js": {
+    "bytes": 581,
+    "sha256": "4f066fa1f2f8a4d19ce2b61d1b8ee1a50635ec27fb56c6b385b2766c17433b45"
+  },
+  "theme/Assets/function.productModal.js": {
+    "bytes": 36281,
+    "sha256": "37f6eef9d5ccdefecc6c13d185e3ea39243e609658b537f51dea39a2864417fc"
+  },
+  "theme/Assets/generic.css": {
+    "bytes": 4232,
+    "sha256": "87531130153fdba98dfe6bdc31544fdb3dac23ffd98d183531d86a91cac59cff"
+  },
+  "theme/Assets/grass_block.png": {
+    "bytes": 919776,
+    "sha256": "1390b7b00ab381a5936733571bd33e66ff3dc592587c565ca29dbcaa99160150"
+  },
+  "theme/Assets/guest-head-3d.png": {
+    "bytes": 53711,
+    "sha256": "c487bf5f679f5f85ca48a62c67d4ad3843bd765b4bf2b14d55f6e49164400ac6"
+  },
+  "theme/Assets/guest-head-3d.webp": {
+    "bytes": 22618,
+    "sha256": "dede549b2eab9f795d5c15dca63d0934a0065ce7d489686acf5050258badbfcb"
+  },
+  "theme/Assets/guest-head-flat.svg": {
+    "bytes": 230,
+    "sha256": "3ce8f0899a6b6a4e28ab8202fc7d185e7ddfb0f520efe5b7c211bc5b99c33771"
+  },
+  "theme/Assets/guest-question.png": {
+    "bytes": 2097,
+    "sha256": "ef9bafb3993d645d160e216be4a8a21520ee36cd5617b9330f62ccc9bc650b4f"
+  },
+  "theme/Assets/halloween-card-background.webp": {
+    "bytes": 831118,
+    "sha256": "c39af81144c2ce861ea1c0aedc2d9ecf7e1dc87072dc834ed175a0b02d0b2a3b"
+  },
+  "theme/Assets/halloween-fire-detailed.webp": {
+    "bytes": 75322,
+    "sha256": "8f1bac8f32f285ef81c31db7e1cd7267381d247f92fc3ff990471f30c82c848f"
+  },
+  "theme/Assets/halloween-title.png": {
+    "bytes": 759927,
+    "sha256": "60e6e3fefb4bbe279a7e762d1b3519f2f56a556fbb3fa9434b6146d284a53cf0"
+  },
+  "theme/Assets/head.twig": {
+    "bytes": 2065,
+    "sha256": "5dca0a2792372db4c4d9b6dd722416ba98a57763fbbd374afe40f276bfbdd209"
+  },
+  "theme/Assets/header.twig": {
+    "bytes": 2537,
+    "sha256": "43dc309d12a85f4fa27eeff8c92e7528906cc3184ea63b263e1af2bbaa544970"
+  },
+  "theme/Assets/hero_character.png": {
+    "bytes": 1119245,
+    "sha256": "2f61dc09151303a4934f9e0fb21e30d3c79ca77099041b7950e17bc826bd2520"
+  },
+  "theme/Assets/hero_club_thunder.webp": {
+    "bytes": 23268,
+    "sha256": "3a72fe0d6d9fbd78107c7d2c118e3be1264fbae7b2b708e92ec0be1d09bd0b6d"
+  },
+  "theme/Assets/hero_keys.png": {
+    "bytes": 125315,
+    "sha256": "dc26adecf34c290eab214818c6aac17dff1fcb0b72ac0e53086b65c6bd59b0c6"
+  },
+  "theme/Assets/hero_starter_pack.png": {
+    "bytes": 464943,
+    "sha256": "6c322d101e3c66c4cb986446b9d90d005f5d52deeb182121156ac1764840e6e0"
+  },
+  "theme/Assets/jack-halloween.png": {
+    "bytes": 1704838,
+    "sha256": "aaf5930fcfb2f0319454afc6d80701d2bd165c4331dfcabb508ec311aa8e63de"
+  },
+  "theme/Assets/languageConfig.twig": {
+    "bytes": 30114,
+    "sha256": "f80c852f66f201dfed8576475a82275447a1dded16bde50dd3cbf1885e8a65cb"
+  },
+  "theme/Assets/layout.basket.twig": {
+    "bytes": 19029,
+    "sha256": "a6be19419688f4964340e525aeb0b1b78e077e01626ebd727283e97191c976c3"
+  },
+  "theme/Assets/layout.footer.twig": {
+    "bytes": 6817,
+    "sha256": "492a9733533ad4ca34d9e1ebfa3c610777082e91b28756fa32f528a71b634138"
+  },
+  "theme/Assets/layout.header.twig": {
+    "bytes": 60617,
+    "sha256": "5c35721407b1d3bdec7d8342a95546ce8c5d81d17b6378e9f59fea83cc387135"
+  },
+  "theme/Assets/layout.login_modal.twig": {
+    "bytes": 17621,
+    "sha256": "7295fda230e05330cde2c456c94299b022f99e79d3c5e097aea981fc294eea30"
+  },
+  "theme/Assets/logo_rey_esqueleto.jpg": {
+    "bytes": 641993,
+    "sha256": "5532c182fd4302c480f670d56abb30553c2065edf20f2b461c673cc3b27b4a8c"
+  },
+  "theme/Assets/logo_rey_esqueleto_final.jpg": {
+    "bytes": 775972,
+    "sha256": "5ccc09f43e3e5546bb10590747bf61dedbe79d70af90cf5c46e190349e60b1bc"
+  },
+  "theme/Assets/logo_rey_esqueleto_v2.jpg": {
+    "bytes": 606981,
+    "sha256": "855d0f3ed32b9dbdf73a707e2f54eedf2b692085763e813d3a8b3daabea812e6"
+  },
+  "theme/Assets/logo_tienda_oficial.jpg": {
+    "bytes": 487863,
+    "sha256": "37c33700c11c9c8395587783f5a503617560b34a58382c99263d3a575fb7861d"
+  },
+  "theme/Assets/logo_tienda_ref1_badge.jpg": {
+    "bytes": 560416,
+    "sha256": "158e37176c81f6bcdcdbe4df8b8784c79663789f5493268c9c814a42baeb5e62"
+  },
+  "theme/Assets/main.js": {
+    "bytes": 55283,
+    "sha256": "663b1164ee9246d192515a45abcfc54f06a903be3b23b312f824e8d462d537f8"
+  },
+  "theme/Assets/market-player-fallback.svg": {
+    "bytes": 1329,
+    "sha256": "2a2e89a87781f25544ee755946265c0f3e5eedd521d985e27fbf8b4244496e32"
+  },
+  "theme/Assets/mc_bedrock_minimal.svg": {
+    "bytes": 1797,
+    "sha256": "4a625f6072018ded50ac533949750d3ffa47c7d16dd756278143697aaff6b283"
+  },
+  "theme/Assets/mc_deepslate_ores.svg": {
+    "bytes": 2991,
+    "sha256": "c667fac4a59c93f9384902bfe0503b1a0e64ca3188985e08e5ff448eb8f6b511"
+  },
+  "theme/Assets/mc_dirt_dark.svg": {
+    "bytes": 1919,
+    "sha256": "adcd2ddbe5f0131ac71401e222098e85f1d37869d898ce731600e783882fab18"
+  },
+  "theme/Assets/navigation.twig": {
+    "bytes": 2104,
+    "sha256": "57a122aa62d8b674b4107ee165645386529ea128f4d37c9f3a5c284538fb2015"
+  },
+  "theme/Assets/package-actions.twig": {
+    "bytes": 2653,
+    "sha256": "6a6a67a2609f2a24345df87d84243a2bce550045ab09135fa924e055918922de"
+  },
+  "theme/Assets/package-entry.twig": {
+    "bytes": 963,
+    "sha256": "89c3a359c8175574b905ab573a7ac115c8e3869b2f42060d938f0cba67670fa8"
+  },
+  "theme/Assets/package-media.twig": {
+    "bytes": 1818,
+    "sha256": "94a6561953c5d57eae1034948b0b182edf623d7e053450029b141733fce54d3b"
+  },
+  "theme/Assets/pet-ghostface-front.png": {
+    "bytes": 351618,
+    "sha256": "a5e8b0fe1c4a23ecc4cdf7a3d5f013f9711d3f94ae789aad45471ddf893cc9a8"
+  },
+  "theme/Assets/pet-ghostface-front.webp": {
+    "bytes": 113930,
+    "sha256": "9feca364ef822d4db518ddb503a8ad612c72cf06c5026c1d598cddf57c41f9cb"
+  },
+  "theme/Assets/pet-jack-front.png": {
+    "bytes": 417371,
+    "sha256": "d0b12ef09f3488b935faf76df27cd58087b1945042b7e00b249c32b0e5c5c9d1"
+  },
+  "theme/Assets/pet-jack-front.webp": {
+    "bytes": 144794,
+    "sha256": "47f9b9b93c398ac75dcf3535c9757060b5eada81c73cabbdeb31415cd8e19711"
+  },
+  "theme/Assets/pet-mini-guerrero-front.png": {
+    "bytes": 414609,
+    "sha256": "49b7ce90b1e7a16017df2296eba9b18104fa6ce38d3fa1e5043998ca0be3e1c1"
+  },
+  "theme/Assets/pet-mini-guerrero-front.webp": {
+    "bytes": 141660,
+    "sha256": "0ea9b139549a3e0adb60d4c41d8b74fa10a4692d9368945617b30bcc95eb5ab9"
+  },
+  "theme/Assets/pet-myers-front.png": {
+    "bytes": 410161,
+    "sha256": "0e78f023dcde9761a642ea50b49ce5b11cb0129036a4158dfc0247bf0be33ed3"
+  },
+  "theme/Assets/pet-myers-front.webp": {
+    "bytes": 136120,
+    "sha256": "aa5684490318f6e233df09e295e0ca9b562701ffc9303085a95e801db2161655"
+  },
+  "theme/Assets/price.twig": {
+    "bytes": 280,
+    "sha256": "f0cd138ed651d162dfa4dd1f10781c5ad5c453cca82e5145f25f1907cc27c3a0"
+  },
+  "theme/Assets/privacy.js": {
+    "bytes": 2064,
+    "sha256": "7e72cf188828ad0b1772b607daa2692cf6f26b2758b9ce6d3a75ae944d005ac5"
+  },
+  "theme/Assets/quote.html": {
+    "bytes": 778,
+    "sha256": "9a2cb5e8d7d83436291962e32a7c01c5808a44e432124fee1285b0eae1487625"
+  },
+  "theme/Assets/rank-lite.png": {
+    "bytes": 612340,
+    "sha256": "56e6efcf4b6e64ae1752cab144495085ead1ea3b0173ffca3e3821492015c696"
+  },
+  "theme/Assets/rank-lite.webp": {
+    "bytes": 353146,
+    "sha256": "d753c2ba76e74d9aeb1525f429e389489f8c30d6988076a49e8101292d10aa97"
+  },
+  "theme/Assets/rank-mvp.png": {
+    "bytes": 959058,
+    "sha256": "12cf7ee895b2c0c558c100af006744ff9e90ed8ed120205a9387e4738635e20c"
+  },
+  "theme/Assets/rank-mvp.webp": {
+    "bytes": 581440,
+    "sha256": "b307cc2f7822a40244434016d4f8d18c9f9bf4f997b58764b834ee1eac310d9d"
+  },
+  "theme/Assets/rank-vip.png": {
+    "bytes": 544579,
+    "sha256": "782e278ff397d9b60fa9c50e95ead6d983ef8282e81218608ed75da1e9d745e0"
+  },
+  "theme/Assets/rank-vip.webp": {
+    "bytes": 320504,
+    "sha256": "62bdf40969f8e16f94c4ebd3b5f686a34b444e9be21144d2165eff93c23a2522"
+  },
+  "theme/Assets/ref1.png": {
+    "bytes": 437619,
+    "sha256": "43315e42c2a3f68160806ad5e9011dd4ae3a8f3cde62c8bf69cd883e38694310"
+  },
+  "theme/Assets/reward-gift-bronze.png": {
+    "bytes": 1303854,
+    "sha256": "7441a36c5795fde08a926076e5ec84bfee3c28f406d998025827d0c217b3f0a8"
+  },
+  "theme/Assets/reward-gift-bronze.webp": {
+    "bytes": 685160,
+    "sha256": "f0771ed31b050f5f02907d9a274e5cbfc9c29f4d87c0075efe05e528ba57647b"
+  },
+  "theme/Assets/reward-gift-gold.png": {
+    "bytes": 1374232,
+    "sha256": "2dd5e9afb9503b6b14e13d632afb4dc62d76c5ff672cc5c5b57fa6eaf9c0fe63"
+  },
+  "theme/Assets/reward-gift-gold.webp": {
+    "bytes": 734362,
+    "sha256": "440bb1b6c5e0c97908de868fcaa69be6aa3bfdb90fb26189df57ef6dd28c45b8"
+  },
+  "theme/Assets/reward-gift-silver.png": {
+    "bytes": 1318456,
+    "sha256": "69fc63cf31d91d1cbfa44be548ec1662f697a411393a3e2cecb79466f2cb8ca3"
+  },
+  "theme/Assets/reward-gift-silver.webp": {
+    "bytes": 650086,
+    "sha256": "8311f2a9b527c012b6a38c0114a13170a7d2d609dce0fb5f9044ba081c4f20e4"
+  },
+  "theme/Assets/rewards-banner-pig.png": {
+    "bytes": 1410632,
+    "sha256": "639fd950c01a1366d4300c326a705301c052e1676adb23eadc549ffac79633de"
+  },
+  "theme/Assets/rewards-banner-pig.webp": {
+    "bytes": 704306,
+    "sha256": "8062f5bd8668996e2cb6a9ffc916ab90ba68820c6ed4f342f9c09e6c1c38aec8"
+  },
+  "theme/Assets/rewards-pig.png": {
+    "bytes": 1419474,
+    "sha256": "501f655108c4a1f659fb6cb5772b5d1af2c058db5af557d512a9731929b0f9fc"
+  },
+  "theme/Assets/rewards-pig.webp": {
+    "bytes": 681890,
+    "sha256": "01dc6f5f3d593aa93ad310decf37956c844bc0bac006091372d71c76889e8b9a"
+  },
+  "theme/Assets/shared.css": {
+    "bytes": 64960,
+    "sha256": "c710898b8753b23f5e25395666ea719c2d79ef743bc03a4a14f790ab8f76eabc"
+  },
+  "theme/Assets/sidebar.twig": {
+    "bytes": 142,
+    "sha256": "b0abde9b203066cb7a03d9ba77f790033cc8ea545859464bc9dd2913b321e1fa"
+  },
+  "theme/Assets/simbolo.webp": {
+    "bytes": 44036,
+    "sha256": "8f1a1d8048fa084037d248cc1596e25790cfedd4f29c2d80ab5d6d45258c96d6"
+  },
+  "theme/Assets/slide2_bg.png": {
+    "bytes": 645268,
+    "sha256": "61a3a1a63253fda2db6a61b1c70c50bbc46701e5398ef226b6ac8cac16347f53"
+  },
+  "theme/Assets/slide3_bg.png": {
+    "bytes": 603984,
+    "sha256": "59b6cdfffd27810c1d770d090532d38d053293eb0044e523b07144dacdee89fa"
+  },
+  "theme/Assets/spawn_bg.png": {
+    "bytes": 1017182,
+    "sha256": "da711e4a5c2c72812d201eb9de9533b55e3ffa049fcca06e701b794dba114650"
+  },
+  "theme/Assets/style.css": {
+    "bytes": 146372,
+    "sha256": "1379bbf03b70aa442cd5f2750c293865dac2879dfe31fa27aba148cf80ae7653"
+  },
+  "theme/Assets/swiper-element-bundle.min.js": {
+    "bytes": 183572,
+    "sha256": "0f1b4541d6ddda5a5c6e473d515b5e25c36e591d129fa4206a3f05c967705214"
+  },
+  "theme/Assets/thunder-about.twig": {
+    "bytes": 8115,
+    "sha256": "7bc48f090bb60da12ceebdfbecf07127e9ad97621ed1a7b244af9fc6a68e5f57"
+  },
+  "theme/Assets/thunder-account-avatar.js": {
+    "bytes": 3388,
+    "sha256": "70eed78799ee13c2e84120f2555f4096a1e522178addc02055b7e016fcfd512d"
+  },
+  "theme/Assets/thunder-auras.js": {
+    "bytes": 53056,
+    "sha256": "6304dfc36497fe40745f3a4eb53a7a2d269b3c3e961a8ea739748aed96451570"
+  },
+  "theme/Assets/thunder-catalog-heading.js": {
+    "bytes": 565,
+    "sha256": "388b66aa63865fe088eafe9c7b6338e304c9237692e2bc32134fec089ac8e5bd"
+  },
+  "theme/Assets/thunder-catalog-login.twig": {
+    "bytes": 2773,
+    "sha256": "e9f670b3e279b8035d3a9b98f6412c4c87476f13c4faff3f5f57da5ed62026a5"
+  },
+  "theme/Assets/thunder-chatcolors.css": {
+    "bytes": 14970,
+    "sha256": "d815ac64e06d8fd772a43e40a4d420acd9c69c9c92987848b83c146eacdd707f"
+  },
+  "theme/Assets/thunder-chatcolors.js": {
+    "bytes": 62527,
+    "sha256": "50ad0c90a21b4d7265412565c3bf089a505e04bcda0263ac939db6487a4e4acb"
+  },
+  "theme/Assets/thunder-colors-theme.css": {
+    "bytes": 28199,
+    "sha256": "0ec5095231d43b1cd4c012d358db4d987a8da44cdc7e71cc7a47a1ef7ef9a710"
+  },
+  "theme/Assets/thunder-colors.css": {
+    "bytes": 8888,
+    "sha256": "0922d778413c7875a5303f2290b12c727061122d22ac2e811cb08fa314a8efb7"
+  },
+  "theme/Assets/thunder-dungeon-castle.png": {
+    "bytes": 1933035,
+    "sha256": "6be1288912b40f96d0d28443076aee19dddfaead5e51bd836502cfc758328ff0"
+  },
+  "theme/Assets/thunder-dungeon-gate-clean.webp": {
+    "bytes": 77942,
+    "sha256": "140f8376e975f642fb4253db5ad4639a29f49ccf0f21c1891b555347fd709324"
+  },
+  "theme/Assets/thunder-dungeon-wall.webp": {
+    "bytes": 16048,
+    "sha256": "0452a698887853643c5579139340bf3bf9dcfbc73c93842ecdb5d25dbb0e5dbd"
+  },
+  "theme/Assets/thunder-footer-subsoil.webp": {
+    "bytes": 23102,
+    "sha256": "d9370b04dd8ca21b53cfef64adee2c8114023790da2dca28a1b5350dac11f0e2"
+  },
+  "theme/Assets/thunder-glows.js": {
+    "bytes": 9116,
+    "sha256": "e8341ab3bb469b63abb4b3a3df01e69d29ac28bcd247665f5779bfa6176bbec1"
+  },
+  "theme/Assets/thunder-logo-shine.gif": {
+    "bytes": 303097,
+    "sha256": "75790b813e7155ffafd0d979129a2a9be188f76292d31114b209334a1de40bca"
+  },
+  "theme/Assets/thunder-market-api.js": {
+    "bytes": 39946,
+    "sha256": "9fcc5ff58c7ce8ea1703ac7622cb6c52289049443e6b679f2d8fb4eeeb165439"
+  },
+  "theme/Assets/thunder-market-cards.twig": {
+    "bytes": 5274,
+    "sha256": "03342d54c13452445ed248d63fdc4a909ff68a81b46af0a840d7c3523a48d40a"
+  },
+  "theme/Assets/thunder-market-price.twig": {
+    "bytes": 461,
+    "sha256": "2cea0fb09a4fc46f261672273e6f59c52a6627c5e3cde0dfd8df4f9ec3a30a14"
+  },
+  "theme/Assets/thunder-market-section.twig": {
+    "bytes": 1024,
+    "sha256": "d6ba814500beba7fc8f87dbec6f7b9fb52ba6a4b49dfb94e5a68f80f22495ab2"
+  },
+  "theme/Assets/thunder-market-stage.twig": {
+    "bytes": 2157,
+    "sha256": "d1c0a27c5479d40c05cb0f3a7bdd8f78187ad10a165a9e8f333c775227175bb2"
+  },
+  "theme/Assets/thunder-market.css": {
+    "bytes": 117053,
+    "sha256": "959bd7cc8e2fa299f8df9cf24ecddf23b7a384c4cd017e8d59ec81bfc927a0fe"
+  },
+  "theme/Assets/thunder-market.js": {
+    "bytes": 25064,
+    "sha256": "5c2c77ea471cddfd8779494574a4d08e3d19a182838f59c4d9cafc5d32044a6b"
+  },
+  "theme/Assets/thunder-night-clouds.png": {
+    "bytes": 514048,
+    "sha256": "945003afd61211a6e1da9150973651cd499560bd445c727b7a1c1627829c7842"
+  },
+  "theme/Assets/thunder-package-image.twig": {
+    "bytes": 351,
+    "sha256": "0af4849adc3b65545c8ef1c013b75cae29a86b39ad1777a4adb9abdadbb34396"
+  },
+  "theme/Assets/thunder-patrons.twig": {
+    "bytes": 9790,
+    "sha256": "63ea88564d26aee4e096effdcd6131aa8d793ae6b6eeee9e6d6604fdd73cff1b"
+  },
+  "theme/Assets/thunder-pets-config.twig": {
+    "bytes": 996,
+    "sha256": "4c74d9b28ebac8203e2c42484cc5b9fb6c7757bf9615a62a616454091186788d"
+  },
+  "theme/Assets/thunder-play.twig": {
+    "bytes": 13821,
+    "sha256": "d5d6888d1bd78d0f58a1650223dfee864cd0419c76a055758b741b9a33a09a07"
+  },
+  "theme/Assets/thunder-recent-purchases.twig": {
+    "bytes": 7609,
+    "sha256": "783c80fa0758556bb8ea1906034e9751d6d749a241b997e4620a56be6d20571d"
+  },
+  "theme/Assets/thunder-rewards-config.js": {
+    "bytes": 1687,
+    "sha256": "60df59f961ab7361aea6c6eac3b5936aa7bdbc4887f176e71921ce7226ea0e11"
+  },
+  "theme/Assets/thunder-rewards.css": {
+    "bytes": 18116,
+    "sha256": "e5aa94ca1b7a2511373611539b038aa75c76c4b258d800c6c43dcbca1f63ac61"
+  },
+  "theme/Assets/thunder-rewards.js": {
+    "bytes": 19424,
+    "sha256": "28325cd00b76b016dd3d06a283862d5ecfe677c5367f4872fff48e66d48205ee"
+  },
+  "theme/Assets/thunder-season-data.twig": {
+    "bytes": 1892,
+    "sha256": "37793d7dfce73d617ce140138d1d19d8efb27af5e8ea70b5a368baa054b9e8bc"
+  },
+  "theme/Assets/thunder-skins.js": {
+    "bytes": 2914,
+    "sha256": "fcb3d8731f006d8d4a769a549117284464af4d35a1ed260eb8a45d3e9da1c392"
+  },
+  "theme/Assets/thunder-store-head.twig": {
+    "bytes": 1757,
+    "sha256": "308d48b9d2bf0850e256db2b9f00e3cd2e806cf379601ace925441732148f420"
+  },
+  "theme/Assets/thunder-store-links.js": {
+    "bytes": 5125,
+    "sha256": "f18723400f48a227da2afa10e92ef45ec16f763df94ab17ce9bcf6e0ac85cffe"
+  },
+  "theme/Assets/thunder-store-motion.twig": {
+    "bytes": 6526,
+    "sha256": "0a207af7336abc9f364645f06b93b93c8c6579a2fe745375b55a364f0f0f2231"
+  },
+  "theme/Assets/thunder-store-style.twig": {
+    "bytes": 142225,
+    "sha256": "dd5b4a93eb8a0129a9d7772eae86040dd23cfdd3ef72d66b05aa2c9cdb40cab9"
+  },
+  "theme/Assets/thunder-support.twig": {
+    "bytes": 11136,
+    "sha256": "8582d4ef447e04f085eda07a78014e8c19de1acf39acf64ec22fa336e6b6f322"
+  },
+  "theme/Assets/thunder-tags.js": {
+    "bytes": 14816,
+    "sha256": "cf7a052b77030ae85704a3b1b9cfe17a7369fcba6692bf85c4f2e093b951e5ae"
+  },
+  "theme/Assets/thunder-trails.js": {
+    "bytes": 11072,
+    "sha256": "95118b94fe948de0ce25e88601e7f70885906711b85e706a566037b3ca63dfcd"
+  },
+  "theme/Assets/thunder-treasure-clean.webp": {
+    "bytes": 65486,
+    "sha256": "f97beca602dac739c80aa0f584fe67954027124f417cb7b336183f52ee713e32"
+  },
+  "theme/Assets/thunder-trust-faq.twig": {
+    "bytes": 11972,
+    "sha256": "0ad0f042ecc6f041ac5ca35e872afb1318d7bb414127a41171a6bd5857dffcaf"
+  },
+  "theme/Assets/thunder-typography.css": {
+    "bytes": 11529,
+    "sha256": "12acb4729ed3cd922f6bfa2b293b4168dc4dc65cda0e28356b2b5d99ae902e86"
+  },
+  "theme/Assets/thunder_full_logo.png": {
+    "bytes": 33613,
+    "sha256": "b26575f574eb9bbfcf8c2e968a1833b187a6cd2e96b7aeeecc430d8b9b5e54c9"
+  },
+  "theme/Assets/thunder_logo.png": {
+    "bytes": 778210,
+    "sha256": "1f6e6b4f919a26754db051ba780601433d86c880f01f2c49a03b11dca18f2e10"
+  },
+  "theme/Assets/tiered-actions.twig": {
+    "bytes": 1915,
+    "sha256": "b88d667c268cfc6e7c0b4ce952842b4b021f239e6d5d1ac18950d3fdf4ec9da8"
+  },
+  "theme/Assets/tzmhero.twig": {
+    "bytes": 697,
+    "sha256": "24ec9cf63f5ee6daf5a10a658d99a7aee3893f3333a77260b52ec4525c0b6ba4"
+  },
+  "theme/Assets/tzmprice.twig": {
+    "bytes": 461,
+    "sha256": "2cea0fb09a4fc46f261672273e6f59c52a6627c5e3cde0dfd8df4f9ec3a30a14"
+  },
+  "theme/Assets/tzmsection.twig": {
+    "bytes": 1553,
+    "sha256": "ea58b761ad587da597464c547a3e520a453f594e25a7ade5ec53a9980cbc4b23"
+  },
+  "theme/Assets/tzmstage.twig": {
+    "bytes": 4089,
+    "sha256": "7efb05e2a0d88a2cd0a3661a5675f32bc7cb068a1945e936283e59726ba147b4"
+  },
+  "theme/category.html": {
+    "bytes": 1165,
+    "sha256": "20e0b237d02cc0a2e765176930944089b9ec1cfb45e12f9b43547459eb9aba36"
+  },
+  "theme/checkout.html": {
+    "bytes": 21837,
+    "sha256": "8bdfc7de2cc45e695886ff6226c7547245c1d82e09f1c8f3b37a284a8245cf92"
+  },
+  "theme/cmspage.html": {
+    "bytes": 10128,
+    "sha256": "233a4838e93eaabcfae63fd52c5f9d80873adff0d6e2f0a7dafba38d6f801d8e"
+  },
+  "theme/index.html": {
+    "bytes": 10874,
+    "sha256": "a604fe15ef3a39cae37401976c471a89a4ffa930fbcad060889338243df343af"
+  },
+  "theme/layout.html": {
+    "bytes": 28378,
+    "sha256": "0a142e5d44f280958df03fe3f42f0533c62e37e3977623bba4b8328bc4325703"
+  },
+  "theme/module.topdonator.html": {
+    "bytes": 808,
+    "sha256": "b52d51558093a0b0ae06c7d299f20ea9bf22b324d571dff793219efb800b4ca5"
+  },
+  "theme/package.html": {
+    "bytes": 26312,
+    "sha256": "cb95fbdcb93eefe4aee6ebc0b1538aaf813b16c0fb9226702f7e01b0cfcf5ace"
+  },
+  "theme/username.html": {
+    "bytes": 1038,
+    "sha256": "bea7d2782e9d24a26247e2b0f3759e5d090ca2fdb2c7a4b65d4dec60b6ff4ff3"
+  },
+  "visor-miniaturas/assets/calabaza_flotante_armor.png": {
+    "bytes": 1394,
+    "sha256": "bc724e70ede6fe4ebad6f22c5c2e608646bbe68cd35feb6af8f131adfac1239b"
+  },
+  "visor-miniaturas/assets/calabaza_flotante_head.png": {
+    "bytes": 6110,
+    "sha256": "63fa719952e23b5b9bedbdf45cfc9d4d2b7b8f24bd68272618464f51f9e0b046"
+  },
+  "visor-miniaturas/assets/calabaza_flotante_item.png": {
+    "bytes": 257,
+    "sha256": "a3edc5173326a8d04b5a476a10bb80e12a46a9281ad2321e4146dcb2041adc73"
+  },
+  "visor-miniaturas/assets/ghostface_armor.png": {
+    "bytes": 901,
+    "sha256": "88f402a7b0897a7a44c63bc47fabfe47366067be6b371e9a3f0621d21fc0cb48"
+  },
+  "visor-miniaturas/assets/ghostface_head.png": {
+    "bytes": 1256,
+    "sha256": "87a388d1d3d7702a8a19595afe23c26a5db253d564e80d6519bae13ba912e2bd"
+  },
+  "visor-miniaturas/assets/ghostface_item.png": {
+    "bytes": 275,
+    "sha256": "2416af0806e024ee40c3067845ea11d75667af077edf0cc1f9eca2ed9e63cf40"
+  },
+  "visor-miniaturas/assets/michael_myers_armor.png": {
+    "bytes": 1444,
+    "sha256": "671f58fa70b1bceccd01a20c03cfb985ef579b6a5236c44d713411072e281560"
+  },
+  "visor-miniaturas/assets/michael_myers_head.png": {
+    "bytes": 2718,
+    "sha256": "49b5f66c7619223b04ed33bb40ddc81d03237a965de811e9683b5e96eaffeb50"
+  },
+  "visor-miniaturas/assets/michael_myers_item.png": {
+    "bytes": 275,
+    "sha256": "2416af0806e024ee40c3067845ea11d75667af077edf0cc1f9eca2ed9e63cf40"
+  },
+  "visor-miniaturas/assets/mini_guerrero_armor.png": {
+    "bytes": 1084,
+    "sha256": "62a43ec7c59e15216bcfe7a04fae7b2708cb4707f0274b03138c90b479ceca01"
+  },
+  "visor-miniaturas/assets/mini_guerrero_head.png": {
+    "bytes": 1893,
+    "sha256": "a4eb1728e32d422fb92493646a09e4bb57fdb27301d090544e9b7caf49d900d5"
+  },
+  "visor-miniaturas/assets/mini_guerrero_item.png": {
+    "bytes": 239,
+    "sha256": "6c57714f58d68f3890e79905930f9dc56e5dab7b8580e11f995690443f60a760"
+  },
+  "visor-miniaturas/assets/particles/generic_0.png": {
+    "bytes": 76,
+    "sha256": "37aa4a911b6628abe94d76e3c801b860062836818c27a3afbd4b20973445bc37"
+  },
+  "visor-miniaturas/assets/particles/generic_1.png": {
+    "bytes": 78,
+    "sha256": "68a56d37431868c7c21e4cc4fa7184147e0670d7237aec1a738429dd9bfb833f"
+  },
+  "visor-miniaturas/assets/particles/generic_2.png": {
+    "bytes": 82,
+    "sha256": "a7d014331da296294eb12379673aef9560cdc83847b1680f05262e48aea4b4d3"
+  },
+  "visor-miniaturas/assets/particles/generic_3.png": {
+    "bytes": 87,
+    "sha256": "e731bce74b70d16225bcf0e6487128bb44750ffe9d2a1c1488c1bee751a50bc5"
+  },
+  "visor-miniaturas/assets/particles/generic_4.png": {
+    "bytes": 90,
+    "sha256": "91b8edf2238dcba58cdd94ac1264af14e70b7dabf661f43e574bbc1a6f5203b7"
+  },
+  "visor-miniaturas/assets/particles/generic_5.png": {
+    "bytes": 97,
+    "sha256": "a376b007ae1f4b31de64de4fc6a3eb5cbeb05a9b4bcc021c7330720adae6e000"
+  },
+  "visor-miniaturas/assets/particles/generic_6.png": {
+    "bytes": 106,
+    "sha256": "680c8de7feb3faffdfc2f61c109900ded24099fb7d8af21bb65df0f65837e2f2"
+  },
+  "visor-miniaturas/assets/particles/generic_7.png": {
+    "bytes": 112,
+    "sha256": "3ac24bd1107eb3afaac59c03132cefcb15284276c6ac1f725b2c3c82e83a4558"
+  },
+  "visor-miniaturas/boot.js": {
+    "bytes": 8166,
+    "sha256": "9e43ad573cdda7b9400a92dfbe85e9e0722d68d8b6f361662a4d0e65b85707c5"
+  },
+  "visor-miniaturas/index.html": {
+    "bytes": 4234,
+    "sha256": "25ff3b3f6b513019811597883b1f714d240d17a8f513cf6831b3c1170049e5b0"
+  },
+  "visor-miniaturas/pets.json": {
+    "bytes": 2445,
+    "sha256": "09b73b4ae60ff94422dd45252969fe41b254168463d63da8c5f7bed720886cea"
+  },
+  "visor-miniaturas/vendor/LICENSE-three.txt": {
+    "bytes": 1081,
+    "sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454"
+  },
+  "visor-miniaturas/vendor/OrbitControls.js": {
+    "bytes": 32150,
+    "sha256": "e9c4f26866d39a36c8c9e8215e7d2a90a8a0b50ea6d44a005906e3d1fc726b8f"
+  },
+  "visor-miniaturas/vendor/three.module.min.js": {
+    "bytes": 691648,
+    "sha256": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7"
+  },
+  "visor-miniaturas/viewer.js": {
+    "bytes": 16925,
+    "sha256": "d52ca6632ec25432592a9ace1f98fe332ea6bbd4cf67f89bce257e5c56041216"
+  },
+  "AUDITORIA.md": {
+    "bytes": 8827,
+    "sha256": "89613484b1e033815832a4faa2853c6af8813cb847ea8d50df5cbe3d885a2a73"
+  },
+  "auditoria/verificar.cjs": {
+    "bytes": 11778,
+    "sha256": "f8f376b65d660a92528594c6ed7af5ad55e789336f4d29ba8ca861894e4f1c2b"
+  },
+  "auditoria/package.json": {
+    "bytes": 179,
+    "sha256": "5aabea30e627a836432d491ece8d1e220f7a485f2a50e5619494c626343dad62"
+  },
+  "auditoria/imagenes.json": {
+    "bytes": 649,
+    "sha256": "da716fdbf25adbf7490ffbfcc71965fa161f1204405602f3f7bc97113a92c53d"
+  },
+  "LEEME.md": {
+    "bytes": 3270,
+    "sha256": "fba2dee07565d2e1a5142abe366f040d9e701372edaeee018d2252c9ba5b5fe8"
+  }
+}

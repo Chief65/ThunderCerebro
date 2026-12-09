@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+{#
+  DATOS DE LA TEMPORADA · única fuente para la categoría y el contador de la portada.
+  Son variables locales del tema, no nuevos campos de la API de Tebex.
+
+  package_id: 4 es la ruta /package/4 que ya usaba la tarjeta del pase.
+  Si la categoría solo contiene un paquete, se utiliza ese producto real.
+  Precio, divisa, imagen del producto y disponibilidad siguen viniendo de Tebex.
+
+  Completar con datos aprobados antes de habilitar el acceso a la ficha:
+  starts_at y ends_at: fecha ISO 8601 completa con Z u offset explícito.
+  timezone: zona IANA oficial que se usará para mostrar esas fechas.
+  name, tagline y premium_summary: textos reales; vacíos = no se inventan.
+  hero_asset: nombre de un asset existente; vacío = imagen real del paquete.
+
+  levels es la única fuente del catálogo. Cada elemento contiene:
+    number: número de nivel real; requirement: condición opcional;
+    free y premium: listas de recompensas, vacías cuando no hay premio en esa vía.
+  Cada recompensa contiene name, type, image (asset existente), quantity,
+    description y featured (true solo para las 3–4 recompensas estrella elegidas).
+  No hay integración de progreso, propiedad o reclamación: no se simulan estados.
+
+  steps: lista de mapas con title y text; máximo tres pasos confirmados.
+  conditions: lista de mapas con question y answer, en texto plano.
+  No escribir marcadores ni recompensas de ejemplo en las listas públicas.
+  Las fechas del navegador son informativas; la venta debe configurarse también
+  en Tebex. El tema no sustituye las reglas de disponibilidad de la plataforma.
+#}
+{% set tzSeason = {
+  'package_id': 4,
+  'name': '',
+  'tagline': '',
+  'premium_summary': '',
+  'starts_at': '',
+  'ends_at': '',
+  'timezone': 'UTC',
+  'hero_asset': '',
+  'levels_per_page': 5,
+  'levels': [],
+  'steps': [],
+  'conditions': []
+} %}

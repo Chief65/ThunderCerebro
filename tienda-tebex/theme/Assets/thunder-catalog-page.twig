@@ -1,0 +1,322 @@
+{% set tzMarketPageCategory = false %}
+{% include 'thunder-store-style.twig' %}<link rel="stylesheet" href="{{ asset('thunder-market.css') }}">
+
+<style>
+  .tz-store-hero-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    width: 100%;
+    padding: 54px 16px 18px;
+    text-align: center;
+    box-sizing: border-box;
+  }
+  .tz-store-hero-logo-link {
+    display: inline-block;
+    line-height: 0;
+  }
+  .tz-store-hero-logo {
+    display: block;
+    width: min(440px, 82vw);
+    height: auto;
+    filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.55));
+  }
+  html body.tz-type-scope .tz-store-hero-ip {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0;
+    padding: 10px 20px;
+    border: 1px solid #262c38;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    color: #cbd5e1 !important;
+    font-family: 'Thunder Minecraft', monospace !important;
+    font-size: clamp(0.95rem, 1.8vw, 1.1rem) !important;
+    font-weight: 400 !important;
+    font-synthesis: none;
+    line-height: 1 !important;
+    letter-spacing: 0.04em;
+    text-transform: lowercase;
+    text-shadow: none;
+    cursor: pointer;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.14s ease;
+  }
+  html body.tz-type-scope .tz-store-hero-ip span {
+    font-family: 'Thunder Minecraft', monospace !important;
+    font-weight: 400 !important;
+    font-size: inherit !important;
+    line-height: inherit !important;
+    letter-spacing: inherit !important;
+    color: inherit !important;
+  }
+  html body.tz-type-scope .tz-store-hero-ip:hover {
+    background: rgba(250, 204, 21, 0.14);
+    border-color: #facc15;
+    color: #facc15 !important;
+    transform: translateY(-1px);
+  }
+  html body.tz-type-scope .tz-store-hero-ip:active {
+    transform: translateY(1px);
+  }
+  html body.tz-type-scope .tz-store-hero-ip:focus-visible {
+    outline: 2px solid #facc15;
+    outline-offset: 3px;
+  }
+  html body.tz-type-scope .tz-store-hero-ip.is-copied {
+    background: rgba(74, 222, 128, 0.14);
+    border-color: #4ade80;
+    color: #4ade80 !important;
+  }
+  .tz-store-hero-ip svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+</style>
+
+<section class="tz-store-hero-brand" aria-label="ThunderMC">
+  <a class="tz-store-hero-logo-link" href="/" aria-label="ThunderMC">
+    <img class="tz-store-hero-logo" src="{{ asset('thunder_full_logo.png') }}" alt="ThunderMC" width="515" height="150" decoding="async" fetchpriority="high">
+  </a>
+  <button type="button" class="tz-store-hero-ip" data-copy-ip="thundermc.es" aria-label="Copiar IP del servidor thundermc.es">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect x="9" y="9" width="13" height="13"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+    <span data-copy-ip-label>thundermc.es</span>
+  </button>
+</section>
+<script>
+(function(){
+  var btn = document.querySelector('[data-copy-ip]');
+  if (!btn) return;
+  var label = btn.querySelector('[data-copy-ip-label]');
+  var ip = btn.getAttribute('data-copy-ip') || 'thundermc.es';
+  var timer = null;
+  function showCopied() {
+    if (label) label.textContent = '¡IP COPIADA!';
+    btn.classList.add('is-copied');
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      if (label) label.textContent = ip;
+      btn.classList.remove('is-copied');
+    }, 2000);
+  }
+  btn.addEventListener('click', function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(ip).then(showCopied).catch(function () {
+        var ta = document.createElement('textarea');
+        ta.value = ip; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (_) {}
+        document.body.removeChild(ta);
+        showCopied();
+      });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = ip; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(ta);
+      showCopied();
+    }
+  });
+})();
+</script>
+
+<style>
+  .tz-store-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 1080px;
+    margin: 18px auto 12px;
+    padding: 0 20px 14px;
+    box-sizing: border-box;
+    border-bottom: 1px solid #232833;
+  }
+  .tz-store-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tz-store-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-left: auto;
+  }
+  .tz-store-topbar .tz-header-socials {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tz-store-topbar .tz-header-social {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 7px;
+    box-sizing: border-box;
+  }
+  .tz-store-topbar .tz-header-social svg {
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+  }
+  html body.tz-type-scope .tz-store-topbar .tz-header-account-control {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 9px !important;
+    min-height: 36px !important;
+    padding: 4px 8px 4px 4px !important;
+    cursor: pointer !important;
+  }
+  html body.tz-type-scope .tz-store-topbar .tz-header-account-control .tz-nav-cart-avatar {
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 4px !important;
+  }
+  html body.tz-type-scope .tz-store-topbar .tz-header-account-control .tz-nav-cart-user {
+    font-family: 'Thunder Minecraft', monospace !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    color: #ffffff !important;
+    letter-spacing: 0.03em;
+  }
+  html body.tz-type-scope .tz-store-topbar #tzOpenCartBtn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    min-height: 36px !important;
+    padding: 7px 14px !important;
+    border-radius: 4px !important;
+    border: 0 !important;
+    background: #ffcf00 !important;
+    color: #111215 !important;
+    box-shadow: 0 0 18px rgba(250, 204, 21, 0.34) !important;
+    transform: translateY(0) !important;
+    transition: background-color 0.14s ease, box-shadow 0.14s ease, transform 0.14s ease !important;
+  }
+  html body.tz-type-scope .tz-store-topbar #tzOpenCartBtn:hover {
+    background: #ffdb34 !important;
+    box-shadow: 0 0 24px rgba(250, 204, 21, 0.52) !important;
+    transform: translateY(-1px) !important;
+  }
+  html body.tz-type-scope .tz-store-topbar #tzOpenCartBtn:active {
+    background: #eab308 !important;
+    transform: translateY(1px) !important;
+  }
+  html body.tz-type-scope .tz-store-topbar #tzOpenCartBtn .tz-nav-cart-user,
+  html body.tz-type-scope .tz-store-topbar #tzOpenCartBtn .tz-nav-cart-price {
+    font-family: 'Thunder Minecraft', monospace !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase !important;
+    color: #111215 !important;
+  }
+  @media (max-width: 600px) {
+    .tz-store-topbar {
+      padding: 0 12px 12px;
+      gap: 10px;
+    }
+  }
+</style>
+
+{% set tzHeaderCartCount = 0 %}
+{% for package in basket.packages %}
+  {% set tzHeaderCartCount = tzHeaderCartCount + package.quantity %}
+{% endfor %}
+<div class="tz-store-topbar" aria-label="Redes sociales, cuenta y carrito">
+  <div class="tz-store-topbar-left">
+    <div class="tz-header-socials" role="group" aria-label="Redes sociales">
+      <a href="https://discord.gg/Ufmxdy8Dye" class="tz-header-social" target="_blank" rel="noopener noreferrer" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.211.375-.445.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.108 13.108 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.099.246.197.373.291a.077.077 0 0 1-.006.128c-.598.35-1.22.649-1.873.892a.077.077 0 0 0-.04.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.418 2.157-2.418 1.211 0 2.176 1.095 2.157 2.418 0 1.334-.955 2.419-2.157 2.419zm7.975 0c-1.184 0-2.157-1.085-2.157-2.419 0-1.333.954-2.418 2.157-2.418 1.211 0 2.176 1.095 2.157 2.418 0 1.334-.946 2.419-2.157 2.419z"/></svg></a>
+      <a href="https://www.tiktok.com/@somosthundermc_?is_from_webapp=1&amp;sender_device=pc" class="tz-header-social" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.321 5.562a5.124 5.124 0 0 1-3.088-4.687H12.67v14.125a2.97 2.97 0 1 1-2.561-2.941V8.44a6.596 6.596 0 1 0 6.124 6.56V7.833a8.718 8.718 0 0 0 5.105 1.641V5.912a5.13 5.13 0 0 1-2.017-.35z"/></svg></a>
+      <a href="https://www.youtube.com/@somosthundermc" class="tz-header-social" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.121 2.136c1.872.505 9.377.505 9.377.505s7.505 0 9.376-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+    </div>
+  </div>
+  <div class="tz-store-topbar-right">
+    {% if basket.ign %}
+    <button type="button" class="tz-nav-cart tz-header-account-control" id="tzOpenLoginBtn" aria-label="Cambiar sesión" aria-haspopup="dialog" title="Cambiar sesión">
+      <img class="tz-nav-cart-avatar" width="34" height="34" src="https://mc-heads.net/avatar/{{ basket.ign|escape('url') }}/80" alt="" decoding="async">
+      <span class="tz-nav-cart-info">
+        <span class="tz-nav-cart-user">{{ basket.ign|escape }}</span>
+      </span>
+    </button>
+    {% else %}
+    <button type="button" class="tz-nav-cart tz-header-account-control" id="tzOpenLoginBtn" aria-label="Iniciar sesión" aria-haspopup="dialog">
+      <img class="tz-nav-cart-avatar" src="{{ asset('guest-head-3d.webp') }}" width="34" height="34" alt="" aria-hidden="true" decoding="async">
+      <span class="tz-nav-cart-info">
+        <span class="tz-nav-cart-user">Invitado</span>
+        <span class="tz-header-session-link">Iniciar sesión</span>
+      </span>
+    </button>
+    {% endif %}
+    <button type="button" class="tz-nav-cart tz-header-cart-control" id="tzOpenCartBtn" aria-label="Ver carrito" aria-haspopup="dialog" aria-controls="tzCartDrawer" title="Ver carrito">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.9l2.1-8H5.7"/><circle cx="9" cy="19" r="1.25"/><circle cx="17" cy="19" r="1.25"/></svg>
+      <span class="tz-nav-cart-user">CARRITO</span>
+      <span class="tz-nav-cart-price" data-tz-cart-count aria-live="polite">{% if tzHeaderCartCount > 0 %}({{ tzHeaderCartCount }} · {% if basket.currency == 'USD' %}${% elseif basket.currency == 'EUR' %}€{% else %}{{ basket.currency }} {% endif %}{{ basket.price|money }}){% endif %}</span>
+    </button>
+  </div>
+</div>
+
+{% set tzCatalogUser = basket.ign ? basket.ign : basket.username %}
+{% if tzCatalogUser %}
+<span hidden data-thunder-confirmed-user="{{ tzCatalogUser|escape }}"></span>
+<main class="tz-market tz-market-continuous" data-market-root data-market-unified data-market-public-token="" data-market-fallback-image="{{ asset('thunder-treasure-clean.webp') }}" data-market-skin="{{ basket.ign|escape }}" data-market-offer-id="" data-market-current-category="" aria-label="Catálogo de la tienda">
+
+{% set tzMarketCategoryPage = true %}
+{% set tzPetExportRegistry = true %}
+{% include 'thunder-pets-config.twig' %}
+{% set tzPetExportRegistry = false %}
+{# Cabecera del evento con título, fondo y textura; sin personaje. #}
+<template data-market-halloween-header>
+  <div class="tz-market-event-backdrop" aria-hidden="true" style="--tz-halloween-fire-texture:url('{{ asset('halloween-fire-detailed.webp') }}')"></div>
+  <div class="tz-market-event-atmosphere" aria-hidden="true"><span class="tz-market-event-fog"></span><span class="tz-market-event-fog tz-market-event-fog--back"></span></div>
+  <div class="tz-market-event-copy">
+    <h2><img class="tz-market-event-title" src="{{ asset('halloween-title.png') }}" alt="HALLOWEEN" width="2172" height="724" decoding="async"></h2>
+  </div>
+</template>
+<template data-market-banner-assets><img data-banner-scene src="{{ asset('chatcolors-world.png') }}" alt="" loading="lazy" decoding="async" draggable="false"></template>
+<template data-market-rank-images>
+<img data-rank-image="lite" src="{{ asset('rank-lite.webp') }}" alt="">
+<img data-rank-image="vip" src="{{ asset('rank-vip.webp') }}" alt="">
+<img data-rank-image="mvp" src="{{ asset('rank-mvp.webp') }}" alt="">
+</template>
+<template data-market-category-icons>
+<img data-kind="halloween" src="{{ asset('jack-halloween.png') }}" alt="">
+<img data-kind="ofertas" src="{{ asset('cat_sample_icon.png') }}" alt="">
+<img data-kind="rangos" src="{{ asset('cat_rangos.webp') }}" alt="">
+<img data-kind="llaves" src="{{ asset('cat_llaves.webp') }}" alt="">
+<img data-kind="temporada" src="{{ asset('cat_sample_icon.png') }}" alt="">
+<img data-kind="cosmeticos" src="{{ asset('cat_sample_icon.png') }}" alt="">
+<img data-kind="zafiros" src="{{ asset('cat_sample_icon.png') }}" alt="">
+<img data-kind="extras" src="{{ asset('cat_otros.webp') }}" alt="">
+</template>
+{# Metadatos inertes para conservar enlaces antiguos, sin renderizar paquetes en Twig. #}
+<template data-market-legacy-categories>
+{% for tzLegacyParent in store.categories %}
+<section data-market-section id="market-category-{{ tzLegacyParent.id|escape }}" data-market-url="/category/{{ tzLegacyParent.slug ? tzLegacyParent.slug|escape : tzLegacyParent.id|escape }}" data-market-category-image="{% if tzLegacyParent.image.url %}{{ tzLegacyParent.image.url|escape }}{% elseif tzLegacyParent.image_url %}{{ tzLegacyParent.image_url|escape }}{% elseif tzLegacyParent.image %}{{ tzLegacyParent.image|escape }}{% endif %}"><h2>{{ tzLegacyParent.name|escape }}</h2></section>
+{% for tzLegacyChild in tzLegacyParent.subcategories %}
+<section data-market-section id="market-category-{{ tzLegacyChild.id|escape }}" data-market-url="/category/{{ tzLegacyChild.slug ? tzLegacyChild.slug|escape : tzLegacyChild.id|escape }}" data-market-category-image="{% if tzLegacyChild.image.url %}{{ tzLegacyChild.image.url|escape }}{% elseif tzLegacyChild.image_url %}{{ tzLegacyChild.image_url|escape }}{% elseif tzLegacyChild.image %}{{ tzLegacyChild.image|escape }}{% endif %}"><h2>{{ tzLegacyChild.name|escape }}</h2></section>
+{% endfor %}
+{% endfor %}
+</template>
+
+<div class="tz-market-layout">
+  <div class="tz-market-catalog" aria-busy="true"><p role="status">Cargando catálogo…</p></div>
+</div>
+</main>
+{% include 'thunder-store-motion.twig' %}
+{% else %}
+{% include 'thunder-catalog-login.twig' %}
+{% endif %}

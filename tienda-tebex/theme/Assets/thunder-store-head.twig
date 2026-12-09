@@ -1,0 +1,32 @@
+<style>
+  /* Estado inicial anterior al primer renderizado: evita el destello de contenido visible. */
+  @media(prefers-reduced-motion:no-preference) {
+    html.tz-motion-ready .tz-market-category-header h1:not([data-tz-motion-seen]),
+    html.tz-motion-ready .tz-market-hero:not([data-tz-motion-seen]),
+    html.tz-motion-ready .tz-market-category-description:not([data-tz-motion-seen]),
+    html.tz-motion-ready .tz-store-sky-title h1:not([data-tz-motion-seen]),
+    html.tz-motion-ready .tz-choose-category-title:not([data-tz-motion-seen]),
+    html.tz-motion-ready .tz-category-heading h1:not([data-tz-motion-seen]),
+    html.tz-motion-ready .tz-main-categories > .tz-entry-category:not([data-tz-motion-seen]),
+    html.tz-motion-ready .tz-community-row:not([data-tz-motion-seen]),
+    html.tz-motion-ready .tz-trust-heading > :not([data-tz-motion-seen]),
+    html.tz-motion-ready .tz-trust-card:not([data-tz-motion-seen]),
+    html.tz-motion-ready .tz-faq-item:not([data-tz-motion-seen]),
+    html.tz-motion-ready .tz-faq-help:not([data-tz-motion-seen]) { opacity:0; }
+  }
+</style>
+<script>
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      !('IntersectionObserver' in window) || !Element.prototype.animate) return;
+  document.documentElement.classList.add('tz-motion-ready');
+  // Si la inicialización falla o tarda demasiado, mostrar el contenido de todos modos.
+  window.tzMotionBootGuard = setTimeout(function () {
+    if (!window.tzMotionInitialized) {
+      window.tzMotionFailedOpen = true;
+      document.documentElement.classList.remove('tz-motion-ready');
+    }
+  }, 2000);
+})();
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&amp;display=swap">
