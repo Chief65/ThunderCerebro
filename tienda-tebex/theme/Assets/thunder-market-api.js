@@ -30,9 +30,9 @@
     try{return new Intl.NumberFormat('en-US',{style:'currency',currency:currency,currencyDisplay:'narrowSymbol'}).format(Number(price));}catch(_){return Number(price).toFixed(2)+' '+currency;}
   }
   function commercialQuantity(p){
-    var match=String(p.name || '').trim().match(/^(?:([x×])\s*)?(\d+)\s+(.+)$/i);
+    var match=String(p.name || '').trim().match(/^(?:([x×])\s*)?(\d+(?:[.,]\d{3})*)\s+(.+)$/i);
     if(!match || (!match[1] && !/^zafiros?$/i.test(match[3].trim())))return null;
-    var count=Number(match[2]),family=match[3].trim().replace(/\s+/g,' ');
+    var count=Number(match[2].replace(/[.,]/g,'')),family=match[3].trim().replace(/\s+/g,' ');
     if(!Number.isSafeInteger(count) || count<=0)return null;
     return {count:count,family:family,key:family.normalize('NFKC').toLowerCase()};
   }
@@ -154,7 +154,6 @@
     var buy=element('a','tz-market-buy tz-market-price-buy','Comprar');buy.href=addURL;buy.setAttribute('aria-label','Comprar '+p.name+' por '+price);
     shell.appendChild(art);shell.appendChild(cart);
     var copy=element('div','tz-market-card-copy'),titleLink=productLink(p,'tz-market-title-link');titleLink.appendChild(element('h3','',p.name));copy.appendChild(titleLink);var priceNode=element('div','tz-market-card-price');priceNode.appendChild(element('strong','',price));var priceSlot=element('div','tz-market-price-slot');priceSlot.appendChild(priceNode);var priceActions=element('div','tz-market-price-actions');priceActions.appendChild(buy);
-    if(!p.disable_gifting){var gift=element('button','tz-market-gift');gift.type='button';gift.dataset.marketGift=addURL+'/gift';gift.dataset.packageName=p.name;gift.setAttribute('aria-label','Comprar '+p.name+' como regalo');gift.title='Comprar como regalo';gift.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8H8a3 3 0 1 1 3-3l1 3Zm0 0h4a3 3 0 1 0-3-3l-1 3Z"/></svg>';priceActions.appendChild(gift);}
     priceSlot.appendChild(priceActions);copy.appendChild(priceSlot);shell.appendChild(copy);article.appendChild(shell);
     addCommercialInfo(article,p,category);
     return article;
@@ -203,11 +202,24 @@
     if((category.packages || []).length || !children.length)content.appendChild(renderCategory(category,catalogThemes.get(String(category.id))));
     children.forEach(function(child){if(!seen.has(String(child.id)))content.appendChild(categorySection(child,all,seen,true));});return content;
   }
-  function categoryLabel(category){return /^mascotas$/i.test(String(category.name).trim())?'Miniaturas':category.name;}
+  function categoryLabel(category){
+    var raw=/^mascotas$/i.test(String(category.name).trim())?'Miniaturas':String(category.name || '').trim();
+    if(!raw)return '';
+    var lower=raw.toLowerCase();
+    return lower.charAt(0).toUpperCase()+lower.slice(1);
+  }
+  function categorySubtitle(category){
+    var kind=iconKind(category);
+    if(kind==='temporada')return 'Recompensas exclusivas cada temporada.';
+    if(kind==='rangos')return 'Ventajas únicas y kits exclusivos.';
+    if(kind==='zafiros')return 'Moneda premium con hasta +20 % extra.';
+    return 'Mejora tu experiencia en ThunderMC.';
+  }
   function categorySection(category,all,seen,sub){
     var key=String(category.id),id='market-category-'+key;seen.add(key);
     var section=element('section',sub?'tz-market-subsection':'tz-market-section tz-market-category-stage');section.id=id;section.dataset.marketSection='';section.dataset.marketCategoryId=key;section.dataset.marketLoadState='ready';if(sub)section.dataset.marketParent=parentId(category);section.setAttribute('aria-labelledby',id+'-title');
     var heading=element('header',sub?'tz-market-subcategory-heading':'tz-market-section-heading tz-market-category-title-only'),title=element(sub?'h3':'h2','',categoryLabel(category));title.id=id+'-title';heading.appendChild(title);
+    if(!sub)heading.appendChild(element('p','tz-market-category-subtitle',categorySubtitle(category)));
     section.append(heading,sectionBody(category,all,seen));return section;
   }
   // Mostrar únicamente RANGOS, ZAFIROS y PASE DE BATALLA (más sus subcategorías).
@@ -215,9 +227,9 @@
     var raw=new Map(flatten(values).map(function(c){return [String(c.id),c];})),allowed=new Set(),all=new Map();
     function matchRoot(c){
       var n=normal(c.name),s=normal(c.slug);
-      if(String(c.id)==='3350986' || n==='rangos' || s==='rangos')return 1;
-      if(n.indexOf('zafiro')!==-1 || s.indexOf('zafiro')!==-1)return 2;
-      if(n.indexOf('pasedebatalla')!==-1 || s.indexOf('pasedebatalla')!==-1 || n==='battlepass')return 3;
+      if(n.indexOf('pasedebatalla')!==-1 || s.indexOf('pasedebatalla')!==-1 || n==='battlepass')return 1;
+      if(String(c.id)==='3350986' || n==='rangos' || s==='rangos')return 2;
+      if(n.indexOf('zafiro')!==-1 || s.indexOf('zafiro')!==-1)return 3;
       return 0;
     }
     raw.forEach(function(c,id){if(matchRoot(c))allowed.add(id);});
@@ -227,13 +239,13 @@
     var hasRangos=false,hasZafiros=false,hasPase=false;
     all.forEach(function(c){
       var kind=matchRoot(c);
-      if(kind===1){hasRangos=true;c.order=1;}
-      else if(kind===2){hasZafiros=true;c.order=2;}
-      else if(kind===3){hasPase=true;c.order=3;}
+      if(kind===1){hasPase=true;c.order=1;}
+      else if(kind===2){hasRangos=true;c.order=2;}
+      else if(kind===3){hasZafiros=true;c.order=3;}
     });
-    if(!hasRangos)all.set('thunder-rangos',{id:'thunder-rangos',name:'RANGOS',slug:'rangos',packages:[],order:1});
-    if(!hasZafiros)all.set('thunder-zafiros',{id:'thunder-zafiros',name:'ZAFIROS',slug:'zafiros',packages:[],order:2});
-    if(!hasPase)all.set('thunder-pase-batalla',{id:'thunder-pase-batalla',name:'PASE DE BATALLA',slug:'pase-de-batalla',packages:[],order:3});
+    if(!hasPase)all.set('thunder-pase-batalla',{id:'thunder-pase-batalla',name:'PASE DE BATALLA',slug:'pase-de-batalla',packages:[],order:1});
+    if(!hasRangos)all.set('thunder-rangos',{id:'thunder-rangos',name:'RANGOS',slug:'rangos',packages:[],order:2});
+    if(!hasZafiros)all.set('thunder-zafiros',{id:'thunder-zafiros',name:'ZAFIROS',slug:'zafiros',packages:[],order:3});
     return all;
   }
   async function categories(){
@@ -283,8 +295,8 @@
   }
   function rankPlan(profile,product,category,currency,billingMode,variants){
     billingMode=billingMode || 'monthly';variants=variants || {};var unavailablePermanent=!product && billingMode==='permanent';
-    var demo=!product,article=demo?element('article','tz-market-card'):card(product,category,false),buy,gift,cart;
-    if(!demo){buy=article.querySelector('.tz-market-buy');gift=article.querySelector('.tz-market-gift');cart=article.querySelector('.tz-market-quick-cart');}
+    var demo=!product,article=demo?element('article','tz-market-card'):card(product,category,false),buy,cart;
+    if(!demo){buy=article.querySelector('.tz-market-buy');cart=article.querySelector('.tz-market-quick-cart');}
     article.replaceChildren();article.classList.add('tz-rank-plan','tz-rank-plan--'+profile.key);article.dataset.rankTier=profile.key;article.dataset.rankBillingMode=billingMode;
     if(demo){article.dataset.rankDemo='';article.setAttribute('aria-label',profile.name+(unavailablePermanent?' · permanente no disponible':' · ejemplo visual'));}
     var surface=element('div','tz-rank-plan-surface');article.appendChild(surface);
@@ -305,7 +317,7 @@
     cost.append(element('strong','',unavailablePermanent?'No disponible':demo?money({total_price:profile.price,currency:currency}):money(product)),element('span','tz-rank-period',period.short));cost.classList.add('tz-market-card-price');cost.setAttribute('aria-live','polite');var slot=element('div','tz-market-price-slot');slot.appendChild(cost);footer.appendChild(slot);
     var actions=element('div','tz-rank-actions tz-market-price-actions');
     if(demo){buy=element('button','tz-rank-buy tz-market-price-buy','Próximamente');buy.type='button';buy.disabled=true;}else{buy.classList.add('tz-rank-buy');buy.textContent='Comprar';cart.classList.add('tz-rank-add');}
-    actions.appendChild(buy);if(!demo){if(gift)actions.appendChild(gift);emblem.appendChild(cart);}slot.appendChild(actions);
+    actions.appendChild(buy);if(!demo){emblem.appendChild(cart);}slot.appendChild(actions);
     if(!demo){var details=productLink(product,'tz-market-content-link tz-rank-details');details.textContent='Ver todas las ventajas';emblem.appendChild(details);}else{var details=element('span','tz-market-content-link tz-rank-details','Ver todas las ventajas');details.setAttribute('aria-disabled','true');details.title='Disponible al conectar el paquete';emblem.appendChild(details);}
     article.appendChild(footer);return article;
   }
@@ -315,6 +327,57 @@
     var currency=(products.find(function(p){return rankKey(p.name);}) || {}).currency || 'USD',grid=element('div','tz-rank-grid');
     rankProfiles.forEach(function(profile){var variants=byTier.get(profile.key) || {},mode=variants.monthly?'monthly':variants.permanent?'permanent':'monthly';grid.appendChild(rankPlan(profile,variants[mode] || null,category,currency,mode,variants));});wrapper.appendChild(grid);
     var extras=products.filter(function(p){return !used.has(p);});if(extras.length){var other=element('div','tz-market-product-grid');extras.forEach(function(p){other.appendChild(card(p,category,false));});wrapper.appendChild(other);}return wrapper;
+  }
+  // DATOS DE EJEMPLO PARA ZAFIROS Y PASE DE TEMPORADA (se sustituyen automáticamente al existir paquetes en Tebex).
+  var zafiroDemoPackages=[
+    {id:'demo-zafiros-99',name:'99 Zafiros',total_price:0.99,currency:'USD',type:'single',bonus:0,featured:false,image:'/Assets/zafiro-99.webp'},
+    {id:'demo-zafiros-499',name:'499 Zafiros',total_price:4.99,currency:'USD',type:'single',bonus:0,featured:false,image:'/Assets/zafiro-499.webp'},
+    {id:'demo-zafiros-1049',name:'1.049 Zafiros',total_price:9.99,currency:'USD',type:'single',bonus:5,featured:false,image:'/Assets/zafiro-1049.webp'},
+    {id:'demo-zafiros-2199',name:'2.199 Zafiros',total_price:19.99,currency:'USD',type:'single',bonus:10,featured:true,image:'/Assets/zafiro-2199.webp'},
+    {id:'demo-zafiros-4599',name:'4.599 Zafiros',total_price:39.99,currency:'USD',type:'single',bonus:15,featured:false,image:'/Assets/zafiro-4599.webp'},
+    {id:'demo-zafiros-7199',name:'7.199 Zafiros',total_price:59.99,currency:'USD',type:'single',bonus:20,featured:false,image:'/Assets/zafiro-7199.webp'}
+  ];
+  function zafiroDemoCard(p,category){
+    var article=element('article','tz-market-card tz-market-card--demo'+(p.featured?' tz-market-card--featured':'')),price=money(p),image=imageURL(p.image || '/Assets/thunder-treasure-clean.webp');
+    article.dataset.marketDemo='true';
+    article.setAttribute('aria-label',p.name+' · '+price+(p.bonus?' · +'+p.bonus+'% bonificación':' · recarga exacta'));
+    var shell=element('div','tz-market-select');
+    var art=element('div','tz-market-card-art');
+    if(p.bonus>0)art.appendChild(element('span','tz-zafiro-bonus-badge','+'+p.bonus+' % BONUS'));
+    var img=element('img');img.src=image;img.alt='';img.width=360;img.height=300;img.loading='lazy';img.decoding='async';
+    var artLink=element('span','tz-market-art-link');artLink.appendChild(img);art.appendChild(artLink);
+    art.appendChild(element('span','tz-zafiro-amount-label',p.name));
+    var buyBtn=element('button','tz-market-buy tz-zafiro-buy-btn',price);
+    buyBtn.type='button';
+    buyBtn.dataset.demoBuy='true';
+    buyBtn.setAttribute('aria-label','Comprar '+p.name+' por '+price);
+    art.appendChild(buyBtn);
+    shell.appendChild(art);article.appendChild(shell);
+    return article;
+  }
+  function seasonDemoBanner(category){
+    var banner=element('article','tz-market-category-banner is-banner-visible tz-season-pass-banner');
+    banner.setAttribute('data-market-category-banner','');
+    banner.dataset.bannerKind='temporada';
+    banner.dataset.marketDemo='true';
+    banner.setAttribute('aria-label',(category.name || 'Pase de Temporada')+' · ejemplo visual');
+    var backdrop=element('div','tz-market-category-backdrop');backdrop.setAttribute('aria-hidden','true');
+    var illu=element('div','tz-market-banner-illustration');illu.setAttribute('aria-hidden','true');
+    var artSrc=imageURL('/Assets/simbolo.webp');
+    var echo=element('img','tz-market-banner-echo');echo.src=artSrc;echo.alt='';echo.loading='lazy';echo.decoding='async';
+    var art=element('img','tz-market-banner-art');art.src=artSrc;art.alt='';art.loading='lazy';art.decoding='async';
+    illu.append(echo,art);
+    var copy=element('div','tz-season-banner-copy');
+    copy.appendChild(element('span','tz-season-banner-kicker','TEMPORADA ACTUAL · EJEMPLO'));
+    copy.appendChild(element('h3','tz-season-banner-title','Pase de Temporada'));
+    copy.appendChild(element('p','tz-season-banner-desc','Desbloquea recompensas exclusivas, cosméticos y misiones semanales durante toda la temporada.'));
+    var footer=element('div','tz-season-banner-footer');
+    footer.appendChild(element('strong','tz-season-banner-price',money({total_price:9.99,currency:'USD'})));
+    var btn=element('button','tz-market-buy tz-season-banner-btn','Próximamente');btn.type='button';btn.disabled=true;
+    footer.appendChild(btn);
+    copy.appendChild(footer);
+    banner.append(backdrop,illu,copy);
+    return banner;
   }
   function renderCategory(category,theme){
     var id=String(category.id).trim();
@@ -326,14 +389,27 @@
     if(theme==='halloween' || eventCategory(category))wrapper.dataset.marketTheme='halloween';
     var grid=element('div','tz-market-product-grid');
     var products=ordered(category.packages.filter(function(p){return p && p.id!==undefined && typeof p.name==='string';}));
+    var kind=iconKind(category);
+    if(!products.length && kind==='temporada'){
+      wrapper.appendChild(seasonDemoBanner(category));
+      return wrapper;
+    }
+    if(!products.length && kind==='zafiros'){
+      grid.classList.add('tz-zafiros-grid');
+      var demoList=zafiroDemoPackages.map(function(p){return Object.assign({},p);});
+      preparePricing(demoList,category);
+      demoList.forEach(function(p){grid.appendChild(zafiroDemoCard(p,category));});
+      wrapper.appendChild(grid);
+      return wrapper;
+    }
     preparePricing(products,category);
     var previewEngine=/^(trails?|estelas?)$/i.test(category.name.trim())?window.thunderTrailPreviews:/^glows?$/i.test(category.name.trim())?window.thunderGlowPreviews:/^(etiquetas?|tags?)$/i.test(category.name.trim())?window.thunderTagPreviews:/^auras?$/i.test(category.name.trim())?window.thunderAuraPreviews:/bienvenidas?/i.test(category.name)?window.thunderWelcomePreviews:window.thunderChatColors;
     if(previewEngine && typeof previewEngine.create==='function'){
       var chat=previewEngine.create(products,category,function(product){
-        var native=card(product,category,false),image=native.querySelector('.tz-market-card-art img'),buy=native.querySelector('.tz-market-buy'),gift=native.querySelector('.tz-market-gift'),cart=native.querySelector('.tz-market-quick-cart'),price=native.querySelector('.tz-market-card-price');
+        var native=card(product,category,false),image=native.querySelector('.tz-market-card-art img'),buy=native.querySelector('.tz-market-buy'),cart=native.querySelector('.tz-market-quick-cart'),price=native.querySelector('.tz-market-card-price');
         native.replaceChildren();native.className='tz-chatcolors-purchase';var summary=element('div','tz-chatcolors-purchase-summary');
         if(image){var art=element('div','tz-market-card-art');art.appendChild(image);summary.appendChild(art);}var copy=element('div','tz-chatcolors-price-copy');copy.appendChild(element('strong','',product.name));copy.appendChild(price);summary.appendChild(copy);
-        var actions=element('div','tz-chatcolors-actions');buy.textContent='Comprar';actions.appendChild(buy);if(gift)actions.appendChild(gift);actions.appendChild(cart);native.append(summary,actions);return native;
+        var actions=element('div','tz-chatcolors-actions');buy.textContent='Comprar';actions.appendChild(buy);actions.appendChild(cart);native.append(summary,actions);return native;
       });
       if(chat){grid.appendChild(chat.node);products=products.filter(function(p){return !chat.consumed.has(p);});}
     }

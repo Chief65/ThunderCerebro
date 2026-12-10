@@ -337,8 +337,27 @@
     {% if page.category != "checkout" %}
         {# Subsuelo exclusivo del footer; zona central sin textura. #}
 <style>
+html body.tz-type-scope {
+  position: relative;
+}
+html body.tz-type-scope::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 420px;
+  max-height: none;
+  background: url("{{ asset('thunder-night-clouds-top.webp') }}") center top / cover no-repeat;
+  opacity: 0.22;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 95%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 95%);
+  pointer-events: none;
+  z-index: 0;
+}
 html body.tz-type-scope .triplezone-wrapper {
-  position: relative; isolation: isolate;
+  position: relative; isolation: isolate; z-index: 1;
 }
 html body.tz-type-scope .tf-footer.tf-footer {
   background: linear-gradient(to bottom, #0d0e11 0%, rgba(20,22,26,.82) 25%, rgba(13,14,17,.65) 75%, #0d0e11 100%),

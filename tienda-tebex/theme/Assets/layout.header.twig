@@ -10,7 +10,7 @@
   header#tz-main-header {
     position: relative;
     width: 100%;
-    padding-top: var(--tz-announcement-height, 43px);
+    padding-top: 0;
     z-index: 10;
   }
   #tz-main-header .tz-announcement-bar {
@@ -568,13 +568,6 @@
 </style>
 
 <header id="tz-main-header">
-    <div class="tz-announcement-bar tz-announcement-static" aria-label="Ventajas de comprar en ThunderMC">
-      <ul class="tz-announcement-benefits">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h11v12H3zm11 5h4l3 4v3h-7M6 9H1m5 4H2"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg><span><strong>Entrega al momento</strong></span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 8 4v6c0 5-8 10-8 10S4 17 4 12V6z"/><rect x="8.5" y="10" width="7" height="6" rx="1"/><path d="M10 10V8a2 2 0 0 1 4 0v2"/></svg><span><strong>Pago seguro</strong></span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 7h6m-6 4h6m-6 4h2"/></svg><span><strong>Precio todo incluido</strong></span></li>
-      </ul>
-    </div>
 
   {% if page.category != 'index' and page.slug != 'tienda' %}
   <nav class="tz-navbar-v2" id="tz-navbar-v2">
@@ -750,7 +743,7 @@
   function syncAnnouncementHeight() {
     if (!header) return;
     var announcement = header.querySelector('.tz-announcement-bar');
-    var h = (announcement ? announcement.offsetHeight : 43) + 'px';
+    var h = (announcement ? announcement.offsetHeight : 0) + 'px';
     if (header.style.getPropertyValue('--tz-announcement-height') !== h) {
       header.style.setProperty('--tz-announcement-height', h);
     }

@@ -437,33 +437,9 @@
             if ('disabled' in button) button.disabled = false;
         }
     }
-    function openGift(button) {
-        const url=localURL(button.dataset.marketGift);
-        if(!/^\/checkout\/packages\/add\/[^/]+\/(single|subscribe)\/gift$/.test(url.pathname))return;
-        let dialog=document.querySelector('[data-market-gift-dialog]');
-        if(!dialog){
-            dialog=document.createElement('dialog');dialog.className='tz-market-gift-dialog';dialog.dataset.marketGiftDialog='';
-            dialog.setAttribute('aria-labelledby','tz-market-gift-title');
-            dialog.innerHTML='<form method="get"><button type="button" class="tz-market-gift-close" aria-label="Cerrar">×</button><h2 id="tz-market-gift-title">Regalar paquete</h2><p data-gift-name></p><label for="tz-market-gift-name">Nombre del destinatario</label><input id="tz-market-gift-name" name="username" required maxlength="32" autocomplete="off" placeholder="Nick de Minecraft"><button class="tz-market-buy" type="submit">Continuar con el regalo</button></form>';
-            document.body.appendChild(dialog);
-            dialog.querySelector('.tz-market-gift-close').addEventListener('click',()=>dialog.close());
-            dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
-            dialog.addEventListener('close',()=>{if(dialog._trigger)dialog._trigger.focus();});
-            dialog.querySelector('form').addEventListener('submit',event=>{
-                const input=dialog.querySelector('input');input.value=input.value.trim();
-                if(!/^(?:\.)?[A-Za-z0-9_ ]{1,32}$/.test(input.value)){event.preventDefault();input.setCustomValidity('Introduce un nick de Minecraft válido.');input.reportValidity();}
-            });
-            dialog.querySelector('input').addEventListener('input',event=>event.target.setCustomValidity(''));
-        }
-        dialog._trigger=button;dialog.querySelector('form').action=url.href;
-        dialog.querySelector('[data-gift-name]').textContent=button.dataset.packageName || '';
-        dialog.querySelector('input').value='';dialog.showModal();dialog.querySelector('input').focus();
-    }
     document.addEventListener('click', event => {
         if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !(event.target instanceof Element)) return;
         const target = event.target;
-        const gift=target.closest('[data-market-gift]');
-        if(gift){event.preventDefault();openGift(gift);return;}
         const close = target.closest('.modal__content--close, .tz-close-modal-btn, .tz-close-btn');
         if (close && close.closest('dialog[open]')) { event.preventDefault(); closeModal(); return; }
         if (target.closest('#tzOpenCartBtn')) { event.preventDefault(); openDrawer(); return; }
