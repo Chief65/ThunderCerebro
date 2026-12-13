@@ -1,0 +1,11 @@
+name: ThunderGuide
+version: 1.0.0
+main: com.thundermc.guide.ThunderGuidePlugin
+api-version: '1.21'
+author: ThunderStudios
+description: Menu interactivo de ayuda usando Dialogs nativos de Minecraft 1.21.11
+commands:
+  guia:
+    description: Abre la guia interactiva de ThunderMC
+    aliases: [ayuda, guide, helpmenu]
+    usage: /guia [pestana]
