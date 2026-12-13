@@ -1,0 +1,27 @@
+name: ThunderMining
+version: 1.0.0
+main: com.thundermc.mining.ThunderMiningPlugin
+api-version: '1.21'
+author: ThunderStudios
+description: Plugin de nodos de mineria custom con regeneracion, cooldown y drops para eventos.
+softdepend:
+  - FastAsyncWorldEdit
+  - WorldEdit
+  - WorldGuard
+  - ItemsAdder
+  - PlaceholderAPI
+
+commands:
+  thundermining:
+    description: Administracion de nodos de mineria ThunderMining
+    aliases: [tmining, tm]
+    permission: thundermining.admin
+    usage: /thundermining <scan|clear|reload|list|give|event|entregas>
+  entregas:
+    description: Abre el menu de entregas navidenas
+    aliases: [entregasnavidad]
+
+permissions:
+  thundermining.admin:
+    description: Permite gestionar zonas y nodos de ThunderMining
+    default: op

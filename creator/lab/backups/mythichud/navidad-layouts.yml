@@ -1,0 +1,20 @@
+navidad-mineria-layout:
+  elements:
+    mina-idle:
+      asset: 'navidad-mina-idle'
+      align: center
+      position:
+        x: 50.0
+        y: 100.0
+      offset:
+        x: 0
+        y: -14
+    mina-evento:
+      asset: 'navidad-mina-evento'
+      align: center
+      position:
+        x: 50.0
+        y: 100.0
+      offset:
+        x: 0
+        y: -14

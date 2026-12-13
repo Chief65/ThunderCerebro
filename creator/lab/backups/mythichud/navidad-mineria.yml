@@ -1,0 +1,62 @@
+navidad-mina-idle:
+  conditions:
+    - placeholder{ph=%thundermining_in_zone%;v=true} true hide
+    - placeholder{ph=%thundermining_event_active%;v=false} true hide
+  layers:
+    titulo:
+      text: "<gradient:#FF3B3B:#3BFF5A><bold>Navidad:</bold></gradient> <white>Minas de Carbón"
+      font: "default"
+      outlined: true
+      align: center
+      offset:
+        x: 0
+        y: 0
+    proximo:
+      text: "<gray>Próximo Evento: <#59E91F>%thundermining_next_event_timer%"
+      font: "default"
+      outlined: true
+      align: center
+      offset:
+        x: 0
+        y: -11
+
+navidad-mina-evento:
+  conditions:
+    - placeholder{ph=%thundermining_in_zone%;v=true} true hide
+    - placeholder{ph=%thundermining_event_active%;v=true} true hide
+  layers:
+    titulo:
+      text: "<gradient:#FF3B3B:#3BFF5A><bold>Navidad:</bold></gradient> <white>Minas de Carbón"
+      font: "default"
+      outlined: true
+      align: center
+      offset:
+        x: 0
+        y: 0
+    evento:
+      text: "%thundermining_event_name% <gray>(<white>%thundermining_event_remaining%<gray>)"
+      font: "default"
+      outlined: true
+      align: center
+      offset:
+        x: 0
+        y: -11
+    barra-fill:
+      texture:
+        path: assets/navidad/bar_fill.png
+      color: white
+      align: center
+      offset:
+        x: 0
+        y: -21
+      function:
+        listener: mining_event_time
+        increment: 180
+        orientation: horizontal
+    barra-outline:
+      texture:
+        path: assets/navidad/bar_outline.png
+      align: center
+      offset:
+        x: 0
+        y: -21

@@ -66,6 +66,10 @@ void main() {
         vertexColor = Color * lm;
     }
 
+#ifdef IS_GUI
     localPos = Position.xy;
+#else
+    localPos = quadUV * 8.0 + floor(UV0 * 64.0) * 3.0;
+#endif
     texCoord0 = UV0;
 }

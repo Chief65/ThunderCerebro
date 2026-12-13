@@ -1,0 +1,133 @@
+# =========================================================
+# ThunderMining - Configuracion de Nodos de Mineria
+# =========================================================
+
+settings:
+  # Distancia maxima (bloques) a la que un nodo activo emite particulas
+  particle-view-distance: 28
+  # Intervalo en ticks entre emisiones de particulas (4 ticks = 0.2s)
+  particle-interval-ticks: 4
+  # Mensaje ActionBar al recibir un drop (vacio para desactivar)
+  actionbar-drop: "&#FEEB00&lMINERIA &8» &f+%amount%x %item_name%"
+  # Mensaje ActionBar al intentar picar un bloque en cooldown
+  actionbar-cooldown: "&c⏳ Regenerando en &e%seconds%s&c..."
+  # Mensaje cuando el inventario esta lleno
+  inventory-full-message: "&e⚠ Inventario lleno: el exceso cayo al suelo."
+
+node-types:
+  navidad_cristal:
+    # Material que se buscara y reemplazara al usar /tmining scan
+    source-material: EMERALD_BLOCK
+    # Material en el que se transforma el nodo cuando esta listo para picar
+    block-material: COAL_BLOCK
+    # Material durante el cooldown
+    cooldown-material: BEDROCK
+    # Segundos de regeneracion
+    cooldown-seconds: 15
+    # Cantidad minima y maxima de drop custom por bloque picado
+    min-amount: 1
+    max-amount: 2
+    # Sonidos al picar
+    sounds:
+      - sound: BLOCK_AMETHYST_BLOCK_BREAK
+        volume: 1.0
+        pitch-min: 0.95
+        pitch-max: 1.20
+      - sound: ENTITY_EXPERIENCE_ORB_PICKUP
+        volume: 0.65
+        pitch-min: 1.15
+        pitch-max: 1.40
+    # Particulas ambientales suaves (solo END_ROD escalonado)
+    particles:
+      enabled: true
+      effects:
+        - type: END_ROD
+          count: 1
+          offset: 0.55
+          speed: 0.008
+          chance: 0.28
+    # Drop custom (soporta itemsadder: "ns:id" o item YAML estandar)
+    drop:
+      # itemsadder: "namespace:item_id"
+      material: PRISMARINE_CRYSTALS
+      name: "&#34B0F3&lCristal Navideño"
+      lore:
+        - "&7Material especial del Evento de Navidad."
+        - "&eÚsalo en la zona de intercambio."
+      glow: true
+      # custom-model-data: 1001
+      # item-model: "namespace:model_id"
+
+# =========================================================
+# Eventos de la Zona de Mineria
+# =========================================================
+events:
+  auto-rotate:
+    enabled: true
+    interval-seconds: 300
+  announce-start: "&#FEEB00&lEVENTO MINA &8» &f¡Ha comenzado %event% &7(%duration%s)&f!"
+  announce-end: "&#FEEB00&lEVENTO MINA &8» &7El evento %event% &7ha finalizado."
+  types:
+    fiebre_x2:
+      type: MULTIPLIER
+      display-name: "&#59E91F&lFiebre de Minería x2"
+      duration-seconds: 120
+      multiplier: 2
+    tesoros_y_bombas:
+      type: SPECIAL_AND_BOMBS
+      display-name: "&#FFD031&lTesoros y Bombas"
+      duration-seconds: 180
+      special:
+        count: 3
+        material: GOLD_BLOCK
+        particle: TOTEM_OF_UNDYING
+        min-amount: 1
+        max-amount: 1
+        reward:
+          material: NETHER_STAR
+          name: "&#FFD031&lToken Dorado de Mina"
+          lore:
+            - "&7Obtenido de un bloque especial de evento."
+          glow: true
+      bombs:
+        count: 5
+        material: COAL_BLOCK
+        particle: SMOKE
+        damage: 10.0
+
+# =========================================================
+# Entregas Navidenas (7 slots globales escalonados)
+# =========================================================
+deliveries:
+  npc-name: "Entregas"
+  menu-title: "&0&l|&r &0Navidad » &8Entregas"
+  refresh-cycle-seconds: 300
+  special-chance: 0.05
+  required-node-id: "navidad_cristal"
+  reward-token:
+    material: AMETHYST_SHARD
+    name: "&#34B0F3&lToken Especial Navideño"
+    lore:
+      - "&7Obtenido al completar entregas navideñas."
+    glow: true
+  tiers:
+    small:
+      req-min: 16
+      req-max: 32
+      reward-tokens-min: 1
+      reward-tokens-max: 2
+    medium:
+      req-min: 40
+      req-max: 64
+      reward-tokens-min: 3
+      reward-tokens-max: 5
+    large:
+      req-min: 80
+      req-max: 128
+      reward-tokens-min: 6
+      reward-tokens-max: 9
+    special:
+      req-min: 140
+      req-max: 200
+      reward-tokens-min: 12
+      reward-tokens-max: 16

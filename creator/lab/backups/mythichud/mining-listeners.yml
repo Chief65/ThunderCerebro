@@ -1,0 +1,3 @@
+mining_event_time:
+  value: '%thundermining_event_remaining_millis%'
+  max: '%thundermining_event_duration_millis%'
