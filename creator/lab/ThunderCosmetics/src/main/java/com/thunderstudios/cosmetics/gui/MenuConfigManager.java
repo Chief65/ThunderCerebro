@@ -32,6 +32,7 @@ public class MenuConfigManager {
         YamlConfiguration glowsMenu = loadFile("glows/menu.yml");
         YamlConfiguration aurasMenu = loadFile("auras/menu.yml");
         YamlConfiguration minisMenu = loadFile("miniaturas/menu.yml");
+        YamlConfiguration nickMenu = loadFile("nickcolor/menu.yml");
         YamlConfiguration chatMenu = loadFile("chatcolor/menu.yml");
         YamlConfiguration trailsMenu = loadFile("trails/menu.yml");
         YamlConfiguration mensajesMenu = loadFile("mensajes/menu.yml");
@@ -40,6 +41,7 @@ public class MenuConfigManager {
         configs.put(MenuCategory.GLOWS, glowsMenu);
         configs.put(MenuCategory.AURAS, aurasMenu);
         configs.put(MenuCategory.MINIATURES, minisMenu);
+        configs.put(MenuCategory.NICKCOLOR, nickMenu);
         configs.put(MenuCategory.CHATCOLOR, chatMenu);
         configs.put(MenuCategory.CHAT_SHADOWS, chatMenu);
         configs.put(MenuCategory.CHAT_FORMATS, chatMenu);

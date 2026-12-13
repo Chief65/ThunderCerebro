@@ -13,6 +13,7 @@ import org.bukkit.entity.Player;
 
 import java.util.Collection;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
@@ -23,6 +24,7 @@ public class GlowPacketHook extends PacketListenerAbstract {
 
     private final GlowManager glowManager;
     private final Map<String, String> playerToTeam = new ConcurrentHashMap<>();
+    private final Map<String, Set<String>> teamToPlayers = new ConcurrentHashMap<>();
     private final Map<String, TeamSnapshot> teamSnapshots = new ConcurrentHashMap<>();
 
     public GlowPacketHook(GlowManager glowManager) {
@@ -37,7 +39,22 @@ public class GlowPacketHook extends PacketListenerAbstract {
     public void unregister() {
         PacketEvents.getAPI().getEventManager().unregisterListener(this);
         playerToTeam.clear();
+        teamToPlayers.clear();
         teamSnapshots.clear();
+    }
+
+    public void removePlayer(String playerName) {
+        if (playerName == null) return;
+        String oldTeam = playerToTeam.remove(playerName);
+        if (oldTeam != null) {
+            Set<String> members = teamToPlayers.get(oldTeam);
+            if (members != null) {
+                members.remove(playerName);
+                if (members.isEmpty()) {
+                    teamToPlayers.remove(oldTeam, members);
+                }
+            }
+        }
     }
 
     @Override
@@ -52,14 +69,33 @@ public class GlowPacketHook extends PacketListenerAbstract {
 
         if (mode == WrapperPlayServerTeams.TeamMode.REMOVE) {
             teamSnapshots.remove(teamName);
+            Set<String> removedMembers = teamToPlayers.remove(teamName);
+            if (removedMembers != null) {
+                for (String member : removedMembers) {
+                    playerToTeam.remove(member, teamName);
+                }
+            }
             return;
         }
 
         Collection<String> players = wrapper.getPlayers();
-        if (players != null && !players.isEmpty()
-                && (mode == WrapperPlayServerTeams.TeamMode.CREATE || mode == WrapperPlayServerTeams.TeamMode.ADD_ENTITIES)) {
-            for (String entry : players) {
-                playerToTeam.put(entry, teamName);
+        if (players != null && !players.isEmpty()) {
+            if (mode == WrapperPlayServerTeams.TeamMode.CREATE || mode == WrapperPlayServerTeams.TeamMode.ADD_ENTITIES) {
+                Set<String> members = teamToPlayers.computeIfAbsent(teamName, k -> ConcurrentHashMap.newKeySet());
+                for (String entry : players) {
+                    String prevTeam = playerToTeam.put(entry, teamName);
+                    if (prevTeam != null && !prevTeam.equals(teamName)) {
+                        Set<String> prevMembers = teamToPlayers.get(prevTeam);
+                        if (prevMembers != null) prevMembers.remove(entry);
+                    }
+                    members.add(entry);
+                }
+            } else if (mode == WrapperPlayServerTeams.TeamMode.REMOVE_ENTITIES) {
+                Set<String> members = teamToPlayers.get(teamName);
+                for (String entry : players) {
+                    playerToTeam.remove(entry, teamName);
+                    if (members != null) members.remove(entry);
+                }
             }
         }
 
@@ -91,9 +127,10 @@ public class GlowPacketHook extends PacketListenerAbstract {
                 if (c != null) return c;
             }
         }
-        for (Map.Entry<String, String> e : playerToTeam.entrySet()) {
-            if (e.getValue().equals(teamName)) {
-                NamedTextColor c = getActiveGlowColorByName(e.getKey());
+        Set<String> members = teamToPlayers.get(teamName);
+        if (members != null) {
+            for (String entry : members) {
+                NamedTextColor c = getActiveGlowColorByName(entry);
                 if (c != null) return c;
             }
         }

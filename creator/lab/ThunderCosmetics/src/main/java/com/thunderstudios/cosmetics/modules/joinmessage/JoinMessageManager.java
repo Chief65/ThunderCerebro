@@ -108,7 +108,7 @@ public class JoinMessageManager {
         String id = activeMessages.get(player.getUniqueId());
         if (id == null) return null;
         JoinMessageModel model = getMessage(id);
-        if (model == null) return null;
+        if (model == null || !hasPermission(player, model)) return null;
 
         String raw = model.getMessageFormat()
                 .replace("{player}", player.getName());

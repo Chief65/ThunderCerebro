@@ -39,6 +39,10 @@ public class AlonsoTagsCompatExpansion extends PlaceholderExpansion {
         if (params.equalsIgnoreCase("tag")) {
             return plugin.getTagManager().getFormattedTag(player.getUniqueId());
         }
+        if (params.equalsIgnoreCase("tag_chat")) {
+            String formatted = plugin.getTagManager().getFormattedTag(player.getUniqueId());
+            return (formatted != null && !formatted.isEmpty()) ? formatted + " " : "";
+        }
         if (params.equalsIgnoreCase("tag_identifier") || params.equalsIgnoreCase("tag_id")) {
             String tag = plugin.getTagManager().getActiveTagId(player.getUniqueId());
             return tag != null ? tag : "";

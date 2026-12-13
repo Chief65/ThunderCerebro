@@ -10,6 +10,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.AsyncPlayerPreLoginEvent;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.event.player.PlayerLoginEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerRespawnEvent;
 
@@ -34,6 +35,7 @@ public class PlayerConnectionListener implements Listener {
             plugin.getCosmeticsManager().registerProfile(cosmetics);
 
             plugin.getTagManager().setCachedTag(uuid, cosmetics.getActiveTag());
+            plugin.getNickColorManager().setCachedColor(uuid, cosmetics.getActiveNickColor());
             plugin.getChatColorManager().setCachedColor(uuid, cosmetics.getActiveChatColor());
             plugin.getChatColorManager().setCachedShadow(uuid, cosmetics.getActiveChatShadow());
             plugin.getChatColorManager().setCachedFormats(uuid, cosmetics.getActiveChatFormats());
@@ -46,7 +48,14 @@ public class PlayerConnectionListener implements Listener {
         }
     }
 
-    @EventHandler(priority = EventPriority.HIGH)
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onLoginResult(PlayerLoginEvent event) {
+        if (event.getResult() != PlayerLoginEvent.Result.ALLOWED) {
+            cleanupCachedState(event.getPlayer().getUniqueId());
+        }
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST)
     public void onJoin(PlayerJoinEvent event) {
         Player player = event.getPlayer();
         UUID uuid = player.getUniqueId();
@@ -55,6 +64,8 @@ public class PlayerConnectionListener implements Listener {
         var customJoin = plugin.getJoinMessageManager().buildJoinBroadcast(player);
         if (customJoin != null) {
             event.joinMessage(customJoin);
+        } else {
+            event.joinMessage(null);
         }
 
         if (profile.getActiveGlowColor() != null) {
@@ -80,6 +91,11 @@ public class PlayerConnectionListener implements Listener {
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             if (player.isOnline()) {
                 plugin.getGlowManager().restorePlayerGlow(player);
+                PlayerCosmetics profile = plugin.getCosmeticsManager().getProfile(player.getUniqueId());
+                if (profile != null && profile.getActivePetId() != null
+                        && plugin.getPetManager().getActivePetId(player.getUniqueId()) == null) {
+                    plugin.getPetManager().summonPet(player, profile.getActivePetId());
+                }
             }
         }, 3L);
     }
@@ -98,11 +114,15 @@ public class PlayerConnectionListener implements Listener {
         plugin.getPetManager().despawnPet(uuid);
         plugin.getGlowManager().cleanupOnQuit(player);
 
-        PlayerCosmetics profile = plugin.getCosmeticsManager().removeProfile(uuid);
+        PlayerCosmetics profile = plugin.getCosmeticsManager().getProfile(uuid);
         if (profile != null) {
             plugin.getDatabaseManager().savePlayerAsync(profile);
         }
+        cleanupCachedState(uuid);
+    }
 
+    private void cleanupCachedState(UUID uuid) {
+        plugin.getCosmeticsManager().removeProfile(uuid);
         plugin.getTagManager().removePlayer(uuid);
         plugin.getChatColorManager().removePlayer(uuid);
         plugin.getGlowManager().removePlayer(uuid);

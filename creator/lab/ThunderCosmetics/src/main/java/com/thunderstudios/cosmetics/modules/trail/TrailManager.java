@@ -25,9 +25,31 @@ public class TrailManager {
 
     private final ThunderCosmeticsPlugin plugin;
     private final Map<String, TrailModel> registeredTrails = new LinkedHashMap<>();
+    private final Map<String, Particle.DustOptions> cachedWalkDust = new ConcurrentHashMap<>();
+    private final Map<String, Particle.DustOptions> cachedFlightDust = new ConcurrentHashMap<>();
     private final Map<UUID, String> activeTrails = new ConcurrentHashMap<>();
-    private final Map<UUID, Location> lastLocations = new ConcurrentHashMap<>();
+    private final Map<UUID, PlayerPos> lastPositions = new ConcurrentHashMap<>();
+    private final Location tempSpawnLoc = new Location(null, 0, 0, 0);
     private BukkitTask trailTask;
+
+    private static final class PlayerPos {
+        org.bukkit.World world;
+        double x, y, z;
+
+        void update(org.bukkit.World world, double x, double y, double z) {
+            this.world = world;
+            this.x = x;
+            this.y = y;
+            this.z = z;
+        }
+
+        double distanceSq(double ox, double oy, double oz) {
+            double dx = this.x - ox;
+            double dy = this.y - oy;
+            double dz = this.z - oz;
+            return dx * dx + dy * dy + dz * dz;
+        }
+    }
 
     public TrailManager(ThunderCosmeticsPlugin plugin) {
         this.plugin = plugin;
@@ -35,6 +57,8 @@ public class TrailManager {
 
     public void loadTrails() {
         registeredTrails.clear();
+        cachedWalkDust.clear();
+        cachedFlightDust.clear();
         File file = new File(plugin.getDataFolder(), "trails/trails.yml");
         if (!file.exists()) {
             file.getParentFile().mkdirs();
@@ -53,8 +77,10 @@ public class TrailManager {
                 if (desc.isEmpty()) {
                     desc = List.of("&7Deja una estela sutil de particulas", "&7al caminar o surcar los cielos.");
                 }
-                registeredTrails.put(key.toLowerCase(),
-                        new TrailModel(key.toLowerCase(), name, parseHexColor(hex), size, perm, quality, desc));
+                TrailModel model = new TrailModel(key.toLowerCase(), name, parseHexColor(hex), size, perm, quality, desc);
+                registeredTrails.put(key.toLowerCase(), model);
+                cachedWalkDust.put(key.toLowerCase(), new Particle.DustOptions(model.getDustColor(), model.getSize()));
+                cachedFlightDust.put(key.toLowerCase(), new Particle.DustOptions(model.getDustColor(), Math.min(1.25f, model.getSize() + 0.2f)));
             }
         }
         startTask();
@@ -82,14 +108,22 @@ public class TrailManager {
             if (trail == null) continue;
 
             Location current = player.getLocation();
-            Location prev = lastLocations.get(uuid);
-            lastLocations.put(uuid, current.clone());
+            org.bukkit.World world = current.getWorld();
+            if (world == null) continue;
+
+            PlayerPos prev = lastPositions.get(uuid);
+            boolean moving = prev != null
+                    && prev.world == world
+                    && prev.distanceSq(current.getX(), current.getY(), current.getZ()) > 0.015;
+
+            if (prev == null) {
+                prev = new PlayerPos();
+                lastPositions.put(uuid, prev);
+            }
+            prev.update(world, current.getX(), current.getY(), current.getZ());
 
             boolean gliding = player.isGliding();
             boolean riptiding = player.isRiptiding();
-            boolean moving = prev != null
-                    && prev.getWorld() == current.getWorld()
-                    && prev.distanceSquared(current) > 0.015;
 
             if (!moving && !gliding && !riptiding) continue;
 
@@ -100,21 +134,33 @@ public class TrailManager {
                 back.zero();
             }
 
+            tempSpawnLoc.setWorld(world);
             if (gliding || riptiding) {
-                // Estela adaptada al vuelo con elytras o impulso con tridente/lanza
                 Vector vel = player.getVelocity();
-                Vector flightBack = vel.lengthSquared() > 0.01
-                        ? vel.clone().normalize().multiply(-0.45)
-                        : back;
-                Location spawnLoc = current.clone().add(0, 0.55, 0).add(flightBack);
-                Particle.DustOptions dust = new Particle.DustOptions(trail.getDustColor(), Math.min(1.25f, trail.getSize() + 0.2f));
-                player.getWorld().spawnParticle(Particle.DUST, spawnLoc, 2, 0.16, 0.12, 0.16, 0.0, dust, false);
+                double bx = back.getX();
+                double by = 0.0;
+                double bz = back.getZ();
+                double lenSq = vel.lengthSquared();
+                if (lenSq > 0.01) {
+                    double invLen = -0.45 / Math.sqrt(lenSq);
+                    bx = vel.getX() * invLen;
+                    by = vel.getY() * invLen;
+                    bz = vel.getZ() * invLen;
+                }
+                tempSpawnLoc.setX(current.getX() + bx);
+                tempSpawnLoc.setY(current.getY() + 0.55 + by);
+                tempSpawnLoc.setZ(current.getZ() + bz);
+                Particle.DustOptions dust = cachedFlightDust.computeIfAbsent(
+                        trail.getId(), k -> new Particle.DustOptions(trail.getDustColor(), Math.min(1.25f, trail.getSize() + 0.2f)));
+                world.spawnParticle(Particle.DUST, tempSpawnLoc, 2, 0.16, 0.12, 0.16, 0.0, dust, false);
             } else {
-                // Estela sutil al caminar o correr
-                Location spawnLoc = current.clone().add(0, 0.14, 0).add(back);
+                tempSpawnLoc.setX(current.getX() + back.getX());
+                tempSpawnLoc.setY(current.getY() + 0.14);
+                tempSpawnLoc.setZ(current.getZ() + back.getZ());
                 int count = player.isSprinting() ? 2 : 1;
-                Particle.DustOptions dust = new Particle.DustOptions(trail.getDustColor(), trail.getSize());
-                player.getWorld().spawnParticle(Particle.DUST, spawnLoc, count, 0.10, 0.04, 0.10, 0.0, dust, false);
+                Particle.DustOptions dust = cachedWalkDust.computeIfAbsent(
+                        trail.getId(), k -> new Particle.DustOptions(trail.getDustColor(), trail.getSize()));
+                world.spawnParticle(Particle.DUST, tempSpawnLoc, count, 0.10, 0.04, 0.10, 0.0, dust, false);
             }
         }
     }
@@ -124,7 +170,7 @@ public class TrailManager {
             trailTask.cancel();
             trailTask = null;
         }
-        lastLocations.clear();
+        lastPositions.clear();
     }
 
     public Collection<TrailModel> getAllTrails() {
@@ -159,7 +205,7 @@ public class TrailManager {
 
     public void clearTrail(Player player) {
         activeTrails.remove(player.getUniqueId());
-        lastLocations.remove(player.getUniqueId());
+        lastPositions.remove(player.getUniqueId());
         PlayerCosmetics profile = plugin.getCosmeticsManager().getProfile(player.getUniqueId());
         if (profile != null) {
             profile.setActiveTrailId(null);
@@ -177,7 +223,7 @@ public class TrailManager {
 
     public void removePlayer(UUID uuid) {
         activeTrails.remove(uuid);
-        lastLocations.remove(uuid);
+        lastPositions.remove(uuid);
     }
 
     public String getActiveTrailId(UUID uuid) {

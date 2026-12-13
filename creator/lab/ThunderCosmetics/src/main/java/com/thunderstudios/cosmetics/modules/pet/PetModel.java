@@ -29,6 +29,8 @@ public class PetModel {
     private final TrimPattern trimPattern;
     private final TrimMaterial trimMaterial;
     private final Material mainHandMaterial;
+    private final String mainHandTexture;
+    private final double mainHandScale;
 
     private final double offsetRight;
     private final double offsetBehind;
@@ -47,7 +49,7 @@ public class PetModel {
                     String permission, int guiSlot, List<String> guiLore, List<String> description,
                     boolean halfBody, String headTexture,
                     Material chestplateMaterial, Color chestplateColor, TrimPattern trimPattern, TrimMaterial trimMaterial,
-                    Material mainHandMaterial,
+                    Material mainHandMaterial, String mainHandTexture, double mainHandScale,
                     double offsetRight, double offsetBehind, double offsetHeight,
                     boolean bobbingEnabled, double bobbingAmplitude, double bobbingSpeed,
                     boolean particlesEnabled, Particle particle, int particleCount, int particleInterval) {
@@ -67,6 +69,8 @@ public class PetModel {
         this.trimPattern = trimPattern;
         this.trimMaterial = trimMaterial;
         this.mainHandMaterial = mainHandMaterial;
+        this.mainHandTexture = mainHandTexture;
+        this.mainHandScale = mainHandScale;
         this.offsetRight = offsetRight;
         this.offsetBehind = offsetBehind;
         this.offsetHeight = offsetHeight;
@@ -95,6 +99,8 @@ public class PetModel {
     public TrimPattern getTrimPattern() { return trimPattern; }
     public TrimMaterial getTrimMaterial() { return trimMaterial; }
     public Material getMainHandMaterial() { return mainHandMaterial; }
+    public String getMainHandTexture() { return mainHandTexture; }
+    public double getMainHandScale() { return mainHandScale; }
     public double getOffsetRight() { return offsetRight; }
     public double getOffsetBehind() { return offsetBehind; }
     public double getOffsetHeight() { return offsetHeight; }

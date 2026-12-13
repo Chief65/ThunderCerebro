@@ -65,6 +65,18 @@ public class ThunderPapiExpansion extends PlaceholderExpansion {
             return String.valueOf(targetTagId.equalsIgnoreCase(active));
         }
 
+        // Placeholders de NickColor
+        if (lower.equals("nickcolor")) {
+            return plugin.getNickColorManager().getActiveColorRaw(uuid);
+        }
+        if (lower.equals("nickcolor_id")) {
+            String key = plugin.getNickColorManager().getActiveColorKey(uuid);
+            return key != null ? key : "none";
+        }
+        if (lower.equals("nick")) {
+            return plugin.getNickColorManager().getActiveColorRaw(uuid) + player.getName();
+        }
+
         // Placeholders de ChatColor
         if (lower.equals("chatcolor")) {
             return plugin.getChatColorManager().getActiveColorRaw(uuid);

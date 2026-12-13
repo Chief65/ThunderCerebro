@@ -102,7 +102,11 @@ public class GlowManager {
 
                 Player player = Bukkit.getPlayer(entry.getKey());
                 if (player == null || !player.isOnline()) continue;
-                if (isWorldDisabled(player.getWorld().getName())) continue;
+                if (player.isInvisible() || player.getGameMode() == org.bukkit.GameMode.SPECTATOR
+                        || isWorldDisabled(player.getWorld().getName())) {
+                    if (player.isGlowing()) player.setGlowing(false);
+                    continue;
+                }
 
                 if (mode.equals("rainbow")) {
                     currentAnimatedColor.put(entry.getKey(), rainbowColor);
@@ -145,6 +149,11 @@ public class GlowManager {
 
     public boolean hasPermission(Player player, String colorName) {
         if (player.hasPermission("thundercosmetics.admin") || player.isOp()) return true;
+        if (player.hasPermission("fancyglow.all_colors")
+                || player.hasPermission("thundercosmetics.glow.*")
+                || player.hasPermission("thundercosmetics.aura.*")) {
+            return true;
+        }
         String norm = normalize(colorName);
         AuraModel model = getAura(norm);
         if (model != null && player.hasPermission(model.getPermission())) return true;
@@ -206,6 +215,9 @@ public class GlowManager {
         removeScoreboardTeamGlow(player);
         activeGlows.remove(player.getUniqueId());
         currentAnimatedColor.remove(player.getUniqueId());
+        if (packetHook != null) {
+            packetHook.removePlayer(player.getName());
+        }
     }
 
     public void restorePlayerGlow(Player player) {

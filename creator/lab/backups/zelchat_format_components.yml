@@ -1,0 +1,96 @@
+# ################################ #
+# #                              # #
+# #         Components           # #
+# #     you can use both         # #
+# #    legacy and minimessage    # #
+# #                              # #
+# ################################ #
+#
+# Useful Links to customize like a pro
+# https://tehbrian.xyz/legacy-to-minimessage/
+# https://docs.advntr.dev/minimessage/format.html
+# https://fsymbols.com/generators/smallcaps/
+# https://utf8-icons.com/
+#
+# Components are like parts of messages that you can
+# fully customize and use inside your formats, giving you the ability!
+# to customize each part of your formats!
+# To use a Component into your format, place {name} inside your format! example: {default_format}
+#
+# PlaceholderAPI fully supported!
+#
+# Available Actions:
+# RUN_COMMAND:/command
+# SUGGEST_COMMAND:/command
+# OPEN_URL:https://your.favourite.url
+# NONE (Do nothing)
+
+components:
+  vip_format:
+    '1':
+      message: '&c&lVIP &f%player_name% &8➠ &f{message}'
+      hover-message: |
+        &#25c8fa&lINFO
+        &#25c8fa&l▮&r &7ᴘɪɴɢ &f%player_ping%ms &b☄
+        &#25c8fa&l▮&r &7ʀᴀɴᴋ &f%luckperms_primary_group_name% &6🛡
+        &#25c8fa&l▮&r &7ʙᴀʟᴀɴᴄᴇ &f%vault_eco_balance_formatted% &e$
+        <newline>
+        &#25c8fa&l→ &rᴄʟɪᴄᴋ ᴛᴏ sᴇɴᴅ ᴀ ᴘʀɪᴠᴀᴛᴇ ᴍᴇssᴀɢᴇ
+      action: SUGGEST_COMMAND:/msg %player_name%
+  default_format:
+    '1':
+      message: '&8[&7Moon&8] %luckperms_prefix%&8[<shadow:#00000000><white>%thunderlevels_symbol%</white></shadow>&8]&r <head:%player_name%> %thunder_nickcolor%%essentials_nickname% %luckperms_suffix%&7 %thunder_tag%&8: '
+      hover-message: |
+        &f&8👤 %player_name% (%player_ping%ms)
+        &f
+        &f &7Rango: Usuario
+        &f
+        &f &#FEEB00|&r &fTeam: &#FEEB00Moon 🛡
+        &f &#59E91F|&r &fDinero &#59E91F&l$&r&a%vault_eco_balance_formatted%
+        &f &#34B0F3|&r &fAlmas &#34B0F3%playerpoints_points_formatted% 🔥
+        &f
+        &f &7| <shadow:#000000:1>&fMobs: &7%statistic_mob_kills%🔱
+        &f &7| <shadow:#000000:1>&fKills: &7%statistic_player_kills%🗡
+        &f &7| <shadow:#000000:1>&fMuertes: &7%statistic_deaths%☠
+        &f
+        &7▶ Click para enviar DM
+      action: SUGGEST_COMMAND:/msg %player_name%
+    '2':
+      message: '%cc_full_color%{message}'
+      hover-message: |
+        &f
+        &f &7Enviale un DM a %player_name%
+        &f &7(Click para enviar)
+      action: SUGGEST_COMMAND:/msg %player_name%
+  staffchat_format:
+    '1':
+      message: '&#25c8fa&lSC &8(&a● On&8) &r&8| &#25c8fa%player_name% &8▶ &f{message}'
+      hover-message: |
+        &f&8👤 %player_name% (%player_ping%ms)
+        &f
+        &f &7Rango: Usuario
+        &f
+        &f &#FEEB00|&r &fTeam: &#FEEB00%zelteams_name% 👥
+        &f &#59E91F|&r &fDinero &#59E91F&l$&r&a%vault_eco_balance_formatted%
+        &f &#34B0F3|&r &fAlmas &#34B0F3%playerpoints_points_formatted% 🔥
+        &f
+        &f &7| <shadow:#000000:1>&fMobs: &7%statistic_mob_kills%🔱
+        &f &7| <shadow:#000000:1>&fKills: &7%statistic_player_kills%🗡
+        &f &7| <shadow:#000000:1>&fMuertes: &7%statistic_deaths%☠
+        &f
+        &7▶ Click para enviar DM
+      action: SUGGEST_COMMAND:/staffchat <message>
+  private_message_format:
+    '1':
+      message: '&e✉ &e&lMSG &8| &e%player_name%&f &8▶ &e%receiver%&7&r &f{message}'
+      hover-message: |
+        &#25c8fa&lINFO
+        <br>&#25c8fa&l▮&r &7ʟɪғᴇ &f%player_health_scale% &c❤
+        &#25c8fa&l▮&r &7ᴘɪɴɢ &f%player_ping%ms &b☄
+        &#25c8fa&l▮&r &7ʙᴀʟᴀɴᴄᴇ &f%vault_eco_balance_formatted% &e$
+        &#25c8fa&l▮&r &7ʀᴀɴᴋ &f%luckperms_primary_group_name% &6🛡
+        <newline>
+        &#25c8fa&l→ &rᴄʟɪᴄᴋ ᴛᴏ ʀᴇᴘʟʏ
+      action: SUGGEST_COMMAND:/reply
+# Do no touch
+config-version: 2

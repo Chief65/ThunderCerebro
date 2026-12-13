@@ -6,6 +6,8 @@ import com.thunderstudios.cosmetics.gui.CosmeticsMenuListener;
 import com.thunderstudios.cosmetics.gui.CosmeticsMenuManager;
 import com.thunderstudios.cosmetics.gui.MenuConfigManager;
 import com.thunderstudios.cosmetics.hook.AlonsoTagsCompatExpansion;
+import com.thunderstudios.cosmetics.hook.ChatColorCompatExpansion;
+import com.thunderstudios.cosmetics.hook.FancyGlowCompatExpansion;
 import com.thunderstudios.cosmetics.hook.ThunderPapiExpansion;
 import com.thunderstudios.cosmetics.listener.ChatListener;
 import com.thunderstudios.cosmetics.listener.PlayerConnectionListener;
@@ -16,6 +18,7 @@ import com.thunderstudios.cosmetics.modules.chatcolor.ChatColorManager;
 import com.thunderstudios.cosmetics.modules.glow.GlowManager;
 import com.thunderstudios.cosmetics.modules.glow.GlowPacketHook;
 import com.thunderstudios.cosmetics.modules.joinmessage.JoinMessageManager;
+import com.thunderstudios.cosmetics.modules.nickcolor.NickColorManager;
 import com.thunderstudios.cosmetics.modules.pet.PetManager;
 import com.thunderstudios.cosmetics.modules.tag.TagManager;
 import com.thunderstudios.cosmetics.modules.trail.TrailManager;
@@ -29,6 +32,7 @@ public class ThunderCosmeticsPlugin extends JavaPlugin {
     private DatabaseManager databaseManager;
     private CosmeticsManager cosmeticsManager;
     private TagManager tagManager;
+    private NickColorManager nickColorManager;
     private ChatColorManager chatColorManager;
     private GlowManager glowManager;
     private GlowPacketHook glowPacketHook;
@@ -51,6 +55,9 @@ public class ThunderCosmeticsPlugin extends JavaPlugin {
 
         this.tagManager = new TagManager(this);
         this.tagManager.loadTags();
+
+        this.nickColorManager = new NickColorManager(this);
+        this.nickColorManager.loadNickColors();
 
         this.chatColorManager = new ChatColorManager(this);
         this.chatColorManager.loadColors();
@@ -90,6 +97,7 @@ public class ThunderCosmeticsPlugin extends JavaPlugin {
 
         CosmeticsCommand cmdExecutor = new CosmeticsCommand(this);
         registerCmd("cosmeticos", cmdExecutor);
+        registerCmd("nickcolor", cmdExecutor);
         registerCmd("chatcolor", cmdExecutor);
         registerCmd("auras", cmdExecutor);
         registerCmd("glow", cmdExecutor);
@@ -102,7 +110,9 @@ public class ThunderCosmeticsPlugin extends JavaPlugin {
         if (Bukkit.getPluginManager().getPlugin("PlaceholderAPI") != null) {
             new ThunderPapiExpansion(this).register();
             new AlonsoTagsCompatExpansion(this).register();
-            getLogger().info("PlaceholderAPI conectado exitosamente (Placeholders: %thunder_*, %alonsotags_tag%).");
+            new ChatColorCompatExpansion(this).register();
+            new FancyGlowCompatExpansion(this).register();
+            getLogger().info("PlaceholderAPI conectado exitosamente (Placeholders: %thunder_*, %alonsotags_*, %cc_*, %fancyglow_*).");
         }
 
         getLogger().info("ThunderCosmetics Core v" + getDescription().getVersion() + " iniciado exitosamente.");
@@ -119,6 +129,7 @@ public class ThunderCosmeticsPlugin extends JavaPlugin {
     public void reloadAll() {
         reloadConfig();
         tagManager.loadTags();
+        nickColorManager.loadNickColors();
         chatColorManager.loadColors();
         glowManager.loadAuras();
         auraParticleManager.loadAuras();
@@ -162,6 +173,7 @@ public class ThunderCosmeticsPlugin extends JavaPlugin {
     public DatabaseManager getDatabaseManager() { return databaseManager; }
     public CosmeticsManager getCosmeticsManager() { return cosmeticsManager; }
     public TagManager getTagManager() { return tagManager; }
+    public NickColorManager getNickColorManager() { return nickColorManager; }
     public ChatColorManager getChatColorManager() { return chatColorManager; }
     public GlowManager getGlowManager() { return glowManager; }
     public AuraParticleManager getAuraParticleManager() { return auraParticleManager; }

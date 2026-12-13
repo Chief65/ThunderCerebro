@@ -68,6 +68,8 @@ public class PetManager {
                 String cPat = p.getString("model.chestplate.trim-pattern", p.getString("chestplate.trim-pattern"));
                 String cTrim = p.getString("model.chestplate.trim-material", p.getString("chestplate.trim-material"));
                 String hMat = p.getString("model.main-hand.material", p.getString("main-hand"));
+                String hTex = p.getString("model.main-hand.texture", p.getString("main-hand-texture", ""));
+                double hScale = p.getDouble("model.main-hand.scale", p.getDouble("main-hand-scale", 0.0));
 
                 Material chestMat = parseMaterial(cMat);
                 Color chestColor = parseColor(cCol);
@@ -89,7 +91,7 @@ public class PetManager {
                 int partInterval = p.getInt("particles.interval", p.getInt("particles.interval-ticks", 5));
 
                 PetModel model = new PetModel(key, name, quality, phase, reqLevel, perm, slot, lore, desc,
-                        halfBody, texture, chestMat, chestColor, pattern, trimMat, handMat,
+                        halfBody, texture, chestMat, chestColor, pattern, trimMat, handMat, hTex, hScale,
                         offRight, offBehind, offHeight, bobbing, bobAmp, bobSpeed,
                         particles, part, partCount, partInterval);
 

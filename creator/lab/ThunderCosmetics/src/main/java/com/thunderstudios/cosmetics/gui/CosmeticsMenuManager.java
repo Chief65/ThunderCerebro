@@ -224,6 +224,18 @@ public class CosmeticsMenuManager {
                     catalog.add(new CosmeticItemEntry(pet.getId(), buildPetItem(player, pet, unlocked, false)));
                 }
             }
+            case NICKCOLOR -> {
+                String activeId = plugin.getNickColorManager().getActiveColorKey(uuid);
+                ChatColorFormat equippedNick = activeId != null ? plugin.getNickColorManager().getFormat(activeId) : null;
+                inv.setItem(4, equippedNick != null ? buildNickColorItem(equippedNick, true, true) : buildNoEquippedBarrier(category));
+
+                for (ChatColorFormat fmt : plugin.getNickColorManager().getAllColors()) {
+                    if (equippedNick != null && fmt.getId().equalsIgnoreCase(equippedNick.getId())) continue;
+                    boolean unlocked = plugin.getNickColorManager().hasPermission(player, fmt.getId());
+                    if (!showAll && !unlocked) continue;
+                    catalog.add(new CosmeticItemEntry(fmt.getId(), buildNickColorItem(fmt, unlocked, false)));
+                }
+            }
             case CHATCOLOR -> {
                 String activeId = plugin.getChatColorManager().getActiveColorKey(uuid);
                 ChatColorFormat activeColor = activeId != null ? plugin.getChatColorManager().getFormat(activeId) : null;
@@ -408,6 +420,23 @@ public class CosmeticsMenuManager {
             head.setItemMeta(meta);
         }
         return head;
+    }
+
+    private ItemStack buildNickColorItem(ChatColorFormat fmt, boolean unlocked, boolean selected) {
+        String code = fmt.getColorCode();
+        String previewSample;
+        if (code.startsWith("<gradient:")) {
+            previewSample = code + "TuNombre</gradient>";
+        } else if (code.startsWith("<rainbow>")) {
+            previewSample = "<rainbow>TuNombre</rainbow>";
+        } else {
+            previewSample = code + "TuNombre";
+        }
+        String template = plugin.getMenuConfigManager().getString(MenuCategory.NICKCOLOR, "lore-states.preview-line", "&7Vista previa: {preview}");
+        String previewLine = template.replace("{preview}", previewSample);
+        List<String> lore = buildStandardLore(MenuCategory.NICKCOLOR, fmt.getQuality(), fmt.getDescription(), unlocked, selected, previewLine);
+        String title = "&7✎ &fNickcolor &8▶ " + fmt.getQuality().getNameColor() + ColorUtil.stripAll(fmt.getDisplayName());
+        return buildItem(unlocked ? fmt.getWoolMaterial() : Material.IRON_BARS, title, lore, selected);
     }
 
     private ItemStack buildChatColorItem(ChatColorFormat fmt, boolean unlocked, boolean selected) {

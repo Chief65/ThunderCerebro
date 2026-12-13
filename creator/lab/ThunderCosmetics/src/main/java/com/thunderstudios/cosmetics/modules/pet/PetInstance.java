@@ -5,11 +5,16 @@ import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.ArmorStand;
+import org.bukkit.entity.ItemDisplay;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.EntityEquipment;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ArmorMeta;
+import org.bukkit.inventory.meta.LeatherArmorMeta;
 import org.bukkit.inventory.meta.trim.ArmorTrim;
+import org.bukkit.util.Transformation;
+import org.joml.AxisAngle4f;
+import org.joml.Vector3f;
 
 public class PetInstance {
 
@@ -19,11 +24,27 @@ public class PetInstance {
     private final double maxFollowDistanceSq;
     private final boolean hideInSpectator;
 
+    private final ItemStack cachedHead;
+    private final ItemStack cachedChest;
+    private final ItemStack cachedMainHand;
+
     private ArmorStand armorStand;
-    private Location lastPlayerLoc;
+    private ItemDisplay handDisplay;
+    private World lastWorld;
+    private double lastPlayerX;
+    private double lastPlayerY;
+    private double lastPlayerZ;
+    private float lastPlayerYaw;
+    private boolean hasLastPos = false;
+
+    private final Location tempTargetLoc;
+    private final Location tempMoveLoc;
+    private final Location tempHandLoc;
+    private final Location tempParticleLoc;
+
     private long tickCount = 0;
     private boolean valid = true;
-    private boolean hiddenInSpectator = false;
+    private boolean hidden = false;
 
     public PetInstance(Player player, PetModel model, double smoothFactor, double maxFollowDistance, boolean hideInSpectator) {
         this.player = player;
@@ -31,14 +52,54 @@ public class PetInstance {
         this.smoothFactor = Math.max(0.05, Math.min(1.0, smoothFactor));
         this.maxFollowDistanceSq = maxFollowDistance * maxFollowDistance;
         this.hideInSpectator = hideInSpectator;
+
+        this.cachedHead = HeadUtil.createCustomHead(model.getHeadTexture(), player);
+        this.cachedChest = buildChestplate(model);
+        if (model.isHalfBody()) {
+            if (model.getMainHandTexture() != null && !model.getMainHandTexture().isBlank()) {
+                this.cachedMainHand = HeadUtil.createCustomHead(model.getMainHandTexture(), player);
+            } else if (model.getMainHandMaterial() != null) {
+                this.cachedMainHand = new ItemStack(model.getMainHandMaterial());
+            } else {
+                this.cachedMainHand = null;
+            }
+        } else {
+            this.cachedMainHand = null;
+        }
+
+        Location pLoc = player.getLocation();
+        this.tempTargetLoc = pLoc.clone();
+        this.tempMoveLoc = pLoc.clone();
+        this.tempHandLoc = pLoc.clone();
+        this.tempParticleLoc = pLoc.clone();
+
         spawn();
     }
 
-    private void spawn() {
-        Location spawnLoc = calculateTargetLocation(player.getLocation(), 0.0);
-        World world = player.getWorld();
+    private static ItemStack buildChestplate(PetModel model) {
+        if (!model.isHalfBody() || model.getChestplateMaterial() == null) {
+            return null;
+        }
+        ItemStack chest = new ItemStack(model.getChestplateMaterial());
+        if (model.getChestplateColor() != null && chest.getItemMeta() instanceof LeatherArmorMeta leatherMeta) {
+            leatherMeta.setColor(model.getChestplateColor());
+            chest.setItemMeta(leatherMeta);
+        }
+        if (model.getTrimPattern() != null && model.getTrimMaterial() != null
+                && chest.getItemMeta() instanceof ArmorMeta armorMeta) {
+            armorMeta.setTrim(new ArmorTrim(model.getTrimMaterial(), model.getTrimPattern()));
+            chest.setItemMeta(armorMeta);
+        }
+        return chest;
+    }
 
-        armorStand = world.spawn(spawnLoc, ArmorStand.class, entity -> {
+    private void spawn() {
+        Location pLoc = player.getLocation();
+        calculateTargetLocation(pLoc, 0.0, tempTargetLoc);
+        World world = pLoc.getWorld();
+        if (world == null) return;
+
+        armorStand = world.spawn(tempTargetLoc, ArmorStand.class, entity -> {
             entity.setInvisible(true);
             entity.setSmall(true);
             entity.setMarker(true);
@@ -50,142 +111,204 @@ public class PetInstance {
             entity.setInvulnerable(true);
             entity.setCustomName(null);
             entity.setCustomNameVisible(false);
-
-            EntityEquipment eq = entity.getEquipment();
-            if (eq != null) {
-                eq.setHelmet(HeadUtil.createCustomHead(model.getHeadTexture(), player));
-
-                if (model.isHalfBody()) {
-                    entity.setArms(true);
-                    if (model.getChestplateMaterial() != null) {
-                        ItemStack chest = new ItemStack(model.getChestplateMaterial());
-                        if (model.getChestplateColor() != null && chest.getItemMeta() instanceof org.bukkit.inventory.meta.LeatherArmorMeta leatherMeta) {
-                            leatherMeta.setColor(model.getChestplateColor());
-                            chest.setItemMeta(leatherMeta);
-                        }
-                        if (model.getTrimPattern() != null && model.getTrimMaterial() != null) {
-                            if (chest.getItemMeta() instanceof ArmorMeta armorMeta) {
-                                armorMeta.setTrim(new ArmorTrim(model.getTrimMaterial(), model.getTrimPattern()));
-                                chest.setItemMeta(armorMeta);
-                            }
-                        }
-                        eq.setChestplate(chest);
-                    }
-                    if (model.getMainHandMaterial() != null) {
-                        eq.setItemInMainHand(new ItemStack(model.getMainHandMaterial()));
-                    }
-                } else {
-                    entity.setArms(false);
-                }
-            }
+            entity.setArms(model.isHalfBody());
+            applyEquipment(entity);
         });
+        if (useScaledHandDisplay()) {
+            spawnHandDisplay(tempTargetLoc);
+        }
+        hidden = false;
+    }
+
+    private boolean useScaledHandDisplay() {
+        return model.isHalfBody() && cachedMainHand != null && model.getMainHandScale() > 0.0;
+    }
+
+    private void spawnHandDisplay(Location asLoc) {
+        if (asLoc.getWorld() == null) return;
+        calculateHandLocation(asLoc, tempHandLoc);
+        float s = (float) model.getMainHandScale();
+        handDisplay = asLoc.getWorld().spawn(tempHandLoc, ItemDisplay.class, display -> {
+            display.setItemStack(cachedMainHand);
+            display.setItemDisplayTransform(ItemDisplay.ItemDisplayTransform.FIXED);
+            display.setPersistent(false);
+            display.setInvulnerable(true);
+            display.setTeleportDuration(1);
+            display.setTransformation(new Transformation(
+                    new Vector3f(0f, 0f, 0f),
+                    new AxisAngle4f(0f, 0f, 0f, 1f),
+                    new Vector3f(s, s, s),
+                    new AxisAngle4f(0f, 0f, 0f, 1f)
+            ));
+        });
+    }
+
+    private void calculateHandLocation(Location asLoc, Location out) {
+        double yawRad = Math.toRadians(asLoc.getYaw());
+        double cos = Math.cos(yawRad);
+        double sin = Math.sin(yawRad);
+        double rightX = -cos * 0.21;
+        double rightZ = -sin * 0.21;
+        double fwdX = -sin * 0.16;
+        double fwdZ = cos * 0.16;
+        out.setWorld(asLoc.getWorld());
+        out.setX(asLoc.getX() + rightX + fwdX);
+        out.setY(asLoc.getY() + 0.48);
+        out.setZ(asLoc.getZ() + rightZ + fwdZ);
+        out.setYaw(asLoc.getYaw());
+        out.setPitch(0f);
+    }
+
+    private void syncHandDisplay(Location asLoc) {
+        if (!useScaledHandDisplay()) return;
+        if (handDisplay == null || !handDisplay.isValid() || handDisplay.isDead()
+                || !handDisplay.getWorld().equals(asLoc.getWorld())) {
+            if (handDisplay != null && handDisplay.isValid()) {
+                handDisplay.remove();
+            }
+            spawnHandDisplay(asLoc);
+            return;
+        }
+        calculateHandLocation(asLoc, tempHandLoc);
+        handDisplay.teleport(tempHandLoc);
+    }
+
+    private void applyEquipment(ArmorStand entity) {
+        EntityEquipment eq = entity.getEquipment();
+        if (eq == null) return;
+        eq.setHelmet(cachedHead);
+        if (model.isHalfBody()) {
+            if (cachedChest != null) {
+                eq.setChestplate(cachedChest);
+            }
+            if (cachedMainHand != null && !useScaledHandDisplay()) {
+                eq.setItemInMainHand(cachedMainHand);
+            }
+        }
+    }
+
+    private void setHiddenState(boolean hide) {
+        if (hidden == hide || armorStand == null) return;
+        hidden = hide;
+        EntityEquipment eq = armorStand.getEquipment();
+        if (eq == null) return;
+        if (hide) {
+            eq.clear();
+            if (handDisplay != null) {
+                if (handDisplay.isValid()) handDisplay.remove();
+                handDisplay = null;
+            }
+        } else {
+            applyEquipment(armorStand);
+            if (useScaledHandDisplay() && handDisplay == null) {
+                spawnHandDisplay(armorStand.getLocation());
+            }
+        }
     }
 
     public void tick() {
         if (!valid) return;
 
-        if (armorStand == null || !armorStand.isValid() || armorStand.isDead()) {
-            if (player.isOnline() && player.isValid()) {
-                spawn();
-            } else {
-                despawn();
-                return;
-            }
-        }
-
-        if (!player.isOnline() || !player.isValid()) {
+        if (!player.isOnline()) {
             despawn();
             return;
+        }
+
+        // Si el jugador esta muerto esperando respawn, ocultamos la mascota sin destruir el PetInstance
+        if (player.isDead() || !player.isValid()) {
+            setHiddenState(true);
+            return;
+        }
+
+        if (armorStand == null || !armorStand.isValid() || armorStand.isDead()) {
+            if (armorStand != null) {
+                armorStand.remove();
+                armorStand = null;
+            }
+            spawn();
+            if (armorStand == null) return;
         }
 
         tickCount++;
 
         if (hideInSpectator && player.getGameMode() == GameMode.SPECTATOR) {
-            if (!hiddenInSpectator) {
-                hiddenInSpectator = true;
-                EntityEquipment eq = armorStand.getEquipment();
-                if (eq != null) eq.clear();
-            }
+            setHiddenState(true);
             return;
-        } else if (hiddenInSpectator) {
-            hiddenInSpectator = false;
-            EntityEquipment eq = armorStand.getEquipment();
-            if (eq != null) {
-                eq.setHelmet(HeadUtil.createCustomHead(model.getHeadTexture(), player));
-                if (model.isHalfBody()) {
-                    if (model.getChestplateMaterial() != null) {
-                        ItemStack chest = new ItemStack(model.getChestplateMaterial());
-                        if (model.getChestplateColor() != null && chest.getItemMeta() instanceof org.bukkit.inventory.meta.LeatherArmorMeta leatherMeta) {
-                            leatherMeta.setColor(model.getChestplateColor());
-                            chest.setItemMeta(leatherMeta);
-                        }
-                        if (model.getTrimPattern() != null && model.getTrimMaterial() != null) {
-                            if (chest.getItemMeta() instanceof ArmorMeta armorMeta) {
-                                armorMeta.setTrim(new ArmorTrim(model.getTrimMaterial(), model.getTrimPattern()));
-                                chest.setItemMeta(armorMeta);
-                            }
-                        }
-                        eq.setChestplate(chest);
-                    }
-                    if (model.getMainHandMaterial() != null) {
-                        eq.setItemInMainHand(new ItemStack(model.getMainHandMaterial()));
-                    }
-                }
-            }
+        } else if (hidden) {
+            setHiddenState(false);
         }
 
         Location playerLoc = player.getLocation();
         Location currentLoc = armorStand.getLocation();
+        World playerWorld = playerLoc.getWorld();
 
-        if (!currentLoc.getWorld().equals(playerLoc.getWorld())) {
+        if (playerWorld == null || !playerWorld.equals(currentLoc.getWorld())) {
             armorStand.remove();
+            armorStand = null;
             spawn();
-            lastPlayerLoc = playerLoc.clone();
+            updateLastPos(playerLoc);
             return;
         }
 
-        boolean playerMoved = (lastPlayerLoc == null)
-                || lastPlayerLoc.distanceSquared(playerLoc) > 0.0004
-                || Math.abs(lastPlayerLoc.getYaw() - playerLoc.getYaw()) > 1.0f;
+        boolean playerMoved = !hasLastPos
+                || !playerWorld.equals(lastWorld)
+                || distanceSq(lastPlayerX, lastPlayerY, lastPlayerZ, playerLoc) > 0.0004
+                || Math.abs(lastPlayerYaw - playerLoc.getYaw()) > 1.0f;
 
-        double bobOffset = 0.0;
-        if (model.isBobbingEnabled()) {
-            bobOffset = Math.sin(tickCount * model.getBobbingSpeed()) * model.getBobbingAmplitude();
-        }
+        double bobOffset = model.isBobbingEnabled()
+                ? Math.sin(tickCount * model.getBobbingSpeed()) * model.getBobbingAmplitude()
+                : 0.0;
 
-        Location targetLoc = calculateTargetLocation(playerLoc, bobOffset);
-        double distSq = currentLoc.distanceSquared(targetLoc);
+        calculateTargetLocation(playerLoc, bobOffset, tempTargetLoc);
+        double distSq = currentLoc.distanceSquared(tempTargetLoc);
 
         if (!playerMoved && distSq < 0.002 && Math.abs(currentLoc.getYaw() - playerLoc.getYaw()) < 1.5f) {
-            if (model.isBobbingEnabled() && tickCount % 2 == 0) {
-                double ny = currentLoc.getY() + (targetLoc.getY() - currentLoc.getY()) * smoothFactor;
-                armorStand.teleport(new Location(player.getWorld(), currentLoc.getX(), ny, currentLoc.getZ(), currentLoc.getYaw(), 0));
+            if (model.isBobbingEnabled() && (tickCount & 1L) == 0L) {
+                double ny = currentLoc.getY() + (tempTargetLoc.getY() - currentLoc.getY()) * smoothFactor;
+                tempMoveLoc.setWorld(playerWorld);
+                tempMoveLoc.setX(currentLoc.getX());
+                tempMoveLoc.setY(ny);
+                tempMoveLoc.setZ(currentLoc.getZ());
+                tempMoveLoc.setYaw(currentLoc.getYaw());
+                tempMoveLoc.setPitch(0f);
+                armorStand.teleport(tempMoveLoc);
+                syncHandDisplay(tempMoveLoc);
             }
+        } else if (distSq > maxFollowDistanceSq) {
+            armorStand.teleport(tempTargetLoc);
+            syncHandDisplay(tempTargetLoc);
         } else {
-            if (distSq > maxFollowDistanceSq) {
-                armorStand.teleport(targetLoc);
-            } else {
-                double nx = currentLoc.getX() + (targetLoc.getX() - currentLoc.getX()) * smoothFactor;
-                double ny = currentLoc.getY() + (targetLoc.getY() - currentLoc.getY()) * smoothFactor;
-                double nz = currentLoc.getZ() + (targetLoc.getZ() - currentLoc.getZ()) * smoothFactor;
+            double nx = currentLoc.getX() + (tempTargetLoc.getX() - currentLoc.getX()) * smoothFactor;
+            double ny = currentLoc.getY() + (tempTargetLoc.getY() - currentLoc.getY()) * smoothFactor;
+            double nz = currentLoc.getZ() + (tempTargetLoc.getZ() - currentLoc.getZ()) * smoothFactor;
 
-                float curYaw = currentLoc.getYaw();
-                float targetYaw = playerLoc.getYaw();
-                float diff = (targetYaw - curYaw + 540) % 360 - 180;
-                float newYaw = curYaw + diff * (float) Math.min(1.0, smoothFactor * 1.5);
+            float curYaw = currentLoc.getYaw();
+            float targetYaw = playerLoc.getYaw();
+            float diff = (targetYaw - curYaw + 540f) % 360f - 180f;
+            float newYaw = curYaw + diff * (float) Math.min(1.0, smoothFactor * 1.5);
 
-                armorStand.teleport(new Location(player.getWorld(), nx, ny, nz, newYaw, 0));
-            }
+            tempMoveLoc.setWorld(playerWorld);
+            tempMoveLoc.setX(nx);
+            tempMoveLoc.setY(ny);
+            tempMoveLoc.setZ(nz);
+            tempMoveLoc.setYaw(newYaw);
+            tempMoveLoc.setPitch(0f);
+            armorStand.teleport(tempMoveLoc);
+            syncHandDisplay(tempMoveLoc);
         }
 
-        lastPlayerLoc = playerLoc.clone();
+        updateLastPos(playerLoc);
 
         if (model.isParticlesEnabled() && model.getParticle() != null) {
             if (tickCount % Math.max(1, model.getParticleInterval()) == 0) {
-                Location partLoc = armorStand.getLocation().clone().add(0, model.isHalfBody() ? 0.6 : 0.75, 0);
-                armorStand.getWorld().spawnParticle(
+                Location asLoc = armorStand.getLocation();
+                tempParticleLoc.setWorld(playerWorld);
+                tempParticleLoc.setX(asLoc.getX());
+                tempParticleLoc.setY(asLoc.getY() + (model.isHalfBody() ? 0.6 : 0.75));
+                tempParticleLoc.setZ(asLoc.getZ());
+                playerWorld.spawnParticle(
                         model.getParticle(),
-                        partLoc,
+                        tempParticleLoc,
                         model.getParticleCount(),
                         0.1, 0.08, 0.1,
                         0.01
@@ -194,18 +317,37 @@ public class PetInstance {
         }
     }
 
-    private Location calculateTargetLocation(Location pLoc, double bobOffset) {
+    private void updateLastPos(Location pLoc) {
+        this.lastWorld = pLoc.getWorld();
+        this.lastPlayerX = pLoc.getX();
+        this.lastPlayerY = pLoc.getY();
+        this.lastPlayerZ = pLoc.getZ();
+        this.lastPlayerYaw = pLoc.getYaw();
+        this.hasLastPos = true;
+    }
+
+    private static double distanceSq(double x1, double y1, double z1, Location loc) {
+        double dx = x1 - loc.getX();
+        double dy = y1 - loc.getY();
+        double dz = z1 - loc.getZ();
+        return dx * dx + dy * dy + dz * dz;
+    }
+
+    private void calculateTargetLocation(Location pLoc, double bobOffset, Location out) {
         double yawRad = Math.toRadians(pLoc.getYaw());
-        double rightX = Math.cos(yawRad) * model.getOffsetRight();
-        double rightZ = Math.sin(yawRad) * model.getOffsetRight();
-        double behindX = Math.sin(yawRad) * model.getOffsetBehind();
-        double behindZ = -Math.cos(yawRad) * model.getOffsetBehind();
+        double cos = Math.cos(yawRad);
+        double sin = Math.sin(yawRad);
+        double rightX = cos * model.getOffsetRight();
+        double rightZ = sin * model.getOffsetRight();
+        double behindX = sin * model.getOffsetBehind();
+        double behindZ = -cos * model.getOffsetBehind();
 
-        double tx = pLoc.getX() + rightX + behindX;
-        double ty = pLoc.getY() + model.getOffsetHeight() + bobOffset;
-        double tz = pLoc.getZ() + rightZ + behindZ;
-
-        return new Location(pLoc.getWorld(), tx, ty, tz, pLoc.getYaw(), 0);
+        out.setWorld(pLoc.getWorld());
+        out.setX(pLoc.getX() + rightX + behindX);
+        out.setY(pLoc.getY() + model.getOffsetHeight() + bobOffset);
+        out.setZ(pLoc.getZ() + rightZ + behindZ);
+        out.setYaw(pLoc.getYaw());
+        out.setPitch(0f);
     }
 
     public void despawn() {
@@ -215,6 +357,12 @@ public class PetInstance {
                 armorStand.remove();
             }
             armorStand = null;
+        }
+        if (handDisplay != null) {
+            if (handDisplay.isValid()) {
+                handDisplay.remove();
+            }
+            handDisplay = null;
         }
     }
 

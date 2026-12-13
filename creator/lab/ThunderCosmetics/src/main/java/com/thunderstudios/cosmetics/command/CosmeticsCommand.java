@@ -36,6 +36,9 @@ public class CosmeticsCommand implements CommandExecutor, TabCompleter {
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command cmd, @NotNull String label, @NotNull String[] args) {
         String base = label.toLowerCase();
 
+        if (base.equals("nickcolor") || base.equals("nc") || base.equals("nickcolors") || base.equals("colornick")) {
+            return handleNickColorCommand(sender, args);
+        }
         if (base.equals("chatcolor") || base.equals("cc")) {
             return handleChatColorCommand(sender, args);
         }
@@ -84,6 +87,7 @@ public class CosmeticsCommand implements CommandExecutor, TabCompleter {
         String[] subArgs = Arrays.copyOfRange(args, 1, args.length);
         return switch (sub) {
             case "tag", "tags", "etiqueta", "etiquetas" -> handleTagsCommand(sender, subArgs);
+            case "nickcolor", "nc", "nickcolors", "colornick" -> handleNickColorCommand(sender, subArgs);
             case "chatcolor", "color", "cc" -> handleChatColorCommand(sender, subArgs);
             case "glow", "glows" -> handleGlowsCommand(sender, subArgs);
             case "aura", "auras" -> handleAurasCommand(sender, subArgs);
@@ -158,6 +162,46 @@ public class CosmeticsCommand implements CommandExecutor, TabCompleter {
                 if (!target.equals(sender)) {
                     sender.sendMessage(ColorUtil.colorize("&aEtiqueta desequipado a " + target.getName()));
                 }
+            }
+            return true;
+        }
+
+        return true;
+    }
+
+    private boolean handleNickColorCommand(CommandSender sender, String[] args) {
+        if (args.length >= 2 && !args[0].equalsIgnoreCase("select") && !args[0].equalsIgnoreCase("set")) {
+            Player target = Bukkit.getPlayer(args[0]);
+            if (target != null && sender.hasPermission("thundercosmetics.admin")) {
+                plugin.getNickColorManager().equipColor(target, args[1]);
+                sender.sendMessage(ColorUtil.colorize("&aColor de nick '" + args[1] + "' asignado a " + target.getName()));
+                return true;
+            }
+        }
+
+        if (args.length == 0) {
+            if (sender instanceof Player p) {
+                plugin.getMenuManager().openMenu(p, MenuCategory.NICKCOLOR);
+            } else {
+                sender.sendMessage("Uso: /nickcolor <color|clear> o /nickcolor <player> <color>");
+            }
+            return true;
+        }
+
+        if (args[0].equalsIgnoreCase("clear") || args[0].equalsIgnoreCase("off")) {
+            if (sender instanceof Player p) {
+                plugin.getNickColorManager().clearColor(p);
+                FeedbackUtil.sendUnequip(p, "Colores de Nick");
+            }
+            return true;
+        }
+
+        if (sender instanceof Player player) {
+            ChatColorFormat fmt = plugin.getNickColorManager().getFormat(args[0]);
+            if (fmt != null && plugin.getNickColorManager().equipColor(player, args[0])) {
+                FeedbackUtil.sendEquip(player, "Color de Nick", fmt.getDisplayName());
+            } else {
+                FeedbackUtil.sendLocked(player, args[0]);
             }
             return true;
         }
@@ -400,11 +444,18 @@ public class CosmeticsCommand implements CommandExecutor, TabCompleter {
 
         if (base.equals("cosmeticos") || base.equals("cosmetics") || base.equals("tc") || base.equals("armario")) {
             if (args.length == 1) {
-                completions.addAll(Arrays.asList("etiquetas", "glow", "auras", "miniaturas", "chatcolor", "trails", "mensajes"));
+                completions.addAll(Arrays.asList("etiquetas", "glow", "auras", "miniaturas", "nickcolor", "chatcolor", "trails", "mensajes"));
                 if (sender.hasPermission("thundercosmetics.admin")) {
                     completions.add("reload");
                     completions.add("exportchatcolors");
                 }
+            }
+        } else if (base.equals("nickcolor") || base.equals("nc") || base.equals("nickcolors") || base.equals("colornick")) {
+            if (args.length == 1) {
+                for (ChatColorFormat fmt : plugin.getNickColorManager().getAllColors()) {
+                    completions.add(fmt.getId());
+                }
+                completions.add("clear");
             }
         } else if (base.equals("chatcolor") || base.equals("cc")) {
             if (args.length == 1 && sender.hasPermission("thundercosmetics.admin")) {

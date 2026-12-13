@@ -192,6 +192,16 @@ public class CosmeticsMenuListener implements Listener {
                     FeedbackUtil.sendLocked(player, pet.getName());
                 }
             }
+            case NICKCOLOR -> {
+                ChatColorFormat fmt = plugin.getNickColorManager().getFormat(mappedId);
+                if (fmt == null) return;
+                if (plugin.getNickColorManager().equipColor(player, mappedId)) {
+                    FeedbackUtil.sendEquip(player, "Color de Nick", fmt.getDisplayName());
+                    plugin.getMenuManager().refreshMenu(player, topInv, holder);
+                } else {
+                    FeedbackUtil.sendLocked(player, fmt.getDisplayName());
+                }
+            }
             case CHATCOLOR -> {
                 ChatColorFormat fmt = plugin.getChatColorManager().getFormat(mappedId);
                 if (fmt == null) return;
@@ -252,6 +262,7 @@ public class CosmeticsMenuListener implements Listener {
             case GLOWS -> plugin.getGlowManager().getActiveGlow(uuid) != null;
             case AURAS -> plugin.getAuraParticleManager().getActiveAuraId(uuid) != null;
             case MINIATURES -> plugin.getPetManager().getActivePetId(uuid) != null;
+            case NICKCOLOR -> plugin.getNickColorManager().getActiveColorKey(uuid) != null;
             case CHATCOLOR -> plugin.getChatColorManager().getActiveColorKey(uuid) != null;
             case CHAT_SHADOWS -> plugin.getChatColorManager().getActiveShadowKey(uuid) != null;
             case TRAILS -> plugin.getTrailManager().getActiveTrailId(uuid) != null;
@@ -266,6 +277,7 @@ public class CosmeticsMenuListener implements Listener {
             case GLOWS -> plugin.getGlowManager().removeGlow(player);
             case AURAS -> plugin.getAuraParticleManager().clearAura(player);
             case MINIATURES -> plugin.getPetManager().despawnAndClear(player);
+            case NICKCOLOR -> plugin.getNickColorManager().clearColor(player);
             case CHATCOLOR -> plugin.getChatColorManager().clearColor(player);
             case CHAT_SHADOWS -> plugin.getChatColorManager().clearShadow(player);
             case TRAILS -> plugin.getTrailManager().clearTrail(player);
@@ -281,6 +293,7 @@ public class CosmeticsMenuListener implements Listener {
         plugin.getGlowManager().removeGlow(player);
         plugin.getAuraParticleManager().clearAura(player);
         plugin.getPetManager().despawnAndClear(player);
+        plugin.getNickColorManager().clearColor(player);
         plugin.getChatColorManager().clearColor(player);
         plugin.getChatColorManager().clearShadow(player);
         plugin.getChatColorManager().clearTextFormats(player);

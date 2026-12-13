@@ -112,6 +112,15 @@ colors:
     description:
       - "&7Gris grafito elegante para"
       - "&7mensajes minimalistas."
+  7:
+    name: "Gris"
+    code: "&7"
+    wool: "LIGHT_GRAY_WOOL"
+    quality: "SUPER"
+    permission: "chatcolor.color.7"
+    description:
+      - "&7Gris clasico y limpio para"
+      - "&7tus mensajes diarios."
 
   # Gradientes ChatColor2
   blue-rainbow:

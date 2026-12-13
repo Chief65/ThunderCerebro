@@ -1,0 +1,273 @@
+# =========================================================================
+# ThunderLevels - Progresión 1-100 en 5 Franjas (20 niveles por franja)
+# =========================================================================
+
+settings:
+  max-level: 100
+  bossbar-duration-seconds: 5
+  playtime-interval-seconds: 60
+  playtime-xp: 25
+  playtime-afk-timeout-seconds: 120
+
+  # Curva de XP requerida para pasar del nivel N al N+1:
+  # xpRequired(N) = base + (N * linear) + (N * N * quadratic)
+  xp-curve:
+    base: 100
+    linear: 60
+    quadratic: 12
+
+# 5 Franjas de 20 niveles cada una
+tiers:
+  bronce:
+    name: "Bronce"
+    min-level: 1
+    max-level: 10
+    color-start: "#CD7F32"
+    color-end: "#E8A864"
+    symbol: "\uEC0B"
+    symbols:
+      - "\uEC02"
+      - "\uEC03"
+      - "\uEC04"
+      - "\uEC05"
+      - "\uEC06"
+      - "\uEC07"
+      - "\uEC08"
+      - "\uEC09"
+      - "\uEC0A"
+      - "\uEC0B"
+    ascension-cost: 0.0
+    icon: "COPPER_INGOT"
+  plata:
+    name: "Plata"
+    min-level: 11
+    max-level: 20
+    color-start: "#B8C4D4"
+    color-end: "#FFFFFF"
+    symbol: "\uEC1B"
+    symbols:
+      - "\uEC12"
+      - "\uEC13"
+      - "\uEC14"
+      - "\uEC15"
+      - "\uEC16"
+      - "\uEC17"
+      - "\uEC18"
+      - "\uEC19"
+      - "\uEC1A"
+      - "\uEC1B"
+    ascension-cost: 10000.0
+    icon: "IRON_INGOT"
+  oro:
+    name: "Oro"
+    min-level: 21
+    max-level: 30
+    color-start: "#FEEB00"
+    color-end: "#FF9E00"
+    symbol: "\uEC2B"
+    symbols:
+      - "\uEC22"
+      - "\uEC23"
+      - "\uEC24"
+      - "\uEC25"
+      - "\uEC26"
+      - "\uEC27"
+      - "\uEC28"
+      - "\uEC29"
+      - "\uEC2A"
+      - "\uEC2B"
+    ascension-cost: 25000.0
+    icon: "GOLD_INGOT"
+  esmeralda:
+    name: "Esmeralda"
+    min-level: 31
+    max-level: 40
+    color-start: "#47E647"
+    color-end: "#A3FF75"
+    symbol: "\uEC3B"
+    symbols:
+      - "\uEC32"
+      - "\uEC33"
+      - "\uEC34"
+      - "\uEC35"
+      - "\uEC36"
+      - "\uEC37"
+      - "\uEC38"
+      - "\uEC39"
+      - "\uEC3A"
+      - "\uEC3B"
+    ascension-cost: 60000.0
+    icon: "EMERALD"
+  diamante:
+    name: "Diamante"
+    min-level: 41
+    max-level: 50
+    color-start: "#1FD6A8"
+    color-end: "#78FFF0"
+    symbol: "\uEC4B"
+    symbols:
+      - "\uEC42"
+      - "\uEC43"
+      - "\uEC44"
+      - "\uEC45"
+      - "\uEC46"
+      - "\uEC47"
+      - "\uEC48"
+      - "\uEC49"
+      - "\uEC4A"
+      - "\uEC4B"
+    ascension-cost: 125000.0
+    icon: "DIAMOND"
+  amatista:
+    name: "Amatista"
+    min-level: 51
+    max-level: 60
+    color-start: "#9B5DE5"
+    color-end: "#E0A3FF"
+    symbol: "\uEC5B"
+    symbols:
+      - "\uEC52"
+      - "\uEC53"
+      - "\uEC54"
+      - "\uEC55"
+      - "\uEC56"
+      - "\uEC57"
+      - "\uEC58"
+      - "\uEC59"
+      - "\uEC5A"
+      - "\uEC5B"
+    ascension-cost: 250000.0
+    icon: "AMETHYST_SHARD"
+  rubi:
+    name: "Rubí"
+    min-level: 61
+    max-level: 70
+    color-start: "#E62E3D"
+    color-end: "#FF7B6B"
+    symbol: "\uEC6B"
+    symbols:
+      - "\uEC62"
+      - "\uEC63"
+      - "\uEC64"
+      - "\uEC65"
+      - "\uEC66"
+      - "\uEC67"
+      - "\uEC68"
+      - "\uEC69"
+      - "\uEC6A"
+      - "\uEC6B"
+    ascension-cost: 450000.0
+    icon: "REDSTONE"
+  zafiro:
+    name: "Zafiro"
+    min-level: 71
+    max-level: 80
+    color-start: "#2B6CB0"
+    color-end: "#63B3ED"
+    symbol: "\uEC7B"
+    symbols:
+      - "\uEC72"
+      - "\uEC73"
+      - "\uEC74"
+      - "\uEC75"
+      - "\uEC76"
+      - "\uEC77"
+      - "\uEC78"
+      - "\uEC79"
+      - "\uEC7A"
+      - "\uEC7B"
+    ascension-cost: 750000.0
+    icon: "LAPIS_LAZULI"
+  magenta:
+    name: "Magenta"
+    min-level: 81
+    max-level: 90
+    color-start: "#C83296"
+    color-end: "#FF7AE0"
+    symbol: "\uEC8B"
+    symbols:
+      - "\uEC82"
+      - "\uEC83"
+      - "\uEC84"
+      - "\uEC85"
+      - "\uEC86"
+      - "\uEC87"
+      - "\uEC88"
+      - "\uEC89"
+      - "\uEC8A"
+      - "\uEC8B"
+    ascension-cost: 1000000.0
+    icon: "NETHERITE_INGOT"
+  maestro:
+    name: "Maestro"
+    min-level: 91
+    max-level: 100
+    color-start: "#D4D4D8"
+    color-end: "#FFFFFF"
+    symbol: ""
+    ascension-cost: 1500000.0
+    icon: "NETHER_STAR"
+
+# Recompensas al alcanzar niveles específicos (opcional, ampliable)
+level-rewards:
+  5:
+    - "eco give %player% 500"
+  10:
+    - "eco give %player% 1000"
+  15:
+    - "eco give %player% 1500"
+  20:
+    - "eco give %player% 2500"
+  21:
+    - "eco give %player% 3000"
+  41:
+    - "eco give %player% 10000"
+  61:
+    - "eco give %player% 25000"
+  81:
+    - "eco give %player% 50000"
+  100:
+    - "eco give %player% 250000"
+
+xp-sources:
+  custom-crops: 30
+  mining:
+    COAL_ORE: 15
+    DEEPSLATE_COAL_ORE: 15
+    COPPER_ORE: 15
+    DEEPSLATE_COPPER_ORE: 15
+    IRON_ORE: 25
+    DEEPSLATE_IRON_ORE: 25
+    GOLD_ORE: 35
+    DEEPSLATE_GOLD_ORE: 35
+    REDSTONE_ORE: 25
+    DEEPSLATE_REDSTONE_ORE: 25
+    LAPIS_ORE: 25
+    DEEPSLATE_LAPIS_ORE: 25
+    DIAMOND_ORE: 75
+    DEEPSLATE_DIAMOND_ORE: 75
+    EMERALD_ORE: 100
+    DEEPSLATE_EMERALD_ORE: 100
+    ANCIENT_DEBRIS: 200
+    STONE: 2
+    DEEPSLATE: 2
+  mobs:
+    ZOMBIE: 20
+    SKELETON: 20
+    SPIDER: 20
+    CAVE_SPIDER: 25
+    CREEPER: 30
+    ENDERMAN: 50
+    BLAZE: 40
+    WITHER_SKELETON: 60
+    WITHER: 500
+    ENDER_DRAGON: 1000
+
+messages:
+  prefix: "&8[&#FEEB00&lNivel&8] &r"
+  level-up: "&a¡Subiste al nivel &f%level% &7(%tier%&7)&a!"
+  ascension-ready: "&6&l¡ASCENSIÓN DISPONIBLE! &eHas llegado al tope de &f%tier%&e. Usa &a/nivel &epara ascender a &f%next_tier% &7(&a$%cost%&7)&e."
+  ascension-success: "&6❖ &f%player% &aha ascendido a la franja &f%tier% &7(Nivel %level%)&a! &6❖"
+  not-enough-money: "&cNecesitas &e$%cost% &cpara ascender a &f%next_tier%&c."
+  not-ready: "&cAún necesitas completar la XP del nivel %level% para ascender."
+  max-level: "&d&l¡Has alcanzado el Nivel Máximo 100 (Netherite)!"

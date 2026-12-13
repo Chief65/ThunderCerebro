@@ -216,6 +216,11 @@ public class ChatColorManager {
         return activeShadows.get(uuid);
     }
 
+    public Set<String> getActiveTextFormats(UUID uuid) {
+        Set<String> set = activeTextFormats.get(uuid);
+        return set != null ? Collections.unmodifiableSet(set) : Collections.emptySet();
+    }
+
     public String getActiveColorRaw(UUID uuid) {
         String key = activeColors.get(uuid);
         if (key == null) return "&7";

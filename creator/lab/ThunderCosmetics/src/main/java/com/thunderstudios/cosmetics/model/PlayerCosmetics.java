@@ -9,15 +9,16 @@ public class PlayerCosmetics {
 
     private final UUID uuid;
     private String activeTag;
+    private String activeNickColor;
     private String activeChatColor;
     private String activeChatShadow;
-    private final Set<String> activeChatFormats = new LinkedHashSet<>();
+    private final Set<String> activeChatFormats = Collections.synchronizedSet(new LinkedHashSet<>());
     private String activeGlowColor;
     private String activeAuraId;
     private String activePetId;
     private String activeTrailId;
     private String activeJoinMessageId;
-    private boolean dirty;
+    private volatile boolean dirty;
 
     public PlayerCosmetics(UUID uuid) {
         this.uuid = uuid;
@@ -34,6 +35,15 @@ public class PlayerCosmetics {
 
     public void setActiveTag(String activeTag) {
         this.activeTag = activeTag;
+        this.dirty = true;
+    }
+
+    public String getActiveNickColor() {
+        return activeNickColor;
+    }
+
+    public void setActiveNickColor(String activeNickColor) {
+        this.activeNickColor = activeNickColor;
         this.dirty = true;
     }
 
@@ -56,15 +66,19 @@ public class PlayerCosmetics {
     }
 
     public Set<String> getActiveChatFormats() {
-        return Collections.unmodifiableSet(activeChatFormats);
+        synchronized (activeChatFormats) {
+            return Set.copyOf(activeChatFormats);
+        }
     }
 
     public void setActiveChatFormats(Set<String> formats) {
-        this.activeChatFormats.clear();
-        if (formats != null) {
-            for (String f : formats) {
-                if (f != null && !f.isBlank()) {
-                    this.activeChatFormats.add(f.trim().toUpperCase());
+        synchronized (activeChatFormats) {
+            this.activeChatFormats.clear();
+            if (formats != null) {
+                for (String f : formats) {
+                    if (f != null && !f.isBlank()) {
+                        this.activeChatFormats.add(f.trim().toUpperCase());
+                    }
                 }
             }
         }
@@ -74,34 +88,42 @@ public class PlayerCosmetics {
     public boolean toggleChatFormat(String format) {
         String norm = format.trim().toUpperCase();
         boolean added;
-        if (activeChatFormats.contains(norm)) {
-            activeChatFormats.remove(norm);
-            added = false;
-        } else {
-            activeChatFormats.add(norm);
-            added = true;
+        synchronized (activeChatFormats) {
+            if (activeChatFormats.contains(norm)) {
+                activeChatFormats.remove(norm);
+                added = false;
+            } else {
+                activeChatFormats.add(norm);
+                added = true;
+            }
         }
         this.dirty = true;
         return added;
     }
 
     public void clearChatFormats() {
-        if (!activeChatFormats.isEmpty()) {
-            activeChatFormats.clear();
-            this.dirty = true;
+        synchronized (activeChatFormats) {
+            if (!activeChatFormats.isEmpty()) {
+                activeChatFormats.clear();
+                this.dirty = true;
+            }
         }
     }
 
     public String getSerializedChatFormats() {
-        return String.join(",", activeChatFormats);
+        synchronized (activeChatFormats) {
+            return String.join(",", activeChatFormats);
+        }
     }
 
     public void loadSerializedChatFormats(String raw) {
-        this.activeChatFormats.clear();
-        if (raw != null && !raw.isBlank()) {
-            for (String part : raw.split(",")) {
-                if (!part.isBlank()) {
-                    this.activeChatFormats.add(part.trim().toUpperCase());
+        synchronized (activeChatFormats) {
+            this.activeChatFormats.clear();
+            if (raw != null && !raw.isBlank()) {
+                for (String part : raw.split(",")) {
+                    if (!part.isBlank()) {
+                        this.activeChatFormats.add(part.trim().toUpperCase());
+                    }
                 }
             }
         }

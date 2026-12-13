@@ -1,0 +1,88 @@
+# ==============================================================
+#          THUNDERCOSMETICS - CONFIG DE MENU: COLORES DE NICK
+# ==============================================================
+
+title: "&0&l|&r &0Cosmeticos &0▶ &8Colores de Nick"
+category-name: "Colores de Nick"
+
+lore-states:
+  selected: "&a✔ Seleccionado"
+  unlocked: "&#FEEB00▶ Click: Seleccionar"
+  locked: "&c🔒 Bloqueado"
+  preview-line: "&7Vista previa: {preview}"
+
+header-empty:
+  name: "&cSin color de nick equipado"
+  lore:
+    - "&8ɪɴꜰᴏʀᴍᴀᴄɪᴏɴ"
+    - ""
+    - " &7No tienes ningun"
+    - " &7cosmetico activo"
+    - ""
+
+empty-catalog:
+  name: "&cNo tienes cosmeticos"
+  lore:
+    - "&8ɪɴꜰᴏʀᴍᴀᴄɪᴏɴ"
+    - ""
+    - " &7Consigue cosmeticos en:"
+    - " &8&l| &f&ntienda.thundermc.es"
+    - ""
+  hint-show-all: "&8(Usa el Catalejo ↗ para ver todos)"
+
+navbar:
+  store:
+    name: "&#FEEB00Tienda Oficial"
+    lore:
+      - "&8ʙᴏᴛᴏɴ ɪɴᴛᴇʀᴀᴄᴛɪᴠᴏ"
+      - ""
+      - "&7Desbloquea cosmeticos"
+      - ""
+      - "&#FEEB00▶ Click para ir"
+  clear:
+    name: "&#FEEB00Limpiar {category}"
+    lore:
+      - "&8ʙᴏᴛᴏɴ ɪɴᴛᴇʀᴀᴄᴛɪᴠᴏ"
+      - ""
+      - " &7Restaura tu nick al color"
+      - " &7blanco por defecto."
+      - ""
+      - "&#FEEB00▶ Clic para limpiar"
+  compass:
+    name: "&#FEEB00Cambiar Categoria"
+    lore:
+      - "&8ʙᴏᴛᴏɴ ɪɴᴛᴇʀᴀᴄᴛɪᴠᴏ"
+      - ""
+      - " &8ᴄᴀᴛᴇɢᴏʀɪᴀꜱ"
+      - " &7● Etiquetas"
+      - " &7● Glows"
+      - " &7● Auras"
+      - " &7● Miniaturas"
+      - " &#FEEB00● Colores de Nick"
+      - " &7● Chatcolor"
+      - " &7● Trails"
+      - " &7● Bienvenidas"
+      - ""
+      - "&#FEEB00▶ Clic para cambiar"
+  spyglass:
+    name: "&#FEEB00Catalogo Completo"
+    state-all: "&#00FC00Mostrando todos"
+    state-unlocked: "&7Solo desbloqueados"
+    lore:
+      - "&8ʙᴏᴛᴏɴ ɪɴᴛᴇʀᴀᴄᴛɪᴠᴏ"
+      - ""
+      - " &7Alterna entre los cosmeticos"
+      - " &7que tienes y todos los existentes."
+      - ""
+      - " &7Estado: {state}"
+      - ""
+      - "&#FEEB00▶ Clic para alternar"
+    lore-all:
+      - "&8ʙᴏᴛᴏɴ ɪɴᴛᴇʀᴀᴄᴛɪᴠᴏ"
+      - ""
+      - " &7Alterna entre los cosmeticos"
+      - " &7que tienes y todos los existentes."
+      - ""
+      - " &7Estado: {state}"
+      - ""
+      - "&#FEEB00▶ Clic para mostrar solo los tuyos"

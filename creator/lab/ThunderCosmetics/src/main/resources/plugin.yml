@@ -19,6 +19,10 @@ commands:
     description: Abre el menu de colores y formatos de chat
     aliases: [cc]
     permission: thundercosmetics.use
+  nickcolor:
+    description: Abre el menu de colores y efectos animados para tu nick
+    aliases: [nc, nickcolors, colornick]
+    permission: thundercosmetics.use
   auras:
     description: Abre el menu de auras de particulas
     aliases: [aura]

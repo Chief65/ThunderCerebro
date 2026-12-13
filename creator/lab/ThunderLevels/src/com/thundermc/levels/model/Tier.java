@@ -1,0 +1,57 @@
+package com.thundermc.levels.model;
+
+import org.bukkit.Material;
+
+import java.util.List;
+
+public record Tier(
+        String id,
+        String name,
+        int minLevel,
+        int maxLevel,
+        String colorStart,
+        String colorEnd,
+        String symbol,
+        List<String> symbols,
+        double ascensionCost,
+        Material icon
+) {
+    /**
+     * Devuelve el emblema correspondiente al nivel dentro de esta franja.
+     * Si el tier define una lista 'symbols' (ej. 11 emblemas progresivos),
+     * interpola proporcionalmente entre minLevel y maxLevel.
+     */
+    public String symbolForLevel(int level) {
+        if (symbols == null || symbols.isEmpty()) {
+            return symbol;
+        }
+        if (symbols.size() == 1 || maxLevel <= minLevel) {
+            return symbols.get(0);
+        }
+        int clamped = Math.max(minLevel, Math.min(maxLevel, level));
+        double ratio = (double) (clamped - minLevel) / (double) (maxLevel - minLevel);
+        int idx = (int) Math.round(ratio * (symbols.size() - 1));
+        idx = Math.max(0, Math.min(symbols.size() - 1, idx));
+        return symbols.get(idx);
+    }
+    /**
+     * Formato TAB: <#START>texto</#END>
+     */
+    public String formatTabGradient(String text) {
+        return "<" + colorStart + ">" + text + "</" + colorEnd + ">";
+    }
+
+    /**
+     * Formato MiniMessage: <gradient:#START:#END>texto</gradient>
+     */
+    public String formatMiniMessage(String text) {
+        return "<gradient:" + colorStart + ":" + colorEnd + ">" + text + "</gradient>";
+    }
+
+    /**
+     * Formato Legacy Hex: &#STARTtexto
+     */
+    public String formatLegacy(String text) {
+        return "&" + colorStart + text;
+    }
+}
