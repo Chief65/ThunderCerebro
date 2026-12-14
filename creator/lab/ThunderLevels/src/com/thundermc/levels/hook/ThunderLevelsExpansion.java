@@ -69,7 +69,7 @@ public class ThunderLevelsExpansion extends PlaceholderExpansion {
             case "xp_required" -> String.valueOf(req);
             case "xp_percent" -> String.format("%.1f%%", pct);
             case "progress_bar" -> TextUtil.progressBar(pct / 100.0, 10);
-            case "sb_bar" -> TextUtil.scoreboardBar(pct / 100.0, 17, tier.colorStart(), tier.colorEnd());
+            case "sb_bar" -> TextUtil.scoreboardBar(pct / 100.0, 12, tier.colorStart(), tier.colorEnd());
             case "ascension_ready" -> String.valueOf(plugin.getLevelManager().isAscensionReady(data));
             case "next_cost" -> {
                 Tier next = plugin.getLevelManager().getNextTier(tier);

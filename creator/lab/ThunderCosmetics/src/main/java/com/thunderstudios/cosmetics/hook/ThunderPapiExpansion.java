@@ -45,7 +45,8 @@ public class ThunderPapiExpansion extends PlaceholderExpansion {
 
         // Placeholders de Tags
         if (lower.equals("tag")) {
-            return plugin.getTagManager().getFormattedTag(uuid);
+            String tag = plugin.getTagManager().getFormattedTag(uuid);
+            return (tag == null || tag.isEmpty()) ? "" : " " + tag;
         }
         if (lower.equals("tag_id")) {
             String tagId = plugin.getTagManager().getActiveTagId(uuid);

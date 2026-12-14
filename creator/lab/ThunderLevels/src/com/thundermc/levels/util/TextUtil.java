@@ -61,16 +61,17 @@ public final class TextUtil {
         int filled = (int) Math.round(ratio * length);
         String startTag = normalizeHash(colorStart);
         String endTag = normalizeHash(colorEnd);
+        final String seg = "\u2501";
 
         if (filled <= 0) {
-            return "&8[<shadow:#000000:1>&7&m" + " ".repeat(length) + "</shadow>&8]";
+            return "<shadow:#000000:1>&8[&7" + seg.repeat(length) + "&8]</shadow>";
         }
         if (filled >= length) {
-            return "&8[<shadow:#000000:1><" + startTag + ">&m" + " ".repeat(length) + "</" + endTag + "></shadow>&8]";
+            return "<shadow:#000000:1>&8[<" + startTag + ">" + seg.repeat(length) + "</" + endTag + ">&8]</shadow>";
         }
         String midTag = interpolateHex(startTag, endTag, (double) filled / length);
-        return "&8[<shadow:#000000:1><" + startTag + ">&m" + " ".repeat(filled) + "</" + midTag + ">"
-                + "&7&m" + " ".repeat(length - filled) + "</shadow>&8]";
+        return "<shadow:#000000:1>&8[<" + startTag + ">" + seg.repeat(filled) + "</" + midTag + ">"
+                + "&7" + seg.repeat(length - filled) + "&8]</shadow>";
     }
 
     private static String normalizeHash(String hex) {

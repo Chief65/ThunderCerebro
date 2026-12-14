@@ -6,6 +6,7 @@ import com.thunderstudios.cosmetics.gui.CosmeticsMenuListener;
 import com.thunderstudios.cosmetics.gui.CosmeticsMenuManager;
 import com.thunderstudios.cosmetics.gui.MenuConfigManager;
 import com.thunderstudios.cosmetics.hook.AlonsoTagsCompatExpansion;
+import com.thunderstudios.cosmetics.hook.BedrockChatHeadHook;
 import com.thunderstudios.cosmetics.hook.ChatColorCompatExpansion;
 import com.thunderstudios.cosmetics.hook.FancyGlowCompatExpansion;
 import com.thunderstudios.cosmetics.hook.ThunderPapiExpansion;
@@ -36,6 +37,7 @@ public class ThunderCosmeticsPlugin extends JavaPlugin {
     private ChatColorManager chatColorManager;
     private GlowManager glowManager;
     private GlowPacketHook glowPacketHook;
+    private BedrockChatHeadHook bedrockChatHeadHook;
     private AuraParticleManager auraParticleManager;
     private PetManager petManager;
     private TrailManager trailManager;
@@ -70,6 +72,10 @@ public class ThunderCosmeticsPlugin extends JavaPlugin {
             this.glowPacketHook.register();
             this.glowManager.setPacketHook(this.glowPacketHook);
             getLogger().info("PacketEvents conectado para compatibilidad de Glow con TAB.");
+            if (Bukkit.getPluginManager().getPlugin("floodgate") != null) {
+                this.bedrockChatHeadHook = new BedrockChatHeadHook();
+                this.bedrockChatHeadHook.register();
+            }
         }
 
         this.auraParticleManager = new AuraParticleManager(this);
@@ -148,6 +154,9 @@ public class ThunderCosmeticsPlugin extends JavaPlugin {
         }
         if (petManager != null) {
             petManager.despawnAll();
+        }
+        if (bedrockChatHeadHook != null) {
+            bedrockChatHeadHook.unregister();
         }
         if (glowPacketHook != null) {
             glowPacketHook.unregister();
