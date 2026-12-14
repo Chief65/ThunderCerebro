@@ -9,11 +9,40 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.SkullMeta;
 
 import java.nio.charset.StandardCharsets;
+import java.util.Base64;
 import java.util.UUID;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public final class HeadUtil {
 
+    private static final Pattern SKIN_URL_PATTERN =
+            Pattern.compile("textures\\.minecraft\\.net/texture/([0-9a-fA-F]+)");
+
     private HeadUtil() {}
+
+    /**
+     * Extracts the Minecraft texture hash from a Base64-encoded skull value.
+     * Returns null for PLAYER_SKIN, empty strings, or invalid payloads.
+     */
+    public static String extractSkinHash(String base64) {
+        if (base64 == null) return null;
+        String clean = base64.trim();
+        if (clean.isEmpty() || clean.equalsIgnoreCase("PLAYER_SKIN")) {
+            return null;
+        }
+        try {
+            byte[] decoded = Base64.getDecoder().decode(clean);
+            String json = new String(decoded, StandardCharsets.UTF_8);
+            Matcher matcher = SKIN_URL_PATTERN.matcher(json);
+            if (matcher.find()) {
+                return matcher.group(1);
+            }
+        } catch (IllegalArgumentException ignored) {
+            // Not valid Base64
+        }
+        return null;
+    }
 
     public static ItemStack createCustomHead(String base64) {
         return createCustomHead(base64, null);

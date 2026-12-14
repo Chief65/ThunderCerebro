@@ -2,6 +2,7 @@ package com.thunderstudios.cosmetics.modules.pet;
 
 import com.thunderstudios.cosmetics.ThunderCosmeticsPlugin;
 import com.thunderstudios.cosmetics.model.PlayerCosmetics;
+import com.thunderstudios.cosmetics.util.HeadUtil;
 import org.bukkit.Color;
 import org.bukkit.Material;
 import org.bukkit.Particle;
@@ -12,6 +13,9 @@ import org.bukkit.inventory.meta.trim.TrimMaterial;
 import org.bukkit.inventory.meta.trim.TrimPattern;
 
 import java.io.File;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -99,6 +103,56 @@ public class PetManager {
             }
         }
         plugin.getLogger().info("Cargadas " + registeredPets.size() + " miniaturas cosmeticas.");
+        exportGeyserCustomSkulls();
+    }
+
+    /**
+     * Generates a Geyser custom_mappings skull file (geyser-custom-skulls.json)
+     * containing all skin hashes used by configured miniature heads and hand items.
+     */
+    public void exportGeyserCustomSkulls() {
+        Set<String> hashes = new LinkedHashSet<>();
+        for (PetModel model : registeredPets.values()) {
+            String headHash = HeadUtil.extractSkinHash(model.getHeadTexture());
+            if (headHash != null) {
+                hashes.add(headHash);
+            }
+            String handHash = HeadUtil.extractSkinHash(model.getMainHandTexture());
+            if (handHash != null) {
+                hashes.add(handHash);
+            }
+        }
+
+        StringBuilder sb = new StringBuilder();
+        sb.append("{\n");
+        sb.append("  \"format_version\": 1,\n");
+        sb.append("  \"skulls\": {\n");
+        sb.append("    \"username\": [],\n");
+        sb.append("    \"uuid\": [],\n");
+        sb.append("    \"profile\": [],\n");
+        sb.append("    \"skin_hash\": [\n");
+        int i = 0;
+        for (String hash : hashes) {
+            sb.append("      \"").append(hash).append("\"");
+            if (++i < hashes.size()) {
+                sb.append(",");
+            }
+            sb.append("\n");
+        }
+        sb.append("    ]\n");
+        sb.append("  }\n");
+        sb.append("}\n");
+
+        File outFile = new File(plugin.getDataFolder(), "geyser-custom-skulls.json");
+        try {
+            if (outFile.getParentFile() != null) {
+                outFile.getParentFile().mkdirs();
+            }
+            Files.writeString(outFile.toPath(), sb.toString(), StandardCharsets.UTF_8);
+            plugin.getLogger().info("Exportados " + hashes.size() + " skin_hash de miniaturas para Geyser en " + outFile.getName());
+        } catch (IOException e) {
+            plugin.getLogger().warning("No se pudo exportar geyser-custom-skulls.json: " + e.getMessage());
+        }
     }
 
     public Collection<PetModel> getAllPets() {

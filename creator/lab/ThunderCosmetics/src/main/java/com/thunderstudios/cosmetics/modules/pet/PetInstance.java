@@ -134,6 +134,7 @@ public class PetInstance {
             display.setPersistent(false);
             display.setInvulnerable(true);
             display.setTeleportDuration(1);
+            display.setViewRange(1.0f);
             display.setTransformation(new Transformation(
                     new Vector3f(0f, 0f, 0f),
                     new AxisAngle4f(0f, 0f, 0f, 1f),
