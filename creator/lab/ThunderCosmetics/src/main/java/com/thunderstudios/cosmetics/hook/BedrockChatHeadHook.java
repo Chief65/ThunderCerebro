@@ -4,7 +4,9 @@ import com.github.retrooper.packetevents.PacketEvents;
 import com.github.retrooper.packetevents.event.PacketListenerAbstract;
 import com.github.retrooper.packetevents.event.PacketListenerPriority;
 import com.github.retrooper.packetevents.event.PacketSendEvent;
+import com.github.retrooper.packetevents.protocol.chat.ChatType;
 import com.github.retrooper.packetevents.protocol.chat.message.ChatMessage;
+import com.github.retrooper.packetevents.protocol.chat.message.ChatMessage_v1_19_3;
 import com.github.retrooper.packetevents.protocol.packettype.PacketType;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerChatMessage;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerDisguisedChat;
@@ -28,7 +30,7 @@ public class BedrockChatHeadHook extends PacketListenerAbstract {
     private static final String ICONIC_PLAYER_HEAD = "\uE978";
 
     public BedrockChatHeadHook() {
-        super(PacketListenerPriority.LOWEST);
+        super(PacketListenerPriority.NORMAL);
     }
 
     public void register() {
@@ -49,52 +51,88 @@ public class BedrockChatHeadHook extends PacketListenerAbstract {
             return;
         }
         UUID uuid = event.getUser().getUUID();
-        if (uuid == null || !FloodgateApi.getInstance().isFloodgatePlayer(uuid)) {
+        String uname = event.getUser().getName();
+        boolean isBedrock = (uuid != null && FloodgateApi.getInstance().isFloodgatePlayer(uuid))
+                || (uname != null && uname.startsWith("."));
+        if (!isBedrock) {
             return;
         }
 
-        if (type == PacketType.Play.Server.SYSTEM_CHAT_MESSAGE) {
-            WrapperPlayServerSystemChatMessage wrapper = new WrapperPlayServerSystemChatMessage(event);
-            Component original = wrapper.getMessage();
-            Component replaced = replaceHeadComponents(original);
-            if (replaced != original) {
-                wrapper.setMessage(replaced);
-                event.markForReEncode(true);
-                Bukkit.getLogger().info("[BedrockChatHeadHook] Reemplazado en " + type + " para " + uuid);
+        try {
+            if (type == PacketType.Play.Server.SYSTEM_CHAT_MESSAGE) {
+                WrapperPlayServerSystemChatMessage wrapper = new WrapperPlayServerSystemChatMessage(event);
+                Component original = wrapper.getMessage();
+                Component replaced = replaceHeadComponents(original);
+                if (replaced != original) {
+                    wrapper.setMessage(replaced);
+                    event.markForReEncode(true);
+                    Bukkit.getLogger().info("[BedrockChatHeadHook] Reemplazado en " + type + " para " + uname);
+                }
+            } else if (type == PacketType.Play.Server.DISGUISED_CHAT) {
+                WrapperPlayServerDisguisedChat wrapper = new WrapperPlayServerDisguisedChat(event);
+                Component original = wrapper.getMessage();
+                Component replaced = replaceHeadComponents(original);
+                if (replaced != original) {
+                    wrapper.setMessage(replaced);
+                    event.markForReEncode(true);
+                    Bukkit.getLogger().info("[BedrockChatHeadHook] Reemplazado en " + type + " para " + uname);
+                }
             } else {
-                logDebug(type.toString(), original);
+                WrapperPlayServerChatMessage wrapper = new WrapperPlayServerChatMessage(event);
+                ChatMessage msg = wrapper.getMessage();
+                boolean changed = false;
+
+                Component original = msg.getChatContent();
+                Component replaced = replaceHeadComponents(original);
+                if (replaced != original) {
+                    msg.setChatContent(replaced);
+                    changed = true;
+                }
+
+                if (msg instanceof ChatMessage_v1_19_3 cm) {
+                    var unsignedOpt = cm.getUnsignedChatContent();
+                    if (unsignedOpt.isPresent()) {
+                        Component uOrig = unsignedOpt.get();
+                        Component uRep = replaceHeadComponents(uOrig);
+                        if (uRep != uOrig) {
+                            cm.setUnsignedChatContent(uRep);
+                            changed = true;
+                        }
+                    }
+                    ChatType.Bound fmt = cm.getChatFormatting();
+                    if (fmt != null) {
+                        Component nOrig = fmt.getName();
+                        Component nRep = replaceHeadComponents(nOrig);
+                        if (nRep != nOrig) {
+                            fmt.setName(nRep);
+                            changed = true;
+                        }
+                        Component tOrig = fmt.getTargetName();
+                        if (tOrig != null) {
+                            Component tRep = replaceHeadComponents(tOrig);
+                            if (tRep != tOrig) {
+                                fmt.setTargetName(tRep);
+                                changed = true;
+                            }
+                        }
+                    }
+                }
+
+                if (changed) {
+                    event.markForReEncode(true);
+                    Bukkit.getLogger().info("[BedrockChatHeadHook] Reemplazado en CHAT_MESSAGE para " + uname);
+                }
             }
-        } else if (type == PacketType.Play.Server.DISGUISED_CHAT) {
-            WrapperPlayServerDisguisedChat wrapper = new WrapperPlayServerDisguisedChat(event);
-            Component original = wrapper.getMessage();
-            Component replaced = replaceHeadComponents(original);
-            if (replaced != original) {
-                wrapper.setMessage(replaced);
-                event.markForReEncode(true);
-                Bukkit.getLogger().info("[BedrockChatHeadHook] Reemplazado en " + type + " para " + uuid);
-            } else {
-                logDebug(type.toString(), original);
-            }
-        } else {
-            WrapperPlayServerChatMessage wrapper = new WrapperPlayServerChatMessage(event);
-            ChatMessage msg = wrapper.getMessage();
-            Component original = msg.getChatContent();
-            Component replaced = replaceHeadComponents(original);
-            if (replaced != original) {
-                msg.setChatContent(replaced);
-                event.markForReEncode(true);
-                Bukkit.getLogger().info("[BedrockChatHeadHook] Reemplazado en " + type + " para " + uuid);
-            } else {
-                logDebug(type.toString(), original);
-            }
+        } catch (Throwable t) {
+            Bukkit.getLogger().warning("[BedrockChatHeadHook] Error procesando " + type + " para " + uname + ": " + t.getClass().getSimpleName() + " - " + t.getMessage());
         }
     }
 
     private static void logDebug(String type, Component c) {
         if (c == null) return;
         String s = c.toString();
-        if (s.contains("head") || s.contains("Dragonmil65")) {
-            Bukkit.getLogger().info("[BedrockChatHeadHook] " + type + " | " + s);
+        if (s.contains("head") || s.contains("Dragonmil65") || s.contains("Moon") || s.contains("Object")) {
+            Bukkit.getLogger().info("[BedrockChatHeadHook] DEBUG " + type + " | " + s);
         }
     }
 

@@ -1,0 +1,198 @@
+  flag_es:
+    Displayname: "Espana"
+    Tag: "&f"
+    Permission: "thundercosmetics.tag.flag_es"
+    Default-color: "&f"
+    Quality: "RARA"
+    Description:
+      - "&7Bandera oficial de Espana"
+      - "&7para lucir en el chat."
+  flag_us:
+    Displayname: "Estados Unidos"
+    Tag: "&f"
+    Permission: "thundercosmetics.tag.flag_us"
+    Default-color: "&f"
+    Quality: "RARA"
+    Description:
+      - "&7Bandera oficial de Estados Unidos"
+      - "&7para lucir en el chat."
+  flag_mx:
+    Displayname: "Mexico"
+    Tag: "&f"
+    Permission: "thundercosmetics.tag.flag_mx"
+    Default-color: "&f"
+    Quality: "RARA"
+    Description:
+      - "&7Bandera oficial de Mexico"
+      - "&7para lucir en el chat."
+  flag_ar:
+    Displayname: "Argentina"
+    Tag: "&f"
+    Permission: "thundercosmetics.tag.flag_ar"
+    Default-color: "&f"
+    Quality: "RARA"
+    Description:
+      - "&7Bandera oficial de Argentina"
+      - "&7para lucir en el chat."
+  flag_co:
+    Displayname: "Colombia"
+    Tag: "&f"
+    Permission: "thundercosmetics.tag.flag_co"
+    Default-color: "&f"
+    Quality: "RARA"
+    Description:
+      - "&7Bandera oficial de Colombia"
+      - "&7para lucir en el chat."
+  flag_cl:
+    Displayname: "Chile"
+    Tag: "&f"
+    Permission: "thundercosmetics.tag.flag_cl"
+    Default-color: "&f"
+    Quality: "RARA"
+    Description:
+      - "&7Bandera oficial de Chile"
+      - "&7para lucir en el chat."
+  flag_pe:
+    Displayname: "Peru"
+    Tag: "&f"
+    Permission: "thundercosmetics.tag.flag_pe"
+    Default-color: "&f"
+    Quality: "RARA"
+    Description:
+      - "&7Bandera oficial de Peru"
+      - "&7para lucir en el chat."
+  flag_ve:
+    Displayname: "Venezuela"
+    Tag: "&f"
+    Permission: "thundercosmetics.tag.flag_ve"
+    Default-color: "&f"
+    Quality: "RARA"
+    Description:
+      - "&7Bandera oficial de Venezuela"
+      - "&7para lucir en el chat."
+  flag_ec:
+    Displayname: "Ecuador"
+    Tag: "&f"
+    Permission: "thundercosmetics.tag.flag_ec"
+    Default-color: "&f"
+    Quality: "RARA"
+    Description:
+      - "&7Bandera oficial de Ecuador"
+      - "&7para lucir en el chat."
+  flag_br:
+    Displayname: "Brasil"
+    Tag: "&f"
+    Permission: "thundercosmetics.tag.flag_br"
+    Default-color: "&f"
+    Quality: "RARA"
+    Description:
+      - "&7Bandera oficial de Brasil"
+      - "&7para lucir en el chat."
+  flag_uy:
+    Displayname: "Uruguay"
+    Tag: "&f"
+    Permission: "thundercosmetics.tag.flag_uy"
+    Default-color: "&f"
+    Quality: "RARA"
+    Description:
+      - "&7Bandera oficial de Uruguay"
+      - "&7para lucir en el chat."
+  flag_py:
+    Displayname: "Paraguay"
+    Tag: "&f"
+    Permission: "thundercosmetics.tag.flag_py"
+    Default-color: "&f"
+    Quality: "RARA"
+    Description:
+      - "&7Bandera oficial de Paraguay"
+      - "&7para lucir en el chat."
+  flag_bo:
+    Displayname: "Bolivia"
+    Tag: "&f"
+    Permission: "thundercosmetics.tag.flag_bo"
+    Default-color: "&f"
+    Quality: "RARA"
+    Description:
+      - "&7Bandera oficial de Bolivia"
+      - "&7para lucir en el chat."
+  flag_gt:
+    Displayname: "Guatemala"
+    Tag: "&f"
+    Permission: "thundercosmetics.tag.flag_gt"
+    Default-color: "&f"
+    Quality: "RARA"
+    Description:
+      - "&7Bandera oficial de Guatemala"
+      - "&7para lucir en el chat."
+  flag_hn:
+    Displayname: "Honduras"
+    Tag: "&f"
+    Permission: "thundercosmetics.tag.flag_hn"
+    Default-color: "&f"
+    Quality: "RARA"
+    Description:
+      - "&7Bandera oficial de Honduras"
+      - "&7para lucir en el chat."
+  flag_sv:
+    Displayname: "El Salvador"
+    Tag: "&f"
+    Permission: "thundercosmetics.tag.flag_sv"
+    Default-color: "&f"
+    Quality: "RARA"
+    Description:
+      - "&7Bandera oficial de El Salvador"
+      - "&7para lucir en el chat."
+  flag_ni:
+    Displayname: "Nicaragua"
+    Tag: "&f"
+    Permission: "thundercosmetics.tag.flag_ni"
+    Default-color: "&f"
+    Quality: "RARA"
+    Description:
+      - "&7Bandera oficial de Nicaragua"
+      - "&7para lucir en el chat."
+  flag_cr:
+    Displayname: "Costa Rica"
+    Tag: "&f"
+    Permission: "thundercosmetics.tag.flag_cr"
+    Default-color: "&f"
+    Quality: "RARA"
+    Description:
+      - "&7Bandera oficial de Costa Rica"
+      - "&7para lucir en el chat."
+  flag_pa:
+    Displayname: "Panama"
+    Tag: "&f"
+    Permission: "thundercosmetics.tag.flag_pa"
+    Default-color: "&f"
+    Quality: "RARA"
+    Description:
+      - "&7Bandera oficial de Panama"
+      - "&7para lucir en el chat."
+  flag_cu:
+    Displayname: "Cuba"
+    Tag: "&f"
+    Permission: "thundercosmetics.tag.flag_cu"
+    Default-color: "&f"
+    Quality: "RARA"
+    Description:
+      - "&7Bandera oficial de Cuba"
+      - "&7para lucir en el chat."
+  flag_do:
+    Displayname: "Rep. Dominicana"
+    Tag: "&f"
+    Permission: "thundercosmetics.tag.flag_do"
+    Default-color: "&f"
+    Quality: "RARA"
+    Description:
+      - "&7Bandera oficial de Rep. Dominicana"
+      - "&7para lucir en el chat."
+  flag_pr:
+    Displayname: "Puerto Rico"
+    Tag: "&f"
+    Permission: "thundercosmetics.tag.flag_pr"
+    Default-color: "&f"
+    Quality: "RARA"
+    Description:
+      - "&7Bandera oficial de Puerto Rico"
+      - "&7para lucir en el chat."

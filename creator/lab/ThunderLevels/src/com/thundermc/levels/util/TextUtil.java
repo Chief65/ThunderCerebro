@@ -57,21 +57,66 @@ public final class TextUtil {
     }
 
     public static String scoreboardBar(double ratio, int length, String colorStart, String colorEnd) {
-        ratio = Math.max(0.0, Math.min(1.0, ratio));
-        int filled = (int) Math.round(ratio * length);
-        String startTag = normalizeHash(colorStart);
-        String endTag = normalizeHash(colorEnd);
-        final String seg = "\u2501";
+        return scoreboardBar(ratio, false);
+    }
 
-        if (filled <= 0) {
-            return "<shadow:#000000:1>&8[&7" + seg.repeat(length) + "&8]</shadow>";
+    public static String scoreboardBar(double ratio, boolean isBedrock) {
+        return scoreboardBar(ratio, 0, 0, "#FEEB00", isBedrock);
+    }
+
+    public static String scoreboardBar(double ratio, long currentXp, long reqXp, String flatHex, boolean isBedrock) {
+        ratio = Math.max(0.0, Math.min(1.0, ratio));
+        int length = 10;
+        int filled = (int) Math.round(ratio * length);
+        final String seg = "|";
+
+        String fillCol = isBedrock ? bedrockColorForHex(flatHex) : ("&" + normalizeHash(flatHex));
+        String emptyCol = isBedrock ? "&8" : "&#5E6470";
+        String bar = "&8["
+                + (filled > 0 ? fillCol + seg.repeat(filled) : "")
+                + (length - filled > 0 ? emptyCol + seg.repeat(length - filled) : "")
+                + "&8]";
+        return "<shadow:#000000:1>" + bar + "</shadow>";
+    }
+
+    private static String bedrockColorForHex(String hex) {
+        if (hex == null) return "&e";
+        return switch (hex.toUpperCase()) {
+            case "#DE8D42" -> "&6";
+            case "#BECADA" -> "&f";
+            case "#FED814" -> "&e";
+            case "#34B0F3" -> "&b";
+            case "#B86BB8" -> "&d";
+            default -> "&e";
+        };
+    }
+
+    public static String toRoman(int number) {
+        if (number <= 0) return String.valueOf(number);
+        int[] values = {1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1};
+        String[] numerals = {"M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I"};
+        StringBuilder sb = new StringBuilder();
+        int n = number;
+        for (int i = 0; i < values.length; i++) {
+            while (n >= values[i]) {
+                sb.append(numerals[i]);
+                n -= values[i];
+            }
         }
-        if (filled >= length) {
-            return "<shadow:#000000:1>&8[<" + startTag + ">" + seg.repeat(length) + "</" + endTag + ">&8]</shadow>";
+        return sb.toString();
+    }
+
+    public static String formatCompact(long value) {
+        if (value < 1_000L) return String.valueOf(value);
+        final String[] suffixes = {"k", "M", "B", "T"};
+        double num = value;
+        int idx = -1;
+        while (num >= 1000.0 && idx < suffixes.length - 1) {
+            num /= 1000.0;
+            idx++;
         }
-        String midTag = interpolateHex(startTag, endTag, (double) filled / length);
-        return "<shadow:#000000:1>&8[<" + startTag + ">" + seg.repeat(filled) + "</" + midTag + ">"
-                + "&7" + seg.repeat(length - filled) + "&8]</shadow>";
+        java.text.DecimalFormat df = new java.text.DecimalFormat("0.##");
+        return df.format(num).replace(',', '.') + suffixes[idx];
     }
 
     private static String normalizeHash(String hex) {

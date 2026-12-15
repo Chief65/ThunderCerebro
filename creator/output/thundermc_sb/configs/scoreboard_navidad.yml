@@ -1,0 +1,58 @@
+info:
+  namespace: thundermc_sb
+font_images:
+  sb_top_1:
+    path: font/sb_top_1
+    scale_ratio: 10
+    y_position: 8
+    symbol: "\uE951"
+  sb_bot_1:
+    path: font/sb_bot_1
+    scale_ratio: 10
+    y_position: 8
+    symbol: "\uE953"
+  ico_rank:
+    path: font/ico_rank
+    scale_ratio: 9
+    y_position: 8
+    symbol: "\uE955"
+  ico_zafiros:
+    path: font/ico_zafiros
+    scale_ratio: 9
+    y_position: 8
+    symbol: "\uE956"
+  ico_dinero:
+    path: font/ico_dinero
+    scale_ratio: 9
+    y_position: 8
+    symbol: "\uE957"
+  ico_almas:
+    path: font/ico_almas
+    scale_ratio: 9
+    y_position: 8
+    symbol: "\uE958"
+  ico_jugado:
+    path: font/ico_jugado
+    scale_ratio: 9
+    y_position: 8
+    symbol: "\uE959"
+  ico_kills:
+    path: font/ico_kills
+    scale_ratio: 9
+    y_position: 8
+    symbol: "\uE95A"
+  ico_muertes:
+    path: font/ico_muertes
+    scale_ratio: 9
+    y_position: 8
+    symbol: "\uE95B"
+  ico_team:
+    path: font/ico_team
+    scale_ratio: 9
+    y_position: 8
+    symbol: "\uE95C"
+  logo_thunder:
+    path: font/logo_thunder
+    scale_ratio: 15
+    y_position: 10
+    symbol: "\uE95D"

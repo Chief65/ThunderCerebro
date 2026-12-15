@@ -1,0 +1,81 @@
+{
+  "flags": 32768,
+  "allowed_mentions": {
+    "parse": [
+      "everyone"
+    ]
+  },
+  "components": [
+    {
+      "type": 10,
+      "content": "@everyone"
+    },
+    {
+      "type": 17,
+      "components": [
+        {
+          "type": 12,
+          "items": [
+            {
+              "media": {
+                "url": "https://cdn.discordapp.com/attachments/1374645047550541916/1572685031556517918/2026-11-18_19.47.18.png?ex=6aff4492&is=6afdf312&hm=4668a7d11e120fd448cc50b2b74b9be75a40633aff514433274b7927ce2824a0&"
+              }
+            }
+          ]
+        },
+        {
+          "type": 10,
+          "content": "## <:th_cartel_w:1568175356861743235> ThunderMC | Evento de Halloween ⸻\n-# ᴇʟ ꜱᴇᴄᴜᴇꜱᴛʀᴏ ᴅᴇ ʙᴏꜱꜱ — ʟɪʙᴇʀᴀ ᴀʟ ᴀᴅᴍɪɴ ʏ ʀᴇᴄᴜᴘᴇʀᴀ ᴇʟ ꜱᴇʀᴠɪᴅᴏʀ"
+        },
+        {
+          "type": 10,
+          "content": "<:hw_calabaza_tl:1572679299897495664><:hw_calabaza_tr:1572679302263078992> **El Secuestro de Boss**\n<:hw_calabaza_bl:1572679304763146257><:hw_calabaza_br:1572679307245912184> Jack Calabaza ha tomado el control del servidor.\n> Fragmentó su alma en pedazos y lo encerró en una cárcel. Sin admin no hay actualizaciones: cumple los objetivos del evento para rescatarlo."
+        },
+        {
+          "type": 10,
+          "content": "<:hw_zona_tl:1572679317924872365><:hw_zona_tr:1572679320348917842> **Zona, Campamentos y Jefe**\n<:hw_zona_bl:1572679323066835015><:hw_zona_br:1572679325616967700> Entra por el portal del spawn o `/warp halloween`.\n> `⛺` **5 Campamentos:** Spawnean cada **30 min** (mobs + cofres).\n> `💀` **Jefe Jack Calabaza:** Spawnea cada **1 hora**.\n> `✨` **Progresión:** Consigue **Fragmentos de Esencia** y júntalos para craftear **Esencias**."
+        },
+        {
+          "type": 10,
+          "content": "<:hw_valeria_tl:1572679328024629248><:hw_valeria_tr:1572679330297942028> **NPC Valeria: Nightmarket y Caja**\n<:hw_valeria_bl:1572679332902600837><:hw_valeria_br:1572679335125459128> Habla con **Valeria** para abrir el menú central del evento.\n> `🛒` **Nightmarket:** Rota cada **12h** (puedes cambiarla con dinero; cada reroll cuesta el doble) y trae **1 slot con -25%**. Compra objetos garantizados con esencias o consigue la llave.\n> `🎁` **Caja de Halloween:** Incluye **todos** los objetos exclusivos *(excepto el Set Evolucionado)*. Llaves en Nightmarket, minijuegos oficiales, misiones o packs en la tienda."
+        },
+        {
+          "type": 10,
+          "content": "<:hw_actividades_tl:1572679337675722792><:hw_actividades_tr:1572679339944972378> **Truco o Trato, Misiones y Tops**\n<:hw_actividades_bl:1572679342285267037><:hw_actividades_br:1572679344772616312> Más formas de ganar esencias, llaves y premios.\n> `🍬` **Truco o Trato (Diario):** Prueba tu suerte para ganar **Esencias** o un **susto de muerte**.\n> `📜` **Misiones:** Retos por dificultad con **dinero, fragmentos o llaves**.\n> `🏆` **Tops del Evento:** Suma puntos matando mobs, peleando con el jefe y abriendo cofres para ganar **premios exclusivos** al cierre."
+        },
+        {
+          "type": 10,
+          "content": "<:hw_rescate_tl:1572679347075289348><:hw_rescate_tr:1572679349369573531> **Rescate de Boss (Comunitario)**\n<:hw_rescate_bl:1572679351969775777><:hw_rescate_br:1572679354490560513> Objetivos globales para todo el servidor.\n> Todos los jugadores aportan progreso y, al completarlos, **todo el servidor recibe recompensas**."
+        },
+        {
+          "type": 10,
+          "content": "<:hw_premios_tl:1572679357338624060><:hw_premios_tr:1572679360207523924> **Recompensas de Valor Extra**\n<:hw_premios_bl:1572679362942079101><:hw_premios_br:1572679365177639066> Los artículos más codiciados del evento:\n> `👑` **VIP 1 Mes Gratis** • `🛡️` **Set Halloween Evolucionado** *(fuera de caja)* • `🎃` **Mascota Calabaza Exclusiva**"
+        },
+        {
+          "type": 14,
+          "divider": true,
+          "spacing": 2
+        },
+        {
+          "type": 10,
+          "content": "<:th52_1:1568184263633805392><:th52_2:1568184265739604088><:th52_3:1568184268025241611><:th52_4:1568184270152015893><:th52_5:1568184272651550780>⠀ **¡Únete ahora y rescata a Boss!**\n<:th52_6:1568184274748837928><:th52_7:1568184276766429234><:th52_8:1568184278720970815><:th52_9:1568184281203871754><:th52_10:1568184283087241218>⠀ IP: `thundermc.es` (Java 1.21.1+ / Bedrock `19132`) • `/warp halloween`\n-# [Tienda](https://tienda.thundermc.es/) • [Tiktok](https://www.tiktok.com/@somosthundermc_?lang=es) • [YouTube](https://www.youtube.com/@somosthundermc/featured)"
+        }
+      ]
+    },
+    {
+      "type": 1,
+      "components": [
+        {
+          "type": 2,
+          "style": 5,
+          "label": "Tienda Oficial (Packs de Llaves)",
+          "emoji": {
+            "id": "1568199277057151058",
+            "name": "th_carrito_w"
+          },
+          "url": "https://tienda.thundermc.es/"
+        }
+      ]
+    }
+  ]
+}

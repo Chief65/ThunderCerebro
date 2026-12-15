@@ -1,0 +1,113 @@
+info:
+  namespace: thunder_tags
+font_images:
+  flag_es:
+    path: font/flag_es
+    scale_ratio: 7
+    y_position: 7
+    symbol: "\uEA10"
+  flag_us:
+    path: font/flag_us
+    scale_ratio: 7
+    y_position: 7
+    symbol: "\uEA11"
+  flag_mx:
+    path: font/flag_mx
+    scale_ratio: 7
+    y_position: 7
+    symbol: "\uEA12"
+  flag_ar:
+    path: font/flag_ar
+    scale_ratio: 7
+    y_position: 7
+    symbol: "\uEA13"
+  flag_co:
+    path: font/flag_co
+    scale_ratio: 7
+    y_position: 7
+    symbol: "\uEA14"
+  flag_cl:
+    path: font/flag_cl
+    scale_ratio: 7
+    y_position: 7
+    symbol: "\uEA15"
+  flag_pe:
+    path: font/flag_pe
+    scale_ratio: 7
+    y_position: 7
+    symbol: "\uEA16"
+  flag_ve:
+    path: font/flag_ve
+    scale_ratio: 7
+    y_position: 7
+    symbol: "\uEA17"
+  flag_ec:
+    path: font/flag_ec
+    scale_ratio: 7
+    y_position: 7
+    symbol: "\uEA18"
+  flag_br:
+    path: font/flag_br
+    scale_ratio: 7
+    y_position: 7
+    symbol: "\uEA19"
+  flag_uy:
+    path: font/flag_uy
+    scale_ratio: 7
+    y_position: 7
+    symbol: "\uEA1A"
+  flag_py:
+    path: font/flag_py
+    scale_ratio: 7
+    y_position: 7
+    symbol: "\uEA1B"
+  flag_bo:
+    path: font/flag_bo
+    scale_ratio: 7
+    y_position: 7
+    symbol: "\uEA1C"
+  flag_gt:
+    path: font/flag_gt
+    scale_ratio: 7
+    y_position: 7
+    symbol: "\uEA1D"
+  flag_hn:
+    path: font/flag_hn
+    scale_ratio: 7
+    y_position: 7
+    symbol: "\uEA1E"
+  flag_sv:
+    path: font/flag_sv
+    scale_ratio: 7
+    y_position: 7
+    symbol: "\uEA1F"
+  flag_ni:
+    path: font/flag_ni
+    scale_ratio: 7
+    y_position: 7
+    symbol: "\uEA20"
+  flag_cr:
+    path: font/flag_cr
+    scale_ratio: 7
+    y_position: 7
+    symbol: "\uEA21"
+  flag_pa:
+    path: font/flag_pa
+    scale_ratio: 7
+    y_position: 7
+    symbol: "\uEA22"
+  flag_cu:
+    path: font/flag_cu
+    scale_ratio: 7
+    y_position: 7
+    symbol: "\uEA23"
+  flag_do:
+    path: font/flag_do
+    scale_ratio: 7
+    y_position: 7
+    symbol: "\uEA24"
+  flag_pr:
+    path: font/flag_pr
+    scale_ratio: 7
+    y_position: 7
+    symbol: "\uEA25"

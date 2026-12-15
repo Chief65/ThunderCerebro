@@ -41,6 +41,18 @@ public record Tier(
         return "<" + colorStart + ">" + text + "</" + colorEnd + ">";
     }
 
+    public String flatHex() {
+        String k = id == null ? "" : id.toLowerCase();
+        return switch (k) {
+            case "bronce", "bronze" -> "#DE8D42";
+            case "plata", "silver" -> "#BECADA";
+            case "oro", "gold" -> "#FED814";
+            case "diamante", "diamond" -> "#34B0F3";
+            case "netherite" -> "#B86BB8";
+            default -> colorStart != null && colorStart.startsWith("#") ? colorStart : "#FFFFFF";
+        };
+    }
+
     /**
      * Formato MiniMessage: <gradient:#START:#END>texto</gradient>
      */
