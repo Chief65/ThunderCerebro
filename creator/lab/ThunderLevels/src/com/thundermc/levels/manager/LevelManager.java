@@ -4,6 +4,7 @@ import com.thundermc.levels.ThunderLevelsPlugin;
 import com.thundermc.levels.model.PlayerLevelData;
 import com.thundermc.levels.model.Tier;
 import com.thundermc.levels.util.TextUtil;
+import com.thundermc.levels.util.TotemEffectUtil;
 import net.kyori.adventure.bossbar.BossBar;
 import net.milkbowl.vault.economy.Economy;
 import org.bukkit.Bukkit;
@@ -212,7 +213,11 @@ public class LevelManager {
         }
 
         if (leveledUp) {
-            player.playSound(player.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 1f, 1.2f);
+            Tier reachedTier = getTierForLevel(data.getLevel());
+            if (reachedTier != null) {
+                int stage = Math.max(1, (data.getLevel() - reachedTier.minLevel()) + 1);
+                TotemEffectUtil.playLevelUpCelebration(plugin, player, reachedTier.id(), stage);
+            }
         }
         showProgressBossBar(player, data, amount);
     }
@@ -262,7 +267,7 @@ public class LevelManager {
                 .replace("%tier%", next.formatLegacy(next.name()))
                 .replace("%level%", String.valueOf(data.getLevel()));
         Bukkit.broadcast(TextUtil.legacy(plugin.getPrefix() + broadcast));
-        player.playSound(player.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 1f, 1.1f);
+        TotemEffectUtil.playLevelUpCelebration(plugin, player, next.id(), 1);
         showProgressBossBar(player, data, 0L);
         return true;
     }
@@ -301,13 +306,6 @@ public class LevelManager {
         String flatHex = tier.flatHex();
         String rankLabel = "<" + flatHex + ">" + tier.name() + " " + TextUtil.toRoman(stage) + "</" + flatHex + ">";
 
-        int bars = 10;
-        int filled = Math.max(0, Math.min(bars, Math.round(progress * bars)));
-        String barStr = "<dark_gray>[</dark_gray>"
-                + (filled > 0 ? "<" + flatHex + ">" + "|".repeat(filled) + "</" + flatHex + ">" : "")
-                + (bars - filled > 0 ? "<#5E6470>" + "|".repeat(bars - filled) + "</#5E6470>" : "")
-                + "<dark_gray>]</dark_gray>";
-
         String curStr = TextUtil.formatCompact(data.getXp());
         String reqStr = TextUtil.formatCompact(req);
         String gainStr = gainedXp > 0 ? " <green>+" + TextUtil.formatCompact(gainedXp) + "</green>" : "";
@@ -316,13 +314,14 @@ public class LevelManager {
         if (data.getLevel() >= maxLevel) {
             title = symPrefix + "<" + flatHex + ">Nivel " + data.getLevel() + " (MÁXIMO)</" + flatHex + ">";
         } else if (isAscensionReady(data)) {
-            title = symPrefix + rankLabel + " " + barStr + " <gold>¡Ascensión lista! /nivel</gold>";
+            title = symPrefix + rankLabel + " <gold>¡Ascensión lista! /nivel</gold>";
         } else {
-            title = symPrefix + rankLabel + " " + barStr + " <" + flatHex + ">" + curStr + "</" + flatHex + "><gray>/" + reqStr + " XP</gray>" + gainStr;
+            title = symPrefix + rankLabel + " <gray>" + curStr + "/" + reqStr + " XP</gray>" + gainStr;
         }
 
         BossBar bar = activeBossBars.computeIfAbsent(player.getUniqueId(), id ->
-                BossBar.bossBar(TextUtil.mm(title), progress, BossBar.Color.WHITE, BossBar.Overlay.NOTCHED_10));
+                BossBar.bossBar(TextUtil.mm(title), progress, BossBar.Color.GREEN, BossBar.Overlay.NOTCHED_10));
+        bar.color(BossBar.Color.GREEN);
         bar.name(TextUtil.mm(title));
         bar.progress(progress);
         player.showBossBar(bar);
