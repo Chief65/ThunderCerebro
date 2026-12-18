@@ -66,12 +66,12 @@ public final class TextUtil {
 
     public static String scoreboardBar(double ratio, long currentXp, long reqXp, String flatHex, boolean isBedrock) {
         ratio = Math.max(0.0, Math.min(1.0, ratio));
-        int length = 10;
+        int length = 20;
         int filled = (int) Math.round(ratio * length);
         final String seg = "|";
 
-        String fillCol = isBedrock ? bedrockColorForHex(flatHex) : ("&" + normalizeHash(flatHex));
-        String emptyCol = isBedrock ? "&8" : "&#5E6470";
+        String fillCol = "&a";
+        String emptyCol = "&7";
         String bar = "&8["
                 + (filled > 0 ? fillCol + seg.repeat(filled) : "")
                 + (length - filled > 0 ? emptyCol + seg.repeat(length - filled) : "")
