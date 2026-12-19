@@ -3,8 +3,8 @@
 # ==============================================================================
 
 economy:
-  # Tope diario global de dinero ($) por jugador
-  daily-limit: 15000.0
+  # Tope diario por trabajo ($) por jugador (5k por trabajo)
+  daily-limit: 5000.0
   # Hora diaria de reinicio (formato 24h HH:mm)
   reset-time: "04:00"
   # Moneda visual en mensajes y BossBar

@@ -84,7 +84,7 @@ public class JobCommands implements CommandExecutor, TabCompleter {
             return true;
         }
         if (args.length == 0) {
-            sender.sendMessage(JobManager.color("&6ThunderJobs Admin &8| &7Usa: /thunderjobs <reload|reset <jugador>|info <jugador>>"));
+            sender.sendMessage(JobManager.color("&6ThunderJobs Admin &8| &7Usa: /thunderjobs <reload|reset <jugador>|info <jugador>|addxp <jugador> <cantidad> [trabajo]>"));
             return true;
         }
 
@@ -124,7 +124,39 @@ public class JobCommands implements CommandExecutor, TabCompleter {
                                 + " / $" + jobManager.formatMoney(jobManager.getDailyLimit())
                                 + " &8| &6Racha: &f" + data.getStreak() + "d"));
             }
-            default -> sender.sendMessage(JobManager.color("&cSubcomando desconocido. Usa: reload, reset, info."));
+            case "addxp", "addpo" -> {
+                if (args.length < 3) {
+                    sender.sendMessage(JobManager.color("&cUso: /thunderjobs addxp <jugador> <cantidad> [minero|cazador|artesano]"));
+                    return true;
+                }
+                Player target = Bukkit.getPlayerExact(args[1]);
+                if (target == null) {
+                    sender.sendMessage(JobManager.color("&cJugador no encontrado o desconectado."));
+                    return true;
+                }
+                double amount;
+                try {
+                    amount = Double.parseDouble(args[2]);
+                } catch (NumberFormatException e) {
+                    sender.sendMessage(JobManager.color("&cCantidad inválida: " + args[2]));
+                    return true;
+                }
+                if (amount <= 0) {
+                    sender.sendMessage(JobManager.color("&cLa cantidad debe ser mayor a 0."));
+                    return true;
+                }
+                PlayerJobData data = jobManager.getData(target.getUniqueId());
+                JobType job = args.length >= 4 ? JobType.fromId(args[3]) : data.getActiveJob();
+                if (job == null) {
+                    sender.sendMessage(JobManager.color("&cEl jugador no tiene trabajo activo. Especifica: minero, cazador o artesano."));
+                    return true;
+                }
+                jobManager.addMasteryXp(target, data, job, amount);
+                jobManager.sendProgressHud(target);
+                sender.sendMessage(JobManager.color("&aAñadidos &b+" + jobManager.formatMoney(amount) + " PO &aa &f" + target.getName()
+                        + " &7(" + jobManager.getJobDisplayName(job) + " -> " + PlayerJobData.formatRankAndRoman(data.getMasteryLevel(job)) + ")"));
+            }
+            default -> sender.sendMessage(JobManager.color("&cSubcomando desconocido. Usa: reload, reset, info, addxp."));
         }
         return true;
     }
@@ -145,11 +177,16 @@ public class JobCommands implements CommandExecutor, TabCompleter {
             }
         } else if (cmd.equals("thunderjobs") && sender.hasPermission("thunderjobs.admin")) {
             if (args.length == 1) {
-                for (String s : List.of("reload", "reset", "info")) {
+                for (String s : List.of("reload", "reset", "info", "addxp", "addpo")) {
                     if (s.startsWith(args[0].toLowerCase(Locale.ROOT))) out.add(s);
                 }
-            } else if (args.length == 2 && (args[0].equalsIgnoreCase("reset") || args[0].equalsIgnoreCase("info"))) {
+            } else if (args.length == 2 && (args[0].equalsIgnoreCase("reset") || args[0].equalsIgnoreCase("info")
+                    || args[0].equalsIgnoreCase("addxp") || args[0].equalsIgnoreCase("addpo"))) {
                 return null; // Lista de jugadores online
+            } else if (args.length == 4 && (args[0].equalsIgnoreCase("addxp") || args[0].equalsIgnoreCase("addpo"))) {
+                for (JobType type : JobType.values()) {
+                    if (type.getId().startsWith(args[3].toLowerCase(Locale.ROOT))) out.add(type.getId());
+                }
             }
         }
         return out;

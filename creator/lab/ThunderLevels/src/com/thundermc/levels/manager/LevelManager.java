@@ -141,13 +141,7 @@ public class LevelManager {
     }
 
     public boolean isAscensionReady(PlayerLevelData data) {
-        if (data.getLevel() >= maxLevel) return false;
-        Tier current = getTierForLevel(data.getLevel());
-        if (current == null || data.getLevel() < current.maxLevel()) return false;
-        Tier next = getNextTier(current);
-        if (next == null) return false;
-        long req = getXpRequired(data.getLevel());
-        return data.getXp() >= req;
+        return false;
     }
 
     public void addXp(Player player, long amount) {
@@ -155,56 +149,12 @@ public class LevelManager {
         PlayerLevelData data = getPlayerData(player.getUniqueId());
         if (data.getLevel() >= maxLevel) return;
 
-        Tier currentTier = getTierForLevel(data.getLevel());
-        if (currentTier == null) return;
-
-        long req = getXpRequired(data.getLevel());
-        if (data.getLevel() == currentTier.maxLevel()) {
-            // Capped at tier boundary until player ascends via /nivel
-            if (data.getXp() >= req) {
-                showProgressBossBar(player, data);
-                return;
-            }
-            long newXp = Math.min(req, data.getXp() + amount);
-            data.setXp(newXp);
-            if (newXp >= req) {
-                Tier next = getNextTier(currentTier);
-                if (next != null) {
-                    String msg = plugin.getRawMessage("ascension-ready")
-                            .replace("%tier%", currentTier.formatLegacy(currentTier.name()))
-                            .replace("%next_tier%", next.formatLegacy(next.name()))
-                            .replace("%cost%", moneyFmt.format(next.ascensionCost()));
-                    player.sendMessage(TextUtil.legacy(plugin.getPrefix() + msg));
-                    player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_PLING, 1f, 1.5f);
-                }
-            }
-            showProgressBossBar(player, data);
-            return;
-        }
-
         data.addXp(amount);
         boolean leveledUp = false;
 
         while (data.getLevel() < maxLevel) {
-            Tier t = getTierForLevel(data.getLevel());
-            if (t == null) break;
             long needed = getXpRequired(data.getLevel());
-            if (data.getLevel() == t.maxLevel()) {
-                // Stop at bracket cap
-                if (data.getXp() > needed) data.setXp(needed);
-                if (data.getXp() >= needed) {
-                    Tier next = getNextTier(t);
-                    if (next != null) {
-                        String msg = plugin.getRawMessage("ascension-ready")
-                                .replace("%tier%", t.formatLegacy(t.name()))
-                                .replace("%next_tier%", next.formatLegacy(next.name()))
-                                .replace("%cost%", moneyFmt.format(next.ascensionCost()));
-                        player.sendMessage(TextUtil.legacy(plugin.getPrefix() + msg));
-                    }
-                }
-                break;
-            }
-            if (data.getXp() < needed) break;
+            if (needed <= 0 || data.getXp() < needed) break;
 
             data.setXp(data.getXp() - needed);
             data.setLevel(data.getLevel() + 1);
@@ -212,12 +162,12 @@ public class LevelManager {
             onLevelReached(player, data.getLevel());
         }
 
+        if (data.getLevel() >= maxLevel) {
+            data.setXp(0L);
+        }
+
         if (leveledUp) {
-            Tier reachedTier = getTierForLevel(data.getLevel());
-            if (reachedTier != null) {
-                int stage = Math.max(1, (data.getLevel() - reachedTier.minLevel()) + 1);
-                TotemEffectUtil.playLevelUpCelebration(plugin, player, reachedTier.id(), stage);
-            }
+            TotemEffectUtil.playLevelUpCelebration(plugin, player, null, data.getLevel());
         }
         showProgressBossBar(player, data, amount);
     }
@@ -273,13 +223,7 @@ public class LevelManager {
     }
 
     private void onLevelReached(Player player, int newLevel) {
-        Tier tier = getTierForLevel(newLevel);
-        if (tier != null) {
-            String msg = plugin.getRawMessage("level-up")
-                    .replace("%level%", String.valueOf(newLevel))
-                    .replace("%tier%", tier.formatLegacy(tier.name()));
-            player.sendMessage(TextUtil.legacy(plugin.getPrefix() + msg));
-        }
+        player.sendMessage(TextUtil.legacy(plugin.getPrefix() + "&7¡Subiste al nivel &7⭐ &b" + newLevel + "&7!"));
         List<String> cmds = plugin.getConfig().getStringList("level-rewards." + newLevel);
         for (String cmd : cmds) {
             Bukkit.dispatchCommand(Bukkit.getConsoleSender(), cmd.replace("%player%", player.getName()));
@@ -294,34 +238,24 @@ public class LevelManager {
     }
 
     private void showProgressBossBar(Player player, PlayerLevelData data, long gainedXp) {
-        Tier tier = getTierForLevel(data.getLevel());
-        if (tier == null) return;
-
         long req = getXpRequired(data.getLevel());
         float progress = req <= 0 ? 1.0f : Math.max(0f, Math.min(1f, (float) data.getXp() / req));
 
-        String sym = tier.symbolForLevel(data.getLevel());
-        String symPrefix = (sym != null && !sym.isEmpty()) ? "<white>" + sym + "</white> " : "";
-        int stage = Math.max(1, (data.getLevel() - tier.minLevel()) + 1);
-        String flatHex = tier.flatHex();
-        String rankLabel = "<" + flatHex + ">" + tier.name() + " " + TextUtil.toRoman(stage) + "</" + flatHex + ">";
-
+        String levelLabel = "<gray>⭐ Nivel " + data.getLevel() + "</gray>";
         String curStr = TextUtil.formatCompact(data.getXp());
         String reqStr = TextUtil.formatCompact(req);
-        String gainStr = gainedXp > 0 ? " <green>+" + TextUtil.formatCompact(gainedXp) + "</green>" : "";
+        String gainStr = gainedXp > 0 ? " <yellow>+" + TextUtil.formatCompact(gainedXp) + "</yellow>" : "";
 
         String title;
         if (data.getLevel() >= maxLevel) {
-            title = symPrefix + "<" + flatHex + ">Nivel " + data.getLevel() + " (MÁXIMO)</" + flatHex + ">";
-        } else if (isAscensionReady(data)) {
-            title = symPrefix + rankLabel + " <gold>¡Ascensión lista! /nivel</gold>";
+            title = levelLabel + " <dark_gray>(MÁXIMO)</dark_gray>";
         } else {
-            title = symPrefix + rankLabel + " <gray>" + curStr + "/" + reqStr + " XP</gray>" + gainStr;
+            title = levelLabel + " <dark_gray>" + curStr + "/" + reqStr + " EXP</dark_gray>" + gainStr;
         }
 
         BossBar bar = activeBossBars.computeIfAbsent(player.getUniqueId(), id ->
-                BossBar.bossBar(TextUtil.mm(title), progress, BossBar.Color.GREEN, BossBar.Overlay.NOTCHED_10));
-        bar.color(BossBar.Color.GREEN);
+                BossBar.bossBar(TextUtil.mm(title), progress, BossBar.Color.YELLOW, BossBar.Overlay.NOTCHED_10));
+        bar.color(BossBar.Color.YELLOW);
         bar.name(TextUtil.mm(title));
         bar.progress(progress);
         player.showBossBar(bar);

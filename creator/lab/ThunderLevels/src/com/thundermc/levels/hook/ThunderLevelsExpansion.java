@@ -57,15 +57,15 @@ public class ThunderLevelsExpansion extends PlaceholderExpansion {
             case "max_level" -> String.valueOf(plugin.getLevelManager().getMaxLevel());
             case "tier_id" -> tier.id();
             case "tier_name" -> tier.name();
-            case "tier_colored" -> "&" + tier.flatHex() + tier.name();
-            case "tier_stage_colored" -> "&" + tier.flatHex() + tier.name() + " " + TextUtil.toRoman(stageCurrent);
-            case "symbol" -> sym != null ? sym : "";
-            case "stage_current" -> String.valueOf(stageCurrent);
-            case "stage_total" -> String.valueOf(stageTotal);
-            case "stage_progress" -> stageCurrent + "/" + stageTotal;
-            case "formatted" -> tier.formatTabGradient(String.valueOf(level)) + (hasSym ? "&f" + sym : "");
-            case "formatted_legacy" -> tier.formatLegacy(String.valueOf(level)) + (hasSym ? "&f" + sym : "");
-            case "formatted_mm" -> tier.formatMiniMessage(String.valueOf(level)) + (hasSym ? "<shadow:#00000000><white>" + sym + "</white></shadow>" : "");
+            case "tier_colored" -> "&7Nivel " + level;
+            case "tier_stage_colored" -> "&f" + level;
+            case "symbol" -> "⭐";
+            case "stage_current" -> String.valueOf(level);
+            case "stage_total" -> String.valueOf(plugin.getLevelManager().getMaxLevel());
+            case "stage_progress" -> level + "/" + plugin.getLevelManager().getMaxLevel();
+            case "formatted" -> "&7⭐&7" + level;
+            case "formatted_legacy" -> "&7⭐&7" + level;
+            case "formatted_mm" -> "<gray>⭐" + level + "</gray>";
             case "xp" -> String.valueOf(data.getXp());
             case "xp_formatted" -> TextUtil.formatCompact(data.getXp());
             case "xp_required" -> String.valueOf(req);
@@ -74,7 +74,7 @@ public class ThunderLevelsExpansion extends PlaceholderExpansion {
                     player.getPlayer() != null ? player.getPlayer().getTotalExperience() : 0L);
             case "xp_percent" -> String.format("%.1f%%", pct);
             case "progress_bar" -> TextUtil.progressBar(pct / 100.0, 10);
-            case "sb_bar" -> TextUtil.scoreboardBar(pct / 100.0, data.getXp(), req, tier.flatHex(), isBedrockPlayer(player));
+            case "sb_bar" -> TextUtil.scoreboardBar(pct / 100.0, data.getXp(), req, "#55AAFF", isBedrockPlayer(player));
             case "ascension_ready" -> String.valueOf(plugin.getLevelManager().isAscensionReady(data));
             case "next_cost" -> {
                 Tier next = plugin.getLevelManager().getNextTier(tier);

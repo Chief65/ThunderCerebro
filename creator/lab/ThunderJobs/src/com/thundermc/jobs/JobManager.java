@@ -1,7 +1,10 @@
 package com.thundermc.jobs;
 
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.TextColor;
+import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.minimessage.MiniMessage;
+import net.kyori.adventure.title.Title;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
@@ -20,16 +23,20 @@ import java.io.File;
 import java.io.IOException;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
+import java.time.Duration;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -100,7 +107,7 @@ public class JobManager {
         plugin.reloadConfig();
         FileConfiguration cfg = plugin.getConfig();
 
-        dailyLimit = Math.max(1.0, cfg.getDouble("economy.daily-limit", 15000.0));
+        dailyLimit = Math.max(1.0, cfg.getDouble("economy.daily-limit", 5000.0));
         coinSound = cfg.getString("economy.coin-sound", "thundermc_sb:coins_gain");
         coinSoundVolume = (float) cfg.getDouble("economy.coin-sound-volume", 0.5);
         resetTimeText = cfg.getString("economy.reset-time", "04:00");
@@ -195,8 +202,7 @@ public class JobManager {
     private void ensureCycle(PlayerJobData data, LocalDate currentCycle) {
         if (data.getCycleDate() == null || !data.getCycleDate().equals(currentCycle)) {
             data.setCycleDate(currentCycle);
-            data.setDailyEarned(0.0);
-            data.setLimitNotifiedToday(false);
+            data.resetAllDailyEarned();
 
             if (data.getLastCompletedDate() != null) {
                 LocalDate yesterday = currentCycle.minusDays(1);
@@ -245,32 +251,76 @@ public class JobManager {
     }
 
     public double pay(Player player, JobType requiredJob, double baseAmount) {
-        return pay(player, requiredJob, baseAmount, null);
+        return pay(player, requiredJob, baseAmount, null, 1.0, null);
     }
 
     public double pay(Player player, JobType requiredJob, double baseAmount, Location effectOrigin) {
+        return pay(player, requiredJob, baseAmount, effectOrigin, 1.0, null);
+    }
+
+    private static final long BOOST_DURATION_MS = 30000L;
+    private static final double ENERGY_PER_ACTION = 0.50;
+
+    public boolean hasReachedDailyLimit(PlayerJobData data) {
+        return data == null || hasReachedDailyLimit(data, data.getActiveJob());
+    }
+
+    public boolean hasReachedDailyLimit(PlayerJobData data, JobType job) {
+        return data == null || job == null || (dailyLimit - data.getDailyEarned(job)) <= 0.001;
+    }
+
+    public double pay(Player player, JobType requiredJob, double baseAmount, Location effectOrigin, double specialMultiplier, String specialTag) {
         if (baseAmount <= 0 || player == null || !player.isOnline()) return 0.0;
         PlayerJobData data = getData(player.getUniqueId());
         if (data.getActiveJob() != requiredJob) return 0.0;
 
-        double remaining = dailyLimit - data.getDailyEarned();
+        // Bloqueo de coins y Flowstate al alcanzar el límite diario del trabajo, pero sigue ganando PO + displays + sonidos
+        double remaining = dailyLimit - data.getDailyEarned(requiredJob);
+
         if (remaining <= 0.001) {
-            if (!data.isLimitNotifiedToday()) {
-                data.setLimitNotifiedToday(true);
+            double postLimitXp = Math.max(1.0, baseAmount * 0.50) * specialMultiplier;
+            addMasteryXp(player, data, requiredJob, postLimitXp);
+            if (!data.isLimitNotifiedToday(requiredJob)) {
+                data.setLimitNotifiedToday(requiredJob, true);
                 player.sendMessage(color(
                         "&a&lTRABAJOS &8| &7Has alcanzado tu tope diario de &e$" + formatMoney(dailyLimit)
-                                + "&7. ¡Completa contratos diarios o vuelve a las &f" + resetTimeText + "&7!"));
+                                + " &7en &f" + getJobDisplayName(requiredJob) + "&7. Sigues ganando &bPO&7 hasta las &f" + resetTimeText + "&7."));
             }
             sendProgressHud(player);
+            if (effectOrigin != null) {
+                coinEffectManager.spawnCoinBurst(player, effectOrigin, formatMoney(postLimitXp),
+                        CoinEffectManager.BurstStyle.POST_LIMIT, null);
+            }
             return 0.0;
         }
+
+        // 2. Barra de Energía (0..100%) -> Activa 30s de Flowstate x1.50
+        Location pLoc = player.getLocation();
+        boolean justActivatedBoost = data.addEnergy(ENERGY_PER_ACTION, pLoc.getX(), pLoc.getZ(), pLoc.getYaw(), pLoc.getPitch(), BOOST_DURATION_MS);
+        if (justActivatedBoost) {
+            data.setBoostVisualActive(true);
+            coinEffectManager.playBoostActivated(player);
+            player.updateInventory();
+        }
+        boolean boostActive = data.isBoostActive();
+        double boostMult = boostActive ? 1.50 : 1.0;
+
+        // 3. Golpe Crítico de Monedas (7% base, 12% durante Flowstate)
+        double critChance = boostActive ? 0.12 : 0.07;
+        boolean isSpecial = specialMultiplier > 1.01;
+        boolean isCrit = !isSpecial && ThreadLocalRandom.current().nextDouble() < critChance;
+        double critMult = isCrit ? 2.0 : 1.0;
+
+        // 4. Puntos de Oficio (PO) solo mientras no se haya alcanzado el tope diario
+        double xpGain = Math.max(1.0, baseAmount * 0.50) * specialMultiplier * boostMult * (isCrit ? 1.5 : 1.0);
+        addMasteryXp(player, data, requiredJob, xpGain);
 
         double multiplier = 1.0;
         if (streakEnabled && data.getStreak() > 0) {
             multiplier += Math.min(maxBonus, data.getStreak() * bonusPerDay);
         }
 
-        double rawPayout = baseAmount * multiplier;
+        double rawPayout = baseAmount * multiplier * boostMult * critMult * specialMultiplier;
         double actualPayout = Math.min(remaining, rawPayout);
         if (actualPayout <= 0) return 0.0;
 
@@ -280,23 +330,109 @@ public class JobManager {
             Long prev = lastCoinSoundAt.get(player.getUniqueId());
             if (prev == null || (now - prev) >= 120L) {
                 lastCoinSoundAt.put(player.getUniqueId(), now);
-                player.playSound(player.getLocation(), coinSound, coinSoundVolume, 1.0f);
+                float pitch = isCrit ? 1.25f : (isSpecial ? 1.15f : (boostActive ? 1.1f : 1.0f));
+                player.playSound(pLoc, coinSound, coinSoundVolume, pitch);
             }
         }
-        data.addDailyEarned(actualPayout);
+        data.addDailyEarned(requiredJob, actualPayout);
         data.setLastPayout(actualPayout);
         data.addRecentGain(actualPayout, 3000L);
 
-        if (dailyLimit - data.getDailyEarned() <= 0.001) {
-            data.setDailyEarned(dailyLimit);
+        if (dailyLimit - data.getDailyEarned(requiredJob) <= 0.001) {
+            data.setDailyEarned(requiredJob, dailyLimit);
             onDailyLimitCompleted(player, data);
         }
 
         sendProgressHud(player);
         if (effectOrigin != null) {
-            coinEffectManager.spawnCoinBurst(player, effectOrigin, formatMoney(actualPayout));
+            CoinEffectManager.BurstStyle style = isSpecial
+                    ? CoinEffectManager.BurstStyle.SPECIAL
+                    : (isCrit ? CoinEffectManager.BurstStyle.CRITICAL : CoinEffectManager.BurstStyle.NORMAL);
+            String extraLabel = specialTag;
+            if (extraLabel == null && boostActive) {
+                extraLabel = "<#FF8C00>🔥x1.5</#FF8C00>";
+            }
+            coinEffectManager.spawnCoinBurst(player, effectOrigin, formatMoney(actualPayout), style, extraLabel);
         }
         return actualPayout;
+    }
+
+    public void addMasteryXp(Player player, PlayerJobData data, JobType job, double amount) {
+        if (amount <= 0 || job == null) return;
+        int prevLevel = data.getMasteryLevel(job);
+        int level = prevLevel;
+        double xp = data.getMasteryXp(job) + amount;
+        double required = PlayerJobData.getXpRequiredForLevel(level);
+        boolean leveledUp = false;
+        while (xp >= required && level < 51) {
+            xp -= required;
+            level++;
+            required = PlayerJobData.getXpRequiredForLevel(level);
+            leveledUp = true;
+        }
+        if (level >= 51) {
+            xp = 0.0;
+        }
+        data.setMasteryLevel(job, level);
+        data.setMasteryXp(job, xp);
+        if (leveledUp && player != null && player.isOnline()) {
+            coinEffectManager.playMasteryLevelUp(player, job, getJobDisplayName(job), level);
+            if (prevLevel < 51 && level == 51) {
+                Bukkit.broadcastMessage(color("&6&lMAESTRÍA FINAL &8| &e" + player.getName()
+                        + " &fha alcanzado la maestría &f" + PlayerJobData.getRankSymbol(51) + " &#9B5DE5Amatista &fen &e" + getJobDisplayName(job) + "&f!"));
+                Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "eco give " + player.getName() + " 25000");
+                Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "xp add " + player.getName() + " 1000 points");
+                player.sendMessage(color("&d&lMAESTRÍA AMATISTA &8| &a+$25,000 &7y &b+1,000 XP &7por completar los 50 niveles!"));
+            }
+        }
+    }
+
+    public CoinEffectManager getCoinEffectManager() {
+        return coinEffectManager;
+    }
+
+    public Material getArtisanSpecialOrder() {
+        List<Material> pool = new ArrayList<>();
+        pool.addAll(artisanCrafts.keySet());
+        pool.addAll(artisanCrops.keySet());
+        if (pool.isEmpty()) return null;
+        long block = Instant.now().getEpochSecond() / 7200L;
+        int idx = (int) ((block * 7L + 3L) % pool.size());
+        return pool.get(idx);
+    }
+
+    public double getAutoSmeltChance(int level) {
+        return Math.min(0.35, Math.max(0, level - 1) * 0.035);
+    }
+
+    public double getBonusOrbChance(int level) {
+        return Math.min(0.50, Math.max(0, level - 1) * 0.05);
+    }
+
+    public double getDoubleCraftChance(int level) {
+        return Math.min(0.25, Math.max(0, level - 1) * 0.025);
+    }
+
+    public int getWorkersCount(JobType job) {
+        if (job == null) return 0;
+        int count = 0;
+        for (PlayerJobData d : playerData.values()) {
+            if (d.getActiveJob() == job) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    public void showSubtitle(Player player, String titleMm, String subtitleMm) {
+        if (player == null || !player.isOnline()) return;
+        Component title = (titleMm == null || titleMm.isEmpty()) ? Component.empty() : MM.deserialize(titleMm);
+        Component sub = (subtitleMm == null || subtitleMm.isEmpty()) ? Component.empty() : MM.deserialize(subtitleMm);
+        player.showTitle(Title.title(
+                title,
+                sub,
+                Title.Times.times(Duration.ofMillis(150), Duration.ofMillis(1800), Duration.ofMillis(350))
+        ));
     }
 
     public void cleanupEffects() {
@@ -315,7 +451,7 @@ public class JobManager {
                 }
             }
             data.setLastCompletedDate(cycle);
-            data.setLimitNotifiedToday(true);
+            data.setLimitNotifiedToday(data.getActiveJob(), true);
 
             player.playSound(player.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 1.0f, 1.0f);
             player.sendMessage(color(
@@ -330,25 +466,57 @@ public class JobManager {
         }
     }
 
+    private static final float[] ELECTRO_ARP_PITCHES = {
+            0.79f, 1.19f, 1.41f, 1.59f,
+            0.94f, 1.41f, 1.59f, 1.89f,
+            0.89f, 1.33f, 1.59f, 1.78f,
+            1.06f, 1.41f, 1.78f, 2.00f
+    };
+
+    public void tickStableActionBar(Player player, int tickStep) {
+        if (player == null || !player.isOnline()) return;
+        PlayerJobData data = getData(player.getUniqueId());
+        if (data.getActiveJob() == null) return;
+
+        boolean fullSecond = (tickStep % 10 == 0);
+        boolean batteryAnimTick = (tickStep % 2 == 0) && data.getEnergy() > 0.0;
+        boolean boostActive = data.isBoostActive();
+        if (data.isBoostVisualActive() && !boostActive) {
+            data.setBoostVisualActive(false);
+            player.updateInventory();
+        }
+        if (!boostActive && !fullSecond && !batteryAnimTick) return;
+
+        if (boostActive) {
+            playElectroshockStep(player, tickStep);
+        }
+        sendProgressHud(player);
+    }
+
+    private void playElectroshockStep(Player player, int tickStep) {
+        int step = Math.floorMod(tickStep, ELECTRO_ARP_PITCHES.length);
+        Location loc = player.getLocation();
+        player.playSound(loc, Sound.BLOCK_NOTE_BLOCK_BIT, 0.85f, ELECTRO_ARP_PITCHES[step]);
+        if (step % 4 == 0) {
+            player.playSound(loc, Sound.BLOCK_NOTE_BLOCK_BASEDRUM, 0.80f, 1.1f);
+        } else if (step % 2 == 1) {
+            player.playSound(loc, Sound.BLOCK_NOTE_BLOCK_HAT, 0.55f, 1.6f);
+        }
+    }
+
     public void sendProgressHud(Player player) {
         if (!bossBarFeatureEnabled) {
             removeBossBar(player);
             return;
         }
         PlayerJobData data = getData(player.getUniqueId());
-        if (data.getActiveJob() == null || !data.isBossBarEnabled()) {
+        if (data.getActiveJob() == null) {
             removeBossBar(player);
             return;
         }
-
-        if ("ACTIONBAR".equals(displayMode) || "BOTH".equals(displayMode)) {
-            player.sendActionBar(formatHudComponent(data));
-        }
-        if ("BOSSBAR".equals(displayMode) || "BOTH".equals(displayMode)) {
-            updateBossBarInternal(player, data, formatHudText(data));
-        } else {
-            removeBossBar(player);
-        }
+        // Siempre mantenemos ActionBar estable; BossBar libre para RankUp/Niveles
+        removeBossBar(player);
+        player.sendActionBar(formatHudComponent(data));
     }
 
     public void updateBossBar(Player player) {
@@ -369,28 +537,31 @@ public class JobManager {
     }
 
     private String buildRawHudText(PlayerJobData data) {
-        double earned = data.getDailyEarned();
-        double remaining = Math.max(0.0, dailyLimit - earned);
-        double ratio = Math.max(0.0, Math.min(1.0, earned / dailyLimit));
-        boolean completed = remaining <= 0.001;
+        JobType job = data.getActiveJob();
+        int grade = data.getMasteryLevel(job);
+        String sym = PlayerJobData.getRankSymbol(grade);
+        String cStart = PlayerJobData.getRankColorStart(grade);
+        String rankRoman = PlayerJobData.formatRankAndRoman(grade);
 
-        double recentGain = data.getActiveRecentGain();
-        String gainSuffix = recentGain > 0.001
-                ? bossBarGainSuffixFormat.replace("%gain%", formatMoney(recentGain))
-                : "";
+        String jobSprite = getJobSprite(job);
+        String left = "&f" + jobSprite + " &f" + getJobDisplayName(job)
+                + " &8[&f" + sym + " &" + cStart + rankRoman + "&8]";
+        if (hasReachedDailyLimit(data)) {
+            return left;
+        }
+        double eRatio = Math.max(0.0, Math.min(1.0, data.getEnergy() / 100.0));
+        String eBar = buildColoredBar(eRatio, 8, "&e|", "&7|");
+        String energyPart = " &8| &fFlowstate &8[" + eBar + "&8] &7" + Math.round(data.getEnergy()) + "%";
+        return left + energyPart;
+    }
 
-        String rawText = completed ? bossBarCompletedFormat : bossBarWorkingFormat;
-        return rawText
-                .replace("%symbol%", getJobSymbol(data.getActiveJob()))
-                .replace("%job%", getJobDisplayName(data.getActiveJob()))
-                .replace("%last_pay%", formatMoney(data.getLastPayout()))
-                .replace("%earned%", formatMoney(earned))
-                .replace("%limit%", formatMoney(dailyLimit))
-                .replace("%remaining%", formatMoney(remaining))
-                .replace("%streak%", String.valueOf(data.getStreak()))
-                .replace("%reset%", resetTimeText)
-                .replace("%gain_suffix%", gainSuffix)
-                .replace("%bar%", buildProgressBar(ratio));
+    private String buildColoredBar(double ratio, int length, String filledChar, String emptyChar) {
+        int filled = (int) Math.round(Math.max(0.0, Math.min(1.0, ratio)) * length);
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < length; i++) {
+            sb.append(i < filled ? filledChar : emptyChar);
+        }
+        return sb.toString();
     }
 
     private String formatHudText(PlayerJobData data) {
@@ -398,7 +569,102 @@ public class JobManager {
     }
 
     private Component formatHudComponent(PlayerJobData data) {
-        return MM.deserialize(legacyToMiniMessage(buildRawHudText(data)));
+        JobType job = data.getActiveJob();
+        int grade = data.getMasteryLevel(job);
+        String sym = PlayerJobData.getRankSymbol(grade);
+        String cStart = PlayerJobData.getRankColorStart(grade);
+        String rankRoman = PlayerJobData.formatRankAndRoman(grade);
+
+        String jobSprite = getJobSprite(job);
+        Component left = MM.deserialize(legacyToMiniMessage(
+                "&f" + jobSprite + " &f" + getJobDisplayName(job)
+                        + " &8[&f" + sym + " &" + cStart + rankRoman + "&8]"));
+
+        if (data.isBoostActive()) {
+            long remSec = (data.getBoostRemainingMs() + 999L) / 1000L;
+            Component icon = MM.deserialize("<dark_gray> | </dark_gray><white>\uEC70 </white>");
+            Component electricBoost = buildAnimatedElectricComponent("Flowstate x1.5");
+            Component suffix = MM.deserialize(legacyToMiniMessage(" &7(" + remSec + "s)"));
+            return left.append(icon).append(electricBoost).append(suffix);
+        }
+
+        if (hasReachedDailyLimit(data)) {
+            return left;
+        }
+
+        double eRatio = Math.max(0.0, Math.min(1.0, data.getEnergy() / 100.0));
+        Component preBar = MM.deserialize("<dark_gray> | </dark_gray><white>\uEC70 Flowstate </white><dark_gray>[</dark_gray>");
+        Component animatedBattery = buildAnimatedBatteryComponent(eRatio, 8);
+        Component postBar = MM.deserialize("<dark_gray>]</dark_gray> <gray>" + Math.round(data.getEnergy()) + "%</gray>");
+        return left.append(preBar).append(animatedBattery).append(postBar);
+    }
+
+    private Component buildAnimatedBatteryComponent(double ratio, int length) {
+        int filled = (int) Math.round(Math.max(0.0, Math.min(1.0, ratio)) * length);
+        int[][] yellowStops = {
+                {255, 165, 0},   // #FFA500
+                {255, 220, 0},   // #FFDC00
+                {255, 252, 145}, // #FFFC91 (brillo móvil)
+                {255, 220, 0}    // #FFDC00
+        };
+        double offset = (System.currentTimeMillis() % 900L) / 900.0;
+        var builder = Component.text();
+        TextColor emptyColor = TextColor.color(170, 170, 170); // &7 GRAY
+        for (int i = 0; i < length; i++) {
+            if (i < filled) {
+                double t = ((i / (double) length) - offset) % 1.0;
+                if (t < 0) t += 1.0;
+                double scaled = t * yellowStops.length;
+                int s0 = ((int) Math.floor(scaled)) % yellowStops.length;
+                int s1 = (s0 + 1) % yellowStops.length;
+                double frac = scaled - Math.floor(scaled);
+                int r = (int) Math.round(yellowStops[s0][0] + (yellowStops[s1][0] - yellowStops[s0][0]) * frac);
+                int g = (int) Math.round(yellowStops[s0][1] + (yellowStops[s1][1] - yellowStops[s0][1]) * frac);
+                int b = (int) Math.round(yellowStops[s0][2] + (yellowStops[s1][2] - yellowStops[s0][2]) * frac);
+                builder.append(Component.text("|", TextColor.color(r, g, b)));
+            } else {
+                builder.append(Component.text("|", emptyColor));
+            }
+        }
+        return builder.build();
+    }
+
+    private Component buildAnimatedElectricComponent(String text) {
+        // Paleta eléctrica amarillo-naranja: naranja vivo -> ámbar -> amarillo eléctrico -> destello blanco-amarillo
+        int[][] stops = {
+                {255, 145, 0},   // #FF9100
+                {255, 200, 0},   // #FFC800
+                {255, 245, 60},  // #FFF53C
+                {255, 255, 195}, // #FFFFC3
+                {255, 185, 0}    // #FFB900
+        };
+        double offset = (System.currentTimeMillis() % 850L) / 850.0;
+        var builder = Component.text();
+        int idx = 0;
+        int i = 0;
+        while (i < text.length()) {
+            int cp = text.codePointAt(i);
+            int charCount = Character.charCount(cp);
+            String ch = text.substring(i, i + charCount);
+
+            // Onda eléctrica rápida cada 10 caracteres
+            double t = ((idx / 10.0) - offset) % 1.0;
+            if (t < 0) t += 1.0;
+
+            double scaled = t * stops.length;
+            int s0 = ((int) Math.floor(scaled)) % stops.length;
+            int s1 = (s0 + 1) % stops.length;
+            double frac = scaled - Math.floor(scaled);
+
+            int r = (int) Math.round(stops[s0][0] + (stops[s1][0] - stops[s0][0]) * frac);
+            int g = (int) Math.round(stops[s0][1] + (stops[s1][1] - stops[s0][1]) * frac);
+            int b = (int) Math.round(stops[s0][2] + (stops[s1][2] - stops[s0][2]) * frac);
+
+            builder.append(Component.text(ch, TextColor.color(r, g, b)));
+            i += charCount;
+            idx++;
+        }
+        return builder.build();
     }
 
     private static String legacyToMiniMessage(String input) {
@@ -485,8 +751,7 @@ public class JobManager {
 
     public void resetPlayerDaily(UUID uuid) {
         PlayerJobData data = getData(uuid);
-        data.setDailyEarned(0.0);
-        data.setLimitNotifiedToday(false);
+        data.resetAllDailyEarned();
         Player p = Bukkit.getPlayer(uuid);
         if (p != null) {
             updateBossBar(p);
@@ -496,6 +761,15 @@ public class JobManager {
     public String getJobDisplayName(JobType job) {
         if (job == null) return "Ninguno";
         return plugin.getConfig().getString("jobs." + job.getId() + ".display-name", job.getDefaultDisplayName());
+    }
+
+    public String getJobSprite(JobType job) {
+        if (job == null) return "";
+        return switch (job) {
+            case MINERO -> "\uE97A";
+            case CAZADOR -> "\uEF04";
+            case ARTESANO -> "\uEF05";
+        };
     }
 
     public String getJobSymbol(JobType job) {
@@ -596,14 +870,35 @@ public class JobManager {
                 String cycleStr = sec.getString("cycle-date", currentCycle.toString());
                 PlayerJobData data = new PlayerJobData(LocalDate.parse(cycleStr));
                 data.setActiveJob(JobType.fromId(sec.getString("job")));
-                data.setDailyEarned(sec.getDouble("daily-earned", 0.0));
+                ConfigurationSection dailySec = sec.getConfigurationSection("daily-earned-by-job");
+                if (dailySec != null) {
+                    for (JobType type : JobType.values()) {
+                        data.setDailyEarned(type, dailySec.getDouble(type.getId(), 0.0));
+                    }
+                }
+                ConfigurationSection notifiedSec = sec.getConfigurationSection("limit-notified-by-job");
+                if (notifiedSec != null) {
+                    for (JobType type : JobType.values()) {
+                        data.setLimitNotifiedToday(type, notifiedSec.getBoolean(type.getId(), false));
+                    }
+                }
                 data.setStreak(sec.getInt("streak", 0));
                 data.setBossBarEnabled(sec.getBoolean("bossbar", true));
-                data.setLimitNotifiedToday(sec.getBoolean("limit-notified", false));
 
                 String lastComp = sec.getString("last-completed");
                 if (lastComp != null && !lastComp.isEmpty()) {
                     data.setLastCompletedDate(LocalDate.parse(lastComp));
+                }
+
+                ConfigurationSection masterySec = sec.getConfigurationSection("mastery");
+                if (masterySec != null) {
+                    for (JobType type : JobType.values()) {
+                        ConfigurationSection jSec = masterySec.getConfigurationSection(type.getId());
+                        if (jSec != null) {
+                            data.setMasteryLevel(type, jSec.getInt("level", 1));
+                            data.setMasteryXp(type, jSec.getDouble("xp", 0.0));
+                        }
+                    }
                 }
 
                 ensureCycle(data, currentCycle);
@@ -619,12 +914,19 @@ public class JobManager {
             String base = "players." + entry.getKey() + ".";
             PlayerJobData data = entry.getValue();
             yml.set(base + "job", data.getActiveJob() != null ? data.getActiveJob().getId() : null);
-            yml.set(base + "daily-earned", data.getDailyEarned());
+            for (JobType type : JobType.values()) {
+                yml.set(base + "daily-earned-by-job." + type.getId(), data.getDailyEarned(type));
+                yml.set(base + "limit-notified-by-job." + type.getId(), data.isLimitNotifiedToday(type));
+            }
             yml.set(base + "cycle-date", data.getCycleDate() != null ? data.getCycleDate().toString() : null);
             yml.set(base + "streak", data.getStreak());
             yml.set(base + "bossbar", data.isBossBarEnabled());
-            yml.set(base + "limit-notified", data.isLimitNotifiedToday());
             yml.set(base + "last-completed", data.getLastCompletedDate() != null ? data.getLastCompletedDate().toString() : null);
+            for (JobType type : JobType.values()) {
+                String mBase = base + "mastery." + type.getId() + ".";
+                yml.set(mBase + "level", data.getMasteryLevel(type));
+                yml.set(mBase + "xp", data.getMasteryXp(type));
+            }
         }
         try {
             if (!plugin.getDataFolder().exists()) {

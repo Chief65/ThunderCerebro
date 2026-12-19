@@ -57,21 +57,6 @@ public final class TotemEffectUtil {
     }
 
     private static ItemStack createMedalTotemItem(String tierId, int stage) {
-        if (tierId != null && !"maestro".equalsIgnoreCase(tierId)) {
-            int clampedStage = Math.max(1, Math.min(10, stage));
-            String medalId = String.format("thunder_ranks:medal_%s_%02d", tierId.toLowerCase(), clampedStage + 1);
-            try {
-                Class<?> csClass = Class.forName("dev.lone.itemsadder.api.CustomStack");
-                Object customStack = csClass.getMethod("getInstance", String.class).invoke(null, medalId);
-                if (customStack != null) {
-                    Object stack = csClass.getMethod("getItemStack").invoke(customStack);
-                    if (stack instanceof ItemStack is) {
-                        return is;
-                    }
-                }
-            } catch (Throwable ignored) {
-            }
-        }
-        return new ItemStack(Material.TOTEM_OF_UNDYING);
+        return new ItemStack(Material.NETHER_STAR);
     }
 }

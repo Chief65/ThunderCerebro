@@ -1,0 +1,75 @@
+info:
+  namespace: thunder_levels
+font_images:
+  levels_navbar_next:
+    path: gui/levels_navbar_next
+    scale_ratio: 176
+    y_position: -4
+    symbol: "\uEF06"
+  levels_navbar_both:
+    path: gui/levels_navbar_both
+    scale_ratio: 176
+    y_position: -4
+    symbol: "\uEF07"
+  levels_navbar_prev:
+    path: gui/levels_navbar_prev
+    scale_ratio: 176
+    y_position: -4
+    symbol: "\uEF08"
+items:
+  arrow_back:
+    display_name: "&e← Página Anterior"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/arrow_back.png
+  arrow_next:
+    display_name: "&ePágina Siguiente →"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/arrow_next.png
+  level_unlocked:
+    display_name: "&aNivel Desbloqueado"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/level_unlocked.png
+  level_current:
+    display_name: "&eNivel en Curso"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/level_current.png
+  level_locked:
+    display_name: "&7Nivel Bloqueado"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/level_locked.png
+  level_unlocked_100:
+    display_name: "&aNivel 100 Desbloqueado"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/level_unlocked_100.png
+  level_current_100:
+    display_name: "&eNivel 100 en Curso"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/level_current_100.png
+  level_locked_100:
+    display_name: "&7Nivel 100 Bloqueado"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/level_locked_100.png

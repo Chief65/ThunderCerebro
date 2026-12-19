@@ -4,7 +4,7 @@ main: com.thundermc.jobs.ThunderJobsPlugin
 api-version: '1.21'
 author: 'Sr Ramos & ThunderStudios'
 description: 'Sistema ligero de 3 trabajos con tope diario, racha y BossBar para ThunderMC 1.21.11'
-softdepend: [Vault, PlaceholderAPI]
+softdepend: [Vault, PlaceholderAPI, ItemsAdder, packetevents]
 
 commands:
   trabajos:

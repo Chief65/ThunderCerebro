@@ -1,0 +1,82 @@
+info:
+  namespace: thunder_jobs
+font_images:
+  flowstate_icon:
+    path: item/flowstate_lightning
+    scale_ratio: 8
+    y_position: 8
+    symbol: "\uEC70"
+  jobs_gui_minero:
+    path: gui/jobs_gui_minero
+    scale_ratio: 110
+    y_position: -4
+    symbol: "\uEF01"
+  jobs_gui_cazador:
+    path: gui/jobs_gui_cazador
+    scale_ratio: 110
+    y_position: -4
+    symbol: "\uEF02"
+  jobs_gui_artesano:
+    path: gui/jobs_gui_artesano
+    scale_ratio: 110
+    y_position: -4
+    symbol: "\uEF03"
+  job_icon_cazador:
+    path: cuboide:iconic/essentials_vol1/sword
+    scale_ratio: 9
+    y_position: 8
+    symbol: "\uEF04"
+  job_icon_artesano:
+    path: item/iconic_potion_purple
+    scale_ratio: 9
+    y_position: 8
+    symbol: "\uEF05"
+items:
+  iconic_potion_purple:
+    display_name: "&5Poción Artesano"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/iconic_potion_purple
+  flowstate_lightning:
+    display_name: "&6⚡ Flowstate"
+    resource:
+      material: TOTEM_OF_UNDYING
+      generate: false
+      model_path: item/flowstate_lightning
+  wooden_pickaxe_flame:
+    display_name: "&6Pico de Madera"
+    resource:
+      material: WOODEN_PICKAXE
+      generate: false
+      model_path: item/wooden_pickaxe_flame
+  stone_pickaxe_flame:
+    display_name: "&6Pico de Piedra"
+    resource:
+      material: STONE_PICKAXE
+      generate: false
+      model_path: item/stone_pickaxe_flame
+  iron_pickaxe_flame:
+    display_name: "&6Pico de Hierro"
+    resource:
+      material: IRON_PICKAXE
+      generate: false
+      model_path: item/iron_pickaxe_flame
+  golden_pickaxe_flame:
+    display_name: "&6Pico de Oro"
+    resource:
+      material: GOLDEN_PICKAXE
+      generate: false
+      model_path: item/golden_pickaxe_flame
+  diamond_pickaxe_flame:
+    display_name: "&6Pico de Diamante"
+    resource:
+      material: DIAMOND_PICKAXE
+      generate: false
+      model_path: item/diamond_pickaxe_flame
+  netherite_pickaxe_flame:
+    display_name: "&6Pico de Netherite"
+    resource:
+      material: NETHERITE_PICKAXE
+      generate: false
+      model_path: item/netherite_pickaxe_flame

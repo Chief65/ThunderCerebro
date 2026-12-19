@@ -2,12 +2,17 @@ package com.thundermc.jobs;
 
 import org.bukkit.Chunk;
 import org.bukkit.GameMode;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
+import org.bukkit.Particle;
+import org.bukkit.Sound;
 import org.bukkit.block.Block;
+import org.bukkit.block.BlockFace;
 import org.bukkit.block.BrewingStand;
 import org.bukkit.block.data.Ageable;
 import org.bukkit.enchantments.Enchantment;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Projectile;
@@ -29,10 +34,14 @@ import org.bukkit.inventory.CraftingInventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ThreadLocalRandom;
 
 public class JobListener implements Listener {
 
@@ -40,15 +49,24 @@ public class JobListener implements Listener {
     private final JobManager jobManager;
     private final NamespacedKey spawnerMobKey;
     private final NamespacedKey brewerOwnerKey;
+    private final NamespacedKey eliteTargetKey;
 
     // Mob UUID -> (Player UUID -> Damage dealt)
     private final Map<UUID, Map<UUID, Double>> mobDamageTracker = new HashMap<>();
+    private final Map<UUID, RichVeinTarget> activeRichVeins = new ConcurrentHashMap<>();
+
+    private record RichVeinTarget(String worldName, int x, int y, int z, long expiresAtMs) {
+        boolean matches(Block b) {
+            return b.getX() == x && b.getY() == y && b.getZ() == z && b.getWorld().getName().equals(worldName);
+        }
+    }
 
     public JobListener(ThunderJobsPlugin plugin, JobManager jobManager) {
         this.plugin = plugin;
         this.jobManager = jobManager;
         this.spawnerMobKey = new NamespacedKey(plugin, "spawner_mob");
         this.brewerOwnerKey = new NamespacedKey(plugin, "brewer_owner");
+        this.eliteTargetKey = new NamespacedKey(plugin, "elite_target");
     }
 
     @EventHandler
@@ -58,7 +76,10 @@ public class JobListener implements Listener {
 
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
+        UUID uuid = event.getPlayer().getUniqueId();
         jobManager.removeBossBar(event.getPlayer());
+        activeRichVeins.remove(uuid);
+        jobManager.getCoinEffectManager().clearRichVeinMarker(uuid);
     }
 
     // =========================================================================
@@ -95,7 +116,7 @@ public class JobListener implements Listener {
     // =========================================================================
     // MINERO + ARTESANO (CULTIVOS MADUROS)
     // =========================================================================
-    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onBlockBreak(BlockBreakEvent event) {
         Player player = event.getPlayer();
         if (jobManager.isIgnoreCreative() && player.getGameMode() == GameMode.CREATIVE) return;
@@ -118,7 +139,43 @@ public class JobListener implements Listener {
                 ItemStack hand = player.getInventory().getItemInMainHand();
                 if (hand.containsEnchantment(Enchantment.SILK_TOUCH)) return;
             }
-            jobManager.pay(player, JobType.MINERO, pay, block.getLocation().add(0.5, 0.5, 0.5));
+
+            Location center = block.getLocation().add(0.5, 0.5, 0.5);
+            UUID uuid = player.getUniqueId();
+            RichVeinTarget richVein = activeRichVeins.get(uuid);
+            double specialMult = 1.0;
+            String specialTag = null;
+
+            if (richVein != null && System.currentTimeMillis() <= richVein.expiresAtMs() && richVein.matches(block)) {
+                activeRichVeins.remove(uuid);
+                jobManager.getCoinEffectManager().clearRichVeinMarker(uuid);
+                specialMult = 3.0;
+                specialTag = "<gold>✦ VETA RICA</gold>";
+                player.playSound(player.getLocation(), Sound.ENTITY_FIREWORK_ROCKET_BLAST, 0.7f, 1.4f);
+            } else if ((richVein == null || System.currentTimeMillis() > richVein.expiresAtMs())
+                    && ThreadLocalRandom.current().nextDouble() < 0.06) {
+                Block candidate = findNearbyRichVeinCandidate(block);
+                if (candidate != null) {
+                    activeRichVeins.put(uuid, new RichVeinTarget(
+                            candidate.getWorld().getName(), candidate.getX(), candidate.getY(), candidate.getZ(),
+                            System.currentTimeMillis() + 6000L));
+                    jobManager.getCoinEffectManager().spawnRichVeinMarker(player, candidate);
+                }
+            }
+
+            // Ventaja de Maestría: Auto-Fundición de menas metálicas
+            Material smelted = getSmeltedDrop(type);
+            if (smelted != null) {
+                double autoSmeltChance = jobManager.getAutoSmeltChance(data.getMasteryLevel(JobType.MINERO));
+                if (autoSmeltChance > 0 && ThreadLocalRandom.current().nextDouble() < autoSmeltChance) {
+                    event.setDropItems(false);
+                    block.getWorld().dropItemNaturally(center, new ItemStack(smelted, 1));
+                    player.spawnParticle(Particle.FLAME, center, 8, 0.2, 0.2, 0.2, 0.03);
+                    player.playSound(player.getLocation(), Sound.BLOCK_FURNACE_FIRE_CRACKLE, 0.6f, 1.25f);
+                }
+            }
+
+            jobManager.pay(player, JobType.MINERO, pay, center, specialMult, specialTag);
         } else if (active == JobType.ARTESANO) {
             Double cropPay = jobManager.getArtisanCrops().get(type);
             if (cropPay == null) return;
@@ -126,7 +183,9 @@ public class JobListener implements Listener {
             if (block.getBlockData() instanceof Ageable ageable) {
                 if (ageable.getAge() < ageable.getMaximumAge()) return;
             }
-            jobManager.pay(player, JobType.ARTESANO, cropPay, block.getLocation().add(0.5, 0.5, 0.5));
+            boolean isSpecialOrder = type == jobManager.getArtisanSpecialOrder();
+            jobManager.pay(player, JobType.ARTESANO, cropPay, block.getLocation().add(0.5, 0.5, 0.5),
+                    isSpecialOrder ? 2.0 : 1.0, isSpecialOrder ? "<light_purple>★ PEDIDO</light_purple>" : null);
         }
     }
 
@@ -160,7 +219,7 @@ public class JobListener implements Listener {
         return null;
     }
 
-    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onEntityDeath(EntityDeathEvent event) {
         LivingEntity entity = event.getEntity();
         Map<UUID, Double> damageMap = mobDamageTracker.remove(entity.getUniqueId());
@@ -187,7 +246,41 @@ public class JobListener implements Listener {
             }
         }
 
-        jobManager.pay(killer, JobType.CAZADOR, mobPay, entity.getLocation().add(0.0, 1.0, 0.0));
+        PlayerJobData data = jobManager.getData(killer.getUniqueId());
+        if (data.getActiveJob() != JobType.CAZADOR) return;
+
+        Location loc = entity.getLocation().add(0.0, 1.0, 0.0);
+        String targetOwner = entity.getPersistentDataContainer().get(eliteTargetKey, PersistentDataType.STRING);
+        boolean wasElite = targetOwner != null && targetOwner.equals(killer.getUniqueId().toString());
+        boolean wasFrenzy = !wasElite && data.consumeHunterFrenzy();
+
+        double specialMult = (wasElite || wasFrenzy) ? 2.5 : 1.0;
+        String specialTag = wasElite ? "<red>⚔ ÉLITE</red>" : (wasFrenzy ? "<red>⚔ FRENESÍ</red>" : null);
+
+        if (wasElite || wasFrenzy) {
+            killer.playSound(killer.getLocation(), Sound.ENTITY_WITHER_BREAK_BLOCK, 0.45f, 1.6f);
+        } else if (ThreadLocalRandom.current().nextDouble() < 0.12) {
+            LivingEntity nextTarget = findNearbyWildMob(killer, entity);
+            if (nextTarget != null) {
+                nextTarget.getPersistentDataContainer().set(eliteTargetKey, PersistentDataType.STRING, killer.getUniqueId().toString());
+                jobManager.getCoinEffectManager().spawnEliteHuntCue(killer, nextTarget);
+            } else {
+                data.activateHunterFrenzy(10000L);
+                killer.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 200, 0, false, false, true));
+                killer.spawnParticle(Particle.CRIMSON_SPORE, killer.getLocation().add(0, 1, 0), 18, 0.5, 0.5, 0.5, 0.05);
+                killer.playSound(killer.getLocation(), Sound.BLOCK_BELL_USE, 0.7f, 1.5f);
+                killer.sendMessage(JobManager.color("&c&lCAZADOR &8| &f¡Frenesí de Caza (10s)! Tu próxima baja dará &e&lx2.5 monedas&f."));
+            }
+        }
+
+        // Ventaja de Maestría: Orbes de XP extra
+        double orbChance = jobManager.getBonusOrbChance(data.getMasteryLevel(JobType.CAZADOR));
+        if (orbChance > 0 && ThreadLocalRandom.current().nextDouble() < orbChance) {
+            event.setDroppedExp(event.getDroppedExp() + 3);
+            killer.spawnParticle(Particle.SOUL, loc, 6, 0.3, 0.3, 0.3, 0.03);
+        }
+
+        jobManager.pay(killer, JobType.CAZADOR, mobPay, loc, specialMult, specialTag);
     }
 
     // =========================================================================
@@ -210,8 +303,68 @@ public class JobListener implements Listener {
         }
         if (craftCount <= 0) return;
 
+        PlayerJobData data = jobManager.getData(player.getUniqueId());
+        if (data.getActiveJob() != JobType.ARTESANO) return;
+
+        boolean isSpecialOrder = result.getType() == jobManager.getArtisanSpecialOrder();
+        double doubleChance = jobManager.getDoubleCraftChance(data.getMasteryLevel(JobType.ARTESANO));
+        if (doubleChance > 0 && ThreadLocalRandom.current().nextDouble() < doubleChance) {
+            if (player.getInventory().firstEmpty() != -1) {
+                ItemStack bonus = result.clone();
+                bonus.setAmount(1);
+                player.getInventory().addItem(bonus);
+                player.spawnParticle(Particle.ENCHANT, player.getLocation().add(0, 1.2, 0), 14, 0.4, 0.4, 0.4, 0.4);
+                player.playSound(player.getLocation(), Sound.BLOCK_ENCHANTMENT_TABLE_USE, 0.65f, 1.4f);
+            }
+        }
+
         jobManager.pay(player, JobType.ARTESANO, unitPay * craftCount,
-                player.getEyeLocation().add(player.getLocation().getDirection().multiply(1.1)));
+                player.getEyeLocation().add(player.getLocation().getDirection().multiply(1.1)),
+                isSpecialOrder ? 2.0 : 1.0,
+                isSpecialOrder ? "<light_purple>★ PEDIDO</light_purple>" : null);
+    }
+
+    private Block findNearbyRichVeinCandidate(Block origin) {
+        BlockFace[] faces = {BlockFace.UP, BlockFace.DOWN, BlockFace.NORTH, BlockFace.SOUTH, BlockFace.EAST, BlockFace.WEST};
+        for (int dx = -2; dx <= 2; dx++) {
+            for (int dy = -1; dy <= 2; dy++) {
+                for (int dz = -2; dz <= 2; dz++) {
+                    if (dx == 0 && dy == 0 && dz == 0) continue;
+                    Block b = origin.getRelative(dx, dy, dz);
+                    if (!jobManager.getMinerBlocks().containsKey(b.getType())) continue;
+                    if (b.getChunk().getPersistentDataContainer().has(blockKey(b), PersistentDataType.BYTE)) continue;
+                    for (BlockFace face : faces) {
+                        if (b.getRelative(face).isPassable()) {
+                            return b;
+                        }
+                    }
+                }
+            }
+        }
+        return null;
+    }
+
+    private Material getSmeltedDrop(Material ore) {
+        return switch (ore) {
+            case IRON_ORE, DEEPSLATE_IRON_ORE -> Material.IRON_INGOT;
+            case GOLD_ORE, DEEPSLATE_GOLD_ORE -> Material.GOLD_INGOT;
+            case COPPER_ORE, DEEPSLATE_COPPER_ORE -> Material.COPPER_INGOT;
+            default -> null;
+        };
+    }
+
+    private LivingEntity findNearbyWildMob(Player killer, LivingEntity excluded) {
+        for (Entity e : killer.getNearbyEntities(16.0, 8.0, 16.0)) {
+            if (!(e instanceof LivingEntity le)) continue;
+            if (le.equals(excluded) || le.isDead()) continue;
+            if (!jobManager.getHunterMobs().containsKey(le.getType())) continue;
+            if (jobManager.isIgnoreSpawnerMobs()
+                    && le.getPersistentDataContainer().has(spawnerMobKey, PersistentDataType.BYTE)) {
+                continue;
+            }
+            return le;
+        }
+        return null;
     }
 
     private int calculateMaxShiftCrafts(CraftingInventory inv, ItemStack result) {

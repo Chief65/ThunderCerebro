@@ -9,6 +9,7 @@ public class ThunderJobsPlugin extends JavaPlugin {
 
     private VaultHook vaultHook;
     private JobManager jobManager;
+    private Object flowstatePacketListener;
 
     @Override
     public void onEnable() {
@@ -25,6 +26,17 @@ public class ThunderJobsPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(jobMenu, this);
         getServer().getPluginManager().registerEvents(jobListener, this);
 
+        if (getServer().getPluginManager().getPlugin("packetevents") != null) {
+            try {
+                FlowstateToolListener listener = new FlowstateToolListener(jobManager);
+                com.github.retrooper.packetevents.PacketEvents.getAPI().getEventManager().registerListener(listener);
+                this.flowstatePacketListener = listener;
+                getLogger().info("PacketEvents vinculado para overlay animado de Flowstate en picos.");
+            } catch (Throwable t) {
+                getLogger().warning("No se pudo vincular PacketEvents para overlay de picos: " + t.getMessage());
+            }
+        }
+
         PluginCommand trabajosCmd = getCommand("trabajos");
         if (trabajosCmd != null) {
             trabajosCmd.setExecutor(jobCommands);
@@ -37,12 +49,14 @@ public class ThunderJobsPlugin extends JavaPlugin {
             adminCmd.setTabCompleter(jobCommands);
         }
 
-        // Actualiza BossBar al cambiar el día de ciclo y guarda datos cada 5 minutos
+        // ActionBar estable (cada 2 ticks = 10 FPS en Boost para animación eléctrica + música; cada 20 ticks en normal)
+        final int[] tickCounter = {0};
         Bukkit.getScheduler().runTaskTimer(this, () -> {
+            tickCounter[0]++;
             for (Player online : Bukkit.getOnlinePlayers()) {
-                jobManager.updateBossBar(online);
+                jobManager.tickStableActionBar(online, tickCounter[0]);
             }
-        }, 200L, 600L);
+        }, 2L, 2L);
 
         Bukkit.getScheduler().runTaskTimerAsynchronously(this, () -> {
             jobManager.saveData();
@@ -57,6 +71,13 @@ public class ThunderJobsPlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (flowstatePacketListener != null) {
+            try {
+                com.github.retrooper.packetevents.PacketEvents.getAPI().getEventManager()
+                        .unregisterListener((com.github.retrooper.packetevents.event.PacketListenerCommon) flowstatePacketListener);
+            } catch (Throwable ignored) {
+            }
+        }
         if (jobManager != null) {
             for (Player online : Bukkit.getOnlinePlayers()) {
                 jobManager.removeBossBar(online);

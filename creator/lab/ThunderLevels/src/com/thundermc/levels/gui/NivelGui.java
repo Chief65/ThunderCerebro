@@ -3,10 +3,13 @@ package com.thundermc.levels.gui;
 import com.thundermc.levels.ThunderLevelsPlugin;
 import com.thundermc.levels.manager.LevelManager;
 import com.thundermc.levels.model.PlayerLevelData;
-import com.thundermc.levels.model.Tier;
 import com.thundermc.levels.util.TextUtil;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -23,128 +26,97 @@ import java.util.List;
 
 public class NivelGui implements Listener {
 
-    private static final int[] TIER_SLOTS = {0, 1, 2, 3, 4, 5, 6, 7, 8, 53};
-
+    private static final int LEVELS_PER_PAGE = 45;
     private final ThunderLevelsPlugin plugin;
 
     public NivelGui(ThunderLevelsPlugin plugin) {
         this.plugin = plugin;
     }
 
-    public void open(Player player, int tierIndex) {
+    public void open(Player player, int page) {
         LevelManager lm = plugin.getLevelManager();
-        List<Tier> tiers = lm.getTiers();
-        if (tiers.isEmpty()) return;
-
         PlayerLevelData data = lm.getPlayerData(player.getUniqueId());
-        if (tierIndex < 0 || tierIndex >= tiers.size()) {
-            Tier current = lm.getTierForLevel(data.getLevel());
-            tierIndex = Math.max(0, tiers.indexOf(current));
-        }
-
-        Tier selected = tiers.get(tierIndex);
-        NivelHolder holder = new NivelHolder(tierIndex);
-        Inventory inv = Bukkit.createInventory(holder, 54,
-                TextUtil.legacy("&8Progresión: " + selected.formatLegacy("&l" + selected.name())));
-        holder.setInventory(inv);
-
-        // Background glass
-        ItemStack filler = makeItem(Material.GRAY_STAINED_GLASS_PANE, " ", List.of());
-        for (int i = 0; i < 54; i++) inv.setItem(i, filler);
-
-        // Top row (slots 0..8) + slot 53: Tier selector tabs
-        for (int i = 0; i < Math.min(tiers.size(), TIER_SLOTS.length); i++) {
-            Tier t = tiers.get(i);
-            boolean active = (i == tierIndex);
-            List<String> lore = new ArrayList<>();
-            lore.add("&7Niveles: &f" + t.minLevel() + " - " + t.maxLevel());
-            if (t.ascensionCost() > 0) {
-                lore.add("&7Coste de ascensión: &a$" + lm.formatMoney(t.ascensionCost()));
-            }
-            lore.add("");
-            lore.add(active ? "&e▶ Viendo esta franja" : "&7Clic para ver sus niveles");
-
-            ItemStack tab = makeItem(t.icon(),
-                    t.formatLegacy("&l" + t.name()) + (t.symbol().isEmpty() ? "" : " &f" + t.symbol()),
-                    lore);
-            if (active) {
-                ItemMeta m = tab.getItemMeta();
-                m.setEnchantmentGlintOverride(true);
-                tab.setItemMeta(m);
-            }
-            inv.setItem(TIER_SLOTS[i], tab);
-        }
-
-        // Center 20 level slots (rows 2-4: slots 10..16, 19..25, 28..33)
-        int[] levelSlots = {
-                10, 11, 12, 13, 14, 15, 16,
-                19, 20, 21, 22, 23, 24, 25,
-                28, 29, 30, 31, 32, 33
-        };
+        int maxLevel = lm.getMaxLevel();
+        int maxPage = Math.max(0, (maxLevel - 1) / LEVELS_PER_PAGE);
 
         int playerLvl = data.getLevel();
-        for (int offset = 0; offset < 20 && offset < levelSlots.length; offset++) {
-            int lvl = selected.minLevel() + offset;
-            if (lvl > selected.maxLevel()) break;
+        if (page < 0 || page > maxPage) {
+            page = Math.max(0, Math.min(maxPage, (playerLvl - 1) / LEVELS_PER_PAGE));
+        }
+
+        String navGlyph = (page > 0 && page < maxPage) ? "\uEF07"
+                : (page > 0 ? "\uEF08" : "\uEF06");
+        // Fondo de navbar en fila 5 (176x176 1:1) + retorno -122px (\uED26\uED25\uED24\uED23\uED21) + título centrado
+        Component title = Component.text("\uED23" + navGlyph + "\uED26\uED25\uED24\uED23\uED21", NamedTextColor.WHITE)
+                .append(Component.text("Niveles (" + (page + 1) + "/" + (maxPage + 1) + ")", NamedTextColor.DARK_GRAY));
+
+        NivelHolder holder = new NivelHolder(page);
+        Inventory inv = Bukkit.createInventory(holder, 54, title);
+        holder.setInventory(inv);
+
+        int startLvl = page * LEVELS_PER_PAGE + 1;
+        for (int slot = 0; slot < LEVELS_PER_PAGE; slot++) {
+            int lvl = startLvl + slot;
+            if (lvl > maxLevel) break;
 
             long req = lm.getXpRequired(lvl);
-            Material mat;
+            String state;
             String status;
-            if (lvl < playerLvl || (lvl == lm.getMaxLevel() && playerLvl >= lm.getMaxLevel())) {
-                mat = Material.LIME_STAINED_GLASS_PANE;
-                status = "&a✔ Completado";
+            String titleColor;
+
+            if (lvl < playerLvl || (lvl == maxLevel && playerLvl >= maxLevel)) {
+                state = "unlocked";
+                status = "&a✔ Desbloqueado";
+                titleColor = "&a";
             } else if (lvl == playerLvl) {
-                mat = Material.YELLOW_STAINED_GLASS_PANE;
-                status = "&e▶ Nivel Actual (" + data.getXp() + "/" + req + " XP)";
+                state = "current";
+                status = "&e▶ En curso &8(" + TextUtil.formatCompact(data.getXp()) + "/" + TextUtil.formatCompact(req) + " EXP)";
+                titleColor = "&e";
             } else {
-                mat = Material.RED_STAINED_GLASS_PANE;
-                status = "&c✖ Bloqueado (" + req + " XP requeridos)";
+                state = "locked";
+                status = "&7✖ Bloqueado &8(" + TextUtil.formatCompact(req) + " EXP)";
+                titleColor = "&7";
             }
 
             List<String> lore = new ArrayList<>();
             lore.add(status);
             List<String> rewards = plugin.getConfig().getStringList("level-rewards." + lvl);
             if (!rewards.isEmpty()) {
-                lore.add("&6✦ Incluye recompensa de hito");
+                lore.add("&6✦ Incluye recompensa de nivel");
             }
 
-            String lvlSym = selected.symbolForLevel(lvl);
-            inv.setItem(levelSlots[offset], makeItem(mat,
-                    selected.formatLegacy("&lNivel " + lvl) + (lvlSym.isEmpty() ? "" : " &f" + lvlSym),
-                    lore));
+            Material mat = switch (state) {
+                case "unlocked" -> Material.LIME_STAINED_GLASS_PANE;
+                case "current" -> Material.YELLOW_STAINED_GLASS_PANE;
+                default -> Material.GRAY_STAINED_GLASS_PANE;
+            };
+            ItemStack item = createStackItem(mat, titleColor + "⭐ Nivel " + lvl, lore, lvl, "current".equals(state));
+            inv.setItem(slot, item);
         }
 
-        // Bottom info & Ascension button (slots 48, 49, 50)
-        Tier currentTier = lm.getTierForLevel(playerLvl);
+        // Navbar inferior (Fila 5: slots 45, 49, 53; el resto cubierto por el fondo del texturepack)
+        if (page > 0) {
+            inv.setItem(45, createIaItem(
+                    "thunder_levels:arrow_back",
+                    Material.ARROW,
+                    "&e← Página Anterior",
+                    List.of("&7Ir a la página " + page)));
+        }
+
         long curReq = lm.getXpRequired(playerLvl);
         double pct = curReq <= 0 ? 100.0 : Math.min(100.0, (data.getXp() * 100.0) / curReq);
-
-        String curSym = currentTier != null ? currentTier.symbolForLevel(playerLvl) : "";
-        List<String> infoLore = List.of(
-                "&7Nivel actual: " + (currentTier != null ? currentTier.formatLegacy("&l" + playerLvl) + (curSym.isEmpty() ? "" : " &f" + curSym) : "&f" + playerLvl),
-                "&7Franja: " + (currentTier != null ? currentTier.formatLegacy(currentTier.name()) : "-"),
-                "&7XP: &f" + data.getXp() + " / " + curReq + " &8(" + String.format("%.1f%%", pct) + ")",
+        inv.setItem(49, makeItem(Material.EXPERIENCE_BOTTLE, "&7⭐ &fTu Progreso", List.of(
+                "&7Nivel actual: &7⭐ &f" + playerLvl + "/" + maxLevel,
+                "&7EXP: &8" + TextUtil.formatCompact(data.getXp()) + "/" + TextUtil.formatCompact(curReq) + " &8(" + String.format("%.1f%%", pct) + ")",
                 "&7Progreso: " + TextUtil.progressBar(pct / 100.0, 14)
-        );
-        inv.setItem(48, makeItem(Material.BOOK, "&e&lTu Progreso", infoLore));
+        )));
 
-        if (lm.isAscensionReady(data)) {
-            Tier next = lm.getNextTier(currentTier);
-            String nextName = next != null ? next.formatLegacy("&l" + next.name()) : "";
-            String costStr = next != null ? lm.formatMoney(next.ascensionCost()) : "0";
-            inv.setItem(50, makeItem(Material.NETHER_STAR, "&a&l¡ASCENDER A " + nextName + "&a&l!", List.of(
-                    "&7Has completado la franja " + (currentTier != null ? currentTier.name() : ""),
-                    "&7Coste: &a$" + costStr,
-                    "",
-                    "&e▶ Clic para ascender ahora"
-            )));
-        } else {
-            Tier next = lm.getNextTier(currentTier);
-            String costStr = next != null ? lm.formatMoney(next.ascensionCost()) : "-";
-            inv.setItem(50, makeItem(Material.BARRIER, "&7Ascensión de Franja", List.of(
-                    next == null ? "&dHas alcanzado la franja máxima." : "&7Disponible al completar el nivel &f" + (currentTier != null ? currentTier.maxLevel() : 10),
-                    next == null ? "" : "&7Próximo coste: &a$" + costStr
-            )));
+        if (page < maxPage) {
+            inv.setItem(53, createIaItem(
+                    "thunder_levels:arrow_next",
+                    Material.ARROW,
+                    "&ePágina Siguiente →",
+                    List.of("&7Ir a la página " + (page + 2))));
         }
 
         player.openInventory(inv);
@@ -152,24 +124,70 @@ public class NivelGui implements Listener {
 
     @EventHandler
     public void onClick(InventoryClickEvent e) {
-        if (!(e.getInventory().getHolder() instanceof NivelHolder)) return;
+        if (!(e.getInventory().getHolder() instanceof NivelHolder holder)) return;
         e.setCancelled(true);
         if (!(e.getWhoClicked() instanceof Player player)) return;
 
         int slot = e.getRawSlot();
-        for (int i = 0; i < TIER_SLOTS.length; i++) {
-            if (slot == TIER_SLOTS[i] && i < plugin.getLevelManager().getTiers().size()) {
-                open(player, i);
-                return;
-            }
-        }
+        int maxPage = Math.max(0, (plugin.getLevelManager().getMaxLevel() - 1) / LEVELS_PER_PAGE);
+        int page = holder.getPage();
 
-        if (slot == 50 && plugin.getLevelManager().isAscensionReady(
-                plugin.getLevelManager().getPlayerData(player.getUniqueId()))) {
-            if (plugin.getLevelManager().tryAscend(player)) {
-                open(player, -1);
-            }
+        if (slot == 45 && page > 0) {
+            player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 0.7f, 1.1f);
+            open(player, page - 1);
+        } else if (slot == 53 && page < maxPage) {
+            player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 0.7f, 1.1f);
+            open(player, page + 1);
         }
+    }
+
+    private ItemStack createStackItem(Material mat, String name, List<String> lore, int level, boolean glow) {
+        ItemStack item = new ItemStack(mat);
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null) {
+            meta.displayName(TextUtil.legacy(name));
+            List<Component> colored = new ArrayList<>(lore.size());
+            for (String l : lore) colored.add(TextUtil.legacy(l));
+            meta.lore(colored);
+            meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ENCHANTS);
+            if (glow) {
+                meta.setEnchantmentGlintOverride(true);
+            }
+            if (level <= 99) {
+                meta.setMaxStackSize(99);
+            }
+            item.setItemMeta(meta);
+        }
+        item.setAmount(level <= 99 ? Math.max(1, level) : 1);
+        return item;
+    }
+
+    private ItemStack createIaItem(String iaId, Material fallback, String name, List<String> lore) {
+        ItemStack item = null;
+        try {
+            Class<?> cs = Class.forName("dev.lone.itemsadder.api.CustomStack");
+            Object custom = cs.getMethod("getInstance", String.class).invoke(null, iaId);
+            if (custom != null) {
+                Object raw = cs.getMethod("getItemStack").invoke(custom);
+                if (raw instanceof ItemStack stack && !stack.getType().isAir()) {
+                    item = stack.clone();
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        if (item == null) {
+            return makeItem(fallback, name, lore);
+        }
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null) {
+            meta.displayName(TextUtil.legacy(name));
+            List<Component> colored = new ArrayList<>(lore.size());
+            for (String l : lore) colored.add(TextUtil.legacy(l));
+            meta.lore(colored);
+            meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ENCHANTS);
+            item.setItemMeta(meta);
+        }
+        return item;
     }
 
     private ItemStack makeItem(Material mat, String name, List<String> lore) {
@@ -177,13 +195,9 @@ public class NivelGui implements Listener {
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
             meta.displayName(TextUtil.legacy(name));
-            if (!lore.isEmpty()) {
-                List<net.kyori.adventure.text.Component> comps = new ArrayList<>();
-                for (String l : lore) {
-                    comps.add(TextUtil.legacy(l));
-                }
-                meta.lore(comps);
-            }
+            List<Component> colored = new ArrayList<>(lore.size());
+            for (String l : lore) colored.add(TextUtil.legacy(l));
+            meta.lore(colored);
             meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ENCHANTS);
             item.setItemMeta(meta);
         }
@@ -191,19 +205,24 @@ public class NivelGui implements Listener {
     }
 
     public static class NivelHolder implements InventoryHolder {
-        private final int tierIndex;
-        private Inventory inventory;
+        private final int page;
+        private Inventory inv;
 
-        public NivelHolder(int tierIndex) {
-            this.tierIndex = tierIndex;
+        public NivelHolder(int page) {
+            this.page = page;
         }
 
-        public int getTierIndex() { return tierIndex; }
-        public void setInventory(Inventory inventory) { this.inventory = inventory; }
+        public int getPage() {
+            return page;
+        }
+
+        public void setInventory(Inventory inv) {
+            this.inv = inv;
+        }
 
         @Override
         public @NotNull Inventory getInventory() {
-            return inventory;
+            return inv;
         }
     }
 }

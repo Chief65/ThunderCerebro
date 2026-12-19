@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "minecraft:item/stone_pickaxe",
+    "layer1": "thunder_jobs:item/pickaxe_flame_overlay"
+  }
+}

@@ -1,0 +1,9 @@
+info:
+  namespace: thunder_jobs
+items:
+  thunder_coin:
+    display_name: "&#FEEB00&lMoneda Thunder"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/thunder_coin

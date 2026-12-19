@@ -1,7 +1,12 @@
 package com.thundermc.jobs;
 
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
+import org.bukkit.Sound;
+import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -24,65 +29,283 @@ public class JobMenu implements Listener {
     }
 
     public void open(Player player) {
-        JobMenuHolder holder = new JobMenuHolder();
-        Inventory inv = Bukkit.createInventory(holder, 27, JobManager.color(jobManager.getGuiTitle()));
+        PlayerJobData data = jobManager.getData(player.getUniqueId());
+        JobType previewJob = data.getActiveJob() != null ? data.getActiveJob() : JobType.MINERO;
+        open(player, previewJob);
+    }
+
+    public void open(Player player, JobType previewJob) {
+        PlayerJobData data = jobManager.getData(player.getUniqueId());
+        JobType effectivePreview = previewJob != null ? previewJob
+                : (data.getActiveJob() != null ? data.getActiveJob() : JobType.MINERO);
+
+        String bgGlyph = switch (effectivePreview) {
+            case CAZADOR -> "\uEF02";
+            case ARTESANO -> "\uEF03";
+            default -> "\uEF01";
+        };
+        // Desplazamiento -8px (\uED23) + textura 176x176 (1:1) + retorno -112px a centro (\uED26\uED25\uED24) + título "Trabajos" centrado
+        Component title = Component.text("\uED23" + bgGlyph + "\uED26\uED25\uED24", NamedTextColor.WHITE)
+                .append(Component.text("Trabajos", NamedTextColor.DARK_GRAY));
+
+        JobMenuHolder holder = new JobMenuHolder(effectivePreview);
+        Inventory inv = Bukkit.createInventory(holder, 54, title);
         holder.setInventory(inv);
 
-        ItemStack filler = createItem(Material.BLACK_STAINED_GLASS_PANE, " ", List.of());
-        for (int i = 0; i < 27; i++) {
-            inv.setItem(i, filler);
-        }
-
-        PlayerJobData data = jobManager.getData(player.getUniqueId());
-
-        inv.setItem(11, buildJobItem(JobType.MINERO, data));
-        inv.setItem(13, buildJobItem(JobType.CAZADOR, data));
-        inv.setItem(15, buildJobItem(JobType.ARTESANO, data));
-
-        // Botón info / progreso diario (slot 22)
-        double earned = data.getDailyEarned();
-        double limit = jobManager.getDailyLimit();
-        double remaining = Math.max(0.0, limit - earned);
-        double bonusPct = (jobManager.getStreakMultiplier(data) - 1.0) * 100.0;
-
-        List<String> infoLore = List.of(
-                "&7Trabajo actual: &e" + (data.getActiveJob() != null ? jobManager.getJobDisplayName(data.getActiveJob()) : "Ninguno"),
-                "&7Ganado hoy: &a$" + jobManager.formatMoney(earned) + " &8/ &e$" + jobManager.formatMoney(limit),
-                "&7Restante hoy: &f$" + jobManager.formatMoney(remaining),
-                "&7Racha diaria: &6" + data.getStreak() + " día(s) &8(&a+" + Math.round(bonusPct) + "% velocidad&8)"
-        );
-        inv.setItem(22, createItem(Material.GOLD_INGOT, "&6&lTu Jornada Diaria", infoLore));
-
-        // Botón toggle BossBar (slot 20)
-        String barState = data.isBossBarEnabled() ? "&aActivada" : "&cOculta";
-        inv.setItem(20, createItem(Material.BEACON, "&e&lBossBar de Progreso", List.of(
-                "&7Estado: " + barState,
-                "",
-                "&7▶ Click para mostrar/ocultar"
-        )));
-
-        // Botón salir del trabajo (slot 24)
-        inv.setItem(24, createItem(Material.BARRIER, "&c&lSalir del Trabajo", List.of(
-                "&7Deja tu trabajo actual sin perder",
-                "&7tu progreso ni tu racha diaria.",
-                "",
-                "&c▶ Click para salir"
-        )));
+        // Fila 4 (slots 38, 40, 42): Selector horizontal de los 3 trabajos (con Row 5 debajo como margen azul)
+        inv.setItem(38, buildJobItem(JobType.MINERO, data));
+        inv.setItem(40, buildJobItem(JobType.CAZADOR, data));
+        inv.setItem(42, buildJobItem(JobType.ARTESANO, data));
 
         player.openInventory(inv);
     }
 
     private ItemStack buildJobItem(JobType job, PlayerJobData data) {
         boolean isCurrent = data.getActiveJob() == job;
-        String name = (isCurrent ? "&a✔ " : "&e") + "&l" + jobManager.getJobDisplayName(job);
-        List<String> lore = new ArrayList<>();
-        lore.add("&8ᴛʀᴀʙᴀᴊᴏ");
-        lore.add("");
-        lore.addAll(jobManager.getJobDescription(job));
-        lore.add("");
-        lore.add(isCurrent ? "&a▶ Actualmente trabajando aquí" : "&7▶ Click para elegir este trabajo");
+        int level = data.getMasteryLevel(job);
+        double xp = data.getMasteryXp(job);
+        double req = PlayerJobData.getXpRequiredForLevel(level);
+        double remainingXp = Math.max(0.0, req - xp);
+        int workers = jobManager.getWorkersCount(job);
 
-        return createItem(jobManager.getJobIcon(job), name, lore);
+        String titleColor = switch (job) {
+            case MINERO -> "&6&lMINERO";
+            case CAZADOR -> "&2&lCAZADOR";
+            case ARTESANO -> "&5&lARTESANO";
+        };
+
+        List<String> lore = new ArrayList<>();
+        switch (job) {
+            case MINERO -> {
+                lore.add("&b• Gana dinero minando");
+                lore.add("&b  minerales y piedras");
+            }
+            case CAZADOR -> {
+                lore.add("&b• Gana dinero cazando");
+                lore.add("&b  monstruos y criaturas");
+            }
+            case ARTESANO -> {
+                lore.add("&b• Gana dinero preparando");
+                lore.add("&b  pociones, equipo y cultivos");
+            }
+        }
+        lore.add("");
+        lore.add("&8• &7Rango: &f" + PlayerJobData.formatRankAndRoman(level));
+        lore.add("&8• &7Trabajadores: &f" + workers);
+        lore.add("&8• &7Nivel: &f" + Math.min(level, 50) + "/50");
+        lore.add("&8• &7PO: &f" + Math.round(xp) + "/" + Math.round(req) + " &a(+" + Math.round(remainingXp) + ")");
+        lore.add("");
+        lore.add("&8• &7Progreso:");
+        lore.add(buildPillProgressBar(xp / Math.max(1.0, req), 10));
+        lore.add("");
+        lore.add(isCurrent ? "&eCLICK IZQ. PARA SALIR DEL TRABAJO" : "&eCLICK IZQ. PARA UNIRTE AL TRABAJO");
+        lore.add("&bClick derecho para ver Maestría");
+
+        ItemStack baseIcon = createJobIconStack(job);
+        ItemMeta meta = baseIcon.getItemMeta();
+        if (meta != null) {
+            meta.setDisplayName(JobManager.color(titleColor));
+            List<String> colored = new ArrayList<>(lore.size());
+            for (String line : lore) {
+                colored.add(JobManager.color(line));
+            }
+            meta.setLore(colored);
+            meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ENCHANTS);
+            if (isCurrent) {
+                meta.addEnchant(Enchantment.UNBREAKING, 1, true);
+            }
+            baseIcon.setItemMeta(meta);
+        }
+        return baseIcon;
+    }
+
+    private ItemStack createJobIconStack(JobType job) {
+        if (job == JobType.ARTESANO) {
+            try {
+                Class<?> cs = Class.forName("dev.lone.itemsadder.api.CustomStack");
+                Object stack = cs.getMethod("getInstance", String.class).invoke(null, "thunder_jobs:iconic_potion_purple");
+                if (stack != null) {
+                    ItemStack iaItem = (ItemStack) cs.getMethod("getItemStack").invoke(stack);
+                    if (iaItem != null && !iaItem.getType().isAir()) {
+                        return iaItem.clone();
+                    }
+                }
+            } catch (Exception ignored) {
+            }
+            return new ItemStack(Material.POTION);
+        }
+
+        String modelId = job == JobType.MINERO
+                ? "ommited_diseno_20261205:cuboide/item/ia_auto/iconic_pickaxe"
+                : "ommited_diseno_20261205:cuboide/item/ia_auto/iconic_sword";
+        ItemStack item = new ItemStack(Material.PAPER);
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null) {
+            NamespacedKey key = NamespacedKey.fromString(modelId);
+            if (key != null) {
+                try {
+                    ItemMeta.class.getMethod("setItemModel", NamespacedKey.class).invoke(meta, key);
+                    item.setItemMeta(meta);
+                    return item;
+                } catch (Exception ignored) {
+                }
+            }
+        }
+        return new ItemStack(jobManager.getJobIcon(job));
+    }
+
+    private String buildPillProgressBar(double ratio, int segments) {
+        int filled = (int) Math.round(Math.max(0.0, Math.min(1.0, ratio)) * segments);
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < segments; i++) {
+            sb.append(i < filled ? "&a■" : "&7■");
+        }
+        return sb.toString();
+    }
+
+    private static final int[] MASTERY_NODE_LEVELS = {1, 5, 10, 11, 15, 20, 21, 25, 30, 31, 40, 41, 50, 51};
+    private static final int[] MASTERY_NODE_SLOTS = {19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34};
+
+    public void openMastery(Player player, JobType job) {
+        MasteryMenuHolder holder = new MasteryMenuHolder(job);
+        Inventory inv = Bukkit.createInventory(holder, 54, JobManager.color("&0&l|&r &0Maestría » &8" + jobManager.getJobDisplayName(job)));
+        holder.setInventory(inv);
+
+        ItemStack filler = createItem(Material.BLACK_STAINED_GLASS_PANE, " ", List.of());
+        for (int i = 0; i < 54; i++) {
+            inv.setItem(i, filler);
+        }
+
+        PlayerJobData data = jobManager.getData(player.getUniqueId());
+
+        // Tabs de trabajos (slots 2, 4, 6)
+        JobType[] jobs = JobType.values();
+        int[] tabSlots = {2, 4, 6};
+        for (int i = 0; i < jobs.length; i++) {
+            JobType t = jobs[i];
+            boolean selected = t == job;
+            int lvl = data.getMasteryLevel(t);
+            ItemStack tab = createItem(jobManager.getJobIcon(t),
+                    (selected ? "&a✔ " : "&e") + "&l" + jobManager.getJobDisplayName(t)
+                            + " &8[&f" + PlayerJobData.getRankSymbol(lvl) + " &" + PlayerJobData.getRankColorStart(lvl) + PlayerJobData.formatRankAndRoman(lvl) + "&8]",
+                    List.of(
+                            "&7Nivel actual: &f" + PlayerJobData.getRankSymbol(lvl) + " &" + PlayerJobData.getRankColorStart(lvl) + PlayerJobData.formatRankAndRoman(lvl) + " &8(" + Math.min(lvl, 50) + "/50)",
+                            "",
+                            selected ? "&a▶ Viendo esta maestría" : "&7▶ Click para ver"
+                    ));
+            if (selected) {
+                addGlint(tab);
+            }
+            inv.setItem(tabSlots[i], tab);
+        }
+
+        // Resumen del progreso (slot 13)
+        int curLvl = data.getMasteryLevel(job);
+        double curXp = data.getMasteryXp(job);
+        double reqXp = PlayerJobData.getXpRequiredForLevel(curLvl);
+        String xpBar = buildXpBar(curXp / Math.max(1.0, reqXp), 12);
+        String rankRoman = PlayerJobData.formatRankAndRoman(curLvl);
+        String sym = PlayerJobData.getRankSymbol(curLvl);
+        String cStart = PlayerJobData.getRankColorStart(curLvl);
+        inv.setItem(13, createItem(Material.EXPERIENCE_BOTTLE,
+                "&b&lMaestría de " + jobManager.getJobDisplayName(job),
+                List.of(
+                        "&7Rango de Oficio: &f" + sym + " &" + cStart + rankRoman + " &8(" + Math.min(curLvl, 50) + "/50)",
+                        "&7Puntos de Oficio: &b" + Math.round(curXp) + " &8/ &f" + Math.round(reqXp) + " PO &8[" + xpBar + "&8]",
+                        "&7Ventaja activa: &a" + formatPerkDescription(job, curLvl),
+                        "",
+                        "&8Al completar los 50 niveles: &f" + PlayerJobData.getRankSymbol(51) + " &#9B5DE5Amatista &8(&a+$25,000 &7+ &b1,000 XP&8)"
+                )));
+
+        // Pista de niveles y recompensas (14 nodos)
+        boolean nextHighlighted = false;
+        for (int i = 0; i < MASTERY_NODE_LEVELS.length; i++) {
+            int nodeLvl = MASTERY_NODE_LEVELS[i];
+            int slot = MASTERY_NODE_SLOTS[i];
+            boolean unlocked = curLvl >= nodeLvl;
+            boolean isNext = !unlocked && !nextHighlighted;
+            if (isNext) nextHighlighted = true;
+
+            Material mat = unlocked ? Material.LIME_STAINED_GLASS_PANE
+                    : (isNext ? Material.GOLD_BLOCK : Material.GRAY_STAINED_GLASS_PANE);
+            String prefix = unlocked ? "&a✔ " : (isNext ? "&6▶ " : "&7✖ ");
+            String status = unlocked ? "&aDesbloqueado" : (isNext ? "&eSiguiente objetivo" : "&8Bloqueado");
+
+            List<String> nodeLore = new ArrayList<>();
+            nodeLore.add("&7Estado: " + status);
+            nodeLore.add("&7Recompensa: &f" + formatPerkDescription(job, nodeLvl));
+            if (nodeLvl == 51) {
+                nodeLore.add("&d✦ Maestría Final: &a+$25,000 &7+ &b+1,000 XP &7+ Anuncio global");
+            }
+            String displayNum = nodeLvl == 51 ? "Final" : String.valueOf(nodeLvl);
+            ItemStack node = createItem(mat,
+                    prefix + "&f" + PlayerJobData.getRankSymbol(nodeLvl) + " &" + PlayerJobData.getRankColorStart(nodeLvl) + "&l" + PlayerJobData.formatRankAndRoman(nodeLvl) + " &8(" + displayNum + ")",
+                    nodeLore);
+            if (unlocked && nodeLvl >= 10) {
+                addGlint(node);
+            }
+            inv.setItem(slot, node);
+        }
+
+        // Volver (slot 49)
+        inv.setItem(49, createItem(Material.ARROW, "&e← Volver a Trabajos", List.of("&7Regresa al menú principal")));
+        player.openInventory(inv);
+    }
+
+    private String formatPerkDescription(JobType job, int level) {
+        return switch (job) {
+            case MINERO -> Math.round(jobManager.getAutoSmeltChance(level) * 100.0) + "% Auto-Fundición de menas";
+            case CAZADOR -> Math.round(jobManager.getBonusOrbChance(level) * 100.0) + "% Orbes de XP extra (+3 XP)";
+            case ARTESANO -> Math.round(jobManager.getDoubleCraftChance(level) * 100.0) + "% Craft Doble (+1 ítem)";
+        };
+    }
+
+    private String buildXpBar(double ratio, int length) {
+        int filled = (int) Math.round(Math.max(0.0, Math.min(1.0, ratio)) * length);
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < length; i++) {
+            sb.append(i < filled ? "&b|" : "&7|");
+        }
+        return sb.toString();
+    }
+
+    private void addGlint(ItemStack item) {
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null) {
+            meta.addEnchant(Enchantment.UNBREAKING, 1, true);
+            meta.addItemFlags(ItemFlag.HIDE_ENCHANTS);
+            item.setItemMeta(meta);
+        }
+    }
+
+    private ItemStack createModelItem(String modelId, Material fallback, String title, List<String> loreLines) {
+        ItemStack base = new ItemStack(Material.PAPER);
+        ItemMeta meta = base.getItemMeta();
+        boolean applied = false;
+        if (meta != null) {
+            NamespacedKey key = NamespacedKey.fromString(modelId);
+            if (key != null) {
+                try {
+                    ItemMeta.class.getMethod("setItemModel", NamespacedKey.class).invoke(meta, key);
+                    applied = true;
+                } catch (Exception ignored) {
+                }
+            }
+        }
+        if (!applied) {
+            return createItem(fallback, title, loreLines);
+        }
+        meta.setDisplayName(JobManager.color(title));
+        if (!loreLines.isEmpty()) {
+            List<String> lore = new ArrayList<>(loreLines.size());
+            for (String line : loreLines) {
+                lore.add(JobManager.color(line));
+            }
+            meta.setLore(lore);
+        }
+        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ENCHANTS);
+        base.setItemMeta(meta);
+        return base;
     }
 
     private ItemStack createItem(Material mat, String title, List<String> loreLines) {
@@ -105,48 +328,84 @@ public class JobMenu implements Listener {
 
     @EventHandler
     public void onMenuClick(InventoryClickEvent event) {
+        if (event.getInventory().getHolder() instanceof MasteryMenuHolder masteryHolder) {
+            event.setCancelled(true);
+            if (!(event.getWhoClicked() instanceof Player player)) return;
+            switch (event.getRawSlot()) {
+                case 2 -> openMastery(player, JobType.MINERO);
+                case 4 -> openMastery(player, JobType.CAZADOR);
+                case 6 -> openMastery(player, JobType.ARTESANO);
+                case 49 -> open(player);
+                default -> {
+                }
+            }
+            return;
+        }
+
         if (!(event.getInventory().getHolder() instanceof JobMenuHolder)) return;
         event.setCancelled(true);
         if (!(event.getWhoClicked() instanceof Player player)) return;
 
         int slot = event.getRawSlot();
+        boolean rightClick = event.isRightClick();
+        PlayerJobData data = jobManager.getData(player.getUniqueId());
+
         switch (slot) {
-            case 11 -> {
-                jobManager.setJob(player, JobType.MINERO);
-                open(player);
-            }
-            case 13 -> {
-                jobManager.setJob(player, JobType.CAZADOR);
-                open(player);
-            }
-            case 15 -> {
-                jobManager.setJob(player, JobType.ARTESANO);
-                open(player);
-            }
-            case 20 -> {
-                boolean enabled = jobManager.toggleBossBar(player);
-                player.sendMessage(JobManager.color("&6&lTRABAJOS &8| &7BossBar " + (enabled ? "&aactivada" : "&coculta") + "&7."));
-                open(player);
-            }
-            case 24 -> {
-                jobManager.setJob(player, null);
-                open(player);
-            }
+            case 38 -> handleJobSlotClick(player, data, JobType.MINERO, rightClick);
+            case 40 -> handleJobSlotClick(player, data, JobType.CAZADOR, rightClick);
+            case 42 -> handleJobSlotClick(player, data, JobType.ARTESANO, rightClick);
             default -> {
             }
         }
     }
 
-    private static final class JobMenuHolder implements InventoryHolder {
+    private void handleJobSlotClick(Player player, PlayerJobData data, JobType job, boolean rightClick) {
+        if (rightClick) {
+            openMastery(player, job);
+            return;
+        }
+        if (data.getActiveJob() == job) {
+            jobManager.setJob(player, null);
+            open(player, job);
+        } else {
+            jobManager.setJob(player, job);
+            open(player, job);
+        }
+    }
+
+    private static final class MasteryMenuHolder implements InventoryHolder {
+        private final JobType job;
         private Inventory inventory;
 
-        void setInventory(Inventory inventory) {
-            this.inventory = inventory;
+        private MasteryMenuHolder(JobType job) {
+            this.job = job;
         }
 
         @Override
         public Inventory getInventory() {
             return inventory;
+        }
+
+        public void setInventory(Inventory inventory) {
+            this.inventory = inventory;
+        }
+    }
+
+    private static final class JobMenuHolder implements InventoryHolder {
+        private final JobType previewJob;
+        private Inventory inventory;
+
+        private JobMenuHolder(JobType previewJob) {
+            this.previewJob = previewJob;
+        }
+
+        @Override
+        public Inventory getInventory() {
+            return inventory;
+        }
+
+        public void setInventory(Inventory inventory) {
+            this.inventory = inventory;
         }
     }
 }
