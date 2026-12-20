@@ -14,6 +14,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
+import java.util.Locale;
 
 public class AdminCommand implements CommandExecutor, TabCompleter {
 
@@ -54,7 +55,7 @@ public class AdminCommand implements CommandExecutor, TabCompleter {
 
         PlayerLevelData data = plugin.getLevelManager().getPlayerData(target.getUniqueId());
 
-        switch (args[0].toLowerCase()) {
+        switch (args[0].toLowerCase(Locale.ROOT)) {
             case "info" -> {
                 Tier tier = plugin.getLevelManager().getTierForLevel(data.getLevel());
                 long req = plugin.getLevelManager().getXpRequired(data.getLevel());
@@ -64,21 +65,54 @@ public class AdminCommand implements CommandExecutor, TabCompleter {
                         + " &8| &7XP: &f" + data.getXp() + "/" + req));
             }
             case "setlevel" -> {
-                if (args.length < 3) return true;
-                int lvl = Math.max(1, Math.min(plugin.getLevelManager().getMaxLevel(), Integer.parseInt(args[2])));
+                if (args.length < 3) {
+                    sender.sendMessage(TextUtil.legacy("&cUso: /tl setlevel <jugador> <nivel>"));
+                    return true;
+                }
+                int parsed;
+                try {
+                    parsed = Integer.parseInt(args[2]);
+                } catch (NumberFormatException e) {
+                    sender.sendMessage(TextUtil.legacy("&cNivel inválido: &f" + args[2]));
+                    return true;
+                }
+                int lvl = Math.max(1, Math.min(plugin.getLevelManager().getMaxLevel(), parsed));
                 data.setLevel(lvl);
                 data.setXp(0L);
                 sender.sendMessage(TextUtil.legacy(plugin.getPrefix() + "&aNivel de &f" + target.getName() + " &afijado a &e" + lvl));
             }
             case "addxp" -> {
-                if (args.length < 3) return true;
-                long amt = Long.parseLong(args[2]);
+                if (args.length < 3) {
+                    sender.sendMessage(TextUtil.legacy("&cUso: /tl addxp <jugador> <cantidad>"));
+                    return true;
+                }
+                long amt;
+                try {
+                    amt = Long.parseLong(args[2]);
+                } catch (NumberFormatException e) {
+                    sender.sendMessage(TextUtil.legacy("&cCantidad de XP inválida: &f" + args[2]));
+                    return true;
+                }
+                if (amt <= 0) {
+                    sender.sendMessage(TextUtil.legacy("&cLa cantidad de XP debe ser mayor a 0."));
+                    return true;
+                }
                 plugin.getLevelManager().addXp(target, amt);
                 sender.sendMessage(TextUtil.legacy(plugin.getPrefix() + "&aAñadidos &e" + amt + " XP &aa &f" + target.getName()));
             }
             case "setxp" -> {
-                if (args.length < 3) return true;
-                long amt = Math.max(0L, Long.parseLong(args[2]));
+                if (args.length < 3) {
+                    sender.sendMessage(TextUtil.legacy("&cUso: /tl setxp <jugador> <cantidad>"));
+                    return true;
+                }
+                long amt;
+                try {
+                    amt = Long.parseLong(args[2]);
+                } catch (NumberFormatException e) {
+                    sender.sendMessage(TextUtil.legacy("&cCantidad de XP inválida: &f" + args[2]));
+                    return true;
+                }
+                amt = Math.max(0L, amt);
                 data.setXp(amt);
                 sender.sendMessage(TextUtil.legacy(plugin.getPrefix() + "&aXP de &f" + target.getName() + " &afijada a &e" + amt));
             }

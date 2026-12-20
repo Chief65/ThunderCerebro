@@ -1,17 +1,41 @@
 # ========================================================
-# ThunderMounts - Configuración de Corceles y Monturas
+# ThunderMounts v2.0.0 - Progresion 1-30 & Showroom 3D
 # Servidor: ThunderMC (1.21.11)
 # ========================================================
 
 settings:
-  max-stamina-seconds: 3600  # 1 hora de estamina
-  cooldown-seconds: 3600     # 1 hora de descanso tras agotarse
+  max-stamina-seconds: 3600
+  cooldown-seconds: 1800
+  death-cooldown-seconds: 30
   stamina-actionbar: true
 
+economy:
+  # ID exacto de la moneda en ThunderCurrencys para comprar skins en el Showroom 3D
+  sapphires-currency-id: "zafiros"
+
+progression:
+  # Coste Vault para subir de nivel: base + (n-1)*step + (n-1)^2 * quad
+  upgrade-cost-base: 1000.0
+  upgrade-cost-step: 650.0
+  upgrade-cost-quad: 85.0
+
+showroom:
+  # Usa /montura admin setshowroom y /montura admin setviewer dentro del juego para reubicar
+  world: "SpawnBrutal"
+  platform:
+    x: -15.5
+    y: 85.0
+    z: 0.5
+  viewer:
+    x: -21.5
+    y: 85.0
+    z: 0.5
+    yaw: -90.0
+    pitch: 6.0
+
 messages:
-  prefix: "&8[&6&lMonturas&8] &r"
-  spawned: "&aHas montado a tu &f%mount%&a."
-  despawned: "&eHas guardado a tu corcel."
-  exhausted: "&c&l¡Tu corcel se ha agotado! &7Necesita descansar 1 hora antes de volver a ser invocado."
-  in-cooldown: "&cTus corceles están descansando. Podrás usarlos en &e%time%&c."
-  already-active: "&cYa tienes un corcel activo."
+  prefix: "&#FEEB00&lMONTURAS &8| &r"
+  spawned: "&aHas invocado a tu &f%mount% &8(&eNv.%level%&8)&a."
+  despawned: "&7Has guardado a tu corcel."
+  exhausted: "&c&l¡Tu corcel se ha agotado! &7Necesita descansar antes de volver a cabalgar."
+  in-cooldown: "&cTu corcel está descansando. Podrás invocarlo en &e%time%&c."

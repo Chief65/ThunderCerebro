@@ -10,7 +10,9 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.List;
 import java.util.UUID;
 
 public class LevelDatabase {
@@ -22,7 +24,7 @@ public class LevelDatabase {
         this.plugin = plugin;
     }
 
-    public void init() throws SQLException {
+    public synchronized void init() throws SQLException {
         File dbFile = new File(plugin.getDataFolder(), "levels.db");
         if (!dbFile.getParentFile().exists()) {
             dbFile.getParentFile().mkdirs();
@@ -31,6 +33,7 @@ public class LevelDatabase {
         try (Statement st = connection.createStatement()) {
             st.execute("PRAGMA journal_mode=WAL;");
             st.execute("PRAGMA synchronous=NORMAL;");
+            st.execute("PRAGMA busy_timeout=5000;");
             st.execute("""
                     CREATE TABLE IF NOT EXISTS player_levels (
                         uuid TEXT PRIMARY KEY,
@@ -41,7 +44,7 @@ public class LevelDatabase {
         }
     }
 
-    public PlayerLevelData loadPlayer(UUID uuid) {
+    public synchronized PlayerLevelData loadPlayer(UUID uuid) {
         if (connection == null) return new PlayerLevelData(uuid, 1, 0L);
         String sql = "SELECT level, xp FROM player_levels WHERE uuid = ?";
         try (PreparedStatement ps = connection.prepareStatement(sql)) {
@@ -73,33 +76,52 @@ public class LevelDatabase {
     }
 
     public synchronized void saveBatch(Collection<PlayerLevelData> list) {
-        if (connection == null || list.isEmpty()) return;
+        if (connection == null || list == null || list.isEmpty()) return;
+        List<PlayerLevelData> dirtyList = new ArrayList<>();
+        for (PlayerLevelData data : list) {
+            if (data != null && data.isDirty()) {
+                dirtyList.add(data);
+            }
+        }
+        if (dirtyList.isEmpty()) return;
+
         String sql = "INSERT INTO player_levels (uuid, level, xp) VALUES (?, ?, ?) " +
                 "ON CONFLICT(uuid) DO UPDATE SET level = excluded.level, xp = excluded.xp;";
         try {
             connection.setAutoCommit(false);
             try (PreparedStatement ps = connection.prepareStatement(sql)) {
-                for (PlayerLevelData data : list) {
-                    if (!data.isDirty()) continue;
+                for (PlayerLevelData data : dirtyList) {
                     ps.setString(1, data.getUuid().toString());
                     ps.setInt(2, data.getLevel());
                     ps.setLong(3, data.getXp());
                     ps.addBatch();
-                    data.clearDirty();
                 }
                 ps.executeBatch();
             }
             connection.commit();
-            connection.setAutoCommit(true);
+            for (PlayerLevelData data : dirtyList) {
+                data.clearDirty();
+            }
         } catch (SQLException e) {
             plugin.getLogger().warning("Error en saveBatch: " + e.getMessage());
-            try { connection.setAutoCommit(true); } catch (SQLException ignored) {}
+            try {
+                connection.rollback();
+            } catch (SQLException ignored) {
+            }
+        } finally {
+            try {
+                connection.setAutoCommit(true);
+            } catch (SQLException ignored) {
+            }
         }
     }
 
-    public void close() {
+    public synchronized void close() {
         if (connection != null) {
-            try { connection.close(); } catch (SQLException ignored) {}
+            try {
+                connection.close();
+            } catch (SQLException ignored) {
+            }
             connection = null;
         }
     }

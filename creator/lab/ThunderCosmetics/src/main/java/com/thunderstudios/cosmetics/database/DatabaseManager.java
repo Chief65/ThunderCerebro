@@ -130,16 +130,18 @@ public class DatabaseManager {
         if (cosmetics == null || !cosmetics.isDirty()) {
             return CompletableFuture.completedFuture(null);
         }
-        return CompletableFuture.runAsync(() -> savePlayerInternal(cosmetics), dbExecutor);
+        // Capturar snapshot inmutable y limpiar dirty ANTES de despachar al hilo async para evitar lost-updates
+        PlayerCosmetics.Snapshot snap = cosmetics.captureSnapshotAndResetDirty();
+        return CompletableFuture.runAsync(() -> saveSnapshotInternal(snap), dbExecutor);
     }
 
     public synchronized void savePlayerSync(PlayerCosmetics cosmetics) {
         if (cosmetics == null || !cosmetics.isDirty()) return;
-        savePlayerInternal(cosmetics);
+        PlayerCosmetics.Snapshot snap = cosmetics.captureSnapshotAndResetDirty();
+        saveSnapshotInternal(snap);
     }
 
-    private synchronized void savePlayerInternal(PlayerCosmetics cosmetics) {
-        if (!cosmetics.isDirty()) return;
+    private synchronized void saveSnapshotInternal(PlayerCosmetics.Snapshot snap) {
         String upsert = """
             INSERT INTO cosmetics_players (uuid, active_tag, active_nickcolor, active_chatcolor, active_chat_shadow, active_chat_formats, active_glow, active_aura, active_pet, active_trail, active_join_message)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
@@ -158,22 +160,21 @@ public class DatabaseManager {
         try {
             Connection conn = getConnection();
             try (PreparedStatement ps = conn.prepareStatement(upsert)) {
-                ps.setString(1, cosmetics.getUuid().toString());
-                ps.setString(2, cosmetics.getActiveTag());
-                ps.setString(3, cosmetics.getActiveNickColor());
-                ps.setString(4, cosmetics.getActiveChatColor());
-                ps.setString(5, cosmetics.getActiveChatShadow());
-                ps.setString(6, cosmetics.getSerializedChatFormats());
-                ps.setString(7, cosmetics.getActiveGlowColor());
-                ps.setString(8, cosmetics.getActiveAuraId());
-                ps.setString(9, cosmetics.getActivePetId());
-                ps.setString(10, cosmetics.getActiveTrailId());
-                ps.setString(11, cosmetics.getActiveJoinMessageId());
+                ps.setString(1, snap.uuid().toString());
+                ps.setString(2, snap.activeTag());
+                ps.setString(3, snap.activeNickColor());
+                ps.setString(4, snap.activeChatColor());
+                ps.setString(5, snap.activeChatShadow());
+                ps.setString(6, snap.serializedChatFormats());
+                ps.setString(7, snap.activeGlowColor());
+                ps.setString(8, snap.activeAuraId());
+                ps.setString(9, snap.activePetId());
+                ps.setString(10, snap.activeTrailId());
+                ps.setString(11, snap.activeJoinMessageId());
                 ps.executeUpdate();
-                cosmetics.setDirty(false);
             }
         } catch (SQLException e) {
-            plugin.getLogger().log(Level.WARNING, "Error al guardar cosmeticos para " + cosmetics.getUuid(), e);
+            plugin.getLogger().log(Level.WARNING, "Error al guardar cosmeticos para " + snap.uuid(), e);
         }
     }
 

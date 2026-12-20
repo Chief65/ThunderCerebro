@@ -23,7 +23,7 @@ glows:
     permission: "thundercosmetics.aura.yellow"
     description:
       - "&7Rodea tu cuerpo con un brillo"
-      - "&7solar cÃ¡lido y elÃ©ctrico."
+      - "&7solar cálido y eléctrico."
   gold:
     name: "Glow Dorada"
     potion-color: "#FFAA00"
@@ -38,24 +38,24 @@ glows:
     quality: "RARA"
     permission: "thundercosmetics.aura.orange"
     description:
-      - "&7Un contorno vibrante de energÃ­a"
-      - "&7Ã¡mbar alrededor de tu avatar."
+      - "&7Un contorno vibrante de energía"
+      - "&7ámbar alrededor de tu avatar."
   red:
     name: "Glow Roja"
     potion-color: "#FF5555"
     quality: "RARA"
     permission: "thundercosmetics.aura.red"
     description:
-      - "&7Proyecta un halo carmesÃ­ intenso"
+      - "&7Proyecta un halo carmesí intenso"
       - "&7que impone presencia."
   dark_red:
-    name: "Glow CarmesÃ­ Oscuro"
+    name: "Glow Carmesí Oscuro"
     potion-color: "#AA0000"
     quality: "EPICA"
     permission: "thundercosmetics.aura.dark_red"
     description:
-      - "&7Un resplandor rubÃ­ profundo"
-      - "&7cargado de energÃ­a oscura."
+      - "&7Un resplandor rubí profundo"
+      - "&7cargado de energía oscura."
   blue:
     name: "Glow Azul"
     potion-color: "#5555FF"
@@ -63,7 +63,7 @@ glows:
     permission: "thundercosmetics.aura.blue"
     description:
       - "&7Envuelve tu silueta en un"
-      - "&7brillo azul elÃ©ctrico clÃ¡sico."
+      - "&7brillo azul eléctrico clásico."
   dark_blue:
     name: "Glow Azul Marino"
     potion-color: "#0000AA"
@@ -87,7 +87,7 @@ glows:
     permission: "thundercosmetics.aura.dark_aqua"
     description:
       - "&7Un contorno turquesa sereno"
-      - "&7inspirado en el ocÃ©ano."
+      - "&7inspirado en el océano."
   green:
     name: "Glow Verde"
     potion-color: "#55FF55"
@@ -103,7 +103,7 @@ glows:
     permission: "thundercosmetics.aura.dark_green"
     description:
       - "&7Un halo verde profundo de"
-      - "&7energÃ­a natural."
+      - "&7energía natural."
   light_purple:
     name: "Glow Rosa"
     potion-color: "#FF55FF"
@@ -118,7 +118,7 @@ glows:
     quality: "EPICA"
     permission: "thundercosmetics.aura.dark_purple"
     description:
-      - "&7Un resplandor amatista mÃ­stico"
+      - "&7Un resplandor amatista místico"
       - "&7alrededor de tu personaje."
   gray:
     name: "Glow Plateada"
@@ -126,32 +126,32 @@ glows:
     quality: "SUPER"
     permission: "thundercosmetics.aura.gray"
     description:
-      - "&7Un contorno metÃ¡lico discreto"
+      - "&7Un contorno metálico discreto"
       - "&7y elegante en tono plata."
   dark_gray:
-    name: "Glow CarbÃ³n"
+    name: "Glow Carbón"
     potion-color: "#555555"
     quality: "RARA"
     permission: "thundercosmetics.aura.dark_gray"
     description:
-      - "&7Una silueta sombrÃ­a y sobria"
+      - "&7Una silueta sombría y sobria"
       - "&7de color gris grafito."
   black:
-    name: "Glow VacÃ­o"
+    name: "Glow Vacío"
     potion-color: "#111111"
     quality: "MITICA"
     permission: "thundercosmetics.aura.black"
     description:
       - "&7Dibuja un contorno negro puro"
-      - "&7extraÃ­do del mismÃ­simo vacÃ­o."
+      - "&7extraído del mismísimo vacío."
   rainbow:
-    name: "Glow ArcoÃ­ris"
+    name: "Glow Arcoíris"
     potion-color: "#FF4BFF"
     quality: "DIVINA"
     animated: true
     permission: "thundercosmetics.aura.rainbow"
     description:
-      - "&7Cambia dinÃ¡micamente entre todos"
+      - "&7Cambia dinámicamente entre todos"
       - "&7los colores del espectro."
   flashing:
     name: "Glow Parpadeante"
@@ -162,4 +162,3 @@ glows:
     description:
       - "&7Genera destellos intermitentes"
       - "&7alrededor de tu silueta."
-

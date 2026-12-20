@@ -10,15 +10,18 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.AsyncPlayerPreLoginEvent;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
-import org.bukkit.event.player.PlayerLoginEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerRespawnEvent;
 
+import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.TimeUnit;
 
 public class PlayerConnectionListener implements Listener {
 
     private final ThunderCosmeticsPlugin plugin;
+    private final Set<UUID> pendingJoins = ConcurrentHashMap.newKeySet();
 
     public PlayerConnectionListener(ThunderCosmeticsPlugin plugin) {
         this.plugin = plugin;
@@ -31,7 +34,7 @@ public class PlayerConnectionListener implements Listener {
         }
         UUID uuid = event.getUniqueId();
         try {
-            PlayerCosmetics cosmetics = plugin.getDatabaseManager().loadPlayerAsync(uuid).get();
+            PlayerCosmetics cosmetics = plugin.getDatabaseManager().loadPlayerAsync(uuid).get(5, TimeUnit.SECONDS);
             plugin.getCosmeticsManager().registerProfile(cosmetics);
 
             plugin.getTagManager().setCachedTag(uuid, cosmetics.getActiveTag());
@@ -43,15 +46,16 @@ public class PlayerConnectionListener implements Listener {
             plugin.getAuraParticleManager().setCachedAura(uuid, cosmetics.getActiveAuraId());
             plugin.getTrailManager().setCachedTrail(uuid, cosmetics.getActiveTrailId());
             plugin.getJoinMessageManager().setCachedMessage(uuid, cosmetics.getActiveJoinMessageId());
+
+            // Evita fugas si el cliente aborta la conexión antes de completar PlayerJoinEvent
+            pendingJoins.add(uuid);
+            Bukkit.getScheduler().runTaskLater(plugin, () -> {
+                if (pendingJoins.remove(uuid) && Bukkit.getPlayer(uuid) == null) {
+                    cleanupCachedState(uuid);
+                }
+            }, 600L);
         } catch (Exception e) {
             plugin.getLogger().warning("Error cargando perfil de cosmeticos para " + uuid + ": " + e.getMessage());
-        }
-    }
-
-    @EventHandler(priority = EventPriority.MONITOR)
-    public void onLoginResult(PlayerLoginEvent event) {
-        if (event.getResult() != PlayerLoginEvent.Result.ALLOWED) {
-            cleanupCachedState(event.getPlayer().getUniqueId());
         }
     }
 
@@ -59,6 +63,8 @@ public class PlayerConnectionListener implements Listener {
     public void onJoin(PlayerJoinEvent event) {
         Player player = event.getPlayer();
         UUID uuid = player.getUniqueId();
+        pendingJoins.remove(uuid);
+        plugin.getGlowManager().registerOnlinePlayer(player);
         PlayerCosmetics profile = plugin.getCosmeticsManager().getOrCreateProfile(uuid);
 
         var customJoin = plugin.getJoinMessageManager().buildJoinBroadcast(player);
@@ -110,6 +116,7 @@ public class PlayerConnectionListener implements Listener {
     public void onQuit(PlayerQuitEvent event) {
         Player player = event.getPlayer();
         UUID uuid = player.getUniqueId();
+        pendingJoins.remove(uuid);
 
         plugin.getPetManager().despawnPet(uuid);
         plugin.getGlowManager().cleanupOnQuit(player);
@@ -124,10 +131,12 @@ public class PlayerConnectionListener implements Listener {
     private void cleanupCachedState(UUID uuid) {
         plugin.getCosmeticsManager().removeProfile(uuid);
         plugin.getTagManager().removePlayer(uuid);
+        plugin.getNickColorManager().removePlayer(uuid);
         plugin.getChatColorManager().removePlayer(uuid);
         plugin.getGlowManager().removePlayer(uuid);
         plugin.getAuraParticleManager().removePlayer(uuid);
         plugin.getTrailManager().removePlayer(uuid);
         plugin.getJoinMessageManager().removePlayer(uuid);
+        plugin.getMenuManager().cleanupPlayer(uuid);
     }
 }

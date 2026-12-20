@@ -46,6 +46,10 @@ public class ThunderCosmeticsPlugin extends JavaPlugin {
     private CosmeticsMenuManager menuManager;
 
     private BukkitTask petTickTask;
+    private BukkitTask autoSaveTask;
+    private final java.util.Set<java.util.UUID> hiddenOtherParticles = java.util.concurrent.ConcurrentHashMap.newKeySet();
+    private final java.util.List<me.clip.placeholderapi.expansion.PlaceholderExpansion> papiExpansions = new java.util.ArrayList<>();
+    private boolean floodgatePresent = false;
 
     @Override
     public void onEnable() {
@@ -67,12 +71,13 @@ public class ThunderCosmeticsPlugin extends JavaPlugin {
         this.glowManager = new GlowManager(this);
         this.glowManager.loadAuras();
 
+        this.floodgatePresent = Bukkit.getPluginManager().getPlugin("floodgate") != null;
         if (Bukkit.getPluginManager().getPlugin("packetevents") != null) {
             this.glowPacketHook = new GlowPacketHook(this.glowManager);
             this.glowPacketHook.register();
             this.glowManager.setPacketHook(this.glowPacketHook);
             getLogger().info("PacketEvents conectado para compatibilidad de Glow con TAB.");
-            if (Bukkit.getPluginManager().getPlugin("floodgate") != null) {
+            if (this.floodgatePresent) {
                 this.bedrockChatHeadHook = new BedrockChatHeadHook();
                 this.bedrockChatHeadHook.register();
             }
@@ -95,7 +100,18 @@ public class ThunderCosmeticsPlugin extends JavaPlugin {
 
         this.menuManager = new CosmeticsMenuManager(this);
 
-        this.petTickTask = getServer().getScheduler().runTaskTimer(this, () -> petManager.tickAll(), 1L, 1L);
+        long petInterval = Math.max(1L, petManager.getTickInterval());
+        this.petTickTask = getServer().getScheduler().runTaskTimer(this, () -> petManager.tickAll(), petInterval, petInterval);
+
+        long saveMins = Math.max(1L, getConfig().getLong("settings.database.save-interval-minutes", 5L));
+        long saveTicks = saveMins * 60L * 20L;
+        this.autoSaveTask = getServer().getScheduler().runTaskTimer(this, () -> {
+            for (PlayerCosmetics profile : cosmeticsManager.getAllProfiles()) {
+                if (profile.isDirty()) {
+                    databaseManager.savePlayerAsync(profile);
+                }
+            }
+        }, saveTicks, saveTicks);
 
         getServer().getPluginManager().registerEvents(new PlayerConnectionListener(this), this);
         getServer().getPluginManager().registerEvents(new ChatListener(this), this);
@@ -114,10 +130,13 @@ public class ThunderCosmeticsPlugin extends JavaPlugin {
         registerCmd("alonsotags", cmdExecutor);
 
         if (Bukkit.getPluginManager().getPlugin("PlaceholderAPI") != null) {
-            new ThunderPapiExpansion(this).register();
-            new AlonsoTagsCompatExpansion(this).register();
-            new ChatColorCompatExpansion(this).register();
-            new FancyGlowCompatExpansion(this).register();
+            papiExpansions.add(new ThunderPapiExpansion(this));
+            papiExpansions.add(new AlonsoTagsCompatExpansion(this));
+            papiExpansions.add(new ChatColorCompatExpansion(this));
+            papiExpansions.add(new FancyGlowCompatExpansion(this));
+            for (var exp : papiExpansions) {
+                exp.register();
+            }
             getLogger().info("PlaceholderAPI conectado exitosamente (Placeholders: %thunder_*, %alonsotags_*, %cc_*, %fancyglow_*).");
         }
 
@@ -152,6 +171,16 @@ public class ThunderCosmeticsPlugin extends JavaPlugin {
             petTickTask.cancel();
             petTickTask = null;
         }
+        if (autoSaveTask != null) {
+            autoSaveTask.cancel();
+            autoSaveTask = null;
+        }
+        for (var exp : papiExpansions) {
+            try { exp.unregister(); } catch (Throwable ignored) {}
+        }
+        papiExpansions.clear();
+        hiddenOtherParticles.clear();
+        com.thunderstudios.cosmetics.util.HeadUtil.clearCache();
         if (petManager != null) {
             petManager.despawnAll();
         }
@@ -177,6 +206,32 @@ public class ThunderCosmeticsPlugin extends JavaPlugin {
             databaseManager.close();
         }
         getLogger().info("ThunderCosmetics Core desactivado.");
+    }
+
+    public boolean toggleHideOtherParticles(java.util.UUID uuid) {
+        if (hiddenOtherParticles.contains(uuid)) {
+            hiddenOtherParticles.remove(uuid);
+            return false;
+        }
+        hiddenOtherParticles.add(uuid);
+        return true;
+    }
+
+    public boolean isHidingOtherParticles(java.util.UUID uuid) {
+        return hiddenOtherParticles.contains(uuid);
+    }
+
+    public void clearFpsMode(java.util.UUID uuid) {
+        hiddenOtherParticles.remove(uuid);
+    }
+
+    public boolean isBedrockPlayer(java.util.UUID uuid) {
+        if (!floodgatePresent || uuid == null) return false;
+        try {
+            return org.geysermc.floodgate.api.FloodgateApi.getInstance().isFloodgatePlayer(uuid);
+        } catch (Throwable ignored) {
+            return false;
+        }
     }
 
     public DatabaseManager getDatabaseManager() { return databaseManager; }

@@ -18,8 +18,14 @@ public final class HeadUtil {
 
     private static final Pattern SKIN_URL_PATTERN =
             Pattern.compile("textures\\.minecraft\\.net/texture/([0-9a-fA-F]+)");
+    private static final java.util.Map<String, ItemStack> BASE64_HEAD_CACHE =
+            new java.util.concurrent.ConcurrentHashMap<>();
 
     private HeadUtil() {}
+
+    public static void clearCache() {
+        BASE64_HEAD_CACHE.clear();
+    }
 
     /**
      * Extracts the Minecraft texture hash from a Base64-encoded skull value.
@@ -66,12 +72,19 @@ public final class HeadUtil {
             return head;
         }
 
-        UUID uuid = UUID.nameUUIDFromBytes(clean.getBytes(StandardCharsets.UTF_8));
-        PlayerProfile profile = Bukkit.createProfile(uuid, "PetHead");
-        profile.setProperty(new ProfileProperty("textures", clean));
-        meta.setPlayerProfile(profile);
-        head.setItemMeta(meta);
+        ItemStack cached = BASE64_HEAD_CACHE.computeIfAbsent(clean, texture -> {
+            ItemStack item = new ItemStack(Material.PLAYER_HEAD);
+            SkullMeta sm = (SkullMeta) item.getItemMeta();
+            if (sm != null) {
+                UUID uuid = UUID.nameUUIDFromBytes(texture.getBytes(StandardCharsets.UTF_8));
+                PlayerProfile profile = Bukkit.createProfile(uuid, "PetHead");
+                profile.setProperty(new ProfileProperty("textures", texture));
+                sm.setPlayerProfile(profile);
+                item.setItemMeta(sm);
+            }
+            return item;
+        });
 
-        return head;
+        return cached.clone();
     }
 }

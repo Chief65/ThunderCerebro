@@ -1,0 +1,148 @@
+info:
+  namespace: thunder_atlas
+font_images:
+  atlas_map_bg:
+    path: gui/atlas_map_bg
+    scale_ratio: 176
+    y_position: -4
+    symbol: "\uEF20"
+  atlas_warps_bg:
+    path: gui/atlas_warps_bg
+    scale_ratio: 176
+    y_position: -4
+    symbol: "\uEF21"
+items:
+  pin_gold:
+    display_name: "Marcador de Mapa"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/pin_gold.png
+  pin_cyan:
+    display_name: "Marcador de Mapa"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/pin_cyan.png
+  pin_red:
+    display_name: "Marcador de Mapa"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/pin_red.png
+  pin_blue:
+    display_name: "Marcador de Mapa"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/pin_blue.png
+  pin_gray:
+    display_name: "Marcador de Mapa"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/pin_gray.png
+  pin_purple:
+    display_name: "Marcador de Mapa"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/pin_purple.png
+  pin_green:
+    display_name: "Marcador de Mapa"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/pin_green.png
+  pin_ice:
+    display_name: "Marcador de Mapa"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/pin_ice.png
+  invisible_hitbox:
+    display_name: " "
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/invisible_hitbox
+  warp_spawn:
+    display_name: "Spawn"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/warp_spawn
+  warp_forja:
+    display_name: "Forja"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/warp_forja
+  warp_minas:
+    display_name: "Minas"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/warp_minas
+  warp_templo:
+    display_name: "Templo"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/warp_templo
+  warp_coliseo:
+    display_name: "Coliseo"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/warp_coliseo
+  warp_pesca:
+    display_name: "Pesca"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/warp_pesca
+  warp_cementerio:
+    display_name: "Cementerio"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/warp_cementerio
+  warp_granja:
+    display_name: "Granja"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/warp_granja
+  warp_bosque:
+    display_name: "Bosque"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/warp_bosque
+  warp_default:
+    display_name: "Zona"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/warp_default
+  gps_arrow:
+    display_name: "Flecha GPS"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/gps_arrow
+  gps_arrow_bright:
+    display_name: "Flecha GPS Brillante"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/gps_arrow_bright

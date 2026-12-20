@@ -1,0 +1,16 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "thunder_jobs:item/gold_box_bg",
+    "layer1": "cuboide:iconic/essentials_vol1/chest_open"
+  },
+  "display": {
+    "gui": {
+      "scale": [
+        3.0,
+        3.0,
+        3.0
+      ]
+    }
+  }
+}

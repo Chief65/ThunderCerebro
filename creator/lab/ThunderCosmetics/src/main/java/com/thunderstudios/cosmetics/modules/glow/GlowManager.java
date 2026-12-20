@@ -25,10 +25,11 @@ import java.util.concurrent.ConcurrentHashMap;
 public class GlowManager {
 
     private final ThunderCosmeticsPlugin plugin;
-    private final Map<String, AuraModel> registeredAuras = new LinkedHashMap<>();
+    private volatile Map<String, AuraModel> registeredAuras = Collections.emptyMap();
     private final Map<UUID, String> activeGlows = new ConcurrentHashMap<>();
     private final Map<UUID, String> currentAnimatedColor = new ConcurrentHashMap<>();
-    private final Set<String> disabledWorlds = new HashSet<>();
+    private final Map<String, UUID> nameToUuid = new ConcurrentHashMap<>();
+    private volatile Set<String> disabledWorlds = Collections.emptySet();
     private GlowPacketHook packetHook;
     private BukkitTask animationTask;
     private int animTick = 0;
@@ -46,8 +47,8 @@ public class GlowManager {
     }
 
     public void loadAuras() {
-        registeredAuras.clear();
-        disabledWorlds.clear();
+        Map<String, AuraModel> loadedAuras = new LinkedHashMap<>();
+        Set<String> loadedDisabled = new HashSet<>();
 
         File file = new File(plugin.getDataFolder(), "glows/glows.yml");
         if (!file.exists()) {
@@ -56,7 +57,7 @@ public class GlowManager {
         }
         YamlConfiguration config = YamlConfiguration.loadConfiguration(file);
         for (String w : config.getStringList("disabled-worlds")) {
-            disabledWorlds.add(w.toLowerCase());
+            loadedDisabled.add(w.toLowerCase());
         }
 
         ConfigurationSection section = config.getConfigurationSection("glows");
@@ -77,12 +78,22 @@ public class GlowManager {
                         || section.getBoolean(key + ".animated", false);
 
                 Color potionColor = parseHexColor(hex);
-                registeredAuras.put(key.toLowerCase(), new AuraModel(key.toLowerCase(), name, perm, potionColor, quality, desc, animated));
+                loadedAuras.put(key.toLowerCase(), new AuraModel(key.toLowerCase(), name, perm, potionColor, quality, desc, animated));
             }
         }
 
+        this.registeredAuras = Collections.unmodifiableMap(loadedAuras);
+        this.disabledWorlds = Collections.unmodifiableSet(loadedDisabled);
+
         startAnimationTask();
         plugin.getLogger().info("Cargados " + registeredAuras.size() + " glows cosmeticos.");
+    }
+
+    private boolean isVanished(Player player) {
+        for (org.bukkit.metadata.MetadataValue meta : player.getMetadata("vanished")) {
+            if (meta.asBoolean()) return true;
+        }
+        return false;
     }
 
     private void startAnimationTask() {
@@ -93,30 +104,33 @@ public class GlowManager {
         animationTask = Bukkit.getScheduler().runTaskTimer(plugin, () -> {
             if (activeGlows.isEmpty()) return;
             animTick++;
+            boolean rainbowStep = (animTick % 2) == 0;
             String rainbowColor = RAINBOW_SEQUENCE.get((animTick / 2) % RAINBOW_SEQUENCE.size());
-            boolean flashOn = (animTick % 2) == 0;
+            boolean flashOn = rainbowStep;
 
             for (Map.Entry<UUID, String> entry : activeGlows.entrySet()) {
-                String mode = entry.getValue();
-                if (!mode.equals("rainbow") && !mode.equals("flashing")) continue;
-
                 Player player = Bukkit.getPlayer(entry.getKey());
                 if (player == null || !player.isOnline()) continue;
-                if (player.isInvisible() || player.getGameMode() == org.bukkit.GameMode.SPECTATOR
+
+                // Ocultar también glows estáticos en invisibilidad, vanish, spectator o mundos deshabilitados
+                if (player.isInvisible() || isVanished(player)
+                        || player.getGameMode() == org.bukkit.GameMode.SPECTATOR
                         || isWorldDisabled(player.getWorld().getName())) {
                     if (player.isGlowing()) player.setGlowing(false);
                     continue;
                 }
 
+                String mode = entry.getValue();
                 if (mode.equals("rainbow")) {
-                    currentAnimatedColor.put(entry.getKey(), rainbowColor);
-                    setScoreboardTeamGlow(player, rainbowColor);
-                    if (packetHook != null) {
-                        packetHook.pushTeamColorUpdate(player, ColorUtil.parseNamedColor(rainbowColor));
-                    }
                     if (!player.isGlowing()) player.setGlowing(true);
-                } else {
+                    if (rainbowStep) {
+                        currentAnimatedColor.put(entry.getKey(), rainbowColor);
+                        applyTeamVisual(player, rainbowColor);
+                    }
+                } else if (mode.equals("flashing")) {
                     player.setGlowing(flashOn);
+                } else {
+                    if (!player.isGlowing()) player.setGlowing(true);
                 }
             }
         }, 10L, 10L);
@@ -162,26 +176,50 @@ public class GlowManager {
                player.hasPermission("fancyglow." + norm);
     }
 
+    public void registerOnlinePlayer(Player player) {
+        if (player != null) {
+            nameToUuid.put(player.getName(), player.getUniqueId());
+        }
+    }
+
+    public UUID getUuidByName(String playerName) {
+        return playerName == null ? null : nameToUuid.get(playerName);
+    }
+
+    private void applyTeamVisual(Player player, String colorName) {
+        if (packetHook != null && packetHook.hasExternalTeam(player.getName())) {
+            removeScoreboardTeamGlow(player);
+            packetHook.pushTeamColorUpdate(player, ColorUtil.parseNamedColor(colorName));
+        } else {
+            setScoreboardTeamGlow(player, colorName);
+            if (packetHook != null) {
+                packetHook.pushTeamColorUpdate(player, ColorUtil.parseNamedColor(colorName));
+            }
+        }
+    }
+
     public boolean applyGlow(Player player, String colorName) {
+        return applyGlow(player, colorName, false);
+    }
+
+    public boolean applyGlow(Player player, String colorName, boolean bypassPermission) {
         String norm = normalize(colorName);
-        if (!isValidColor(norm) || !hasPermission(player, norm)) {
+        if (!isValidColor(norm) || (!bypassPermission && !hasPermission(player, norm))) {
             return false;
         }
         if (isWorldDisabled(player.getWorld().getName())) {
             return false;
         }
 
+        nameToUuid.put(player.getName(), player.getUniqueId());
         String effective = norm.equals("rainbow")
                 ? RAINBOW_SEQUENCE.get(0)
                 : (norm.equals("flashing") ? "white" : norm);
         currentAnimatedColor.put(player.getUniqueId(), effective);
         activeGlows.put(player.getUniqueId(), norm);
 
-        setScoreboardTeamGlow(player, effective);
+        applyTeamVisual(player, effective);
         player.setGlowing(true);
-        if (packetHook != null) {
-            packetHook.pushTeamColorUpdate(player, ColorUtil.parseNamedColor(effective));
-        }
 
         PlayerCosmetics profile = plugin.getCosmeticsManager().getProfile(player.getUniqueId());
         if (profile != null) {
@@ -215,12 +253,14 @@ public class GlowManager {
         removeScoreboardTeamGlow(player);
         activeGlows.remove(player.getUniqueId());
         currentAnimatedColor.remove(player.getUniqueId());
+        nameToUuid.remove(player.getName());
         if (packetHook != null) {
             packetHook.removePlayer(player.getName());
         }
     }
 
     public void restorePlayerGlow(Player player) {
+        nameToUuid.put(player.getName(), player.getUniqueId());
         String color = activeGlows.get(player.getUniqueId());
         if (color == null) return;
         if (isWorldDisabled(player.getWorld().getName())) {
@@ -232,11 +272,8 @@ public class GlowManager {
             String teamColor = color.equals("rainbow") ? RAINBOW_SEQUENCE.get(0)
                     : (color.equals("flashing") ? "white" : color);
             currentAnimatedColor.put(player.getUniqueId(), teamColor);
-            setScoreboardTeamGlow(player, teamColor);
+            applyTeamVisual(player, teamColor);
             player.setGlowing(true);
-            if (packetHook != null) {
-                packetHook.pushTeamColorUpdate(player, ColorUtil.parseNamedColor(teamColor));
-            }
         }
     }
 
@@ -293,6 +330,7 @@ public class GlowManager {
 
     public void removePlayer(UUID uuid) {
         activeGlows.remove(uuid);
+        currentAnimatedColor.remove(uuid);
     }
 
     public String getActiveGlow(UUID uuid) {

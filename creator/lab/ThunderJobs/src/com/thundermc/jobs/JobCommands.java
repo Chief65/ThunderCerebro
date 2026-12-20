@@ -92,6 +92,7 @@ public class JobCommands implements CommandExecutor, TabCompleter {
         switch (sub) {
             case "reload" -> {
                 jobManager.loadConfig();
+                jobMenu.clearCache();
                 sender.sendMessage(JobManager.color("&aThunderJobs recargado correctamente."));
             }
             case "reset" -> {
@@ -141,8 +142,8 @@ public class JobCommands implements CommandExecutor, TabCompleter {
                     sender.sendMessage(JobManager.color("&cCantidad inválida: " + args[2]));
                     return true;
                 }
-                if (amount <= 0) {
-                    sender.sendMessage(JobManager.color("&cLa cantidad debe ser mayor a 0."));
+                if (!Double.isFinite(amount) || amount <= 0 || amount > 10_000_000.0) {
+                    sender.sendMessage(JobManager.color("&cLa cantidad debe ser un número finito entre 1 y 10,000,000."));
                     return true;
                 }
                 PlayerJobData data = jobManager.getData(target.getUniqueId());
@@ -182,7 +183,7 @@ public class JobCommands implements CommandExecutor, TabCompleter {
                 }
             } else if (args.length == 2 && (args[0].equalsIgnoreCase("reset") || args[0].equalsIgnoreCase("info")
                     || args[0].equalsIgnoreCase("addxp") || args[0].equalsIgnoreCase("addpo"))) {
-                return null; // Lista de jugadores online
+                return null;
             } else if (args.length == 4 && (args[0].equalsIgnoreCase("addxp") || args[0].equalsIgnoreCase("addpo"))) {
                 for (JobType type : JobType.values()) {
                     if (type.getId().startsWith(args[3].toLowerCase(Locale.ROOT))) out.add(type.getId());

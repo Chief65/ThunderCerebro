@@ -23,14 +23,19 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public class TrailManager {
 
+    private static final double VIEW_DISTANCE_SQ = 24.0 * 24.0;
+
     private final ThunderCosmeticsPlugin plugin;
-    private final Map<String, TrailModel> registeredTrails = new LinkedHashMap<>();
+    private volatile Map<String, TrailModel> registeredTrails = Collections.emptyMap();
     private final Map<String, Particle.DustOptions> cachedWalkDust = new ConcurrentHashMap<>();
     private final Map<String, Particle.DustOptions> cachedFlightDust = new ConcurrentHashMap<>();
     private final Map<UUID, String> activeTrails = new ConcurrentHashMap<>();
     private final Map<UUID, PlayerPos> lastPositions = new ConcurrentHashMap<>();
     private final Location tempSpawnLoc = new Location(null, 0, 0, 0);
+    private final Location tempPlayerLoc = new Location(null, 0, 0, 0);
+    private final Location tempViewerLoc = new Location(null, 0, 0, 0);
     private BukkitTask trailTask;
+    private long tickStep = 0L;
 
     private static final class PlayerPos {
         org.bukkit.World world;
@@ -56,7 +61,7 @@ public class TrailManager {
     }
 
     public void loadTrails() {
-        registeredTrails.clear();
+        Map<String, TrailModel> loaded = new LinkedHashMap<>();
         cachedWalkDust.clear();
         cachedFlightDust.clear();
         File file = new File(plugin.getDataFolder(), "trails/trails.yml");
@@ -78,13 +83,34 @@ public class TrailManager {
                     desc = List.of("&7Deja una estela sutil de particulas", "&7al caminar o surcar los cielos.");
                 }
                 TrailModel model = new TrailModel(key.toLowerCase(), name, parseHexColor(hex), size, perm, quality, desc);
-                registeredTrails.put(key.toLowerCase(), model);
+                loaded.put(key.toLowerCase(), model);
                 cachedWalkDust.put(key.toLowerCase(), new Particle.DustOptions(model.getDustColor(), model.getSize()));
                 cachedFlightDust.put(key.toLowerCase(), new Particle.DustOptions(model.getDustColor(), Math.min(1.25f, model.getSize() + 0.2f)));
             }
         }
+        this.registeredTrails = Collections.unmodifiableMap(loaded);
         startTask();
         plugin.getLogger().info("Cargados " + registeredTrails.size() + " trails cosmeticos.");
+    }
+
+    private boolean isVanished(Player player) {
+        for (org.bukkit.metadata.MetadataValue meta : player.getMetadata("vanished")) {
+            if (meta.asBoolean()) return true;
+        }
+        return false;
+    }
+
+    private void spawnForViewers(Player source, org.bukkit.World world, Location loc, int count,
+                                 double dx, double dy, double dz, Particle.DustOptions dust) {
+        for (Player viewer : world.getPlayers()) {
+            if (viewer != source) {
+                if (plugin.isHidingOtherParticles(viewer.getUniqueId())) continue;
+                if (plugin.isBedrockPlayer(viewer.getUniqueId()) && (tickStep & 1L) != 0L) continue;
+            }
+            if (viewer.getLocation(tempViewerLoc).distanceSquared(loc) <= VIEW_DISTANCE_SQ) {
+                viewer.spawnParticle(Particle.DUST, loc, count, dx, dy, dz, 0.0, dust);
+            }
+        }
     }
 
     private void startTask() {
@@ -97,17 +123,18 @@ public class TrailManager {
 
     private void tickTrails() {
         if (activeTrails.isEmpty()) return;
+        tickStep++;
 
         for (Map.Entry<UUID, String> entry : activeTrails.entrySet()) {
             UUID uuid = entry.getKey();
             Player player = Bukkit.getPlayer(uuid);
             if (player == null || !player.isOnline()) continue;
-            if (player.getGameMode() == GameMode.SPECTATOR || player.isInvisible()) continue;
+            if (player.getGameMode() == GameMode.SPECTATOR || player.isInvisible() || isVanished(player)) continue;
 
-            TrailModel trail = getTrail(entry.getValue());
+            TrailModel trail = registeredTrails.get(entry.getValue());
             if (trail == null) continue;
 
-            Location current = player.getLocation();
+            Location current = player.getLocation(tempPlayerLoc);
             org.bukkit.World world = current.getWorld();
             if (world == null) continue;
 
@@ -152,7 +179,7 @@ public class TrailManager {
                 tempSpawnLoc.setZ(current.getZ() + bz);
                 Particle.DustOptions dust = cachedFlightDust.computeIfAbsent(
                         trail.getId(), k -> new Particle.DustOptions(trail.getDustColor(), Math.min(1.25f, trail.getSize() + 0.2f)));
-                world.spawnParticle(Particle.DUST, tempSpawnLoc, 2, 0.16, 0.12, 0.16, 0.0, dust, false);
+                spawnForViewers(player, world, tempSpawnLoc, 2, 0.16, 0.12, 0.16, dust);
             } else {
                 tempSpawnLoc.setX(current.getX() + back.getX());
                 tempSpawnLoc.setY(current.getY() + 0.14);
@@ -160,7 +187,7 @@ public class TrailManager {
                 int count = player.isSprinting() ? 2 : 1;
                 Particle.DustOptions dust = cachedWalkDust.computeIfAbsent(
                         trail.getId(), k -> new Particle.DustOptions(trail.getDustColor(), trail.getSize()));
-                world.spawnParticle(Particle.DUST, tempSpawnLoc, count, 0.10, 0.04, 0.10, 0.0, dust, false);
+                spawnForViewers(player, world, tempSpawnLoc, count, 0.10, 0.04, 0.10, dust);
             }
         }
     }

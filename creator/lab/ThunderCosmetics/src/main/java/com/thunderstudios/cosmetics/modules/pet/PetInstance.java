@@ -133,7 +133,7 @@ public class PetInstance {
             display.setItemDisplayTransform(ItemDisplay.ItemDisplayTransform.FIXED);
             display.setPersistent(false);
             display.setInvulnerable(true);
-            display.setTeleportDuration(1);
+            display.setTeleportDuration(2);
             display.setViewRange(1.0f);
             display.setTransformation(new Transformation(
                     new Vector3f(0f, 0f, 0f),
@@ -207,6 +207,28 @@ public class PetInstance {
         }
     }
 
+    private void despawnEntities() {
+        if (handDisplay != null) {
+            if (handDisplay.isValid()) {
+                handDisplay.remove();
+            }
+            handDisplay = null;
+        }
+        if (armorStand != null) {
+            if (armorStand.isValid()) {
+                armorStand.remove();
+            }
+            armorStand = null;
+        }
+    }
+
+    private boolean isVanished() {
+        for (org.bukkit.metadata.MetadataValue meta : player.getMetadata("vanished")) {
+            if (meta.asBoolean()) return true;
+        }
+        return false;
+    }
+
     public void tick() {
         if (!valid) return;
 
@@ -222,17 +244,14 @@ public class PetInstance {
         }
 
         if (armorStand == null || !armorStand.isValid() || armorStand.isDead()) {
-            if (armorStand != null) {
-                armorStand.remove();
-                armorStand = null;
-            }
+            despawnEntities();
             spawn();
             if (armorStand == null) return;
         }
 
         tickCount++;
 
-        if (hideInSpectator && player.getGameMode() == GameMode.SPECTATOR) {
+        if ((hideInSpectator && player.getGameMode() == GameMode.SPECTATOR) || player.isInvisible() || isVanished()) {
             setHiddenState(true);
             return;
         } else if (hidden) {
@@ -244,8 +263,7 @@ public class PetInstance {
         World playerWorld = playerLoc.getWorld();
 
         if (playerWorld == null || !playerWorld.equals(currentLoc.getWorld())) {
-            armorStand.remove();
-            armorStand = null;
+            despawnEntities();
             spawn();
             updateLastPos(playerLoc);
             return;

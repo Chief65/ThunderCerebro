@@ -1,0 +1,64 @@
+{
+  "gui_light": "front",
+  "textures": {
+    "chest": "cuboide:iconic/essentials_vol1/chest_empty",
+    "check": "cuboide:iconic/essentials_vol1/check"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        0.1
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#chest"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        10.67,
+        0.5
+      ],
+      "to": [
+        5.33,
+        16,
+        0.6
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#check"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "scale": [
+        3.0,
+        3.0,
+        3.0
+      ]
+    }
+  }
+}

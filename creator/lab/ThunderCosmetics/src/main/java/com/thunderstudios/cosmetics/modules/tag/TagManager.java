@@ -15,7 +15,8 @@ import java.util.concurrent.ConcurrentHashMap;
 public class TagManager {
 
     private final ThunderCosmeticsPlugin plugin;
-    private final Map<String, Tag> registeredTags = new LinkedHashMap<>();
+    private volatile Map<String, Tag> registeredTags = Collections.emptyMap();
+    private volatile Map<String, String> formattedTagCache = Collections.emptyMap();
     private final Map<UUID, String> activeTags = new ConcurrentHashMap<>();
 
     public TagManager(ThunderCosmeticsPlugin plugin) {
@@ -23,7 +24,10 @@ public class TagManager {
     }
 
     public void loadTags() {
-        registeredTags.clear();
+        Map<String, Tag> loaded = new LinkedHashMap<>();
+        Map<String, String> formatted = new HashMap<>();
+        boolean bgEnabled = plugin.getConfig().getBoolean("tag-background.enabled", true);
+
         File file = new File(plugin.getDataFolder(), "etiquetas/etiquetas.yml");
         if (!file.exists()) {
             file.getParentFile().mkdirs();
@@ -48,9 +52,16 @@ public class TagManager {
                 }
 
                 Tag tag = new Tag(key, displayName, tagFormat, perm, defColor, quality, description, category);
-                registeredTags.put(key.toLowerCase(), tag);
+                String idLower = key.toLowerCase();
+                loaded.put(idLower, tag);
+
+                String rawFmt = tag.getTagFormat().replace("{COLOR}", tag.getDefaultColor());
+                String colorized = ColorUtil.colorize(rawFmt);
+                formatted.put(idLower, bgEnabled ? wrapWithBackground(colorized) : colorized);
             }
         }
+        this.registeredTags = Collections.unmodifiableMap(loaded);
+        this.formattedTagCache = Collections.unmodifiableMap(formatted);
         plugin.getLogger().info("Cargados " + registeredTags.size() + " etiquetas cosmeticas.");
     }
 
@@ -72,8 +83,12 @@ public class TagManager {
     }
 
     public boolean equipTag(Player player, String tagId) {
+        return equipTag(player, tagId, false);
+    }
+
+    public boolean equipTag(Player player, String tagId, boolean bypassPermission) {
         Tag tag = getTag(tagId);
-        if (tag == null || !hasPermission(player, tag)) {
+        if (tag == null || (!bypassPermission && !hasPermission(player, tag))) {
             return false;
         }
 
@@ -114,16 +129,7 @@ public class TagManager {
     public String getFormattedTag(UUID uuid) {
         String tagId = activeTags.get(uuid);
         if (tagId == null) return "";
-        Tag tag = getTag(tagId);
-        if (tag == null) return "";
-
-        String rawFormat = tag.getTagFormat();
-        rawFormat = rawFormat.replace("{COLOR}", tag.getDefaultColor());
-        String colorized = ColorUtil.colorize(rawFormat);
-        if (plugin.getConfig().getBoolean("tag-background.enabled", true)) {
-            return wrapWithBackground(colorized);
-        }
-        return colorized;
+        return formattedTagCache.getOrDefault(tagId.toLowerCase(), "");
     }
 
     private String wrapWithBackground(String colorizedTag) {

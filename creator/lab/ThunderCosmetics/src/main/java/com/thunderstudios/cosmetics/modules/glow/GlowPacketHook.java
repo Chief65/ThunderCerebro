@@ -65,6 +65,10 @@ public class GlowPacketHook extends PacketListenerAbstract {
 
         WrapperPlayServerTeams wrapper = new WrapperPlayServerTeams(event);
         String teamName = wrapper.getTeamName();
+        // Ignorar teams fallback internos tcg_* para no corromper el mapeo del team real de TAB
+        if (teamName != null && teamName.startsWith("tcg_")) {
+            return;
+        }
         WrapperPlayServerTeams.TeamMode mode = wrapper.getTeamMode();
 
         if (mode == WrapperPlayServerTeams.TeamMode.REMOVE) {
@@ -138,16 +142,24 @@ public class GlowPacketHook extends PacketListenerAbstract {
     }
 
     private NamedTextColor getActiveGlowColorByName(String playerName) {
-        Player p = Bukkit.getPlayerExact(playerName);
-        if (p == null) return null;
-        String active = glowManager.getActiveGlow(p.getUniqueId());
+        if (playerName == null) return null;
+        java.util.UUID uuid = glowManager.getUuidByName(playerName);
+        if (uuid == null) return null;
+        String active = glowManager.getActiveGlow(uuid);
         if (active == null) return null;
-        String resolved = glowManager.resolveEffectiveColor(p.getUniqueId(), active);
+        String resolved = glowManager.resolveEffectiveColor(uuid, active);
         return ColorUtil.parseNamedColor(resolved);
     }
 
+    public boolean hasExternalTeam(String playerName) {
+        if (playerName == null) return false;
+        String teamName = playerToTeam.get(playerName);
+        return teamName != null && teamSnapshots.containsKey(teamName);
+    }
+
     /**
-     * Envia una actualizacion inmediata del color del Team del jugador a todos los jugadores online.
+     * Envia una actualizacion inmediata del color del Team del jugador a todos los jugadores online
+     * usando sendPacketSilently para evitar bucles de re-intercepcion y corrupcion de snapshots.
      */
     public void pushTeamColorUpdate(Player target, NamedTextColor overrideColor) {
         String teamName = playerToTeam.get(target.getName());
@@ -172,7 +184,7 @@ public class GlowPacketHook extends PacketListenerAbstract {
         );
 
         for (Player viewer : Bukkit.getOnlinePlayers()) {
-            PacketEvents.getAPI().getPlayerManager().sendPacket(viewer, packet);
+            PacketEvents.getAPI().getPlayerManager().sendPacketSilently(viewer, packet);
         }
     }
 

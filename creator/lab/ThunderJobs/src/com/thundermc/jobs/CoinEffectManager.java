@@ -22,11 +22,14 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
+import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Transformation;
 import org.joml.AxisAngle4f;
 import org.joml.Vector3f;
 
 import java.time.Duration;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -52,19 +55,28 @@ public class CoinEffectManager {
 
     private final ThunderJobsPlugin plugin;
     private volatile ItemStack cachedCoinItem;
+    private volatile boolean coinResolved = false;
     private final Set<Display> activeDisplays = ConcurrentHashMap.newKeySet();
     private final Map<UUID, AtomicInteger> playerDisplayCounts = new ConcurrentHashMap<>();
     private final Map<UUID, Long> lastEffectAt = new ConcurrentHashMap<>();
     private final Map<UUID, Display[]> activeRichVeinMarkers = new ConcurrentHashMap<>();
+    private final Map<UUID, BukkitTask> richVeinExpiryTasks = new ConcurrentHashMap<>();
 
     public CoinEffectManager(ThunderJobsPlugin plugin) {
         this.plugin = plugin;
     }
 
+    public void clearPlayer(UUID uuid) {
+        clearRichVeinMarker(uuid);
+        playerDisplayCounts.remove(uuid);
+        lastEffectAt.remove(uuid);
+    }
+
     private ItemStack resolveCoinItem() {
-        if (cachedCoinItem != null) {
+        if (coinResolved && cachedCoinItem != null) {
             return cachedCoinItem;
         }
+        coinResolved = true;
         try {
             Class<?> customStackClass = Class.forName("dev.lone.itemsadder.api.CustomStack");
             Object stack = customStackClass.getMethod("getInstance", String.class).invoke(null, IA_COIN_ID);
@@ -75,7 +87,7 @@ public class CoinEffectManager {
                     return cachedCoinItem;
                 }
             }
-        } catch (Exception ignored) {
+        } catch (Throwable ignored) {
         }
 
         ItemStack fallback = new ItemStack(Material.PAPER);
@@ -84,6 +96,7 @@ public class CoinEffectManager {
             meta.setCustomModelData(FALLBACK_CMD);
             fallback.setItemMeta(meta);
         }
+        cachedCoinItem = fallback;
         return fallback;
     }
 
@@ -108,6 +121,8 @@ public class CoinEffectManager {
             display.remove();
         }
     }
+
+    private record CoinAnim(ItemDisplay coin, float dx, float peakY, float dz, float startYaw, float spin) {}
 
     public void spawnCoinBurst(Player player, Location origin, String formattedAmount, BurstStyle style, String extraLabel) {
         if (player == null || origin == null || origin.getWorld() == null) return;
@@ -141,7 +156,6 @@ public class CoinEffectManager {
         };
 
         if (!canSpawnDisplay(uuid, 1 + coinCount)) {
-            // Al menos muestra el texto si está cerca del límite de entidades
             if (canSpawnDisplay(uuid, 1)) {
                 Component fallbackText = buildBurstText(formattedAmount, style, extraLabel);
                 spawnFloatingText(player, world, origin.clone().add(0.0, 0.35, 0.0), fallbackText, 0.95f, 1.05f);
@@ -167,7 +181,7 @@ public class CoinEffectManager {
             player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_BELL, 0.8f, 1.6f);
         }
 
-        // 3. Monedas 3D saliendo hacia ambos lados
+        // 3. Monedas 3D agrupadas en solo 3 tareas en vez de 3*N tareas
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         double yawRad = Math.toRadians(player.getLocation().getYaw());
         double rightX = Math.cos(yawRad);
@@ -176,6 +190,7 @@ public class CoinEffectManager {
         double fwdZ = Math.cos(yawRad);
 
         ItemStack modelToUse = resolveCoinItem();
+        List<CoinAnim> coins = new ArrayList<>(coinCount);
         for (int i = 0; i < coinCount; i++) {
             int side = (i % 2 == 0) ? 1 : -1;
             double minLat = (style == BurstStyle.NORMAL) ? 0.50 : 0.65;
@@ -202,37 +217,54 @@ public class CoinEffectManager {
             });
             trackDisplay(uuid, coin);
             player.showEntity(plugin, coin);
+            coins.add(new CoinAnim(coin, dx, peakY, dz, startYaw, spin));
+        }
 
-            Bukkit.getScheduler().runTaskLater(plugin, () -> {
-                if (!coin.isValid()) return;
-                coin.setInterpolationDelay(0);
-                coin.setInterpolationDuration(7);
-                coin.setTransformation(new Transformation(
-                        new Vector3f(dx, peakY, dz),
-                        new AxisAngle4f(startYaw + spin, 0.15f, 1f, 0.1f),
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            for (CoinAnim c : coins) {
+                if (!c.coin().isValid()) continue;
+                c.coin().setInterpolationDelay(0);
+                c.coin().setInterpolationDuration(7);
+                c.coin().setTransformation(new Transformation(
+                        new Vector3f(c.dx(), c.peakY(), c.dz()),
+                        new AxisAngle4f(c.startYaw() + c.spin(), 0.15f, 1f, 0.1f),
                         new Vector3f(0.54f, 0.54f, 0.54f),
                         new AxisAngle4f()
                 ));
-            }, 1L);
+            }
+        }, 1L);
 
-            Bukkit.getScheduler().runTaskLater(plugin, () -> {
-                if (!coin.isValid()) return;
-                coin.setInterpolationDelay(0);
-                coin.setInterpolationDuration(7);
-                coin.setTransformation(new Transformation(
-                        new Vector3f(dx * 1.45f, -0.20f, dz * 1.45f),
-                        new AxisAngle4f(startYaw + spin * 2f, 0.15f, 1f, 0.1f),
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            for (CoinAnim c : coins) {
+                if (!c.coin().isValid()) continue;
+                c.coin().setInterpolationDelay(0);
+                c.coin().setInterpolationDuration(7);
+                c.coin().setTransformation(new Transformation(
+                        new Vector3f(c.dx() * 1.45f, -0.20f, c.dz() * 1.45f),
+                        new AxisAngle4f(c.startYaw() + c.spin() * 2f, 0.15f, 1f, 0.1f),
                         new Vector3f(0.02f, 0.02f, 0.02f),
                         new AxisAngle4f()
                 ));
-            }, 8L);
+            }
+        }, 8L);
 
-            Bukkit.getScheduler().runTaskLater(plugin, () -> untrackDisplay(uuid, coin), 16L);
-        }
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            for (CoinAnim c : coins) {
+                untrackDisplay(uuid, c.coin());
+            }
+        }, 16L);
     }
 
     private Component buildBurstText(String formattedAmount, BurstStyle style, String extraLabel) {
-        return MM.deserialize("<white>\uE957</white> <#FEEB00>+" + formattedAmount + "</#FEEB00>");
+        String amountTag = switch (style) {
+            case CRITICAL -> "<#FFAA00><bold>CRÍTICO!</bold></#FFAA00> <white>\uE957</white> <#FFF155><bold>+" + formattedAmount + "</bold></#FFF155>";
+            case SPECIAL -> "<white>\uE957</white> <#FFD700><bold>+" + formattedAmount + "</bold></#FFD700>";
+            default -> "<white>\uE957</white> <#FEEB00>+" + formattedAmount + "</#FEEB00>";
+        };
+        if (extraLabel != null && !extraLabel.isEmpty()) {
+            return MM.deserialize(extraLabel + " " + amountTag);
+        }
+        return MM.deserialize(amountTag);
     }
 
     private void spawnFloatingText(Player player, World world, Location loc, Component text, float startScale, float endScale) {
@@ -275,10 +307,10 @@ public class CoinEffectManager {
     // =========================================================================
     public void spawnRichVeinMarker(Player player, Block block) {
         if (player == null || block == null) return;
-        clearRichVeinMarker(player.getUniqueId());
+        UUID uuid = player.getUniqueId();
+        clearRichVeinMarker(uuid);
 
         World world = block.getWorld();
-        UUID uuid = player.getUniqueId();
 
         BlockDisplay glowBox = world.spawn(block.getLocation(), BlockDisplay.class, bd -> {
             bd.setBlock(Material.GOLD_BLOCK.createBlockData());
@@ -302,10 +334,15 @@ public class CoinEffectManager {
         player.spawnParticle(Particle.ELECTRIC_SPARK, center, 16, 0.45, 0.45, 0.45, 0.15);
         player.playSound(player.getLocation(), Sound.BLOCK_AMETHYST_BLOCK_RESONATE, 0.9f, 1.4f);
 
-        Bukkit.getScheduler().runTaskLater(plugin, () -> clearRichVeinMarker(uuid), 120L);
+        BukkitTask expiryTask = Bukkit.getScheduler().runTaskLater(plugin, () -> clearRichVeinMarker(uuid), 120L);
+        richVeinExpiryTasks.put(uuid, expiryTask);
     }
 
     public void clearRichVeinMarker(UUID uuid) {
+        BukkitTask task = richVeinExpiryTasks.remove(uuid);
+        if (task != null) {
+            task.cancel();
+        }
         Display[] markers = activeRichVeinMarkers.remove(uuid);
         if (markers != null) {
             for (Display d : markers) {
@@ -343,14 +380,17 @@ public class CoinEffectManager {
         Location loc = player.getLocation().add(0, 1.0, 0);
         player.spawnParticle(Particle.ELECTRIC_SPARK, loc, 40, 0.7, 0.8, 0.7, 0.3);
         player.spawnParticle(Particle.END_ROD, loc, 18, 0.5, 0.7, 0.5, 0.1);
-        player.playSound(player.getLocation(), Sound.ENTITY_LIGHTNING_BOLT_THUNDER, 2.0f, 0.9f);
+        player.playSound(player.getLocation(), Sound.ENTITY_LIGHTNING_BOLT_THUNDER, 1.4f, 0.9f);
 
-        // Velocidad I y Prisa I durante 30s (600 ticks)
         player.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 600, 0, false, false, true));
         player.addPotionEffect(new PotionEffect(PotionEffectType.HASTE, 600, 0, false, false, true));
 
-        // Animación estilo Tótem con sprite de rayo
-        FlowstateToolListener.triggerTotemLightningPop(plugin, player);
+        if (plugin.isPacketEventsEnabled()) {
+            try {
+                FlowstateToolListener.triggerTotemLightningPop(plugin, player);
+            } catch (Throwable ignored) {
+            }
+        }
 
         player.showTitle(Title.title(
                 Component.empty(),
@@ -369,22 +409,31 @@ public class CoinEffectManager {
         player.spawnParticle(Particle.END_ROD, loc, 18, 0.5, 0.7, 0.5, 0.08);
         player.playSound(player.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, SoundCategory.MASTER, 1.0f, 1.0f);
 
-        // Animación estilo Tótem con la medalla del rango
-        FlowstateToolListener.triggerTotemMedalPop(plugin, player, newLevel);
+        if (plugin.isPacketEventsEnabled()) {
+            try {
+                FlowstateToolListener.triggerTotemMedalPop(plugin, player, newLevel);
+            } catch (Throwable ignored) {
+            }
+        }
 
         String rankRoman = PlayerJobData.formatRankAndRoman(newLevel);
         String sym = PlayerJobData.getRankSymbol(newLevel);
         String cStart = PlayerJobData.getRankColorStart(newLevel);
         String cEnd = PlayerJobData.getRankColorEnd(newLevel);
+        String subSuffix = newLevel > 10 ? " — ¡Objetivo Amatista!" : (newLevel == 10 ? " — ¡Maestría Final!" : " mejorada");
         player.showTitle(Title.title(
                 MM.deserialize("<gradient:" + cStart + ":" + cEnd + ">" + rankRoman + "</gradient>"),
-                MM.deserialize("<gray>Maestría de " + jobDisplayName + (newLevel >= 51 ? " — ¡Maestría Final!" : " mejorada") + "</gray>"),
+                MM.deserialize("<gray>Maestría de " + jobDisplayName + subSuffix + "</gray>"),
                 Title.Times.times(Duration.ofMillis(250), Duration.ofMillis(2200), Duration.ofMillis(450))
         ));
-        player.sendMessage(JobManager.color("&b&lMAESTRÍA DE OFICIO &8| &fTu oficio &e" + jobDisplayName + " &fasciende a &f" + sym + " &" + cStart.replace("#", "#") + rankRoman + "&f."));
+        player.sendMessage(JobManager.color("&b&lMAESTRÍA DE OFICIO &8| &fTu oficio &e" + jobDisplayName + " &fasciende a &f" + sym + " &" + cStart + rankRoman + "&f."));
     }
 
     public void cleanupAll() {
+        for (BukkitTask task : richVeinExpiryTasks.values()) {
+            if (task != null) task.cancel();
+        }
+        richVeinExpiryTasks.clear();
         for (Display d : activeDisplays) {
             if (d != null && d.isValid()) {
                 d.remove();

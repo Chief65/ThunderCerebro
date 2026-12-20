@@ -9,15 +9,17 @@ import java.lang.reflect.Method;
 import java.util.logging.Logger;
 
 /**
- * Conector liviano con Vault Economy mediante reflexión para evitar dependencias
- * de compilación externas y mantener compatibilidad limpia con Paper 1.21.11.
+ * Conector liviano con Vault Economy mediante reflexión para mantener compatibilidad limpia con Paper 1.21.11.
  */
 public class VaultHook {
 
+    private Logger logger;
     private Object economy;
     private Method depositMethod;
+    private Method responseSuccessMethod;
 
     public boolean setup(Logger logger) {
+        this.logger = logger;
         Plugin vault = Bukkit.getPluginManager().getPlugin("Vault");
         if (vault == null || !vault.isEnabled()) {
             logger.warning("Vault no encontrado o deshabilitado. No se podrá depositar dinero.");
@@ -32,12 +34,15 @@ public class VaultHook {
             }
             economy = rsp.getProvider();
             depositMethod = economyClass.getMethod("depositPlayer", OfflinePlayer.class, double.class);
+            Class<?> responseClass = Class.forName("net.milkbowl.vault.economy.EconomyResponse");
+            responseSuccessMethod = responseClass.getMethod("transactionSuccess");
             logger.info("Hook de Vault Economy conectado correctamente.");
             return true;
         } catch (Exception e) {
             logger.warning("Error conectando con Vault Economy: " + e.getMessage());
             economy = null;
             depositMethod = null;
+            responseSuccessMethod = null;
             return false;
         }
     }
@@ -46,11 +51,20 @@ public class VaultHook {
         return economy != null && depositMethod != null;
     }
 
-    public void deposit(OfflinePlayer player, double amount) {
-        if (!isAvailable() || amount <= 0) return;
+    public boolean deposit(OfflinePlayer player, double amount) {
+        if (!isAvailable() || player == null || !Double.isFinite(amount) || amount <= 0) return false;
         try {
-            depositMethod.invoke(economy, player, amount);
-        } catch (Exception ignored) {
+            Object resp = depositMethod.invoke(economy, player, amount);
+            if (resp != null && responseSuccessMethod != null) {
+                Object ok = responseSuccessMethod.invoke(resp);
+                return ok instanceof Boolean b && b;
+            }
+            return true;
+        } catch (Exception e) {
+            if (logger != null) {
+                logger.warning("Error depositando $" + amount + " a " + player.getName() + ": " + e.getMessage());
+            }
+            return false;
         }
     }
 }

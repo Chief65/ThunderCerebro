@@ -9,6 +9,7 @@ softdepend:
   - TAB
   - Vault
   - packetevents
+  - floodgate
 
 commands:
   cosmeticos:

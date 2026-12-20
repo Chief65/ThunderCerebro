@@ -13,6 +13,8 @@ import java.util.regex.Pattern;
 public final class ColorUtil {
 
     private static final Pattern HEX_PATTERN = Pattern.compile("&#([A-Fa-f0-9]{6})");
+    private static final Pattern MINI_TAG_PATTERN = Pattern.compile("<[^>]+>");
+    private static final Pattern LEGACY_CODE_PATTERN = Pattern.compile("[&§][0-9a-fA-Fk-oK-OrRxX]");
     private static final MiniMessage MINI_MESSAGE = MiniMessage.miniMessage();
     private static final LegacyComponentSerializer LEGACY_SECTION = LegacyComponentSerializer.legacySection();
 
@@ -36,7 +38,7 @@ public final class ColorUtil {
         }
 
         Matcher matcher = HEX_PATTERN.matcher(text);
-        StringBuffer buffer = new StringBuffer();
+        StringBuilder buffer = new StringBuilder(text.length() + 16);
         while (matcher.find()) {
             String hexCode = matcher.group(1);
             StringBuilder replacement = new StringBuilder("§x");
@@ -77,27 +79,60 @@ public final class ColorUtil {
         return text.contains("<gradient:") || text.contains("<rainbow>") || text.contains("<shadow:");
     }
 
-    private static String legacyToMiniMessage(String text) {
+    public static String legacyToMiniMessage(String text) {
+        if (text == null || text.isEmpty()) return "";
         String out = HEX_PATTERN.matcher(text).replaceAll("<#$1>");
-        out = out.replace("&0", "<black>").replace("&1", "<dark_blue>")
-                 .replace("&2", "<dark_green>").replace("&3", "<dark_aqua>")
-                 .replace("&4", "<dark_red>").replace("&5", "<dark_purple>")
-                 .replace("&6", "<gold>").replace("&7", "<gray>")
-                 .replace("&8", "<dark_gray>").replace("&9", "<blue>")
-                 .replace("&a", "<green>").replace("&b", "<aqua>")
-                 .replace("&c", "<red>").replace("&d", "<light_purple>")
-                 .replace("&e", "<yellow>").replace("&f", "<white>")
-                 .replace("&l", "<bold>").replace("&o", "<italic>")
-                 .replace("&n", "<underlined>").replace("&m", "<strikethrough>")
-                 .replace("&k", "<obfuscated>").replace("&r", "<reset>");
-        return out;
+        StringBuilder sb = new StringBuilder(out.length() + 16);
+        int len = out.length();
+        for (int i = 0; i < len; i++) {
+            char c = out.charAt(i);
+            if ((c == '&' || c == '§') && i + 1 < len) {
+                String tag = switch (Character.toLowerCase(out.charAt(i + 1))) {
+                    case '0' -> "<black>";
+                    case '1' -> "<dark_blue>";
+                    case '2' -> "<dark_green>";
+                    case '3' -> "<dark_aqua>";
+                    case '4' -> "<dark_red>";
+                    case '5' -> "<dark_purple>";
+                    case '6' -> "<gold>";
+                    case '7' -> "<gray>";
+                    case '8' -> "<dark_gray>";
+                    case '9' -> "<blue>";
+                    case 'a' -> "<green>";
+                    case 'b' -> "<aqua>";
+                    case 'c' -> "<red>";
+                    case 'd' -> "<light_purple>";
+                    case 'e' -> "<yellow>";
+                    case 'f' -> "<white>";
+                    case 'l' -> "<bold>";
+                    case 'o' -> "<italic>";
+                    case 'n' -> "<underlined>";
+                    case 'm' -> "<strikethrough>";
+                    case 'k' -> "<obfuscated>";
+                    case 'r' -> "<reset>";
+                    default -> null;
+                };
+                if (tag != null) {
+                    sb.append(tag);
+                    i++;
+                    continue;
+                }
+            }
+            sb.append(c);
+        }
+        return sb.toString();
+    }
+
+    public static String escapeMiniMessage(String text) {
+        if (text == null || text.isEmpty()) return "";
+        return MINI_MESSAGE.escapeTags(text);
     }
 
     public static String stripAll(String text) {
         if (text == null || text.isEmpty()) return "";
         String noHex = HEX_PATTERN.matcher(text).replaceAll("");
-        String noMini = noHex.replaceAll("<[^>]+>", "");
-        String noLegacy = noMini.replaceAll("[&§][0-9a-fA-Fk-oK-OrRxX]", "");
+        String noMini = MINI_TAG_PATTERN.matcher(noHex).replaceAll("");
+        String noLegacy = LEGACY_CODE_PATTERN.matcher(noMini).replaceAll("");
         return noLegacy.trim();
     }
 

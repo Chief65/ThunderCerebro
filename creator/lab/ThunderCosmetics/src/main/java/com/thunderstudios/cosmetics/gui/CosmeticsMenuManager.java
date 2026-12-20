@@ -38,9 +38,20 @@ public class CosmeticsMenuManager {
     private final Map<UUID, BukkitRunnable> activeAnimations = new ConcurrentHashMap<>();
     private final Map<UUID, Long> lastIntroAnimationMs = new ConcurrentHashMap<>();
     private static final long INTRO_ANIMATION_COOLDOWN_MS = 12L * 60L * 60L * 1000L; // 12h por sesion/jornada
+    private ItemStack cachedGrayPane;
+    private ItemStack cachedBlackPane;
 
     public CosmeticsMenuManager(ThunderCosmeticsPlugin plugin) {
         this.plugin = plugin;
+    }
+
+    public void cleanupPlayer(UUID uuid) {
+        BukkitRunnable anim = activeAnimations.remove(uuid);
+        if (anim != null) {
+            anim.cancel();
+        }
+        lastIntroAnimationMs.remove(uuid);
+        plugin.clearFpsMode(uuid);
     }
 
     public void openMenu(Player player, MenuCategory category) {
@@ -98,6 +109,10 @@ public class CosmeticsMenuManager {
     }
 
     public void refreshMenu(Player player, Inventory inv, CosmeticsMenuHolder holder) {
+        BukkitRunnable prev = activeAnimations.remove(player.getUniqueId());
+        if (prev != null) {
+            prev.cancel();
+        }
         for (int i = 0; i < 54; i++) {
             inv.setItem(i, null);
         }
@@ -113,8 +128,10 @@ public class CosmeticsMenuManager {
         boolean showAll = holder.isShowAll();
         MenuConfigManager cfg = plugin.getMenuConfigManager();
 
-        ItemStack grayPane = makePane(Material.GRAY_STAINED_GLASS_PANE);
-        ItemStack blackPane = makePane(Material.BLACK_STAINED_GLASS_PANE);
+        if (cachedGrayPane == null) cachedGrayPane = makePane(Material.GRAY_STAINED_GLASS_PANE);
+        if (cachedBlackPane == null) cachedBlackPane = makePane(Material.BLACK_STAINED_GLASS_PANE);
+        ItemStack grayPane = cachedGrayPane;
+        ItemStack blackPane = cachedBlackPane;
 
         for (int i = 0; i <= 8; i++) {
             if (i == 4 && category != MenuCategory.CHAT_FORMATS) continue;
@@ -569,9 +586,9 @@ public class CosmeticsMenuManager {
     private ItemStack buildBrushButton(MenuCategory category) {
         MenuConfigManager cfg = plugin.getMenuConfigManager();
         String catName = cfg.getCategoryDisplayName(category);
-        String name = cfg.getString(category, "navbar.clear.name", "&#FEEB00&lLimpiar {category}").replace("{category}", catName);
+        String name = cfg.getString(category, "navbar.clear.name", "&#FEEB00&lLimpiar Cosmeticos").replace("{category}", catName);
         List<String> rawLore = cfg.getStringList(category, "navbar.clear.lore",
-                List.of("&7Retira el cosmetico que llevas", "&7equipado en esta categoria.", "", "&e▶ Clic para limpiar"));
+                List.of("&7Retira todos los cosmeticos que", "&7llevas equipados actualmente.", "", "&e▶ Clic para limpiar"));
         List<String> lore = replaceAll(rawLore, "{category}", catName);
         return buildItem(Material.BRUSH, name, lore, false);
     }

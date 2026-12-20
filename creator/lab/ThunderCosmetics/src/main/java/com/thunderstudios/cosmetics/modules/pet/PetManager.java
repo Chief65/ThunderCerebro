@@ -22,19 +22,24 @@ import java.util.concurrent.ConcurrentHashMap;
 public class PetManager {
 
     private final ThunderCosmeticsPlugin plugin;
-    private final Map<String, PetModel> registeredPets = new LinkedHashMap<>();
+    private volatile Map<String, PetModel> registeredPets = Collections.emptyMap();
     private final Map<UUID, PetInstance> activePets = new ConcurrentHashMap<>();
 
     private double smoothFactor = 0.25;
     private double maxFollowDistance = 20.0;
     private boolean hideInSpectator = true;
+    private long tickInterval = 2L;
 
     public PetManager(ThunderCosmeticsPlugin plugin) {
         this.plugin = plugin;
     }
 
+    public long getTickInterval() {
+        return tickInterval;
+    }
+
     public void loadPets() {
-        registeredPets.clear();
+        Map<String, PetModel> loaded = new LinkedHashMap<>();
         File file = new File(plugin.getDataFolder(), "miniaturas/miniaturas.yml");
         if (!file.exists()) {
             file.getParentFile().mkdirs();
@@ -45,6 +50,7 @@ public class PetManager {
         smoothFactor = config.getDouble("settings.smooth-factor", 0.25);
         maxFollowDistance = config.getDouble("settings.max-follow-distance", 20.0);
         hideInSpectator = config.getBoolean("settings.hide-in-spectator", true);
+        tickInterval = Math.max(1L, config.getLong("settings.tick-interval", 2L));
 
         ConfigurationSection section = config.getConfigurationSection("pets");
         if (section != null) {
@@ -99,11 +105,12 @@ public class PetManager {
                         offRight, offBehind, offHeight, bobbing, bobAmp, bobSpeed,
                         particles, part, partCount, partInterval);
 
-                registeredPets.put(key.toLowerCase(), model);
+                loaded.put(key.toLowerCase(), model);
             }
         }
+        this.registeredPets = Collections.unmodifiableMap(loaded);
         plugin.getLogger().info("Cargadas " + registeredPets.size() + " miniaturas cosmeticas.");
-        exportGeyserCustomSkulls();
+        org.bukkit.Bukkit.getScheduler().runTaskAsynchronously(plugin, this::exportGeyserCustomSkulls);
     }
 
     /**
@@ -174,8 +181,12 @@ public class PetManager {
     }
 
     public boolean summonPet(Player player, String petId) {
+        return summonPet(player, petId, false);
+    }
+
+    public boolean summonPet(Player player, String petId, boolean bypassPermission) {
         PetModel model = getPet(petId);
-        if (model == null || !hasPermission(player, model)) return false;
+        if (model == null || (!bypassPermission && !hasPermission(player, model))) return false;
 
         despawnPet(player.getUniqueId());
 
@@ -207,9 +218,14 @@ public class PetManager {
     }
 
     public void tickAll() {
-        for (PetInstance pet : activePets.values()) {
+        var it = activePets.entrySet().iterator();
+        while (it.hasNext()) {
+            PetInstance pet = it.next().getValue();
             try {
                 pet.tick();
+                if (!pet.isValid()) {
+                    it.remove();
+                }
             } catch (Exception e) {
                 plugin.getLogger().warning("Error al actualizar tick de miniatura: " + e.getMessage());
             }

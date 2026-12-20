@@ -1,30 +1,35 @@
 package com.thundermc.jobs;
 
 import java.time.LocalDate;
-import java.util.EnumMap;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class PlayerJobData {
 
-    private JobType activeJob;
-    private final Map<JobType, Double> dailyEarnedByJob = new EnumMap<>(JobType.class);
-    private final Map<JobType, Boolean> limitNotifiedByJob = new EnumMap<>(JobType.class);
-    private LocalDate cycleDate;
-    private int streak;
-    private LocalDate lastCompletedDate;
-    private boolean bossBarEnabled = false;
-    private double lastPayout = 0.0;
-    private double recentGain = 0.0;
-    private long recentGainUntilMs = 0L;
+    private volatile JobType activeJob;
+    private final Map<JobType, Double> dailyEarnedByJob = new ConcurrentHashMap<>();
+    private final Map<JobType, Boolean> limitNotifiedByJob = new ConcurrentHashMap<>();
+    private volatile LocalDate cycleDate;
+    private volatile int streak;
+    private volatile LocalDate lastCompletedDate;
+    private volatile boolean bossBarEnabled = false;
+    private volatile double lastPayout = 0.0;
+    private volatile double recentGain = 0.0;
+    private volatile long recentGainUntilMs = 0L;
 
     // Progresión de Maestría (Puntos de Oficio y Grados, persistente)
-    private final Map<JobType, Integer> masteryLevel = new EnumMap<>(JobType.class);
-    private final Map<JobType, Double> masteryXp = new EnumMap<>(JobType.class);
+    private final Map<JobType, Integer> masteryLevel = new ConcurrentHashMap<>();
+    private final Map<JobType, Double> masteryXp = new ConcurrentHashMap<>();
+    private final Map<JobType, Integer> amethystStep = new ConcurrentHashMap<>();
+    private final Map<JobType, Integer> amethystClears = new ConcurrentHashMap<>();
+    private final Map<JobType, Integer> claimedLevelMask = new ConcurrentHashMap<>();
+    private final Map<JobType, Integer> amethystReadyMask = new ConcurrentHashMap<>();
+    private final Map<JobType, Integer> amethystClaimedMask = new ConcurrentHashMap<>();
 
     // Barra de Energía (0..100) y Boost Activo (30s)
-    private double energy = 0.0;
-    private long boostUntilMs = 0L;
-    private boolean boostVisualActive = false;
+    private volatile double energy = 0.0;
+    private volatile long boostUntilMs = 0L;
+    private volatile boolean boostVisualActive = false;
     private double lastActionX = Double.NaN;
     private double lastActionZ = Double.NaN;
     private float lastActionYaw = Float.NaN;
@@ -36,9 +41,25 @@ public class PlayerJobData {
         for (JobType type : JobType.values()) {
             masteryLevel.put(type, 1);
             masteryXp.put(type, 0.0);
+            amethystStep.put(type, 0);
+            amethystClears.put(type, 0);
+            claimedLevelMask.put(type, 0);
+            amethystReadyMask.put(type, 0);
+            amethystClaimedMask.put(type, 0);
             dailyEarnedByJob.put(type, 0.0);
             limitNotifiedByJob.put(type, false);
         }
+    }
+
+    public boolean hasPersistentProgress() {
+        if (activeJob != null || streak > 0 || lastCompletedDate != null) return true;
+        for (JobType type : JobType.values()) {
+            if (getDailyEarned(type) > 0.0) return true;
+            if (getMasteryLevel(type) > 1 || getMasteryXp(type) > 0.0) return true;
+            if (getAmethystStep(type) > 0 || getAmethystClears(type) > 0) return true;
+            if (getClaimedLevelMask(type) != 0 || getAmethystReadyMask(type) != 0 || getAmethystClaimedMask(type) != 0) return true;
+        }
+        return false;
     }
 
     public JobType getActiveJob() {
@@ -63,12 +84,12 @@ public class PlayerJobData {
     }
 
     public void setDailyEarned(JobType job, double dailyEarned) {
-        if (job == null) return;
+        if (job == null || !Double.isFinite(dailyEarned)) return;
         dailyEarnedByJob.put(job, Math.max(0.0, dailyEarned));
     }
 
     public void addDailyEarned(JobType job, double amount) {
-        if (job == null) return;
+        if (job == null || !Double.isFinite(amount)) return;
         dailyEarnedByJob.put(job, Math.max(0.0, getDailyEarned(job) + amount));
     }
 
@@ -126,10 +147,13 @@ public class PlayerJobData {
     }
 
     public void setLastPayout(double lastPayout) {
-        this.lastPayout = Math.max(0.0, lastPayout);
+        if (Double.isFinite(lastPayout)) {
+            this.lastPayout = Math.max(0.0, lastPayout);
+        }
     }
 
     public void addRecentGain(double amount, long durationMs) {
+        if (!Double.isFinite(amount)) return;
         long now = System.currentTimeMillis();
         if (now > this.recentGainUntilMs) {
             this.recentGain = amount;
@@ -157,8 +181,100 @@ public class PlayerJobData {
 
     public void setMasteryLevel(JobType job, int level) {
         if (job != null) {
-            masteryLevel.put(job, Math.max(1, level));
+            masteryLevel.put(job, Math.max(1, Math.min(10, level)));
         }
+    }
+
+    public int getAmethystStep(JobType job) {
+        if (job == null) return 0;
+        return amethystStep.getOrDefault(job, 0);
+    }
+
+    public void setAmethystStep(JobType job, int step) {
+        if (job != null) {
+            amethystStep.put(job, Math.max(0, Math.min(2, step)));
+        }
+    }
+
+    public int getAmethystClears(JobType job) {
+        if (job == null) return 0;
+        return amethystClears.getOrDefault(job, 0);
+    }
+
+    public void setAmethystClears(JobType job, int clears) {
+        if (job != null) {
+            amethystClears.put(job, Math.max(0, clears));
+        }
+    }
+
+    public int getClaimedLevelMask(JobType job) {
+        return job == null ? 0 : claimedLevelMask.getOrDefault(job, 0);
+    }
+
+    public void setClaimedLevelMask(JobType job, int mask) {
+        if (job != null) claimedLevelMask.put(job, mask);
+    }
+
+    public boolean isLevelRewardClaimed(JobType job, int level) {
+        if (job == null || level < 1 || level > 9) return false;
+        return (getClaimedLevelMask(job) & (1 << (level - 1))) != 0;
+    }
+
+    public void markLevelRewardClaimed(JobType job, int level) {
+        if (job == null || level < 1 || level > 9) return;
+        claimedLevelMask.put(job, getClaimedLevelMask(job) | (1 << (level - 1)));
+    }
+
+    public int getAmethystReadyMask(JobType job) {
+        return job == null ? 0 : amethystReadyMask.getOrDefault(job, 0);
+    }
+
+    public void setAmethystReadyMask(JobType job, int mask) {
+        if (job != null) amethystReadyMask.put(job, mask);
+    }
+
+    public int getAmethystClaimedMask(JobType job) {
+        return job == null ? 0 : amethystClaimedMask.getOrDefault(job, 0);
+    }
+
+    public void setAmethystClaimedMask(JobType job, int mask) {
+        if (job != null) amethystClaimedMask.put(job, mask);
+    }
+
+    public boolean isAmethystStepReady(JobType job, int step) {
+        if (job == null || step < 0 || step > 2) return false;
+        return (getAmethystReadyMask(job) & (1 << step)) != 0;
+    }
+
+    public boolean isAmethystStepClaimed(JobType job, int step) {
+        if (job == null || step < 0 || step > 2) return false;
+        return (getAmethystClaimedMask(job) & (1 << step)) != 0;
+    }
+
+    public void markAmethystStepReady(JobType job, int step) {
+        if (job == null || step < 0 || step > 2) return;
+        // Limpiar bit claimed al volverse listo en nuevo ciclo para evitar conflicto visual
+        amethystClaimedMask.put(job, getAmethystClaimedMask(job) & ~(1 << step));
+        amethystReadyMask.put(job, getAmethystReadyMask(job) | (1 << step));
+    }
+
+    public void markAmethystStepClaimed(JobType job, int step) {
+        if (job == null || step < 0 || step > 2) return;
+        int ready = getAmethystReadyMask(job) & ~(1 << step);
+        int claimed = getAmethystClaimedMask(job) | (1 << step);
+        if (claimed == 0b111) {
+            claimed = 0;
+        }
+        amethystReadyMask.put(job, ready);
+        amethystClaimedMask.put(job, claimed);
+    }
+
+    public double getXpRequiredForMastery(JobType job) {
+        int lvl = getMasteryLevel(job);
+        if (lvl >= 10) {
+            return getAmethystStepXpRequired(getAmethystStep(job));
+        }
+        return getXpRequiredForLevel(lvl);
     }
 
     public double getMasteryXp(JobType job) {
@@ -167,77 +283,96 @@ public class PlayerJobData {
     }
 
     public void setMasteryXp(JobType job, double xp) {
-        if (job != null) {
+        if (job != null && Double.isFinite(xp)) {
             masteryXp.put(job, Math.max(0.0, xp));
         }
     }
 
+    private static final double[] LEVEL_XP_REQ = {
+            400.0,   // 1 -> 2 (Bronce I -> II)
+            800.0,   // 2 -> 3 (Bronce II -> III)
+            1500.0,  // 3 -> 4 (Bronce III -> Hierro I)
+            2800.0,  // 4 -> 5 (Hierro I -> II)
+            4500.0,  // 5 -> 6 (Hierro II -> III)
+            6500.0,  // 6 -> 7 (Hierro III -> Oro I)
+            9500.0,  // 7 -> 8 (Oro I -> II)
+            13000.0, // 8 -> 9 (Oro II -> III)
+            18000.0  // 9 -> 10 (Oro III -> Amatista)
+    };
+    public static final double[] LEVEL_REWARD_MONEY = {500, 1000, 2000, 3500, 5000, 7500, 10000, 15000, 25000};
+    public static final int[] LEVEL_REWARD_XP = {50, 100, 200, 300, 400, 500, 650, 800, 1000};
+
+    public static final double[] AMETHYST_STEP_XP = {10000.0, 15000.0, 25000.0};
+    public static final double[] AMETHYST_STEP_MONEY = {5000.0, 8000.0, 12000.0};
+    public static final int[] AMETHYST_STEP_VANILLA_XP = {500, 800, 1200};
+
+    public static double getAmethystStepXpRequired(int step) {
+        int idx = Math.max(0, Math.min(AMETHYST_STEP_XP.length - 1, step));
+        return AMETHYST_STEP_XP[idx];
+    }
+
     public static double getXpRequiredForLevel(int currentLevel) {
-        return 150.0 + Math.max(0, currentLevel - 1) * 75.0;
+        if (currentLevel >= 10) {
+            return AMETHYST_STEP_XP[0];
+        }
+        int idx = Math.max(0, Math.min(LEVEL_XP_REQ.length - 1, currentLevel - 1));
+        return LEVEL_XP_REQ[idx];
     }
 
     public static String getRankTitle(int grade) {
-        if (grade >= 51) return "Amatista";
-        int clamped = Math.max(1, Math.min(50, grade));
-        int tier = (clamped - 1) / 10;
+        if (grade >= 10) return "Amatista";
+        int clamped = Math.max(1, Math.min(9, grade));
+        int tier = (clamped - 1) / 3;
         return switch (tier) {
             case 0 -> "Bronce";
             case 1 -> "Hierro";
-            case 2 -> "Oro";
-            case 3 -> "Diamante";
-            default -> "Esmeralda";
+            default -> "Oro";
         };
     }
 
     public static String getRankSymbol(int grade) {
-        if (grade >= 51) return "\uEC5B";
-        int clamped = Math.max(1, Math.min(50, grade));
-        int tier = (clamped - 1) / 10;
-        int sub = (clamped - 1) % 10;
+        if (grade >= 10) return "\uEC5B";
+        int clamped = Math.max(1, Math.min(9, grade));
+        int tier = (clamped - 1) / 3;
+        int sub = (clamped - 1) % 3;
         char base = switch (tier) {
             case 0 -> '\uEC02';
             case 1 -> '\uEC12';
-            case 2 -> '\uEC22';
-            case 3 -> '\uEC42';
-            default -> '\uEC32';
+            default -> '\uEC22';
         };
         return String.valueOf((char) (base + sub));
     }
 
     public static String getRankColorStart(int grade) {
-        if (grade >= 51) return "#9B5DE5";
-        int clamped = Math.max(1, Math.min(50, grade));
-        int tier = (clamped - 1) / 10;
+        if (grade >= 10) return "#9B5DE5";
+        int clamped = Math.max(1, Math.min(9, grade));
+        int tier = (clamped - 1) / 3;
         return switch (tier) {
             case 0 -> "#CD7F32";
             case 1 -> "#B8C4D4";
-            case 2 -> "#FEEB00";
-            case 3 -> "#1FD6A8";
-            default -> "#47E647";
+            default -> "#FEEB00";
         };
     }
 
     public static String getRankColorEnd(int grade) {
-        if (grade >= 51) return "#E0A3FF";
-        int clamped = Math.max(1, Math.min(50, grade));
-        int tier = (clamped - 1) / 10;
+        if (grade >= 10) return "#E0A3FF";
+        int clamped = Math.max(1, Math.min(9, grade));
+        int tier = (clamped - 1) / 3;
         return switch (tier) {
             case 0 -> "#E8A864";
             case 1 -> "#FFFFFF";
-            case 2 -> "#FF9E00";
-            case 3 -> "#78FFF0";
-            default -> "#A3FF75";
+            default -> "#FF9E00";
         };
     }
 
     public static int getRankSubLevel(int grade) {
-        if (grade >= 51) return 10;
-        int clamped = Math.max(1, Math.min(50, grade));
-        return ((clamped - 1) % 10) + 1;
+        if (grade >= 10) return Math.max(1, grade - 10);
+        int clamped = Math.max(1, Math.min(9, grade));
+        return ((clamped - 1) % 3) + 1;
     }
 
     public static String formatRankAndRoman(int grade) {
-        if (grade >= 51) return "Amatista";
+        if (grade >= 10) return "Amatista";
         return getRankTitle(grade) + " " + toRoman(getRankSubLevel(grade));
     }
 
@@ -279,10 +414,6 @@ public class PlayerJobData {
         this.boostVisualActive = boostVisualActive;
     }
 
-    /**
-     * Carga energía si el jugador no está completamente estático.
-     * @return true si acaba de alcanzar el 100% y se activó el Boost de 30s.
-     */
     public boolean addEnergy(double amount, double x, double z, float yaw, float pitch, long boostDurationMs) {
         if (isBoostActive()) {
             return false;

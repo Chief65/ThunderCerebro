@@ -28,6 +28,7 @@ import java.util.UUID;
 public class BedrockChatHeadHook extends PacketListenerAbstract {
 
     private static final String ICONIC_PLAYER_HEAD = "\uE978";
+    private static final java.util.regex.Pattern FALLBACK_HEAD_PATTERN = java.util.regex.Pattern.compile("\\[.+ head\\]");
 
     public BedrockChatHeadHook() {
         super(PacketListenerPriority.NORMAL);
@@ -66,7 +67,6 @@ public class BedrockChatHeadHook extends PacketListenerAbstract {
                 if (replaced != original) {
                     wrapper.setMessage(replaced);
                     event.markForReEncode(true);
-                    Bukkit.getLogger().info("[BedrockChatHeadHook] Reemplazado en " + type + " para " + uname);
                 }
             } else if (type == PacketType.Play.Server.DISGUISED_CHAT) {
                 WrapperPlayServerDisguisedChat wrapper = new WrapperPlayServerDisguisedChat(event);
@@ -75,7 +75,6 @@ public class BedrockChatHeadHook extends PacketListenerAbstract {
                 if (replaced != original) {
                     wrapper.setMessage(replaced);
                     event.markForReEncode(true);
-                    Bukkit.getLogger().info("[BedrockChatHeadHook] Reemplazado en " + type + " para " + uname);
                 }
             } else {
                 WrapperPlayServerChatMessage wrapper = new WrapperPlayServerChatMessage(event);
@@ -120,7 +119,6 @@ public class BedrockChatHeadHook extends PacketListenerAbstract {
 
                 if (changed) {
                     event.markForReEncode(true);
-                    Bukkit.getLogger().info("[BedrockChatHeadHook] Reemplazado en CHAT_MESSAGE para " + uname);
                 }
             }
         } catch (Throwable t) {
@@ -128,19 +126,13 @@ public class BedrockChatHeadHook extends PacketListenerAbstract {
         }
     }
 
-    private static void logDebug(String type, Component c) {
-        if (c == null) return;
-        String s = c.toString();
-        if (s.contains("head") || s.contains("Dragonmil65") || s.contains("Moon") || s.contains("Object")) {
-            Bukkit.getLogger().info("[BedrockChatHeadHook] DEBUG " + type + " | " + s);
-        }
-    }
-
     private static Component replaceHeadComponents(Component component) {
         if (component == null) return null;
 
         boolean isObject = component.getClass().getName().contains("Object");
-        boolean isFallbackText = component instanceof TextComponent tc && tc.content().matches("\\[.+ head\\]");
+        boolean isFallbackText = component instanceof TextComponent tc
+                && tc.content().endsWith(" head]")
+                && FALLBACK_HEAD_PATTERN.matcher(tc.content()).matches();
 
         List<Component> children = component.children();
         List<Component> updatedChildren = null;

@@ -16,7 +16,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public class JoinMessageManager {
 
     private final ThunderCosmeticsPlugin plugin;
-    private final Map<String, JoinMessageModel> registeredMessages = new LinkedHashMap<>();
+    private volatile Map<String, JoinMessageModel> registeredMessages = Collections.emptyMap();
     private final Map<UUID, String> activeMessages = new ConcurrentHashMap<>();
 
     public JoinMessageManager(ThunderCosmeticsPlugin plugin) {
@@ -24,7 +24,7 @@ public class JoinMessageManager {
     }
 
     public void loadMessages() {
-        registeredMessages.clear();
+        Map<String, JoinMessageModel> loaded = new LinkedHashMap<>();
         File file = new File(plugin.getDataFolder(), "mensajes/mensajes.yml");
         if (!file.exists()) {
             file.getParentFile().mkdirs();
@@ -42,11 +42,12 @@ public class JoinMessageManager {
                 if (desc.isEmpty()) {
                     desc = List.of("&7Anuncia tu llegada al servidor", "&7con un mensaje personalizado.");
                 }
-                registeredMessages.put(key.toLowerCase(),
+                loaded.put(key.toLowerCase(),
                         new JoinMessageModel(key.toLowerCase(), name, format, perm, quality, desc));
             }
         }
-        plugin.getLogger().info("Cargados " + registeredMessages.size() + " mensajes de entrada.");
+        this.registeredMessages = Collections.unmodifiableMap(loaded);
+        plugin.getLogger().info("Cargados " + this.registeredMessages.size() + " mensajes de entrada.");
     }
 
     public Collection<JoinMessageModel> getAllMessages() {
@@ -66,8 +67,12 @@ public class JoinMessageManager {
     }
 
     public boolean equipMessage(Player player, String msgId) {
+        return equipMessage(player, msgId, false);
+    }
+
+    public boolean equipMessage(Player player, String msgId, boolean bypassPermission) {
         JoinMessageModel model = getMessage(msgId);
-        if (model == null || !hasPermission(player, model)) {
+        if (model == null || (!bypassPermission && !hasPermission(player, model))) {
             return false;
         }
         activeMessages.put(player.getUniqueId(), model.getId());

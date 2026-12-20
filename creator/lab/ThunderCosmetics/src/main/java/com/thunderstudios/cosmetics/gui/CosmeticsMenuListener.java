@@ -289,16 +289,32 @@ public class CosmeticsMenuListener implements Listener {
     }
 
     private void handleClearAll(Player player, Inventory inv, CosmeticsMenuHolder holder) {
-        plugin.getTagManager().clearTag(player);
-        plugin.getGlowManager().removeGlow(player);
-        plugin.getAuraParticleManager().clearAura(player);
-        plugin.getPetManager().despawnAndClear(player);
-        plugin.getNickColorManager().clearColor(player);
-        plugin.getChatColorManager().clearColor(player);
-        plugin.getChatColorManager().clearShadow(player);
-        plugin.getChatColorManager().clearTextFormats(player);
-        plugin.getTrailManager().clearTrail(player);
-        plugin.getJoinMessageManager().clearMessage(player);
+        java.util.UUID uuid = player.getUniqueId();
+        plugin.getTagManager().removePlayer(uuid);
+        plugin.getGlowManager().cleanupOnQuit(player);
+        plugin.getGlowManager().registerOnlinePlayer(player);
+        plugin.getAuraParticleManager().removePlayer(uuid);
+        plugin.getPetManager().despawnPet(uuid);
+        plugin.getNickColorManager().removePlayer(uuid);
+        plugin.getChatColorManager().removePlayer(uuid);
+        plugin.getTrailManager().removePlayer(uuid);
+        plugin.getJoinMessageManager().removePlayer(uuid);
+
+        com.thunderstudios.cosmetics.model.PlayerCosmetics profile = plugin.getCosmeticsManager().getProfile(uuid);
+        if (profile != null) {
+            profile.setActiveTag(null);
+            profile.setActiveGlowColor(null);
+            profile.setActiveAuraId(null);
+            profile.setActivePetId(null);
+            profile.setActiveNickColor(null);
+            profile.setActiveChatColor(null);
+            profile.setActiveChatShadow(null);
+            profile.clearChatFormats();
+            profile.setActiveTrailId(null);
+            profile.setActiveJoinMessageId(null);
+            plugin.getDatabaseManager().savePlayerAsync(profile);
+        }
+
         FeedbackUtil.sendUnequipAll(player);
         plugin.getMenuManager().refreshMenu(player, inv, holder);
     }

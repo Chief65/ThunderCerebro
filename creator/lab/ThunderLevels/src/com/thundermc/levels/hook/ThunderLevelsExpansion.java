@@ -9,6 +9,8 @@ import org.bukkit.OfflinePlayer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Locale;
+
 public class ThunderLevelsExpansion extends PlaceholderExpansion {
 
     private final ThunderLevelsPlugin plugin;
@@ -40,7 +42,9 @@ public class ThunderLevelsExpansion extends PlaceholderExpansion {
     @Override
     public @Nullable String onRequest(OfflinePlayer player, @NotNull String params) {
         if (player == null) return "";
-        PlayerLevelData data = plugin.getLevelManager().getPlayerData(player.getUniqueId());
+        PlayerLevelData data = player.isOnline()
+                ? plugin.getLevelManager().getPlayerData(player.getUniqueId())
+                : plugin.getLevelManager().getCachedOrDefault(player.getUniqueId());
         int level = data.getLevel();
         Tier tier = plugin.getLevelManager().getTierForLevel(level);
         if (tier == null) return "";
@@ -48,23 +52,18 @@ public class ThunderLevelsExpansion extends PlaceholderExpansion {
         long req = plugin.getLevelManager().getXpRequired(level);
         double pct = req <= 0 ? 100.0 : Math.min(100.0, (data.getXp() * 100.0) / req);
 
-        String sym = tier.symbolForLevel(level);
-        boolean hasSym = sym != null && !sym.isEmpty();
-        int stageCurrent = Math.max(1, (level - tier.minLevel()) + 1);
-        int stageTotal = Math.max(1, (tier.maxLevel() - tier.minLevel()) + 1);
-        return switch (params.toLowerCase()) {
+        return switch (params.toLowerCase(Locale.ROOT)) {
             case "level" -> String.valueOf(level);
             case "max_level" -> String.valueOf(plugin.getLevelManager().getMaxLevel());
             case "tier_id" -> tier.id();
             case "tier_name" -> tier.name();
-            case "tier_colored" -> "&7Nivel " + level;
+            case "tier_colored" -> tier.formatLegacy(tier.name());
             case "tier_stage_colored" -> "&f" + level;
             case "symbol" -> "⭐";
             case "stage_current" -> String.valueOf(level);
             case "stage_total" -> String.valueOf(plugin.getLevelManager().getMaxLevel());
             case "stage_progress" -> level + "/" + plugin.getLevelManager().getMaxLevel();
-            case "formatted" -> "&7⭐&7" + level;
-            case "formatted_legacy" -> "&7⭐&7" + level;
+            case "formatted", "formatted_legacy" -> "&7⭐&7" + level;
             case "formatted_mm" -> "<gray>⭐" + level + "</gray>";
             case "xp" -> String.valueOf(data.getXp());
             case "xp_formatted" -> TextUtil.formatCompact(data.getXp());
@@ -72,9 +71,9 @@ public class ThunderLevelsExpansion extends PlaceholderExpansion {
             case "xp_required_formatted" -> TextUtil.formatCompact(req);
             case "vanilla_xp_formatted" -> TextUtil.formatCompact(
                     player.getPlayer() != null ? player.getPlayer().getTotalExperience() : 0L);
-            case "xp_percent" -> String.format("%.1f%%", pct);
+            case "xp_percent" -> String.format(Locale.US, "%.1f%%", pct);
             case "progress_bar" -> TextUtil.progressBar(pct / 100.0, 10);
-            case "sb_bar" -> TextUtil.scoreboardBar(pct / 100.0, data.getXp(), req, "#55AAFF", isBedrockPlayer(player));
+            case "sb_bar" -> TextUtil.scoreboardBar(pct / 100.0, data.getXp(), req, tier.flatHex(), TextUtil.isBedrockPlayer(player));
             case "ascension_ready" -> String.valueOf(plugin.getLevelManager().isAscensionReady(data));
             case "next_cost" -> {
                 Tier next = plugin.getLevelManager().getNextTier(tier);
@@ -82,22 +81,5 @@ public class ThunderLevelsExpansion extends PlaceholderExpansion {
             }
             default -> null;
         };
-    }
-
-    private static boolean isBedrockPlayer(OfflinePlayer player) {
-        try {
-            Class<?> apiClass = Class.forName("org.geysermc.floodgate.api.FloodgateApi");
-            Object api = apiClass.getMethod("getInstance").invoke(null);
-            if (api != null) {
-                Object res = apiClass.getMethod("isFloodgatePlayer", java.util.UUID.class)
-                        .invoke(api, player.getUniqueId());
-                if (res instanceof Boolean b && b) {
-                    return true;
-                }
-            }
-        } catch (Throwable ignored) {
-        }
-        String name = player.getName();
-        return name != null && name.startsWith(".");
     }
 }

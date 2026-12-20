@@ -24,28 +24,32 @@ public class AuraParticleManager {
 
     private static final double MOVE_THRESHOLD_SQ = 0.001;
     private static final int REQUIRED_STILL_TICKS = 8; // 0.4s quieto consecutivo antes de emitir
+    private static final double VIEW_DISTANCE_SQ = 24.0 * 24.0;
 
     private final ThunderCosmeticsPlugin plugin;
-    private final Map<String, AuraParticleModel> registeredAuras = new LinkedHashMap<>();
+    private volatile Map<String, AuraParticleModel> registeredAuras = Collections.emptyMap();
     private final Map<String, Particle.DustOptions> cachedDustOptions = new ConcurrentHashMap<>();
     private final Map<String, Particle.DustOptions> cachedSecondaryDustOptions = new ConcurrentHashMap<>();
     private final Particle.DustOptions goldStarDust = new Particle.DustOptions(Color.fromRGB(255, 215, 0), 0.90f);
     private final Map<UUID, String> activeAuras = new ConcurrentHashMap<>();
     private final Map<UUID, PlayerPos> lastPositions = new ConcurrentHashMap<>();
-    private final Map<UUID, Integer> stillTicks = new ConcurrentHashMap<>();
     private final Location tempLoc = new Location(null, 0, 0, 0);
+    private final Location tempPlayerLoc = new Location(null, 0, 0, 0);
+    private final Location tempViewerLoc = new Location(null, 0, 0, 0);
     private BukkitTask auraTask;
     private long tickStep = 0L;
 
     private static final class PlayerPos {
         org.bukkit.World world;
         double x, y, z;
+        int stillTicks;
 
         void update(org.bukkit.World world, double x, double y, double z) {
             this.world = world;
             this.x = x;
             this.y = y;
             this.z = z;
+            this.stillTicks = 0;
         }
 
         double distanceSq(double ox, double oy, double oz) {
@@ -61,7 +65,7 @@ public class AuraParticleManager {
     }
 
     public void loadAuras() {
-        registeredAuras.clear();
+        Map<String, AuraParticleModel> loaded = new LinkedHashMap<>();
         cachedDustOptions.clear();
         cachedSecondaryDustOptions.clear();
         File file = new File(plugin.getDataFolder(), "auras/auras.yml");
@@ -91,15 +95,36 @@ public class AuraParticleManager {
                 }
                 AuraParticleModel model = new AuraParticleModel(key.toLowerCase(), name, particle, secondaryParticle,
                         parseHexColor(hex), secondaryColor, intervalTicks, style, size, perm, quality, desc);
-                registeredAuras.put(key.toLowerCase(), model);
+                loaded.put(key.toLowerCase(), model);
                 cachedDustOptions.put(key.toLowerCase(), new Particle.DustOptions(model.getDustColor(), model.getSize()));
                 if (secondaryColor != null) {
                     cachedSecondaryDustOptions.put(key.toLowerCase(), new Particle.DustOptions(secondaryColor, model.getSize()));
                 }
             }
         }
+        this.registeredAuras = Collections.unmodifiableMap(loaded);
         startTask();
         plugin.getLogger().info("Cargadas " + registeredAuras.size() + " auras de particulas.");
+    }
+
+    private boolean isVanished(Player player) {
+        for (org.bukkit.metadata.MetadataValue meta : player.getMetadata("vanished")) {
+            if (meta.asBoolean()) return true;
+        }
+        return false;
+    }
+
+    private void spawnForViewers(Player source, org.bukkit.World world, Particle particle, Location loc, int count,
+                                 double dx, double dy, double dz, double extra, Object data) {
+        for (Player viewer : world.getPlayers()) {
+            if (viewer != source) {
+                if (plugin.isHidingOtherParticles(viewer.getUniqueId())) continue;
+                if (plugin.isBedrockPlayer(viewer.getUniqueId()) && (tickStep & 1L) != 0L) continue;
+            }
+            if (viewer.getLocation(tempViewerLoc).distanceSquared(loc) <= VIEW_DISTANCE_SQ) {
+                viewer.spawnParticle(particle, loc, count, dx, dy, dz, extra, data);
+            }
+        }
     }
 
     private void startTask() {
@@ -119,13 +144,13 @@ public class AuraParticleManager {
             UUID uuid = entry.getKey();
             Player player = Bukkit.getPlayer(uuid);
             if (player == null || !player.isOnline()) continue;
-            if (player.getGameMode() == GameMode.SPECTATOR || player.isInvisible()) continue;
+            if (player.getGameMode() == GameMode.SPECTATOR || player.isInvisible() || isVanished(player)) continue;
             if (player.isGliding() || player.isRiptiding()) continue;
 
-            AuraParticleModel aura = getAura(entry.getValue());
+            AuraParticleModel aura = registeredAuras.get(entry.getValue());
             if (aura == null) continue;
 
-            Location current = player.getLocation();
+            Location current = player.getLocation(tempPlayerLoc);
             org.bukkit.World world = current.getWorld();
             if (world == null) continue;
 
@@ -139,12 +164,11 @@ public class AuraParticleManager {
             }
             if (moved) {
                 prev.update(world, current.getX(), current.getY(), current.getZ());
-                stillTicks.put(uuid, 0);
                 continue;
             }
 
-            int still = stillTicks.merge(uuid, 1, Integer::sum);
-            if (still < REQUIRED_STILL_TICKS) {
+            prev.stillTicks++;
+            if (prev.stillTicks < REQUIRED_STILL_TICKS) {
                 continue;
             }
 
@@ -154,18 +178,18 @@ public class AuraParticleManager {
                     double angle = (tickStep * 0.08) % (Math.PI * 2);
                     double r = 0.48;
                     setTempLoc(current.getX() + Math.cos(angle) * r, current.getY(), current.getZ() + Math.sin(angle) * r);
-                    world.spawnParticle(Particle.SHRIEK, tempLoc, 1, 0.0, 0.0, 0.0, 0.0, 0, false);
+                    spawnForViewers(player, world, Particle.SHRIEK, tempLoc, 1, 0.0, 0.0, 0.0, 0.0, 0);
                     setTempLoc(current.getX() + Math.cos(angle + Math.PI) * r, current.getY() + 0.05, current.getZ() + Math.sin(angle + Math.PI) * r);
-                    world.spawnParticle(Particle.SHRIEK, tempLoc, 1, 0.0, 0.0, 0.0, 0.0, 0, false);
+                    spawnForViewers(player, world, Particle.SHRIEK, tempLoc, 1, 0.0, 0.0, 0.0, 0.0, 0);
                 }
             } else if (aura.getParticle() != Particle.DUST) {
                 if (tickStep % 2 != 0) {
                     if (aura.getSecondaryParticle() != null) {
-                        spawnSpiralColumns(world, current, aura.getSecondaryParticle(), 0.12, 0.62, 24, 0.18, Math.PI / 3.0);
+                        spawnSpiralColumns(player, world, current, aura.getSecondaryParticle(), 0.12, 0.62, 24, 0.18, Math.PI / 3.0);
                     }
                     continue;
                 }
-                spawnSpiralColumns(world, current, aura.getParticle(), 0.12, 0.62, 24, 0.08, 0.0);
+                spawnSpiralColumns(player, world, current, aura.getParticle(), 0.12, 0.62, 24, 0.08, 0.0);
             } else {
                 if (tickStep % aura.getIntervalTicks() != 0) {
                     continue;
@@ -179,7 +203,6 @@ public class AuraParticleManager {
                 int cycle = 24;
 
                 if ("CHRISTMAS_TREE".equals(style)) {
-                    // Cono ascendente en doble helice (ancho en pies, punta sobre cabeza) + estrella dorada arriba
                     double phase = (tickStep % 36) / 36.0;
                     double y = 0.10 + phase * 2.15;
                     double r = 0.88 * (1.0 - phase * 0.88);
@@ -188,14 +211,13 @@ public class AuraParticleManager {
                         double ah = a + h * Math.PI;
                         setTempLoc(current.getX() + Math.cos(ah) * r, current.getY() + y, current.getZ() + Math.sin(ah) * r);
                         Particle.DustOptions colDust = (phase > 0.86) ? goldStarDust : (((tickStep + h) % 4 == 0 && secDust != null) ? secDust : dust);
-                        world.spawnParticle(Particle.DUST, tempLoc, 1, 0.0, 0.0, 0.0, 0.0, colDust, false);
+                        spawnForViewers(player, world, Particle.DUST, tempLoc, 1, 0.0, 0.0, 0.0, 0.0, colDust);
                     }
                     if (phase > 0.85 && tickStep % 2 == 0) {
                         setTempLoc(current.getX(), current.getY() + 2.34, current.getZ());
-                        world.spawnParticle(Particle.DUST, tempLoc, 2, 0.06, 0.06, 0.06, 0.0, goldStarDust, false);
+                        spawnForViewers(player, world, Particle.DUST, tempLoc, 2, 0.06, 0.06, 0.06, 0.0, goldStarDust);
                     }
                 } else if ("MINIMAL_CROWN".equals(style)) {
-                    // Corona minimalista compacta justo sobre la cabeza (aro cerrado + 5 picos)
                     double rot = (tickStep * 0.05) % (Math.PI * 2);
                     double r = 0.31;
                     for (int p = 0; p < 4; p++) {
@@ -204,35 +226,33 @@ public class AuraParticleManager {
                         double y = 2.02 + wave * 0.11;
                         setTempLoc(current.getX() + Math.cos(a) * r, current.getY() + y, current.getZ() + Math.sin(a) * r);
                         Particle.DustOptions c = (wave > 0.80 && secDust != null) ? secDust : dust;
-                        world.spawnParticle(Particle.DUST, tempLoc, 1, 0.0, 0.0, 0.0, 0.0, c, false);
+                        spawnForViewers(player, world, Particle.DUST, tempLoc, 1, 0.0, 0.0, 0.0, 0.0, c);
                     }
                 } else if ("SNOWFALL".equals(style)) {
-                    // Lluvia de nieve natural cerca del personaje, solo blanco y SNOWFLAKE
                     if (tickStep % 2 == 0) {
                         double hashA = ((tickStep * 1.6180339) % 1.0) * Math.PI * 2.0;
                         double hashR = 0.15 + (((tickStep * 0.754877) % 1.0) * 0.60);
                         double y = 2.40 - (((tickStep * 0.37) % 1.0) * 2.15);
                         setTempLoc(current.getX() + Math.cos(hashA) * hashR, current.getY() + y, current.getZ() + Math.sin(hashA) * hashR);
                         if (aura.getSecondaryParticle() != null && tickStep % 4 == 0) {
-                            world.spawnParticle(aura.getSecondaryParticle(), tempLoc, 1, 0.0, 0.0, 0.0, 0.0, null, false);
+                            spawnForViewers(player, world, aura.getSecondaryParticle(), tempLoc, 1, 0.0, 0.0, 0.0, 0.0, null);
                         } else {
-                            world.spawnParticle(Particle.DUST, tempLoc, 1, 0.0, 0.0, 0.0, 0.0, dust, false);
+                            spawnForViewers(player, world, Particle.DUST, tempLoc, 1, 0.0, 0.0, 0.0, 0.0, dust);
                         }
                     }
                 } else if (secDust != null) {
-                    // Doble helice bicolor limpia y espaciada (sin saturacion)
                     for (int col = 0; col < 2; col++) {
                         double phase = ((tickStep + col * 12) % cycle) / (double) cycle;
                         double y = 0.08 + (phase * 1.95);
                         double a = baseAngle + (col * Math.PI);
                         setTempLoc(current.getX() + Math.cos(a) * radius, current.getY() + y, current.getZ() + Math.sin(a) * radius);
-                        world.spawnParticle(Particle.DUST, tempLoc, 1, 0.0, 0.0, 0.0, 0.0, col == 0 ? dust : secDust, false);
+                        spawnForViewers(player, world, Particle.DUST, tempLoc, 1, 0.0, 0.0, 0.0, 0.0, col == 0 ? dust : secDust);
                     }
                     if (aura.getSecondaryParticle() != null && tickStep % 8 == 0) {
                         double a = (tickStep * 0.23) % (Math.PI * 2);
                         double y = 0.35 + ((tickStep % 32) / 32.0) * 1.6;
                         setTempLoc(current.getX() + Math.cos(a) * 0.72, current.getY() + y, current.getZ() + Math.sin(a) * 0.72);
-                        world.spawnParticle(aura.getSecondaryParticle(), tempLoc, 1, 0.0, 0.0, 0.0, 0.0, null, false);
+                        spawnForViewers(player, world, aura.getSecondaryParticle(), tempLoc, 1, 0.0, 0.0, 0.0, 0.0, null);
                     }
                 } else {
                     for (int col = 0; col < 3; col++) {
@@ -240,10 +260,10 @@ public class AuraParticleManager {
                         double y = 0.05 + (phase * 2.0);
                         double a = baseAngle + (col * (Math.PI * 2.0 / 3.0));
                         setTempLoc(current.getX() + Math.cos(a) * radius, current.getY() + y, current.getZ() + Math.sin(a) * radius);
-                        world.spawnParticle(Particle.DUST, tempLoc, 1, 0.01, 0.0, 0.01, 0.0, dust, false);
+                        spawnForViewers(player, world, Particle.DUST, tempLoc, 1, 0.01, 0.0, 0.01, 0.0, dust);
                     }
                     if (aura.getSecondaryParticle() != null && tickStep % 2 == 0) {
-                        spawnSpiralColumns(world, current, aura.getSecondaryParticle(), 0.10, 0.62, 24, 0.15, Math.PI / 3.0);
+                        spawnSpiralColumns(player, world, current, aura.getSecondaryParticle(), 0.10, 0.62, 24, 0.15, Math.PI / 3.0);
                     }
                 }
             }
@@ -256,7 +276,7 @@ public class AuraParticleManager {
         tempLoc.setZ(z);
     }
 
-    private void spawnSpiralColumns(org.bukkit.World world, Location center, Particle particle,
+    private void spawnSpiralColumns(Player source, org.bukkit.World world, Location center, Particle particle,
                                     double speed, double radius, int cycle, double minY, double angleOffset) {
         double baseAngle = ((tickStep * speed) + angleOffset) % (Math.PI * 2);
         for (int col = 0; col < 3; col++) {
@@ -264,7 +284,7 @@ public class AuraParticleManager {
             double y = minY + (phase * 1.95);
             double a = baseAngle + (col * (Math.PI * 2.0 / 3.0));
             setTempLoc(center.getX() + Math.cos(a) * radius, center.getY() + y, center.getZ() + Math.sin(a) * radius);
-            world.spawnParticle(particle, tempLoc, 1, 0.0, 0.0, 0.0, 0.0, null, false);
+            spawnForViewers(source, world, particle, tempLoc, 1, 0.0, 0.0, 0.0, 0.0, null);
         }
     }
 
@@ -274,7 +294,6 @@ public class AuraParticleManager {
             auraTask = null;
         }
         lastPositions.clear();
-        stillTicks.clear();
     }
 
     public Collection<AuraParticleModel> getAllAuras() {
@@ -310,7 +329,6 @@ public class AuraParticleManager {
     public void clearAura(Player player) {
         activeAuras.remove(player.getUniqueId());
         lastPositions.remove(player.getUniqueId());
-        stillTicks.remove(player.getUniqueId());
         PlayerCosmetics profile = plugin.getCosmeticsManager().getProfile(player.getUniqueId());
         if (profile != null) {
             profile.setActiveAuraId(null);
@@ -329,7 +347,6 @@ public class AuraParticleManager {
     public void removePlayer(UUID uuid) {
         activeAuras.remove(uuid);
         lastPositions.remove(uuid);
-        stillTicks.remove(uuid);
     }
 
     public String getActiveAuraId(UUID uuid) {

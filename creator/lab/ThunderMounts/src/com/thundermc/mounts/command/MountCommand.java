@@ -2,20 +2,18 @@ package com.thundermc.mounts.command;
 
 import com.thundermc.mounts.ThunderMounts;
 import com.thundermc.mounts.gui.MountGui;
-import com.thundermc.mounts.model.HorseStyle;
 import com.thundermc.mounts.model.MountData;
+import com.thundermc.mounts.model.MountSkin;
+import com.thundermc.mounts.model.MountTier;
+import com.thundermc.mounts.util.TextUtil;
 import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
+import java.util.*;
 
 public class MountCommand implements CommandExecutor, TabCompleter {
 
@@ -28,109 +26,198 @@ public class MountCommand implements CommandExecutor, TabCompleter {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (!(sender instanceof Player player)) {
-            sender.sendMessage(ChatColor.RED + "Este comando solo puede ser ejecutado por un jugador.");
+            if (args.length >= 2 && args[0].equalsIgnoreCase("admin") && args[1].equalsIgnoreCase("reload")) {
+                plugin.reloadConfig();
+                sender.sendMessage("ThunderMounts recargado.");
+                return true;
+            }
+            sender.sendMessage("Solo jugadores pueden usar /montura.");
             return true;
         }
 
         if (args.length == 0) {
-            MountGui.open(player, plugin);
-            return true;
-        }
-
-        String sub = args[0].toLowerCase();
-
-        if (sub.equals("despawn") || sub.equals("guardar") || sub.equals("dismount")) {
-            if (plugin.getMountManager().hasActiveMount(player)) {
-                plugin.getMountManager().despawnMount(player);
+            if (plugin.getShowroomManager().isInShowroom(player.getUniqueId())) {
+                MountGui.openSkins(player, plugin);
             } else {
-                player.sendMessage(ChatColor.RED + "No tienes ningún corcel activo.");
+                MountGui.openMain(player, plugin);
             }
             return true;
         }
 
-        if (sub.equals("spawn")) {
-            if (args.length < 2) {
-                player.sendMessage(ChatColor.RED + "Uso: /" + label + " spawn <estilo>");
-                return true;
+        String sub = args[0].toLowerCase(Locale.ROOT);
+        switch (sub) {
+            case "showroom", "visor", "tienda", "concesionario" -> {
+                MountSkin start = args.length >= 2 ? MountSkin.fromId(args[1]) : null;
+                plugin.getShowroomManager().enterShowroom(player, start);
             }
-            HorseStyle style = HorseStyle.fromId(args[1]);
-            if (style == null) {
-                player.sendMessage(ChatColor.RED + "Estilo no reconocido. Usa /" + label + " para abrir el catálogo.");
-                return true;
+            case "salir", "exit" -> {
+                if (plugin.getShowroomManager().isInShowroom(player.getUniqueId())) {
+                    plugin.getShowroomManager().exitShowroom(player, true);
+                } else {
+                    player.sendMessage(TextUtil.color("&7No estás dentro del Showroom 3D."));
+                }
             }
-            plugin.getMountManager().spawnMount(player, style);
-            return true;
+            case "skins", "armario" -> MountGui.openSkins(player, plugin);
+            case "subir", "mejorar", "upgrade" -> plugin.getMountManager().upgradeLevel(player);
+            case "invocar", "spawn" -> {
+                if (args.length >= 2) {
+                    plugin.getMountManager().spawnMount(player, MountSkin.fromId(args[1]));
+                } else {
+                    plugin.getMountManager().spawnMount(player);
+                }
+            }
+            case "guardar", "despawn", "dismount" -> {
+                if (plugin.getMountManager().hasActiveMount(player)) {
+                    plugin.getMountManager().despawnMount(player, true);
+                } else {
+                    player.sendMessage(TextUtil.color("&c✖ No tienes ningún corcel activo."));
+                }
+            }
+            case "admin" -> handleAdmin(player, args);
+            default -> MountGui.openMain(player, plugin);
+        }
+        return true;
+    }
+
+    private void handleAdmin(Player player, String[] args) {
+        if (!player.hasPermission("thundermounts.admin")) {
+            player.sendMessage(TextUtil.color("&c✖ Sin permisos."));
+            return;
+        }
+        if (args.length < 2) {
+            player.sendMessage(TextUtil.color("&#FEEB00&lTHUNDERMOUNTS ADMIN:"));
+            player.sendMessage(TextUtil.color(" &e/montura admin setpreview &8- &7Fija la cámara y fondo exacto de la preview"));
+            player.sendMessage(TextUtil.color(" &e/montura admin setpedestal &8- &7(Opcional) Fija el punto/ángulo exacto del caballo"));
+            player.sendMessage(TextUtil.color(" &e/montura admin clearpedestal &8- &7Vuelve a colocar el caballo automático frente a cámara"));
+            player.sendMessage(TextUtil.color(" &e/montura admin setlevel <jugador> <1-30> &8- &7Ajusta nivel"));
+            player.sendMessage(TextUtil.color(" &e/montura admin unlock <jugador> <skin|all> &8- &7Desbloquea skin"));
+            player.sendMessage(TextUtil.color(" &e/montura admin reset <jugador> &8- &7Reinicia estamina y cooldown"));
+            player.sendMessage(TextUtil.color(" &e/montura admin reload &8- &7Recarga config.yml"));
+            return;
         }
 
-        if (sub.equals("admin")) {
-            if (!player.hasPermission("thundermounts.admin")) {
-                player.sendMessage(ChatColor.RED + "No tienes permiso para comandos de administración.");
-                return true;
+        String aSub = args[1].toLowerCase(Locale.ROOT);
+        switch (aSub) {
+            case "setpreview", "setshowroom", "setviewer", "setcam" -> {
+                plugin.getShowroomManager().setPreviewLocation(player.getLocation());
+                player.sendMessage(TextUtil.color("&a✔ Punto de cámara y fondo de la Preview fijado en tu posición y mirada exactas."));
             }
-            if (args.length >= 3 && args[1].equalsIgnoreCase("reset")) {
+            case "setpedestal", "setplatform", "sethorse" -> {
+                plugin.getShowroomManager().setPedestalLocation(player.getLocation());
+                player.sendMessage(TextUtil.color("&a✔ Pedestal exacto del caballo fijado aquí (mirará en la dirección que estás mirando)."));
+            }
+            case "clearpedestal" -> {
+                plugin.getShowroomManager().clearManualPedestal();
+                player.sendMessage(TextUtil.color("&a✔ Pedestal manual eliminado; el caballo se encuadrará automáticamente frente a tu cámara."));
+            }
+            case "setlevel" -> {
+                if (args.length < 4) {
+                    player.sendMessage(TextUtil.color("&eUso: /montura admin setlevel <jugador> <1-30>"));
+                    return;
+                }
                 Player target = Bukkit.getPlayer(args[2]);
                 if (target == null) {
-                    player.sendMessage(ChatColor.RED + "Jugador no encontrado.");
-                    return true;
+                    player.sendMessage(TextUtil.color("&c✖ Jugador no encontrado."));
+                    return;
+                }
+                try {
+                    int lvl = MountTier.clampLevel(Integer.parseInt(args[3]));
+                    MountData md = plugin.getMountManager().getMountData(target);
+                    md.setLevel(lvl);
+                    plugin.getMountManager().saveDataAsync();
+                    player.sendMessage(TextUtil.color("&a✔ Nivel del corcel de &f" + target.getName() + " &afijado a &eNv." + lvl + "&a."));
+                } catch (NumberFormatException ex) {
+                    player.sendMessage(TextUtil.color("&c✖ Nivel inválido (1–30)."));
+                }
+            }
+            case "unlock" -> {
+                if (args.length < 4) {
+                    player.sendMessage(TextUtil.color("&eUso: /montura admin unlock <jugador> <skin|all>"));
+                    return;
+                }
+                Player target = Bukkit.getPlayer(args[2]);
+                if (target == null) {
+                    player.sendMessage(TextUtil.color("&c✖ Jugador no encontrado."));
+                    return;
                 }
                 MountData md = plugin.getMountManager().getMountData(target);
-                md.reset();
-                plugin.getMountManager().saveData();
-                player.sendMessage(ChatColor.GREEN + "Estamina y descanso reiniciados para " + target.getName() + ".");
-                return true;
+                if (args[3].equalsIgnoreCase("all")) {
+                    for (MountSkin s : MountSkin.values()) md.unlockSkin(s);
+                    plugin.getMountManager().saveDataAsync();
+                    player.sendMessage(TextUtil.color("&a✔ Todas las skins desbloqueadas para &f" + target.getName() + "&a."));
+                } else {
+                    MountSkin skin = MountSkin.fromId(args[3]);
+                    md.unlockSkin(skin);
+                    plugin.getMountManager().saveDataAsync();
+                    player.sendMessage(TextUtil.color("&a✔ Skin &f" + skin.getDisplayName() + " &adesbloqueada para &f" + target.getName() + "&a."));
+                }
             }
-            if (args.length >= 2 && args[1].equalsIgnoreCase("reload")) {
+            case "reset" -> {
+                if (args.length < 3) {
+                    player.sendMessage(TextUtil.color("&eUso: /montura admin reset <jugador>"));
+                    return;
+                }
+                Player target = Bukkit.getPlayer(args[2]);
+                if (target == null) {
+                    player.sendMessage(TextUtil.color("&c✖ Jugador no encontrado."));
+                    return;
+                }
+                MountData md = plugin.getMountManager().getMountData(target);
+                md.resetStamina(plugin.getMountManager().getMaxStaminaSeconds());
+                plugin.getMountManager().saveDataAsync();
+                player.sendMessage(TextUtil.color("&a✔ Estamina y descanso reiniciados para &f" + target.getName() + "&a."));
+            }
+            case "reload" -> {
                 plugin.reloadConfig();
-                player.sendMessage(ChatColor.GREEN + "Configuración de ThunderMounts recargada.");
-                return true;
+                plugin.getEconomyBridge().hookAll();
+                plugin.getShowroomManager().clearUiCache();
+                player.sendMessage(TextUtil.color("&a✔ Configuración de ThunderMounts recargada."));
             }
+            default -> player.sendMessage(TextUtil.color("&c✖ Subcomando admin desconocido."));
         }
-
-        MountGui.open(player, plugin);
-        return true;
     }
 
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
         if (args.length == 1) {
-            List<String> subs = new ArrayList<>(Arrays.asList("menu", "guardar", "despawn", "spawn"));
-            if (sender.hasPermission("thundermounts.admin")) {
-                subs.add("admin");
-            }
+            List<String> subs = new ArrayList<>(List.of("showroom", "skins", "subir", "invocar", "guardar", "salir"));
+            if (sender.hasPermission("thundermounts.admin")) subs.add("admin");
             return filter(subs, args[0]);
         }
-
-        if (args.length == 2 && args[0].equalsIgnoreCase("spawn")) {
-            List<String> styles = new ArrayList<>();
-            for (HorseStyle s : HorseStyle.values()) {
-                styles.add(s.getId());
+        if (args.length == 2) {
+            String s = args[0].toLowerCase(Locale.ROOT);
+            if (s.equals("showroom") || s.equals("invocar") || s.equals("spawn")) {
+                List<String> ids = new ArrayList<>();
+                for (MountSkin sk : MountSkin.values()) ids.add(sk.getId());
+                return filter(ids, args[1]);
             }
-            return filter(styles, args[1]);
-        }
-
-        if (args.length == 2 && args[0].equalsIgnoreCase("admin")) {
-            return filter(Arrays.asList("reset", "reload"), args[1]);
-        }
-
-        if (args.length == 3 && args[0].equalsIgnoreCase("admin") && args[1].equalsIgnoreCase("reset")) {
-            List<String> names = new ArrayList<>();
-            for (Player p : Bukkit.getOnlinePlayers()) {
-                names.add(p.getName());
+            if (s.equals("admin") && sender.hasPermission("thundermounts.admin")) {
+                return filter(List.of("setpreview", "setpedestal", "clearpedestal", "setlevel", "unlock", "reset", "reload"), args[1]);
             }
-            return filter(names, args[2]);
         }
-
+        if (args.length == 3 && args[0].equalsIgnoreCase("admin") && sender.hasPermission("thundermounts.admin")) {
+            String aSub = args[1].toLowerCase(Locale.ROOT);
+            if (aSub.equals("setlevel") || aSub.equals("unlock") || aSub.equals("reset")) {
+                List<String> names = new ArrayList<>();
+                for (Player p : Bukkit.getOnlinePlayers()) names.add(p.getName());
+                return filter(names, args[2]);
+            }
+        }
+        if (args.length == 4 && args[0].equalsIgnoreCase("admin") && args[1].equalsIgnoreCase("unlock")) {
+            List<String> ids = new ArrayList<>();
+            ids.add("all");
+            for (MountSkin sk : MountSkin.values()) ids.add(sk.getId());
+            return filter(ids, args[3]);
+        }
         return Collections.emptyList();
     }
 
     private List<String> filter(List<String> list, String query) {
-        List<String> result = new ArrayList<>();
-        String q = query.toLowerCase();
+        String q = query.toLowerCase(Locale.ROOT);
+        List<String> out = new ArrayList<>();
         for (String s : list) {
-            if (s.toLowerCase().startsWith(q)) {
-                result.add(s);
-            }
+            if (s.toLowerCase(Locale.ROOT).startsWith(q)) out.add(s);
         }
-        return result;
+        return out;
     }
 }

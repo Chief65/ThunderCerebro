@@ -21,7 +21,7 @@ public class ChatColorManager {
     private static final Pattern SHADOW_TAG_PATTERN = Pattern.compile("<shadow:[^>]+>");
 
     private final ThunderCosmeticsPlugin plugin;
-    private final Map<String, ChatColorFormat> formats = new LinkedHashMap<>();
+    private volatile Map<String, ChatColorFormat> formats = Collections.emptyMap();
     private final Map<UUID, String> activeColors = new ConcurrentHashMap<>();
     private final Map<UUID, String> activeShadows = new ConcurrentHashMap<>();
     private final Map<UUID, Set<String>> activeTextFormats = new ConcurrentHashMap<>();
@@ -53,23 +53,25 @@ public class ChatColorManager {
      * Compartido entre el ciclo normal del plugin y la utilidad offline de exportacion.
      */
     public void loadColorsFromYaml(YamlConfiguration config) {
-        formats.clear();
-        if (config == null) return;
-        ConfigurationSection section = config.getConfigurationSection("colors");
-        if (section != null) {
-            for (String key : section.getKeys(false)) {
-                String name = section.getString(key + ".name", key);
-                String code = section.getString(key + ".code", "&7");
-                String perm = section.getString(key + ".permission", "thundercosmetics.chatcolor." + key);
-                Material wool = parseMaterial(section.getString(key + ".wool", "WHITE_WOOL"));
-                CosmeticQuality quality = CosmeticQuality.fromString(section.getString(key + ".quality", "SUPER"));
-                List<String> desc = section.getStringList(key + ".description");
-                if (desc.isEmpty()) {
-                    desc = List.of("&7Pinta todos tus mensajes del chat", "&7con este estilo personalizado.");
+        Map<String, ChatColorFormat> loaded = new LinkedHashMap<>();
+        if (config != null) {
+            ConfigurationSection section = config.getConfigurationSection("colors");
+            if (section != null) {
+                for (String key : section.getKeys(false)) {
+                    String name = section.getString(key + ".name", key);
+                    String code = section.getString(key + ".code", "&7");
+                    String perm = section.getString(key + ".permission", "thundercosmetics.chatcolor." + key);
+                    Material wool = parseMaterial(section.getString(key + ".wool", "WHITE_WOOL"));
+                    CosmeticQuality quality = CosmeticQuality.fromString(section.getString(key + ".quality", "SUPER"));
+                    List<String> desc = section.getStringList(key + ".description");
+                    if (desc.isEmpty()) {
+                        desc = List.of("&7Pinta todos tus mensajes del chat", "&7con este estilo personalizado.");
+                    }
+                    loaded.put(key.toLowerCase(), new ChatColorFormat(key, name, code, perm, wool, quality, desc));
                 }
-                formats.put(key.toLowerCase(), new ChatColorFormat(key, name, code, perm, wool, quality, desc));
             }
         }
+        this.formats = Collections.unmodifiableMap(loaded);
     }
 
     public Collection<ChatColorFormat> getAllColors() {
@@ -96,30 +98,47 @@ public class ChatColorManager {
     }
 
     public boolean equipColor(Player player, String colorKey) {
+        return equipColor(player, colorKey, false);
+    }
+
+    public boolean equipColor(Player player, String colorKey, boolean bypassPermission) {
         ChatColorFormat fmt = getFormat(colorKey);
-        if (fmt != null && fmt.isShadow()) {
-            return equipShadow(player, colorKey);
-        }
-        if (!hasPermission(player, colorKey)) {
+        if (fmt == null) {
             return false;
         }
-        activeColors.put(player.getUniqueId(), colorKey.toLowerCase());
+        if (fmt.isShadow()) {
+            return equipShadow(player, colorKey, bypassPermission);
+        }
+        if (!bypassPermission && !hasPermission(player, colorKey)) {
+            return false;
+        }
+        String norm = fmt.getId().toLowerCase();
+        activeColors.put(player.getUniqueId(), norm);
         PlayerCosmetics profile = plugin.getCosmeticsManager().getProfile(player.getUniqueId());
         if (profile != null) {
-            profile.setActiveChatColor(colorKey.toLowerCase());
+            profile.setActiveChatColor(norm);
             plugin.getDatabaseManager().savePlayerAsync(profile);
         }
         return true;
     }
 
     public boolean equipShadow(Player player, String shadowKey) {
-        if (!hasPermission(player, shadowKey)) {
+        return equipShadow(player, shadowKey, false);
+    }
+
+    public boolean equipShadow(Player player, String shadowKey, boolean bypassPermission) {
+        ChatColorFormat fmt = getFormat(shadowKey);
+        if (fmt == null || !fmt.isShadow()) {
             return false;
         }
-        activeShadows.put(player.getUniqueId(), shadowKey.toLowerCase());
+        if (!bypassPermission && !hasPermission(player, shadowKey)) {
+            return false;
+        }
+        String norm = fmt.getId().toLowerCase();
+        activeShadows.put(player.getUniqueId(), norm);
         PlayerCosmetics profile = plugin.getCosmeticsManager().getProfile(player.getUniqueId());
         if (profile != null) {
-            profile.setActiveChatShadow(shadowKey.toLowerCase());
+            profile.setActiveChatShadow(norm);
             plugin.getDatabaseManager().savePlayerAsync(profile);
         }
         return true;
@@ -269,6 +288,9 @@ public class ChatColorManager {
                 || effectiveColor.contains("<shadow:")
                 || shadowTag != null;
 
+        // Sanitizar cualquier etiqueta MiniMessage del mensaje de usuario para evitar inyección (<click>, <hover>, <obf>, etc.)
+        String escapedMessage = ColorUtil.escapeMiniMessage(safeMessage);
+
         if (usesMini) {
             StringBuilder open = new StringBuilder();
             StringBuilder close = new StringBuilder();
@@ -288,17 +310,17 @@ public class ChatColorManager {
             } else if (effectiveColor.startsWith("<rainbow>")) {
                 tagEnd = "</rainbow>";
             }
-            String wrapped = open + effectiveColor + safeMessage + tagEnd + close;
-            return ColorUtil.parseComponent(wrapped);
+            String wrapped = open + ColorUtil.legacyToMiniMessage(effectiveColor) + escapedMessage + tagEnd + close;
+            return net.kyori.adventure.text.minimessage.MiniMessage.miniMessage().deserialize(wrapped);
         } else {
-            StringBuilder legacyMods = new StringBuilder();
+            StringBuilder styleOpen = new StringBuilder(ColorUtil.legacyToMiniMessage(effectiveColor));
             for (ChatFormatOption opt : ChatFormatOption.values()) {
                 if (effectiveFmt.contains(opt.getId())) {
-                    legacyMods.append(opt.getLegacyCode());
+                    styleOpen.append(opt.getMiniOpen());
                 }
             }
-            String colored = ColorUtil.colorize(effectiveColor + legacyMods + safeMessage);
-            return ColorUtil.parseComponent(colored);
+            // Usar MiniMessage sobre el prefijo de estilo + mensaje escapado evita tanto inyección MiniMessage como & legacy no autorizado
+            return net.kyori.adventure.text.minimessage.MiniMessage.miniMessage().deserialize(styleOpen + escapedMessage);
         }
     }
 

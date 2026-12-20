@@ -1,0 +1,33 @@
+name: ThunderDrops
+version: 1.0.0
+main: com.thundermc.drops.ThunderDropsPlugin
+api-version: "1.21"
+author: ThunderStudios
+description: Sistema interactivo de ThunderDrops (4 toques estilo Starr Drops, Pity SQLite, Ceremonia 3D y Bóveda)
+softdepend:
+  - Vault
+  - ItemsAdder
+  - PlaceholderAPI
+  - floodgate
+  - PlayerPoints
+  - ThunderLevels
+  - ExcellentCrates
+
+commands:
+  drops:
+    description: Abre tu Bóveda de ThunderDrops o inicia una apertura
+    aliases: [thunderdrop, tdrops, bóveda]
+    usage: /drops [abrir|odds|modo]
+  thunderdrops:
+    description: Administración de ThunderDrops
+    aliases: [td, tdadmin]
+    permission: thunderdrops.admin
+    usage: /thunderdrops <give|giveall|item|open|stats|reload>
+
+permissions:
+  thunderdrops.admin:
+    description: Permiso administrativo de ThunderDrops
+    default: op
+  thunderdrops.use:
+    description: Permite abrir y gestionar tus ThunderDrops
+    default: true

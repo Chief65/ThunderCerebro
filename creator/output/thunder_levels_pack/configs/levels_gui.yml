@@ -16,16 +16,41 @@ font_images:
     scale_ratio: 176
     y_position: -4
     symbol: "\uEF08"
+  levels_path_bronce:
+    path: gui/levels_path_bronce
+    scale_ratio: 176
+    y_position: -4
+    symbol: "\uEF09"
+  levels_path_plata:
+    path: gui/levels_path_plata
+    scale_ratio: 176
+    y_position: -4
+    symbol: "\uEF0A"
+  levels_path_oro:
+    path: gui/levels_path_oro
+    scale_ratio: 176
+    y_position: -4
+    symbol: "\uEF0B"
+  levels_path_diamante:
+    path: gui/levels_path_diamante
+    scale_ratio: 176
+    y_position: -4
+    symbol: "\uEF0C"
+  levels_path_netherite:
+    path: gui/levels_path_netherite
+    scale_ratio: 176
+    y_position: -4
+    symbol: "\uEF0D"
 items:
   arrow_back:
-    display_name: "&e← Página Anterior"
+    display_name: "&e← Franja Anterior"
     resource:
       material: PAPER
       generate: true
       textures:
         - item/arrow_back.png
   arrow_next:
-    display_name: "&ePágina Siguiente →"
+    display_name: "&eFranja Siguiente →"
     resource:
       material: PAPER
       generate: true
@@ -73,3 +98,24 @@ items:
       generate: true
       textures:
         - item/level_locked_100.png
+  milestone_unlocked:
+    display_name: "&aHito Desbloqueado"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/milestone_unlocked.png
+  milestone_current:
+    display_name: "&eHito en Curso"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/milestone_current.png
+  milestone_locked:
+    display_name: "&7Hito Bloqueado"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/milestone_locked.png

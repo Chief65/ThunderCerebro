@@ -1,17 +1,21 @@
 name: ThunderMounts
-version: 1.0.0
+version: 2.0.0
 main: com.thundermc.mounts.ThunderMounts
 api-version: '1.21'
 author: ThunderStudios
-description: Sistema integral de corceles con 23 estilos de pelaje, variantes Zombie y Esqueleto, armaduras, estamina y proteccion total anti-robo.
+description: Sistema profesional de monturas con progresion de niveles 1-30, armaduras automaticas, 23 skins en Zafiros, estelas VFX y Showroom 3D privado.
+softdepend:
+  - Vault
+  - ThunderCurrencys
+  - ItemsAdder
 commands:
   mount:
-    description: Abre el catalogo de corceles o gestiona tu caballo activo
-    aliases: [mounts, montura, monturas, caballo, caballos, horse, horses]
+    description: Abre el establo de monturas, showroom 3D o gestiona tu corcel
+    aliases: [mounts, montura, monturas, caballo, caballos, horse, horses, establo]
 permissions:
   thundermounts.use:
-    description: Permite usar e invocar monturas
+    description: Permite usar, mejorar y comprar monturas
     default: true
   thundermounts.admin:
-    description: Administracion de monturas
+    description: Administracion de monturas y Showroom 3D
     default: op

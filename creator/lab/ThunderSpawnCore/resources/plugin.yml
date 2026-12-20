@@ -1,0 +1,23 @@
+name: ThunderSpawnCore
+version: 1.0.0
+main: com.thundermc.spawncore.ThunderSpawnCorePlugin
+api-version: "1.21"
+author: ThunderStudios
+description: Core unificado del Spawn de ThunderMC (Puntos de ubicación con FancyHolograms, arquitectura modular para animaciones del Spawn)
+softdepend:
+  - FancyHolograms
+  - FancyNpcs
+  - ThunderAtlas
+  - ItemsAdder
+
+commands:
+  spawncore:
+    description: Gestión del Core del Spawn y puntos con hologramas de FancyHolograms
+    aliases: [tsc, punto, spawnpoint, spawnholo]
+    permission: thundermc.spawncore.admin
+    usage: /tsc <crear|lista|tp|mover|altura|renombrar|color|escala|ocultar|mostrar|borrar|importar|sync|reload>
+
+permissions:
+  thundermc.spawncore.admin:
+    description: Acceso administrativo completo a ThunderSpawnCore
+    default: op

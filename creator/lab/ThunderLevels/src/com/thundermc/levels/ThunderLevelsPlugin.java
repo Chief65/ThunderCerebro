@@ -26,6 +26,7 @@ public class ThunderLevelsPlugin extends JavaPlugin {
     private NivelGui nivelGui;
     private BukkitTask playtimeTask;
     private BukkitTask autosaveTask;
+    private BukkitTask bossBarSweepTask;
 
     @Override
     public void onEnable() {
@@ -71,13 +72,14 @@ public class ThunderLevelsPlugin extends JavaPlugin {
         }
 
         startTasks();
-        getLogger().info("ThunderLevels v" + getDescription().getVersion() + " habilitado.");
+        getLogger().info("ThunderLevels v" + getDescription().getVersion() + " habilitado (Camino de Niveles).");
     }
 
     @Override
     public void onDisable() {
         if (playtimeTask != null) playtimeTask.cancel();
         if (autosaveTask != null) autosaveTask.cancel();
+        if (bossBarSweepTask != null) bossBarSweepTask.cancel();
         if (levelManager != null) {
             for (Player p : Bukkit.getOnlinePlayers()) {
                 levelManager.hideBossBar(p.getUniqueId());
@@ -100,8 +102,9 @@ public class ThunderLevelsPlugin extends JavaPlugin {
     private void startTasks() {
         if (playtimeTask != null) playtimeTask.cancel();
         if (autosaveTask != null) autosaveTask.cancel();
+        if (bossBarSweepTask != null) bossBarSweepTask.cancel();
 
-        int interval = getConfig().getInt("settings.playtime-interval-seconds", 60);
+        int interval = Math.max(10, getConfig().getInt("settings.playtime-interval-seconds", 60));
         long xp = getConfig().getLong("settings.playtime-xp", 25L);
         long afkTimeout = getConfig().getLong("settings.playtime-afk-timeout-seconds", 120L);
 
@@ -115,12 +118,14 @@ public class ThunderLevelsPlugin extends JavaPlugin {
         }, interval * 20L, interval * 20L);
 
         autosaveTask = Bukkit.getScheduler().runTaskTimer(this, () -> levelManager.saveAllAsync(), 6000L, 6000L);
+        bossBarSweepTask = Bukkit.getScheduler().runTaskTimer(this, () -> levelManager.sweepExpiredBossBars(), 20L, 20L);
     }
 
     public void reloadPlugin() {
         reloadConfig();
         levelManager.loadConfigValues();
         xpListener.loadXpValues();
+        if (nivelGui != null) nivelGui.clearCache();
         startTasks();
     }
 

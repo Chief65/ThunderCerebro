@@ -80,6 +80,17 @@ public class CosmeticsCommand implements CommandExecutor, TabCompleter {
             sender.sendMessage(ColorUtil.colorize("&a[ThunderCosmetics] Configuracion recargada con exito."));
             return true;
         }
+        if (sub.equals("fps") || sub.equals("toggle") || sub.equals("ocultar")) {
+            if (sender instanceof Player p) {
+                boolean hidden = plugin.toggleHideOtherParticles(p.getUniqueId());
+                if (hidden) {
+                    p.sendMessage(ColorUtil.colorize("&8[&#FEEB00ThunderCosmetics&8] &aModo FPS activado: &7partículas de otros jugadores ocultas."));
+                } else {
+                    p.sendMessage(ColorUtil.colorize("&8[&#FEEB00ThunderCosmetics&8] &eModo FPS desactivado: &7partículas de todos los jugadores visibles."));
+                }
+            }
+            return true;
+        }
         if (sub.equals("exportchatcolors")) {
             return handleExportChatColors(sender);
         }
@@ -142,8 +153,11 @@ public class CosmeticsCommand implements CommandExecutor, TabCompleter {
                 sender.sendMessage(ColorUtil.colorize("&aEtiqueta removida a " + target.getName()));
                 return true;
             }
-            plugin.getTagManager().equipTag(target, tagId);
-            sender.sendMessage(ColorUtil.colorize("&aEtiqueta '" + tagId + "' asignada a " + target.getName()));
+            if (plugin.getTagManager().equipTag(target, tagId, true)) {
+                sender.sendMessage(ColorUtil.colorize("&aEtiqueta '" + tagId + "' asignada a " + target.getName()));
+            } else {
+                sender.sendMessage(ColorUtil.colorize("&cEtiqueta '" + tagId + "' no existe."));
+            }
             return true;
         }
 
@@ -173,8 +187,11 @@ public class CosmeticsCommand implements CommandExecutor, TabCompleter {
         if (args.length >= 2 && !args[0].equalsIgnoreCase("select") && !args[0].equalsIgnoreCase("set")) {
             Player target = Bukkit.getPlayer(args[0]);
             if (target != null && sender.hasPermission("thundercosmetics.admin")) {
-                plugin.getNickColorManager().equipColor(target, args[1]);
-                sender.sendMessage(ColorUtil.colorize("&aColor de nick '" + args[1] + "' asignado a " + target.getName()));
+                if (plugin.getNickColorManager().equipColor(target, args[1], true)) {
+                    sender.sendMessage(ColorUtil.colorize("&aColor de nick '" + args[1] + "' asignado a " + target.getName()));
+                } else {
+                    sender.sendMessage(ColorUtil.colorize("&cColor de nick '" + args[1] + "' no existe."));
+                }
                 return true;
             }
         }
@@ -213,8 +230,11 @@ public class CosmeticsCommand implements CommandExecutor, TabCompleter {
         if (args.length >= 2 && !args[0].equalsIgnoreCase("select") && !args[0].equalsIgnoreCase("set")) {
             Player target = Bukkit.getPlayer(args[0]);
             if (target != null && sender.hasPermission("thundercosmetics.admin")) {
-                plugin.getChatColorManager().equipColor(target, args[1]);
-                sender.sendMessage(ColorUtil.colorize("&aColor de chat '" + args[1] + "' asignado a " + target.getName()));
+                if (plugin.getChatColorManager().equipColor(target, args[1], true)) {
+                    sender.sendMessage(ColorUtil.colorize("&aColor de chat '" + args[1] + "' asignado a " + target.getName()));
+                } else {
+                    sender.sendMessage(ColorUtil.colorize("&cColor de chat '" + args[1] + "' no existe."));
+                }
                 return true;
             }
         }
@@ -258,15 +278,17 @@ public class CosmeticsCommand implements CommandExecutor, TabCompleter {
             sender.sendMessage(ColorUtil.colorize("&cNo tienes permiso."));
             return true;
         }
-        try {
-            var targetPath = plugin.getDataFolder().toPath().resolve("chatcolors-preview.json");
-            ChatColorExporter.exportFromPlugin(plugin, targetPath);
-            int count = plugin.getChatColorManager().getAllColors().size();
-            sender.sendMessage(ColorUtil.colorize("&a[ThunderCosmetics] Exportados &f" + count + " &achatcolors a &e" + targetPath.toAbsolutePath()));
-        } catch (Exception e) {
-            sender.sendMessage(ColorUtil.colorize("&c[ThunderCosmetics] Error exportando chatcolors: " + e.getMessage()));
-            plugin.getLogger().warning("Error exportando chatcolors-preview.json: " + e.getMessage());
-        }
+        Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
+            try {
+                var targetPath = plugin.getDataFolder().toPath().resolve("chatcolors-preview.json");
+                ChatColorExporter.exportFromPlugin(plugin, targetPath);
+                int count = plugin.getChatColorManager().getAllColors().size();
+                sender.sendMessage(ColorUtil.colorize("&a[ThunderCosmetics] Exportados &f" + count + " &achatcolors a &e" + targetPath.toAbsolutePath()));
+            } catch (Exception e) {
+                sender.sendMessage(ColorUtil.colorize("&c[ThunderCosmetics] Error exportando chatcolors: " + e.getMessage()));
+                plugin.getLogger().warning("Error exportando chatcolors-preview.json: " + e.getMessage());
+            }
+        });
         return true;
     }
 
@@ -281,8 +303,11 @@ public class CosmeticsCommand implements CommandExecutor, TabCompleter {
                 sender.sendMessage(ColorUtil.colorize("&cJugador no encontrado."));
                 return true;
             }
-            plugin.getGlowManager().applyGlow(target, args[2]);
-            sender.sendMessage(ColorUtil.colorize("&aGlow '" + args[2] + "' aplicado a " + target.getName()));
+            if (plugin.getGlowManager().applyGlow(target, args[2], true)) {
+                sender.sendMessage(ColorUtil.colorize("&aGlow '" + args[2] + "' aplicado a " + target.getName()));
+            } else {
+                sender.sendMessage(ColorUtil.colorize("&cGlow '" + args[2] + "' inválido o mundo bloqueado."));
+            }
             return true;
         }
 
@@ -444,7 +469,7 @@ public class CosmeticsCommand implements CommandExecutor, TabCompleter {
 
         if (base.equals("cosmeticos") || base.equals("cosmetics") || base.equals("tc") || base.equals("armario")) {
             if (args.length == 1) {
-                completions.addAll(Arrays.asList("etiquetas", "glow", "auras", "miniaturas", "nickcolor", "chatcolor", "trails", "mensajes"));
+                completions.addAll(Arrays.asList("etiquetas", "glow", "auras", "miniaturas", "nickcolor", "chatcolor", "trails", "mensajes", "fps"));
                 if (sender.hasPermission("thundercosmetics.admin")) {
                     completions.add("reload");
                     completions.add("exportchatcolors");
@@ -452,39 +477,56 @@ public class CosmeticsCommand implements CommandExecutor, TabCompleter {
             }
         } else if (base.equals("nickcolor") || base.equals("nc") || base.equals("nickcolors") || base.equals("colornick")) {
             if (args.length == 1) {
-                for (ChatColorFormat fmt : plugin.getNickColorManager().getAllColors()) {
-                    completions.add(fmt.getId());
-                }
+                for (ChatColorFormat fmt : plugin.getNickColorManager().getAllColors()) completions.add(fmt.getId());
                 completions.add("clear");
             }
         } else if (base.equals("chatcolor") || base.equals("cc")) {
-            if (args.length == 1 && sender.hasPermission("thundercosmetics.admin")) {
-                completions.add("export");
+            if (args.length == 1) {
+                for (ChatColorFormat fmt : plugin.getChatColorManager().getAllColors()) completions.add(fmt.getId());
+                completions.add("clear");
+                if (sender.hasPermission("thundercosmetics.admin")) completions.add("export");
             }
         } else if (base.equals("etiquetas") || base.equals("tags") || base.equals("tag")) {
             if (args.length == 1) {
                 completions.addAll(Arrays.asList("select", "clear"));
+                if (sender.hasPermission("thundercosmetics.admin")) completions.add("set");
+            } else if (args.length == 2 && args[0].equalsIgnoreCase("select")) {
+                for (Tag t : plugin.getTagManager().getAllTags()) completions.add(t.getId());
             }
         } else if (base.equals("glow") || base.equals("glows")) {
             if (args.length == 1) {
-                for (AuraModel a : plugin.getGlowManager().getAllAuras()) {
-                    completions.add(a.getId());
-                }
+                for (AuraModel a : plugin.getGlowManager().getAllAuras()) completions.add(a.getId());
                 completions.add("off");
             }
         } else if (base.equals("auras") || base.equals("aura")) {
             if (args.length == 1) {
-                for (AuraParticleModel a : plugin.getAuraParticleManager().getAllAuras()) {
-                    completions.add(a.getId());
-                }
+                for (AuraParticleModel a : plugin.getAuraParticleManager().getAllAuras()) completions.add(a.getId());
                 completions.add("off");
             }
         } else if (base.equals("miniaturas") || base.equals("pets") || base.equals("pet")) {
             if (args.length == 1) {
                 completions.addAll(Arrays.asList("summon", "despawn"));
+            } else if (args.length == 2 && args[0].equalsIgnoreCase("summon")) {
+                for (PetModel p : plugin.getPetManager().getAllPets()) completions.add(p.getId());
+            }
+        } else if (base.equals("trails") || base.equals("trail") || base.equals("estelas")) {
+            if (args.length == 1) {
+                for (TrailModel t : plugin.getTrailManager().getAllTrails()) completions.add(t.getId());
+                completions.add("off");
+            }
+        } else if (base.equals("mensajes") || base.equals("joinmessages") || base.equals("entrada")) {
+            if (args.length == 1) {
+                for (JoinMessageModel m : plugin.getJoinMessageManager().getAllMessages()) completions.add(m.getId());
+                completions.add("off");
             }
         }
 
-        return completions;
+        if (args.length == 0) return completions;
+        String pref = args[args.length - 1].toLowerCase();
+        List<String> filtered = new ArrayList<>();
+        for (String s : completions) {
+            if (s.toLowerCase().startsWith(pref)) filtered.add(s);
+        }
+        return filtered;
     }
 }

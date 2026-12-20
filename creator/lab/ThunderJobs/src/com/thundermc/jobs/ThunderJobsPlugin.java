@@ -10,6 +10,7 @@ public class ThunderJobsPlugin extends JavaPlugin {
     private VaultHook vaultHook;
     private JobManager jobManager;
     private Object flowstatePacketListener;
+    private volatile boolean packetEventsEnabled = false;
 
     @Override
     public void onEnable() {
@@ -26,11 +27,14 @@ public class ThunderJobsPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(jobMenu, this);
         getServer().getPluginManager().registerEvents(jobListener, this);
 
-        if (getServer().getPluginManager().getPlugin("packetevents") != null) {
+        if (getServer().getPluginManager().isPluginEnabled("packetevents")) {
             try {
                 FlowstateToolListener listener = new FlowstateToolListener(jobManager);
                 com.github.retrooper.packetevents.PacketEvents.getAPI().getEventManager().registerListener(listener);
                 this.flowstatePacketListener = listener;
+                this.packetEventsEnabled = true;
+                // Precargar templates de picos tras arranque de ItemsAdder (sin llamadas off-thread)
+                Bukkit.getScheduler().runTaskLater(this, listener::preloadFlameTemplates, 40L);
                 getLogger().info("PacketEvents vinculado para overlay animado de Flowstate en picos.");
             } catch (Throwable t) {
                 getLogger().warning("No se pudo vincular PacketEvents para overlay de picos: " + t.getMessage());
@@ -49,7 +53,6 @@ public class ThunderJobsPlugin extends JavaPlugin {
             adminCmd.setTabCompleter(jobCommands);
         }
 
-        // ActionBar estable (cada 2 ticks = 10 FPS en Boost para animación eléctrica + música; cada 20 ticks en normal)
         final int[] tickCounter = {0};
         Bukkit.getScheduler().runTaskTimer(this, () -> {
             tickCounter[0]++;
@@ -66,7 +69,11 @@ public class ThunderJobsPlugin extends JavaPlugin {
             jobManager.updateBossBar(online);
         }
 
-        getLogger().info("ThunderJobs v1.0.0 habilitado correctamente (3 trabajos + tope diario + BossBar).");
+        getLogger().info("ThunderJobs v1.0.0 habilitado correctamente (3 trabajos + maestrías + anti-dupe).");
+    }
+
+    public boolean isPacketEventsEnabled() {
+        return packetEventsEnabled;
     }
 
     @Override

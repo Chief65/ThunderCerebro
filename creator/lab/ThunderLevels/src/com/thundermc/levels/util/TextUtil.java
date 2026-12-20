@@ -1,9 +1,18 @@
 package com.thundermc.levels.util;
 
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
+import org.bukkit.OfflinePlayer;
 
+import java.lang.reflect.Method;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.Locale;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -16,17 +25,80 @@ public final class TextUtil {
             .hexColors()
             .build();
 
+    private static final ThreadLocal<DecimalFormat> COMPACT_FMT = ThreadLocal.withInitial(() -> {
+        DecimalFormatSymbols sym = new DecimalFormatSymbols(Locale.US);
+        return new DecimalFormat("0.##", sym);
+    });
+
+    // Cached Floodgate API handles + per-UUID lookup cache
+    private static volatile boolean floodgateChecked = false;
+    private static volatile Method floodgateGetInstance;
+    private static volatile Method floodgateIsPlayer;
+    private static final Map<UUID, Boolean> BEDROCK_CACHE = new ConcurrentHashMap<>();
+
     private TextUtil() {}
 
     public static Component legacy(String input) {
         if (input == null || input.isEmpty()) return Component.empty();
-        // Normalize &#RRGGBB to &x... or let LegacyComponentSerializer parse &#RRGGBB
         return LEGACY.deserialize(input);
+    }
+
+    public static Component legacyNoItalic(String input) {
+        if (input == null || input.isEmpty()) return Component.empty();
+        return LEGACY.deserialize(input).decorationIfAbsent(TextDecoration.ITALIC, TextDecoration.State.FALSE);
     }
 
     public static Component mm(String input) {
         if (input == null || input.isEmpty()) return Component.empty();
         return MM.deserialize(input);
+    }
+
+    public static boolean isBedrockPlayer(OfflinePlayer player) {
+        if (player == null) return false;
+        return isBedrockPlayer(player.getUniqueId(), player.getName());
+    }
+
+    public static boolean isBedrockPlayer(UUID uuid, String name) {
+        if (uuid == null) return false;
+        Boolean cached = BEDROCK_CACHE.get(uuid);
+        if (cached != null) return cached;
+
+        boolean bedrock = false;
+        if (!floodgateChecked) {
+            floodgateChecked = true;
+            try {
+                Class<?> apiClass = Class.forName("org.geysermc.floodgate.api.FloodgateApi");
+                floodgateGetInstance = apiClass.getMethod("getInstance");
+                floodgateIsPlayer = apiClass.getMethod("isFloodgatePlayer", UUID.class);
+            } catch (Throwable ignored) {
+                floodgateGetInstance = null;
+                floodgateIsPlayer = null;
+            }
+        }
+        if (floodgateGetInstance != null && floodgateIsPlayer != null) {
+            try {
+                Object api = floodgateGetInstance.invoke(null);
+                if (api != null) {
+                    Object res = floodgateIsPlayer.invoke(api, uuid);
+                    if (res instanceof Boolean b && b) {
+                        bedrock = true;
+                    }
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        if (!bedrock && name != null && name.startsWith(".")) {
+            bedrock = true;
+        }
+        if (BEDROCK_CACHE.size() > 4096) {
+            BEDROCK_CACHE.clear();
+        }
+        BEDROCK_CACHE.put(uuid, bedrock);
+        return bedrock;
+    }
+
+    public static void clearBedrockCache(UUID uuid) {
+        if (uuid != null) BEDROCK_CACHE.remove(uuid);
     }
 
     public static String translateHex(String input) {
@@ -79,18 +151,6 @@ public final class TextUtil {
         return "<shadow:#000000:1>" + bar + "</shadow>";
     }
 
-    private static String bedrockColorForHex(String hex) {
-        if (hex == null) return "&e";
-        return switch (hex.toUpperCase()) {
-            case "#DE8D42" -> "&6";
-            case "#BECADA" -> "&f";
-            case "#FED814" -> "&e";
-            case "#34B0F3" -> "&b";
-            case "#B86BB8" -> "&d";
-            default -> "&e";
-        };
-    }
-
     public static String toRoman(int number) {
         if (number <= 0) return String.valueOf(number);
         int[] values = {1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1};
@@ -115,28 +175,6 @@ public final class TextUtil {
             num /= 1000.0;
             idx++;
         }
-        java.text.DecimalFormat df = new java.text.DecimalFormat("0.##");
-        return df.format(num).replace(',', '.') + suffixes[idx];
-    }
-
-    private static String normalizeHash(String hex) {
-        if (hex == null || hex.isEmpty()) return "#FFFFFF";
-        return hex.startsWith("#") ? hex : "#" + hex;
-    }
-
-    private static String interpolateHex(String startHex, String endHex, double t) {
-        try {
-            int s = Integer.parseInt(startHex.substring(1), 16);
-            int e = Integer.parseInt(endHex.substring(1), 16);
-            int r = (int) Math.round(((s >> 16) & 0xFF) * (1.0 - t) + ((e >> 16) & 0xFF) * t);
-            int g = (int) Math.round(((s >> 8) & 0xFF) * (1.0 - t) + ((e >> 8) & 0xFF) * t);
-            int b = (int) Math.round((s & 0xFF) * (1.0 - t) + (e & 0xFF) * t);
-            return String.format("#%02X%02X%02X",
-                    Math.max(0, Math.min(255, r)),
-                    Math.max(0, Math.min(255, g)),
-                    Math.max(0, Math.min(255, b)));
-        } catch (Exception ignored) {
-            return endHex;
-        }
+        return COMPACT_FMT.get().format(num) + suffixes[idx];
     }
 }

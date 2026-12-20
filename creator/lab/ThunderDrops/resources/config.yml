@@ -1,0 +1,251 @@
+# ==============================================================================
+# ThunderDrops v1.0.0 - Sistema Interactivo de Orbes (4 Toques + Pity + 3D)
+# ==============================================================================
+
+settings:
+  prefix: "&8[&#FEEB00&lDrops&8] &r"
+  # Pity garantizado (anti-frustración)
+  pity:
+    epic-threshold: 12     # Garantiza mínimo ÉPICA tras 12 aperturas sin Épica+
+    mythic-threshold: 45   # Garantiza mínimo MÍTICA tras 45 aperturas sin Mítica+
+  # Probabilidades base del ThunderDrop Estándar (suman 100.0)
+  rarity-chances:
+    SUPER: 50.0
+    RARA: 28.0
+    EPICA: 15.0
+    MITICA: 5.5
+    DIVINA: 1.5
+  # Comando externo para Zafiros (si PlayerPoints no está activo). Usa %player% y %amount%
+  zafiros-command: "points give %player% %amount%"
+  # Fallback en dinero por cada Zafiro si no existe plugin de puntos
+  zafiro-money-fallback-rate: 150.0
+  # Si ThunderLevels está activo, usar '/tl addxp %player% %amount%' para recompensas XP
+  use-thunderlevels-xp: true
+  # Anuncio global cuando un jugador saca MÍTICA o DIVINA
+  broadcast-mythic: true
+  broadcast-divine: true
+
+# ==============================================================================
+# POOLS DE RECOMPENSAS POR CALIDAD CANÓNICA THUNDERMC
+# Tipos soportados: MONEY, XP, ZAFIROS, ITEM, COMMAND
+# ==============================================================================
+rewards:
+  SUPER:
+    super_money_small:
+      weight: 35
+      type: MONEY
+      name: "&#3CDB10Bolsa de Monedas &8(&a+$750&8)"
+      icon: GOLD_NUGGET
+      money: 750
+      lore:
+        - "&7Una pequeña inyección económica rápida."
+    super_money_med:
+      weight: 22
+      type: MONEY
+      name: "&#3CDB10Saco de Monedas &8(&a+$1,500&8)"
+      icon: GOLD_INGOT
+      money: 1500
+      lore:
+        - "&7Monedas directas a tu balance."
+    super_xp:
+      weight: 23
+      type: XP
+      name: "&#3CDB10Frasco de Experiencia &8(&b+150 XP&8)"
+      icon: EXPERIENCE_BOTTLE
+      xp: 150
+      lore:
+        - "&7Avanza en tu Camino de Niveles."
+    super_apples:
+      weight: 12
+      type: ITEM
+      name: "&#3CDB10Manzanas Doradas &8(x3)"
+      icon: GOLDEN_APPLE
+      item-material: GOLDEN_APPLE
+      item-amount: 3
+      lore:
+        - "&7Provisiones de combate listas para Mazmorras."
+    super_diamonds:
+      weight: 8
+      type: ITEM
+      name: "&#3CDB10Diamantes Puros &8(x4)"
+      icon: DIAMOND
+      item-material: DIAMOND
+      item-amount: 4
+      lore:
+        - "&7Minerales refinados para tu equipo."
+
+  RARA:
+    rara_money:
+      weight: 32
+      type: MONEY
+      name: "&#1DC8FFCofre de Monedas &8(&a+$3,500&8)"
+      icon: GOLD_INGOT
+      money: 3500
+      lore:
+        - "&7Buen impulso para tus mejoras o subastas."
+    rara_xp:
+      weight: 25
+      type: XP
+      name: "&#1DC8FFElixir de Maestría &8(&b+450 XP&8)"
+      icon: EXPERIENCE_BOTTLE
+      xp: 450
+      lore:
+        - "&7Impulso sólido para el Camino de Niveles."
+    rara_zafiros:
+      weight: 18
+      type: ZAFIROS
+      name: "&#1DC8FFFragmento de Zafiros &8(&b+10 Zafiros&8)"
+      icon: AMETHYST_SHARD
+      zafiros: 10
+      lore:
+        - "&7Moneda premium para skins y cosméticos."
+    rara_golden_apples:
+      weight: 15
+      type: ITEM
+      name: "&#1DC8FFManzanas Doradas &8(x8)"
+      icon: GOLDEN_APPLE
+      item-material: GOLDEN_APPLE
+      item-amount: 8
+      lore:
+        - "&7Pack táctico de supervivencia."
+    rara_netherite_scrap:
+      weight: 10
+      type: ITEM
+      name: "&#1DC8FFFragmento de Netherita &8(x2)"
+      icon: NETHERITE_SCRAP
+      item-material: NETHERITE_SCRAP
+      item-amount: 2
+      lore:
+        - "&7Material valioso de forja avanzada."
+
+  EPICA:
+    epica_money:
+      weight: 28
+      type: MONEY
+      name: "&#732AE2Tesoro Épico &8(&a+$10,000&8)"
+      icon: GOLD_BLOCK
+      money: 10000
+      lore:
+        - "&7Gran recompensa económica."
+    epica_zafiros:
+      weight: 28
+      type: ZAFIROS
+      name: "&#732AE2Puñado de Zafiros &8(&b+30 Zafiros&8)"
+      icon: AMETHYST_CLUSTER
+      zafiros: 30
+      lore:
+        - "&7Te acerca a cosméticos y monturas premium."
+    epica_xp:
+      weight: 22
+      type: XP
+      name: "&#732AE2Orbe de Sabiduría &8(&b+1,200 XP&8)"
+      icon: ENCHANTED_BOOK
+      xp: 1200
+      lore:
+        - "&7Salto importante en tu nivel de cuenta."
+    epica_netherite:
+      weight: 12
+      type: ITEM
+      name: "&#732AE2Lingote de Netherita &8(x1)"
+      icon: NETHERITE_INGOT
+      item-material: NETHERITE_INGOT
+      item-amount: 1
+      lore:
+        - "&7Forjado en las profundidades del Nether."
+    epica_totem:
+      weight: 10
+      type: ITEM
+      name: "&#732AE2Tótem de la Inmortalidad &8(x1)"
+      icon: TOTEM_OF_UNDYING
+      item-material: TOTEM_OF_UNDYING
+      item-amount: 1
+      lore:
+        - "&7Segunda oportunidad frente a cualquier Jefe."
+
+  MITICA:
+    mitica_zafiros:
+      weight: 30
+      type: ZAFIROS
+      name: "&#D02626Reserva Mítica de Zafiros &8(&b+80 Zafiros&8)"
+      icon: AMETHYST_CLUSTER
+      zafiros: 80
+      broadcast: true
+      lore:
+        - "&7Gran alijo de moneda premium."
+    mitica_money:
+      weight: 28
+      type: MONEY
+      name: "&#D02626Fortuna Mítica &8(&a+$30,000&8)"
+      icon: EMERALD_BLOCK
+      money: 30000
+      broadcast: true
+      lore:
+        - "&7Tesoro de alto calibre para la economía."
+    mitica_xp:
+      weight: 20
+      type: XP
+      name: "&#D02626Reliquia de Ascensión &8(&b+3,500 XP&8)"
+      icon: NETHER_STAR
+      xp: 3500
+      broadcast: true
+      lore:
+        - "&7Experiencia masiva para escalar franjas."
+    mitica_egap:
+      weight: 12
+      type: ITEM
+      name: "&#D02626Manzana Dorada Encantada &8(x2)"
+      icon: ENCHANTED_GOLDEN_APPLE
+      item-material: ENCHANTED_GOLDEN_APPLE
+      item-amount: 2
+      broadcast: true
+      lore:
+        - "&7Artefacto legendario de combate."
+    mitica_netherite_pack:
+      weight: 10
+      type: ITEM
+      name: "&#D02626Lingotes de Netherita &8(x3)"
+      icon: NETHERITE_INGOT
+      item-material: NETHERITE_INGOT
+      item-amount: 3
+      broadcast: true
+      lore:
+        - "&7Pack de forja mítica."
+
+  DIVINA:
+    divina_zafiros:
+      weight: 35
+      type: ZAFIROS
+      name: "&#EFFF00Cofre Divino de Zafiros &8(&b+220 Zafiros&8)"
+      icon: NETHER_STAR
+      zafiros: 220
+      broadcast: true
+      lore:
+        - "&6✦ Premio Mayor de moneda premium."
+    divina_money:
+      weight: 30
+      type: MONEY
+      name: "&#EFFF00Bóveda Dorada &8(&a+$100,000&8)"
+      icon: DIAMOND_BLOCK
+      money: 100000
+      broadcast: true
+      lore:
+        - "&6✦ Fortuna legendaria directa a tu cuenta."
+    divina_beacon:
+      weight: 20
+      type: ITEM
+      name: "&#EFFF00Faro Divino &8(Beacon x1)"
+      icon: BEACON
+      item-material: BEACON
+      item-amount: 1
+      broadcast: true
+      lore:
+        - "&6✦ Símbolo máximo de poder para tu base."
+    divina_xp:
+      weight: 15
+      type: XP
+      name: "&#EFFF00Bendición del Trueno &8(&b+10,000 XP&8)"
+      icon: DRAGON_EGG
+      xp: 10000
+      broadcast: true
+      lore:
+        - "&6✦ Salto colosal en el Camino de Niveles."

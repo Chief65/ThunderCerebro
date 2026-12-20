@@ -1,0 +1,116 @@
+info:
+  namespace: thunder_mounts
+font_images:
+  mounts_main_bg:
+    path: gui/mounts_main_bg
+    scale_ratio: 176
+    y_position: -4
+    symbol: "\uEF30"
+  mounts_skins_bg:
+    path: gui/mounts_skins_bg
+    scale_ratio: 176
+    y_position: -4
+    symbol: "\uEF31"
+items:
+  card_corcel:
+    display_name: "Tu Corcel"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/card_corcel
+  card_upgrade:
+    display_name: "Mejorar Corcel"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/card_upgrade
+  card_showroom:
+    display_name: "Showroom 3D"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/card_showroom
+  ui_panel_bg:
+    display_name: "Showroom Panel"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/ui_panel_bg
+  ui_cursor:
+    display_name: "Showroom Cursor"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/ui_cursor
+  ui_btn_prev:
+    display_name: "ui_btn_prev"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/ui_btn_prev
+  ui_btn_prev_hover:
+    display_name: "ui_btn_prev_hover"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/ui_btn_prev_hover
+  ui_btn_next:
+    display_name: "ui_btn_next"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/ui_btn_next
+  ui_btn_next_hover:
+    display_name: "ui_btn_next_hover"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/ui_btn_next_hover
+  ui_btn_vfx:
+    display_name: "ui_btn_vfx"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/ui_btn_vfx
+  ui_btn_vfx_hover:
+    display_name: "ui_btn_vfx_hover"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/ui_btn_vfx_hover
+  ui_btn_buy:
+    display_name: "ui_btn_buy"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/ui_btn_buy
+  ui_btn_buy_hover:
+    display_name: "ui_btn_buy_hover"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/ui_btn_buy_hover
+  ui_btn_equip:
+    display_name: "ui_btn_equip"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/ui_btn_equip
+  ui_btn_equip_hover:
+    display_name: "ui_btn_equip_hover"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/ui_btn_equip_hover
+  ui_btn_exit:
+    display_name: "ui_btn_exit"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/ui_btn_exit
+  ui_btn_exit_hover:
+    display_name: "ui_btn_exit_hover"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/ui_btn_exit_hover

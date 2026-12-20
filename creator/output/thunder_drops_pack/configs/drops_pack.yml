@@ -1,0 +1,81 @@
+info:
+  namespace: thunder_drops
+font_images:
+  drops_vault_bg:
+    path: gui/drops_vault_bg
+    scale_ratio: 176
+    y_position: -4
+    symbol: "\uEF40"
+  drops_odds_bg:
+    path: gui/drops_odds_bg
+    scale_ratio: 176
+    y_position: -4
+    symbol: "\uEF41"
+items:
+  transparent_slot:
+    display_name: " "
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/transparent_slot.png
+  drop_super:
+    display_name: "&#3CDB10&lThunderDrop Super"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/drop_super.png
+  drop_rara:
+    display_name: "&#1DC8FF&lThunderDrop Raro"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/drop_rara.png
+  drop_epica:
+    display_name: "&#732AE2&lThunderDrop Épico"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/drop_epica.png
+  drop_mitica:
+    display_name: "&#D02626&lThunderDrop Mítico"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/drop_mitica.png
+  drop_divina:
+    display_name: "&#EFFF00&lThunderDrop Divino"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/drop_divina.png
+  drop_burst:
+    display_name: "&e✦"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/drop_burst.png
+  big_drop_super:
+    display_name: "&#3CDB10&lThunderDrop Estándar"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_drop_super
+  big_drop_epica:
+    display_name: "&#732AE2&lThunderDrop Épico+"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_drop_epica
+  big_drop_divina:
+    display_name: "&#EFFF00&lThunderDrop Divino"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_drop_divina

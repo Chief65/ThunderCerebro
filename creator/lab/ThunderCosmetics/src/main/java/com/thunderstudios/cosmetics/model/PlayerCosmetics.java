@@ -8,17 +8,48 @@ import java.util.UUID;
 public class PlayerCosmetics {
 
     private final UUID uuid;
-    private String activeTag;
-    private String activeNickColor;
-    private String activeChatColor;
-    private String activeChatShadow;
+    private volatile String activeTag;
+    private volatile String activeNickColor;
+    private volatile String activeChatColor;
+    private volatile String activeChatShadow;
     private final Set<String> activeChatFormats = Collections.synchronizedSet(new LinkedHashSet<>());
-    private String activeGlowColor;
-    private String activeAuraId;
-    private String activePetId;
-    private String activeTrailId;
-    private String activeJoinMessageId;
+    private volatile String activeGlowColor;
+    private volatile String activeAuraId;
+    private volatile String activePetId;
+    private volatile String activeTrailId;
+    private volatile String activeJoinMessageId;
     private volatile boolean dirty;
+
+    public record Snapshot(
+            UUID uuid,
+            String activeTag,
+            String activeNickColor,
+            String activeChatColor,
+            String activeChatShadow,
+            String serializedChatFormats,
+            String activeGlowColor,
+            String activeAuraId,
+            String activePetId,
+            String activeTrailId,
+            String activeJoinMessageId
+    ) {}
+
+    public Snapshot captureSnapshotAndResetDirty() {
+        this.dirty = false;
+        return new Snapshot(
+                uuid,
+                activeTag,
+                activeNickColor,
+                activeChatColor,
+                activeChatShadow,
+                getSerializedChatFormats(),
+                activeGlowColor,
+                activeAuraId,
+                activePetId,
+                activeTrailId,
+                activeJoinMessageId
+        );
+    }
 
     public PlayerCosmetics(UUID uuid) {
         this.uuid = uuid;

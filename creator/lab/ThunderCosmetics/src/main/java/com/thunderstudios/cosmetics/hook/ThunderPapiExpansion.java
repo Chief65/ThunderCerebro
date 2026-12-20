@@ -75,7 +75,8 @@ public class ThunderPapiExpansion extends PlaceholderExpansion {
             return key != null ? key : "none";
         }
         if (lower.equals("nick")) {
-            return plugin.getNickColorManager().getActiveColorRaw(uuid) + player.getName();
+            String pName = player != null ? player.getName() : (offlinePlayer.getName() != null ? offlinePlayer.getName() : "");
+            return plugin.getNickColorManager().getActiveColorRaw(uuid) + pName;
         }
 
         // Placeholders de ChatColor

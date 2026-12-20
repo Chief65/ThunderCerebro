@@ -1,0 +1,139 @@
+info:
+  namespace: thunder_jobs
+font_images:
+  mastery_bg_bronce:
+    path: gui/mastery_bg_bronce
+    scale_ratio: 176
+    y_position: -4
+    symbol: "\uEF10"
+  mastery_bg_hierro:
+    path: gui/mastery_bg_hierro
+    scale_ratio: 176
+    y_position: -4
+    symbol: "\uEF11"
+  mastery_bg_oro:
+    path: gui/mastery_bg_oro
+    scale_ratio: 176
+    y_position: -4
+    symbol: "\uEF12"
+  mastery_bg_amatista:
+    path: gui/mastery_bg_amatista
+    scale_ratio: 176
+    y_position: -4
+    symbol: "\uEF13"
+items:
+  transparent_slot:
+    display_name: " "
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/transparent_slot.png
+  big_chest_locked:
+    display_name: "Cofre Bloqueado"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_chest_locked
+  big_chest_open:
+    display_name: "Cofre En Curso"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_chest_open
+  big_chest_empty:
+    display_name: "Cofre Completado"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_chest_empty
+  big_chest_claimed:
+    display_name: "Cofre Reclamado"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_chest_claimed
+  bar_left_full:
+    display_name: " "
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/bar_left_full.png
+  bar_left_cur_full:
+    display_name: " "
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/bar_left_cur_full.png
+  bar_left_cur_half:
+    display_name: " "
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/bar_left_cur_half.png
+  bar_left_empty:
+    display_name: " "
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/bar_left_empty.png
+  bar_mid_full:
+    display_name: " "
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/bar_mid_full.png
+  bar_mid_cur_full:
+    display_name: " "
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/bar_mid_cur_full.png
+  bar_mid_cur_half:
+    display_name: " "
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/bar_mid_cur_half.png
+  bar_mid_empty:
+    display_name: " "
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/bar_mid_empty.png
+  bar_right_full:
+    display_name: " "
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/bar_right_full.png
+  bar_right_cur_full:
+    display_name: " "
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/bar_right_cur_full.png
+  bar_right_cur_half:
+    display_name: " "
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/bar_right_cur_half.png
+  bar_right_empty:
+    display_name: " "
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/bar_right_empty.png

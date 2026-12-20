@@ -8,17 +8,17 @@ font_images:
     symbol: "\uEC70"
   jobs_gui_minero:
     path: gui/jobs_gui_minero
-    scale_ratio: 110
+    scale_ratio: 176
     y_position: -4
     symbol: "\uEF01"
   jobs_gui_cazador:
     path: gui/jobs_gui_cazador
-    scale_ratio: 110
+    scale_ratio: 176
     y_position: -4
     symbol: "\uEF02"
   jobs_gui_artesano:
     path: gui/jobs_gui_artesano
-    scale_ratio: 110
+    scale_ratio: 176
     y_position: -4
     symbol: "\uEF03"
   job_icon_cazador:

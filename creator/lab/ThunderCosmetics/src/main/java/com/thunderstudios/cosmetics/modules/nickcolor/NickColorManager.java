@@ -21,16 +21,15 @@ import java.util.concurrent.ConcurrentHashMap;
 public class NickColorManager {
 
     private final ThunderCosmeticsPlugin plugin;
-    private final Map<String, ChatColorFormat> formats = new LinkedHashMap<>();
+    private volatile Map<String, ChatColorFormat> formats = Collections.emptyMap();
     private final Map<UUID, String> activeColors = new ConcurrentHashMap<>();
 
     public NickColorManager(ThunderCosmeticsPlugin plugin) {
         this.plugin = plugin;
-        loadNickColors();
     }
 
     public void loadNickColors() {
-        formats.clear();
+        Map<String, ChatColorFormat> loaded = new LinkedHashMap<>();
         File folder = new File(plugin.getDataFolder(), "nickcolor");
         if (!folder.exists()) {
             folder.mkdirs();
@@ -41,32 +40,33 @@ public class NickColorManager {
         }
         FileConfiguration config = YamlConfiguration.loadConfiguration(file);
         ConfigurationSection section = config.getConfigurationSection("colors");
-        if (section == null) return;
+        if (section != null) {
+            for (String key : section.getKeys(false)) {
+                ConfigurationSection cSec = section.getConfigurationSection(key);
+                if (cSec == null) continue;
 
-        for (String key : section.getKeys(false)) {
-            ConfigurationSection cSec = section.getConfigurationSection(key);
-            if (cSec == null) continue;
-
-            String name = cSec.getString("name", key);
-            String code = cSec.getString("code", "&f");
-            String woolName = cSec.getString("wool", "WHITE_DYE");
-            Material wool = Material.matchMaterial(woolName.toUpperCase());
-            if (wool == null) wool = Material.WHITE_DYE;
-            CosmeticQuality quality = CosmeticQuality.fromString(cSec.getString("quality", "SUPER"));
-            String permission = cSec.getString("permission", "thundercosmetics.nickcolor." + key.toLowerCase());
-            List<String> description = cSec.getStringList("description");
-            if (description.isEmpty()) {
-                String single = cSec.getString("description", "");
-                if (!single.isEmpty()) {
-                    description = List.of(single);
-                } else {
-                    description = List.of("&7Personaliza el color de tu nombre", "&7en el chat de ThunderMC.");
+                String name = cSec.getString("name", key);
+                String code = cSec.getString("code", "&f");
+                String woolName = cSec.getString("wool", "WHITE_DYE");
+                Material wool = Material.matchMaterial(woolName.toUpperCase());
+                if (wool == null) wool = Material.WHITE_DYE;
+                CosmeticQuality quality = CosmeticQuality.fromString(cSec.getString("quality", "SUPER"));
+                String permission = cSec.getString("permission", "thundercosmetics.nickcolor." + key.toLowerCase());
+                List<String> description = cSec.getStringList("description");
+                if (description.isEmpty()) {
+                    String single = cSec.getString("description", "");
+                    if (!single.isEmpty()) {
+                        description = List.of(single);
+                    } else {
+                        description = List.of("&7Personaliza el color de tu nombre", "&7en el chat de ThunderMC.");
+                    }
                 }
-            }
 
-            ChatColorFormat format = new ChatColorFormat(key.toLowerCase(), name, code, permission, wool, quality, description);
-            formats.put(key.toLowerCase(), format);
+                ChatColorFormat format = new ChatColorFormat(key.toLowerCase(), name, code, permission, wool, quality, description);
+                loaded.put(key.toLowerCase(), format);
+            }
         }
+        this.formats = Collections.unmodifiableMap(loaded);
         plugin.getLogger().info("Cargados " + formats.size() + " colores de nick desde nickcolor/nickcolors.yml");
     }
 
@@ -88,10 +88,14 @@ public class NickColorManager {
     }
 
     public boolean equipColor(Player player, String colorKey) {
+        return equipColor(player, colorKey, false);
+    }
+
+    public boolean equipColor(Player player, String colorKey, boolean bypassPermission) {
         if (colorKey == null || getFormat(colorKey) == null) {
             return false;
         }
-        if (!hasPermission(player, colorKey)) {
+        if (!bypassPermission && !hasPermission(player, colorKey)) {
             return false;
         }
         String norm = colorKey.toLowerCase();

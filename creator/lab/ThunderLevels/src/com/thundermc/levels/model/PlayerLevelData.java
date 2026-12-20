@@ -5,9 +5,9 @@ import java.util.UUID;
 public class PlayerLevelData {
 
     private final UUID uuid;
-    private int level;
-    private long xp;
-    private boolean dirty;
+    private volatile int level;
+    private volatile long xp;
+    private volatile boolean dirty;
 
     public PlayerLevelData(UUID uuid, int level, long xp) {
         this.uuid = uuid;

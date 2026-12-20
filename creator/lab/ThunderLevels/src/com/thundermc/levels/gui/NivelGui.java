@@ -3,17 +3,18 @@ package com.thundermc.levels.gui;
 import com.thundermc.levels.ThunderLevelsPlugin;
 import com.thundermc.levels.manager.LevelManager;
 import com.thundermc.levels.model.PlayerLevelData;
+import com.thundermc.levels.model.Tier;
 import com.thundermc.levels.util.TextUtil;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
-import org.bukkit.NamespacedKey;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemFlag;
@@ -21,16 +22,56 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.jetbrains.annotations.NotNull;
 
+import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class NivelGui implements Listener {
 
-    private static final int LEVELS_PER_PAGE = 45;
+    private static final int LEVELS_PER_PAGE = 20;
+
+    // 20-node serpentine road across Rows 0..4 matching levels_path_*.png 1-to-1:
+    // Row 0 L->R: (0,1)..(0,6) -> Right Bend (1,7) -> Row 2 R->L: (2,6)..(2,2)
+    // -> Left Bend (3,1) -> Row 4 L->R: (4,2)..(4,8)
+    private static final int[] PATH_SLOTS = {
+            1, 2, 3, 4, 5, 6,
+            16,
+            24, 23, 22, 21, 20,
+            28,
+            38, 39, 40, 41, 42, 43, 44
+    };
+
+    private static final String[] TIER_PATH_GLYPHS = {
+            "\uEF09", // Bronce (1-20)
+            "\uEF0A", // Plata (21-40)
+            "\uEF0B", // Oro (41-60)
+            "\uEF0C", // Diamante (61-80)
+            "\uEF0D"  // Netherite (81-100)
+    };
+
+    private static final String[] FALLBACK_TIER_NAMES = {
+            "Bronce", "Plata", "Oro", "Diamante", "Netherite"
+    };
+
     private final ThunderLevelsPlugin plugin;
+
+    // Cached ItemsAdder reflection & template stacks
+    private volatile boolean iaChecked = false;
+    private volatile Method iaGetInstance;
+    private volatile Method iaGetItemStack;
+    private final Map<String, Optional<ItemStack>> iaTemplateCache = new ConcurrentHashMap<>();
 
     public NivelGui(ThunderLevelsPlugin plugin) {
         this.plugin = plugin;
+    }
+
+    public void clearCache() {
+        iaTemplateCache.clear();
+        iaChecked = false;
     }
 
     public void open(Player player, int page) {
@@ -40,86 +81,170 @@ public class NivelGui implements Listener {
         int maxPage = Math.max(0, (maxLevel - 1) / LEVELS_PER_PAGE);
 
         int playerLvl = data.getLevel();
+        int playerPage = Math.max(0, Math.min(maxPage, (playerLvl - 1) / LEVELS_PER_PAGE));
         if (page < 0 || page > maxPage) {
-            page = Math.max(0, Math.min(maxPage, (playerLvl - 1) / LEVELS_PER_PAGE));
+            page = playerPage;
         }
 
-        String navGlyph = (page > 0 && page < maxPage) ? "\uEF07"
-                : (page > 0 ? "\uEF08" : "\uEF06");
-        // Fondo de navbar en fila 5 (176x176 1:1) + retorno -122px (\uED26\uED25\uED24\uED23\uED21) + título centrado
-        Component title = Component.text("\uED23" + navGlyph + "\uED26\uED25\uED24\uED23\uED21", NamedTextColor.WHITE)
-                .append(Component.text("Niveles (" + (page + 1) + "/" + (maxPage + 1) + ")", NamedTextColor.DARK_GRAY));
+        List<Tier> tiers = lm.getTiers();
+        Tier pageTier = page < tiers.size() ? tiers.get(page) : null;
+        String tierName = pageTier != null ? pageTier.name()
+                : FALLBACK_TIER_NAMES[Math.min(page, FALLBACK_TIER_NAMES.length - 1)];
+        String titleLabel = "Niveles · " + tierName + " (" + (page + 1) + "/" + (maxPage + 1) + ")";
 
-        NivelHolder holder = new NivelHolder(page);
+        Component title;
+        if (TextUtil.isBedrockPlayer(player)) {
+            title = Component.text(titleLabel, NamedTextColor.DARK_GRAY);
+        } else {
+            String bgGlyph = TIER_PATH_GLYPHS[Math.min(page, TIER_PATH_GLYPHS.length - 1)];
+            title = centerGuiTitle(bgGlyph, titleLabel);
+        }
+
+        NivelHolder holder = new NivelHolder(page, playerPage);
         Inventory inv = Bukkit.createInventory(holder, 54, title);
         holder.setInventory(inv);
 
         int startLvl = page * LEVELS_PER_PAGE + 1;
-        for (int slot = 0; slot < LEVELS_PER_PAGE; slot++) {
-            int lvl = startLvl + slot;
+        for (int idx = 0; idx < PATH_SLOTS.length; idx++) {
+            int lvl = startLvl + idx;
             if (lvl > maxLevel) break;
 
+            int slot = PATH_SLOTS[idx];
             long req = lm.getXpRequired(lvl);
-            String state;
+            boolean isUnlocked = lvl < playerLvl || (lvl == maxLevel && playerLvl >= maxLevel);
+            boolean isCurrent = !isUnlocked && (lvl == playerLvl);
+            List<String> rewards = lm.getLevelRewards(lvl);
+            boolean hasReward = !rewards.isEmpty();
+            boolean isMilestoneSlot = (idx == 4 || idx == 9 || idx == 14 || idx == 19);
+            boolean isLevel100 = (lvl == 100);
+
+            String stateKey = isUnlocked ? "unlocked" : (isCurrent ? "current" : "locked");
             String status;
             String titleColor;
-
-            if (lvl < playerLvl || (lvl == maxLevel && playerLvl >= maxLevel)) {
-                state = "unlocked";
+            if (isUnlocked) {
                 status = "&a✔ Desbloqueado";
                 titleColor = "&a";
-            } else if (lvl == playerLvl) {
-                state = "current";
-                status = "&e▶ En curso &8(" + TextUtil.formatCompact(data.getXp()) + "/" + TextUtil.formatCompact(req) + " EXP)";
+            } else if (isCurrent) {
+                double pct = req <= 0 ? 100.0 : Math.min(100.0, (data.getXp() * 100.0) / req);
+                status = "&e▶ En curso &8(" + TextUtil.formatCompact(data.getXp()) + "/" + TextUtil.formatCompact(req)
+                        + " EXP · " + String.format(Locale.US, "%.1f%%", pct) + ")";
                 titleColor = "&e";
             } else {
-                state = "locked";
                 status = "&7✖ Bloqueado &8(" + TextUtil.formatCompact(req) + " EXP)";
                 titleColor = "&7";
             }
 
             List<String> lore = new ArrayList<>();
             lore.add(status);
-            List<String> rewards = plugin.getConfig().getStringList("level-rewards." + lvl);
-            if (!rewards.isEmpty()) {
-                lore.add("&6✦ Incluye recompensa de nivel");
+            if (isCurrent && req > 0) {
+                double ratio = Math.min(1.0, (double) data.getXp() / req);
+                lore.add("&7Avance: " + TextUtil.progressBar(ratio, 12));
+            }
+            if (hasReward) {
+                lore.add("");
+                lore.add("&6✦ Recompensa de Hito:");
+                for (String cmd : rewards) {
+                    lore.add("  &e• &f" + formatRewardCommand(cmd));
+                }
+            } else if (idx == 19) {
+                lore.add("");
+                lore.add("&6★ Cima de la franja " + tierName);
             }
 
-            Material mat = switch (state) {
-                case "unlocked" -> Material.LIME_STAINED_GLASS_PANE;
-                case "current" -> Material.YELLOW_STAINED_GLASS_PANE;
-                default -> Material.GRAY_STAINED_GLASS_PANE;
-            };
-            ItemStack item = createStackItem(mat, titleColor + "⭐ Nivel " + lvl, lore, lvl, "current".equals(state));
-            inv.setItem(slot, item);
+            String iaId;
+            Material fallback;
+            if (isLevel100) {
+                iaId = "thunder_levels:level_" + stateKey + "_100";
+                fallback = isUnlocked ? Material.NETHER_STAR : (isCurrent ? Material.GOLD_BLOCK : Material.NETHERITE_INGOT);
+            } else if (hasReward || isMilestoneSlot) {
+                iaId = "thunder_levels:milestone_" + stateKey;
+                fallback = isUnlocked ? Material.LIME_SHULKER_BOX : (isCurrent ? Material.GOLD_INGOT : Material.CHEST);
+            } else {
+                iaId = "thunder_levels:level_" + stateKey;
+                fallback = isUnlocked ? Material.LIME_STAINED_GLASS_PANE : (isCurrent ? Material.YELLOW_STAINED_GLASS_PANE : Material.GRAY_STAINED_GLASS_PANE);
+            }
+
+            String prefixIcon = isLevel100 ? "&d👑 " : ((hasReward || isMilestoneSlot) ? "&6✦ " : "&7⭐ ");
+            int stackAmt = isLevel100 ? 1 : lvl;
+            ItemStack nodeItem = createIaStackItem(
+                    iaId,
+                    fallback,
+                    prefixIcon + titleColor + "&lNivel " + lvl,
+                    lore,
+                    stackAmt,
+                    isCurrent || (isLevel100 && isUnlocked)
+            );
+            inv.setItem(slot, nodeItem);
         }
 
-        // Navbar inferior (Fila 5: slots 45, 49, 53; el resto cubierto por el fondo del texturepack)
+        // Navbar inferior (Fila 5: slots 45, 49, 53)
         if (page > 0) {
-            inv.setItem(45, createIaItem(
+            String prevTierName = (page - 1) < tiers.size() ? tiers.get(page - 1).name()
+                    : FALLBACK_TIER_NAMES[Math.min(page - 1, FALLBACK_TIER_NAMES.length - 1)];
+            inv.setItem(45, createIaStackItem(
                     "thunder_levels:arrow_back",
                     Material.ARROW,
-                    "&e← Página Anterior",
-                    List.of("&7Ir a la página " + page)));
+                    "&e← " + prevTierName + " (" + page + "/" + (maxPage + 1) + ")",
+                    List.of("&7Retroceder en el camino de niveles"),
+                    1,
+                    false
+            ));
         }
 
+        Tier playerTier = lm.getTierForLevel(playerLvl);
         long curReq = lm.getXpRequired(playerLvl);
         double pct = curReq <= 0 ? 100.0 : Math.min(100.0, (data.getXp() * 100.0) / curReq);
-        inv.setItem(49, makeItem(Material.EXPERIENCE_BOTTLE, "&7⭐ &fTu Progreso", List.of(
-                "&7Nivel actual: &7⭐ &f" + playerLvl + "/" + maxLevel,
-                "&7EXP: &8" + TextUtil.formatCompact(data.getXp()) + "/" + TextUtil.formatCompact(curReq) + " &8(" + String.format("%.1f%%", pct) + ")",
-                "&7Progreso: " + TextUtil.progressBar(pct / 100.0, 14)
-        )));
+        List<String> infoLore = new ArrayList<>();
+        infoLore.add("&7Nivel actual: &e⭐ &f" + playerLvl + "&8/" + maxLevel);
+        if (playerTier != null) {
+            infoLore.add("&7Franja: " + playerTier.formatLegacy(playerTier.name()));
+        }
+        infoLore.add("&7EXP: &f" + TextUtil.formatCompact(data.getXp()) + "&8/" + TextUtil.formatCompact(curReq)
+                + " &8(" + String.format(Locale.US, "%.1f%%", pct) + ")");
+        infoLore.add("&7Progreso: " + TextUtil.progressBar(pct / 100.0, 14));
+        if (page != playerPage) {
+            infoLore.add("");
+            infoLore.add("&e▶ Click para volver a tu nivel actual");
+        }
+        inv.setItem(49, makeItem(Material.EXPERIENCE_BOTTLE, "&e⭐ &fTu Camino de Niveles", infoLore));
 
         if (page < maxPage) {
-            inv.setItem(53, createIaItem(
+            String nextTierName = (page + 1) < tiers.size() ? tiers.get(page + 1).name()
+                    : FALLBACK_TIER_NAMES[Math.min(page + 1, FALLBACK_TIER_NAMES.length - 1)];
+            inv.setItem(53, createIaStackItem(
                     "thunder_levels:arrow_next",
                     Material.ARROW,
-                    "&ePágina Siguiente →",
-                    List.of("&7Ir a la página " + (page + 2))));
+                    "&e" + nextTierName + " (" + (page + 2) + "/" + (maxPage + 1) + ") →",
+                    List.of("&7Avanzar en el camino de niveles"),
+                    1,
+                    false
+            ));
         }
 
         player.openInventory(inv);
+    }
+
+    private String formatRewardCommand(String cmd) {
+        if (cmd == null) return "Recompensa especial";
+        String trimmed = cmd.trim();
+        String lower = trimmed.toLowerCase(Locale.ROOT);
+        if (lower.startsWith("eco give ")) {
+            String[] parts = trimmed.split("\\s+");
+            if (parts.length >= 4) {
+                try {
+                    double amt = Double.parseDouble(parts[3]);
+                    return "&a+$" + plugin.getLevelManager().formatMoney(amt);
+                } catch (NumberFormatException ignored) {
+                }
+            }
+        }
+        if (lower.startsWith("xp add ")) {
+            String[] parts = trimmed.split("\\s+");
+            if (parts.length >= 4) {
+                return "&b+" + parts[3] + " XP";
+            }
+        }
+        return "Recompensa exclusiva";
     }
 
     @EventHandler
@@ -138,54 +263,111 @@ public class NivelGui implements Listener {
         } else if (slot == 53 && page < maxPage) {
             player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 0.7f, 1.1f);
             open(player, page + 1);
+        } else if (slot == 49 && page != holder.getPlayerPage()) {
+            player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 0.7f, 1.25f);
+            open(player, holder.getPlayerPage());
         }
     }
 
-    private ItemStack createStackItem(Material mat, String name, List<String> lore, int level, boolean glow) {
-        ItemStack item = new ItemStack(mat);
+    @EventHandler
+    public void onDrag(InventoryDragEvent e) {
+        if (e.getInventory().getHolder() instanceof NivelHolder) {
+            e.setCancelled(true);
+        }
+    }
+
+    private Component centerGuiTitle(String bgGlyph, String text) {
+        int textWidth = estimateMcTextWidth(text);
+        int targetStartX = Math.max(8, 88 - (textWidth / 2));
+        int backShift = Math.max(0, 177 - targetStartX);
+        return Component.text("\uED23" + bgGlyph + negSpace(backShift), NamedTextColor.WHITE)
+                .append(Component.text(text, NamedTextColor.DARK_GRAY));
+    }
+
+    private String negSpace(int pixels) {
+        StringBuilder sb = new StringBuilder();
+        int[] vals = {64, 32, 16, 8, 4, 2, 1};
+        char[] glyphs = {'\uED26', '\uED25', '\uED24', '\uED23', '\uED22', '\uED21', '\uED20'};
+        int rem = pixels;
+        for (int i = 0; i < vals.length; i++) {
+            while (rem >= vals[i]) {
+                sb.append(glyphs[i]);
+                rem -= vals[i];
+            }
+        }
+        return sb.toString();
+    }
+
+    private int estimateMcTextWidth(String s) {
+        int w = 0;
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+            w += switch (ch) {
+                case 'i', 'í', 'l', '!', '|', '.', ',', ':', ';', '\'', '·' -> 2;
+                case 't', 'I', ' ', '[', ']' -> 4;
+                case 'f', 'k', '(', ')', '{', '}' -> 5;
+                default -> 6;
+            };
+        }
+        return w;
+    }
+
+    private ItemStack resolveIaTemplate(String iaId) {
+        Optional<ItemStack> cached = iaTemplateCache.get(iaId);
+        if (cached != null) {
+            return cached.map(ItemStack::clone).orElse(null);
+        }
+        if (!iaChecked) {
+            iaChecked = true;
+            try {
+                Class<?> cs = Class.forName("dev.lone.itemsadder.api.CustomStack");
+                iaGetInstance = cs.getMethod("getInstance", String.class);
+                iaGetItemStack = cs.getMethod("getItemStack");
+            } catch (Throwable ignored) {
+                iaGetInstance = null;
+                iaGetItemStack = null;
+            }
+        }
+        if (iaGetInstance == null || iaGetItemStack == null) {
+            return null;
+        }
+        try {
+            Object custom = iaGetInstance.invoke(null, iaId);
+            if (custom != null) {
+                Object raw = iaGetItemStack.invoke(custom);
+                if (raw instanceof ItemStack stack && !stack.getType().isAir()) {
+                    ItemStack copy = stack.clone();
+                    iaTemplateCache.put(iaId, Optional.of(copy));
+                    return copy.clone();
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        iaTemplateCache.put(iaId, Optional.empty());
+        return null;
+    }
+
+    private ItemStack createIaStackItem(String iaId, Material fallback, String name, List<String> lore, int amount, boolean glow) {
+        ItemStack item = resolveIaTemplate(iaId);
+        if (item == null) {
+            item = new ItemStack(fallback);
+        }
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
-            meta.displayName(TextUtil.legacy(name));
+            meta.displayName(TextUtil.legacyNoItalic(name));
             List<Component> colored = new ArrayList<>(lore.size());
-            for (String l : lore) colored.add(TextUtil.legacy(l));
+            for (String l : lore) colored.add(TextUtil.legacyNoItalic(l));
             meta.lore(colored);
             meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ENCHANTS);
             if (glow) {
                 meta.setEnchantmentGlintOverride(true);
             }
-            if (level <= 99) {
+            int clampedAmt = Math.max(1, Math.min(99, amount));
+            if (clampedAmt > 1) {
                 meta.setMaxStackSize(99);
             }
             item.setItemMeta(meta);
-        }
-        item.setAmount(level <= 99 ? Math.max(1, level) : 1);
-        return item;
-    }
-
-    private ItemStack createIaItem(String iaId, Material fallback, String name, List<String> lore) {
-        ItemStack item = null;
-        try {
-            Class<?> cs = Class.forName("dev.lone.itemsadder.api.CustomStack");
-            Object custom = cs.getMethod("getInstance", String.class).invoke(null, iaId);
-            if (custom != null) {
-                Object raw = cs.getMethod("getItemStack").invoke(custom);
-                if (raw instanceof ItemStack stack && !stack.getType().isAir()) {
-                    item = stack.clone();
-                }
-            }
-        } catch (Throwable ignored) {
-        }
-        if (item == null) {
-            return makeItem(fallback, name, lore);
-        }
-        ItemMeta meta = item.getItemMeta();
-        if (meta != null) {
-            meta.displayName(TextUtil.legacy(name));
-            List<Component> colored = new ArrayList<>(lore.size());
-            for (String l : lore) colored.add(TextUtil.legacy(l));
-            meta.lore(colored);
-            meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ENCHANTS);
-            item.setItemMeta(meta);
+            item.setAmount(clampedAmt);
         }
         return item;
     }
@@ -194,9 +376,9 @@ public class NivelGui implements Listener {
         ItemStack item = new ItemStack(mat);
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
-            meta.displayName(TextUtil.legacy(name));
+            meta.displayName(TextUtil.legacyNoItalic(name));
             List<Component> colored = new ArrayList<>(lore.size());
-            for (String l : lore) colored.add(TextUtil.legacy(l));
+            for (String l : lore) colored.add(TextUtil.legacyNoItalic(l));
             meta.lore(colored);
             meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ENCHANTS);
             item.setItemMeta(meta);
@@ -206,14 +388,20 @@ public class NivelGui implements Listener {
 
     public static class NivelHolder implements InventoryHolder {
         private final int page;
+        private final int playerPage;
         private Inventory inv;
 
-        public NivelHolder(int page) {
+        public NivelHolder(int page, int playerPage) {
             this.page = page;
+            this.playerPage = playerPage;
         }
 
         public int getPage() {
             return page;
+        }
+
+        public int getPlayerPage() {
+            return playerPage;
         }
 
         public void setInventory(Inventory inv) {

@@ -20,24 +20,34 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.block.BlockExplodeEvent;
+import org.bukkit.event.block.BlockPistonExtendEvent;
+import org.bukkit.event.block.BlockPistonRetractEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.entity.CreatureSpawnEvent;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDeathEvent;
+import org.bukkit.event.entity.EntityExplodeEvent;
 import org.bukkit.event.inventory.BrewEvent;
 import org.bukkit.event.inventory.CraftItemEvent;
+import org.bukkit.event.inventory.InventoryAction;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.event.world.EntitiesUnloadEvent;
 import org.bukkit.inventory.BrewerInventory;
 import org.bukkit.inventory.CraftingInventory;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -51,7 +61,7 @@ public class JobListener implements Listener {
     private final NamespacedKey brewerOwnerKey;
     private final NamespacedKey eliteTargetKey;
 
-    // Mob UUID -> (Player UUID -> Damage dealt)
+    // Mob UUID -> (Player UUID -> Damage dealt), bounded and cleaned on unload/death
     private final Map<UUID, Map<UUID, Double>> mobDamageTracker = new HashMap<>();
     private final Map<UUID, RichVeinTarget> activeRichVeins = new ConcurrentHashMap<>();
 
@@ -77,13 +87,12 @@ public class JobListener implements Listener {
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         UUID uuid = event.getPlayer().getUniqueId();
-        jobManager.removeBossBar(event.getPlayer());
+        jobManager.onPlayerQuit(event.getPlayer());
         activeRichVeins.remove(uuid);
-        jobManager.getCoinEffectManager().clearRichVeinMarker(uuid);
     }
 
     // =========================================================================
-    // ANTI-EXPLOIT: BLOQUES COLOCADOS POR JUGADORES
+    // ANTI-EXPLOIT: BLOQUES COLOCADOS POR JUGADORES (PDC + PISTONES + EXPLOSIONES)
     // =========================================================================
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onBlockPlace(BlockPlaceEvent event) {
@@ -94,6 +103,51 @@ public class JobListener implements Listener {
         Chunk chunk = block.getChunk();
         NamespacedKey key = blockKey(block);
         chunk.getPersistentDataContainer().set(key, PersistentDataType.BYTE, (byte) 1);
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onPistonExtend(BlockPistonExtendEvent event) {
+        if (!jobManager.isIgnorePlayerPlacedBlocks()) return;
+        shiftPlacedBlocks(event.getBlocks(), event.getDirection());
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onPistonRetract(BlockPistonRetractEvent event) {
+        if (!jobManager.isIgnorePlayerPlacedBlocks()) return;
+        shiftPlacedBlocks(event.getBlocks(), event.getDirection());
+    }
+
+    private void shiftPlacedBlocks(List<Block> blocks, BlockFace dir) {
+        if (blocks.isEmpty()) return;
+        List<Block> toMark = new ArrayList<>();
+        for (Block b : blocks) {
+            if (jobManager.getMinerBlocks().containsKey(b.getType()) && consumePlacedFlag(b)) {
+                toMark.add(b.getRelative(dir));
+            }
+        }
+        for (Block moved : toMark) {
+            moved.getChunk().getPersistentDataContainer().set(blockKey(moved), PersistentDataType.BYTE, (byte) 1);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onEntityExplode(EntityExplodeEvent event) {
+        if (!jobManager.isIgnorePlayerPlacedBlocks()) return;
+        cleanupExplodedBlocks(event.blockList());
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onBlockExplode(BlockExplodeEvent event) {
+        if (!jobManager.isIgnorePlayerPlacedBlocks()) return;
+        cleanupExplodedBlocks(event.blockList());
+    }
+
+    private void cleanupExplodedBlocks(List<Block> blocks) {
+        for (Block b : blocks) {
+            if (jobManager.getMinerBlocks().containsKey(b.getType())) {
+                consumePlacedFlag(b);
+            }
+        }
     }
 
     private boolean consumePlacedFlag(Block block) {
@@ -119,25 +173,31 @@ public class JobListener implements Listener {
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onBlockBreak(BlockBreakEvent event) {
         Player player = event.getPlayer();
-        if (jobManager.isIgnoreCreative() && player.getGameMode() == GameMode.CREATIVE) return;
-
         Block block = event.getBlock();
         Material type = block.getType();
 
-        boolean wasPlayerPlaced = consumePlacedFlag(block);
+        // Solo leer/limpiar PDC si el bloque es minable (evita allocs en dirt/grass/wood)
+        boolean isMinerBlock = jobManager.getMinerBlocks().containsKey(type);
+        boolean wasPlayerPlaced = isMinerBlock && consumePlacedFlag(block);
 
-        PlayerJobData data = jobManager.getData(player.getUniqueId());
+        if (jobManager.isIgnoreCreative() && player.getGameMode() == GameMode.CREATIVE) return;
+
+        PlayerJobData data = jobManager.getDataIfPresent(player.getUniqueId());
+        if (data == null) return;
         JobType active = data.getActiveJob();
         if (active == null) return;
 
         if (active == JobType.MINERO) {
-            if (wasPlayerPlaced) return;
+            if (!isMinerBlock || wasPlayerPlaced) return;
             Double pay = jobManager.getMinerBlocks().get(type);
             if (pay == null) return;
 
-            if (jobManager.isIgnoreSilkTouch()) {
-                ItemStack hand = player.getInventory().getItemInMainHand();
-                if (hand.containsEnchantment(Enchantment.SILK_TOUCH)) return;
+            ItemStack hand = player.getInventory().getItemInMainHand();
+            Collection<ItemStack> expectedDrops = block.getDrops(hand, player);
+            if (expectedDrops.isEmpty()) return; // Bloquea picar menas con mano vacía/pico inválido
+
+            if (jobManager.isIgnoreSilkTouch() && hand.containsEnchantment(Enchantment.SILK_TOUCH)) {
+                return;
             }
 
             Location center = block.getLocation().add(0.5, 0.5, 0.5);
@@ -163,13 +223,18 @@ public class JobListener implements Listener {
                 }
             }
 
-            // Ventaja de Maestría: Auto-Fundición de menas metálicas
+            // Ventaja de Maestría: Auto-Fundición preservando Fortuna / cantidad real de cobre
             Material smelted = getSmeltedDrop(type);
             if (smelted != null) {
                 double autoSmeltChance = jobManager.getAutoSmeltChance(data.getMasteryLevel(JobType.MINERO));
                 if (autoSmeltChance > 0 && ThreadLocalRandom.current().nextDouble() < autoSmeltChance) {
+                    int totalIngots = 0;
+                    for (ItemStack drop : expectedDrops) {
+                        totalIngots += drop.getAmount();
+                    }
+                    totalIngots = Math.max(1, totalIngots);
                     event.setDropItems(false);
-                    block.getWorld().dropItemNaturally(center, new ItemStack(smelted, 1));
+                    block.getWorld().dropItemNaturally(center, new ItemStack(smelted, totalIngots));
                     player.spawnParticle(Particle.FLAME, center, 8, 0.2, 0.2, 0.2, 0.03);
                     player.playSound(player.getLocation(), Sound.BLOCK_FURNACE_FIRE_CRACKLE, 0.6f, 1.25f);
                 }
@@ -190,7 +255,7 @@ public class JobListener implements Listener {
     }
 
     // =========================================================================
-    // CAZADOR: ANTI-SPAWNER + DAÑO MÍNIMO + PAGO
+    // CAZADOR: ANTI-SPAWNER + DAÑO MÍNIMO + PAGO (SIN MEMORY LEAK)
     // =========================================================================
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onCreatureSpawn(CreatureSpawnEvent event) {
@@ -203,11 +268,23 @@ public class JobListener implements Listener {
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onEntitiesUnload(EntitiesUnloadEvent event) {
+        if (mobDamageTracker.isEmpty()) return;
+        for (Entity entity : event.getEntities()) {
+            mobDamageTracker.remove(entity.getUniqueId());
+        }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onEntityDamage(EntityDamageByEntityEvent event) {
         if (!(event.getEntity() instanceof LivingEntity entity)) return;
+        if (!jobManager.getHunterMobs().containsKey(entity.getType())) return; // Solo rastrear mobs cazables
         Player attacker = resolvePlayerAttacker(event);
         if (attacker == null) return;
 
+        if (mobDamageTracker.size() > 4096) {
+            mobDamageTracker.clear();
+        }
         mobDamageTracker
                 .computeIfAbsent(entity.getUniqueId(), k -> new HashMap<>())
                 .merge(attacker.getUniqueId(), event.getFinalDamage(), Double::sum);
@@ -246,8 +323,8 @@ public class JobListener implements Listener {
             }
         }
 
-        PlayerJobData data = jobManager.getData(killer.getUniqueId());
-        if (data.getActiveJob() != JobType.CAZADOR) return;
+        PlayerJobData data = jobManager.getDataIfPresent(killer.getUniqueId());
+        if (data == null || data.getActiveJob() != JobType.CAZADOR) return;
 
         Location loc = entity.getLocation().add(0.0, 1.0, 0.0);
         String targetOwner = entity.getPersistentDataContainer().get(eliteTargetKey, PersistentDataType.STRING);
@@ -273,7 +350,6 @@ public class JobListener implements Listener {
             }
         }
 
-        // Ventaja de Maestría: Orbes de XP extra
         double orbChance = jobManager.getBonusOrbChance(data.getMasteryLevel(JobType.CAZADOR));
         if (orbChance > 0 && ThreadLocalRandom.current().nextDouble() < orbChance) {
             event.setDroppedExp(event.getDroppedExp() + 3);
@@ -284,27 +360,35 @@ public class JobListener implements Listener {
     }
 
     // =========================================================================
-    // ARTESANO: CRAFTEO + ALQUIMIA (BREWING STAND)
+    // ARTESANO: CRAFTEO (ANTI-DUPE + VALIDACIÓN REAL) + ALQUIMIA
     // =========================================================================
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onCraft(CraftItemEvent event) {
         if (!(event.getWhoClicked() instanceof Player player)) return;
         if (jobManager.isIgnoreCreative() && player.getGameMode() == GameMode.CREATIVE) return;
+        if (event.getAction() == InventoryAction.NOTHING) return;
 
         ItemStack result = event.getRecipe() != null ? event.getRecipe().getResult() : null;
-        if (result == null) return;
+        if (result == null || result.getType().isAir()) return;
 
         Double unitPay = jobManager.getArtisanCrafts().get(result.getType());
         if (unitPay == null) return;
 
-        int craftCount = 1;
+        // Anti-Dupe duro: bloquear cualquier receta de descompresión 1-bloque -> lingotes/gemas
+        if (isReversibleUnpackCraft(event.getInventory())) return;
+
+        PlayerJobData data = jobManager.getDataIfPresent(player.getUniqueId());
+        if (data == null || data.getActiveJob() != JobType.ARTESANO) return;
+
+        int craftCount;
         if (event.isShiftClick()) {
-            craftCount = calculateMaxShiftCrafts(event.getInventory(), result);
+            craftCount = calculateActualShiftCrafts(player.getInventory(), event.getInventory(), result);
+        } else {
+            // Verificar que el click normal realmente pueda recoger el resultado
+            if (!canAcceptSingleCraft(event, player, result)) return;
+            craftCount = 1;
         }
         if (craftCount <= 0) return;
-
-        PlayerJobData data = jobManager.getData(player.getUniqueId());
-        if (data.getActiveJob() != JobType.ARTESANO) return;
 
         boolean isSpecialOrder = result.getType() == jobManager.getArtisanSpecialOrder();
         double doubleChance = jobManager.getDoubleCraftChance(data.getMasteryLevel(JobType.ARTESANO));
@@ -322,6 +406,71 @@ public class JobListener implements Listener {
                 player.getEyeLocation().add(player.getLocation().getDirection().multiply(1.1)),
                 isSpecialOrder ? 2.0 : 1.0,
                 isSpecialOrder ? "<light_purple>★ PEDIDO</light_purple>" : null);
+    }
+
+    private boolean isReversibleUnpackCraft(CraftingInventory inv) {
+        int nonEmpty = 0;
+        Material singleMat = null;
+        for (ItemStack item : inv.getMatrix()) {
+            if (item != null && !item.getType().isAir()) {
+                nonEmpty++;
+                singleMat = item.getType();
+            }
+        }
+        if (nonEmpty == 1 && singleMat != null) {
+            String name = singleMat.name();
+            if (name.endsWith("_BLOCK") || name.endsWith("_INGOT") || name.equals("DIAMOND") || name.equals("EMERALD")) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean canAcceptSingleCraft(CraftItemEvent event, Player player, ItemStack result) {
+        switch (event.getClick()) {
+            case DROP, CONTROL_DROP -> {
+                return true;
+            }
+            case NUMBER_KEY -> {
+                int hotbar = event.getHotbarButton();
+                if (hotbar < 0 || hotbar > 8) return false;
+                ItemStack target = player.getInventory().getItem(hotbar);
+                return target == null || target.getType().isAir();
+            }
+            case SWAP_OFFHAND -> {
+                ItemStack off = player.getInventory().getItemInOffHand();
+                return off.getType().isAir();
+            }
+            default -> {
+                ItemStack cursor = event.getCursor();
+                if (cursor == null || cursor.getType().isAir()) return true;
+                return cursor.isSimilar(result)
+                        && (cursor.getAmount() + result.getAmount()) <= cursor.getMaxStackSize();
+            }
+        }
+    }
+
+    private int calculateActualShiftCrafts(PlayerInventory playerInv, CraftingInventory craftInv, ItemStack result) {
+        int maxByMatrix = Integer.MAX_VALUE;
+        for (ItemStack item : craftInv.getMatrix()) {
+            if (item != null && !item.getType().isAir()) {
+                maxByMatrix = Math.min(maxByMatrix, item.getAmount());
+            }
+        }
+        if (maxByMatrix == Integer.MAX_VALUE || maxByMatrix <= 0) return 0;
+
+        int maxStack = result.getMaxStackSize();
+        int freeItemSlots = 0;
+        for (ItemStack slotItem : playerInv.getStorageContents()) {
+            if (slotItem == null || slotItem.getType().isAir()) {
+                freeItemSlots += maxStack;
+            } else if (slotItem.isSimilar(result)) {
+                freeItemSlots += Math.max(0, maxStack - slotItem.getAmount());
+            }
+        }
+        int perCraft = Math.max(1, result.getAmount());
+        int maxBySpace = freeItemSlots / perCraft;
+        return Math.max(0, Math.min(maxByMatrix, maxBySpace));
     }
 
     private Block findNearbyRichVeinCandidate(Block origin) {
@@ -367,26 +516,17 @@ public class JobListener implements Listener {
         return null;
     }
 
-    private int calculateMaxShiftCrafts(CraftingInventory inv, ItemStack result) {
-        int maxCrafts = 64;
-        for (ItemStack item : inv.getMatrix()) {
-            if (item != null && !item.getType().isAir()) {
-                maxCrafts = Math.min(maxCrafts, item.getAmount());
-            }
-        }
-        if (maxCrafts == 64) return 0;
-        int maxStack = result.getMaxStackSize();
-        int totalItems = maxCrafts * result.getAmount();
-        return Math.max(1, Math.min(maxCrafts, totalItems / Math.max(1, result.getAmount())));
-    }
-
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onBrewerClick(InventoryClickEvent event) {
         if (!(event.getWhoClicked() instanceof Player player)) return;
         if (!(event.getInventory() instanceof BrewerInventory brewerInv)) return;
         if (brewerInv.getHolder() instanceof BrewingStand stand) {
-            stand.getPersistentDataContainer().set(brewerOwnerKey, PersistentDataType.STRING, player.getUniqueId().toString());
-            stand.update(false, false);
+            String uuidStr = player.getUniqueId().toString();
+            String existing = stand.getPersistentDataContainer().get(brewerOwnerKey, PersistentDataType.STRING);
+            if (!uuidStr.equals(existing)) {
+                stand.getPersistentDataContainer().set(brewerOwnerKey, PersistentDataType.STRING, uuidStr);
+                stand.update(false, false);
+            }
         }
     }
 
@@ -410,9 +550,11 @@ public class JobListener implements Listener {
 
         int potionCount = 0;
         BrewerInventory inv = event.getContents();
+        List<ItemStack> results = event.getResults();
         for (int i = 0; i < 3; i++) {
-            ItemStack item = inv.getItem(i);
-            if (item != null && !item.getType().isAir()) {
+            ItemStack before = inv.getItem(i);
+            ItemStack after = (results != null && i < results.size()) ? results.get(i) : null;
+            if (before != null && !before.getType().isAir() && after != null && !after.equals(before)) {
                 potionCount++;
             }
         }
