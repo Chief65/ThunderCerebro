@@ -1,0 +1,115 @@
+info:
+  namespace: christmas_icons
+items:
+  baston_caramelo:
+    display_name: "&c&lBastón de Caramelo"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/baston_caramelo
+  bola_navidad:
+    display_name: "&c&lBola de Navidad"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/bola_navidad
+  arbol_navidad:
+    display_name: "&a&lÁrbol de Navidad"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/arbol_navidad
+  galleta_jengibre:
+    display_name: "&6&lGalleta de Jengibre"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/galleta_jengibre
+  reno:
+    display_name: "&6&lReno Navideño"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/reno
+  cabeza_santa:
+    display_name: "&c&lCabeza de Santa"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/cabeza_santa
+  duende_rojo:
+    display_name: "&a&lDuende Navideño"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/duende_rojo
+  trineo:
+    display_name: "&c&lTrineo Navideño"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/trineo
+  vaso_leche:
+    display_name: "&f&lVaso de Leche"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/vaso_leche
+  regalo:
+    display_name: "&d&lRegalo Festivo"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/regalo
+  santa_completo:
+    display_name: "&c&lPapá Noel"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/santa_completo
+  duende_verde:
+    display_name: "&2&lElfo del Taller"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/duende_verde
+  estrella:
+    display_name: "&e&lEstrella de Navidad"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/estrella
+  gorro_santa:
+    display_name: "&c&lGorro de Santa"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/gorro_santa
+  santa_saco:
+    display_name: "&c&lSanta con Saco"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/santa_saco
+  corona_navidad:
+    display_name: "&2&lCorona Navideña"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/corona_navidad

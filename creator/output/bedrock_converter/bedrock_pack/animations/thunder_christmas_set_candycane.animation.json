@@ -1,0 +1,49 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.thunder.christmas_set_candycane.hold": {
+      "loop": true,
+      "bones": {
+        "item": {
+          "rotation": [
+            -30,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            2,
+            1
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    "animation.thunder.christmas_set_candycane.first_person": {
+      "loop": true,
+      "bones": {
+        "item": {
+          "rotation": [
+            -0.0,
+            0.0,
+            0.0
+          ],
+          "position": [
+            0,
+            3,
+            0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      }
+    }
+  }
+}

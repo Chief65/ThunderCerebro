@@ -1,0 +1,62 @@
+#Owner:
+#  tabprefix: "&0&l[&a&lOwner&0&l] &a"
+#  tagprefix: "&2&lOwner &a"
+Player:
+  tabprefix: "&0&l[&7&lPlayer&0&l] &3"
+  tagprefix: "&2&lPlayer &3"
+
+ # default settings for all groups, all groups will take properties from this section unless player's primary group overrides a specific setting
+ 
+admin:
+  tabprefix: "&c&l| &c🛡 &c&lADMIN &c"
+  tabsuffix: " %alonsotags_tag_chat%"
+  tagsuffix: " %alonsotags_tag_chat%"
+  tagprefix: "&c🛡 &c"
+  
+moderador:
+  tabprefix: "&9&l| &9🛡 &9&lSTAFF &9"
+  tabsuffix: " %alonsotags_tag_chat%"
+  tagsuffix: " %alonsotags_tag_chat%"
+  tagprefix: "&9🛡 &9"
+  
+titan:
+  tabprefix: "&8&l| &7👤 &7"
+  tabsuffix: " %alonsotags_tag_chat%"
+  tagprefix: "&f"
+  tagsuffix: " %alonsotags_tag_chat%"
+
+mythic:
+  tabprefix: "&8&l| &7👤 &7"
+  tabsuffix: " %alonsotags_tag_chat%"
+  tagprefix: "&f"
+  tagsuffix: " %alonsotags_tag_chat%"
+
+legend:
+  tabprefix: "&8&l| &7👤 &7"
+  tabsuffix: " %alonsotags_tag_chat%"
+  tagprefix: "&f"
+  tagsuffix: " %alonsotags_tag_chat%"
+  
+heroe:
+  tabprefix: "&8&l| &7👤 &7"
+  tabsuffix: " %alonsotags_tag_chat%"
+  tagprefix: "&f"
+  tagsuffix: " %alonsotags_tag_chat%"
+  
+knight:
+  tabprefix: "&8&l| &7👤 &7"
+  tabsuffix: " %alonsotags_tag_chat%"
+  tagprefix: "&f"
+  tagsuffix: " %alonsotags_tag_chat%"
+
+_DEFAULT_:
+  tabprefix: "&8&l| &7👤 &7"
+  tabsuffix: " %alonsotags_tag_chat%"
+  tagprefix: "&f"
+  tagsuffix: " %alonsotags_tag_chat%"
+
+per-world:
+  world1:
+    Owner:
+      tabprefix: "&0&l[&a&lOwner&0&l] &a"
+      tagprefix: "&2&lOwner &a"

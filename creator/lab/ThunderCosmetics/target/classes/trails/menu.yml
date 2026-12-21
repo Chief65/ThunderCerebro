@@ -1,0 +1,88 @@
+# ==============================================================
+#          THUNDERCOSMETICS - CONFIG DE MENU: TRAILS
+# ==============================================================
+
+title: "&0&l|&r &0Cosmeticos &0▶ &8Trails"
+category-name: "Trails"
+
+lore-states:
+  selected: "&a✔ Seleccionado"
+  unlocked: "&#FEEB00▶ Click: Seleccionar"
+  locked: "&c🔒 Bloqueado"
+
+header-empty:
+  name: "&cSin trail equipado"
+  lore:
+    - "&8ɪɴꜰᴏʀᴍᴀᴄɪᴏɴ"
+    - ""
+    - " &7No tienes ningun"
+    - " &7cosmetico activo"
+    - ""
+
+empty-catalog:
+  name: "&cNo tienes cosmeticos"
+  lore:
+    - "&8ɪɴꜰᴏʀᴍᴀᴄɪᴏɴ"
+    - ""
+    - " &7Consigue cosmeticos en:"
+    - " &8&l| &f&ntienda.thundermc.es"
+    - ""
+  hint-show-all: "&8(Usa el Catalejo ↗ para ver todos)"
+
+navbar:
+  store:
+    name: "&#FEEB00Tienda Oficial"
+    lore:
+      - "&8ʙᴏᴛᴏɴ ɪɴᴛᴇʀᴀᴄᴛɪᴠᴏ"
+      - ""
+      - "&7Desbloquea cosmeticos"
+      - ""
+      - "&#FEEB00▶ Click para ir"
+  clear:
+    name: "&#FEEB00Limpiar Cosmeticos"
+    lore:
+      - "&8ʙᴏᴛᴏɴ ɪɴᴛᴇʀᴀᴄᴛɪᴠᴏ"
+      - ""
+      - " &7Retira todos los cosmeticos"
+      - " &7que tienes equipados."
+      - ""
+      - "&#FEEB00▶ Clic para limpiar"
+  compass:
+    name: "&#FEEB00Cambiar Categoria"
+    lore:
+      - "&8ʙᴏᴛᴏɴ ɪɴᴛᴇʀᴀᴄᴛɪᴠᴏ"
+      - ""
+      - " &8ᴄᴀᴛᴇɢᴏʀɪᴀꜱ"
+      - " &7● Etiquetas"
+      - " &7● Glows"
+      - " &7● Auras"
+      - " &7● Miniaturas"
+      - " &7● Chatcolor"
+      - " &#FEEB00● Trails"
+      - " &7● Bienvenidas"
+      - ""
+      - "&#FEEB00▶ Clic para cambiar"
+  spyglass:
+    name: "&#FEEB00Catalogo Completo"
+    lore:
+      - "&8ʙᴏᴛᴏɴ ɪɴᴛᴇʀᴀᴄᴛɪᴠᴏ"
+      - ""
+      - "&7Revisa todos los"
+      - "&7trails disponibles"
+      - ""
+      - " &8ᴇꜱᴛᴀᴅᴏ"
+      - " &#FEEB00● Mis Trails"
+      - " &7● Catalogo Completo"
+      - ""
+      - "&#FEEB00▶ Clic para alternar"
+    lore-all:
+      - "&8ʙᴏᴛᴏɴ ɪɴᴛᴇʀᴀᴄᴛɪᴠᴏ"
+      - ""
+      - "&7Revisa todos los"
+      - "&7trails disponibles"
+      - ""
+      - " &8ᴇꜱᴛᴀᴅᴏ"
+      - " &7● Mis Trails"
+      - " &#FEEB00● Catalogo Completo"
+      - ""
+      - "&#FEEB00▶ Clic para alternar"

@@ -1,0 +1,20 @@
+Hey there! Thanks for purchasing.
+Join our discord for more informations! 
+https://discord.gg/N8K2sQdbx9
+
+Here's how to install... (It's simple, don't worry!)
+
+---
+
+1. Drag and drop all folders into your [/plugins/] directory.
+
+2. Restart your server - OR reload MCPets, ModelEngine and MythicMobs using the commands below.
+- /mcpets reload
+- /meg reload
+- /mm reload
+
+3. Download the "assets" file in the [/plugins/ModelEngine/resource pack/] directory.
+
+4. Merge it into your current server resource pack, do this by dragging and dropping the assets file into your main resource pack folder. Don't forget to refresh your resource pack.
+
+#3082f7778c6698775e93c91166a8bff6

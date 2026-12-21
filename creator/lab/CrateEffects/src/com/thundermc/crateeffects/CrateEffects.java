@@ -1,7 +1,9 @@
 package com.thundermc.crateeffects;
 
 import com.thundermc.crateeffects.ambient.AmbientEffectManager;
+import com.thundermc.crateeffects.floating.FloatingCrateManager;
 import com.thundermc.crateeffects.hologram.CrateHologramManager;
+import com.thundermc.crateeffects.opening.FloatingHeadOpeningProvider;
 import com.thundermc.crateeffects.opening.HalloweenOpeningProvider;
 import com.thundermc.crateeffects.opening.ShulkerOpeningProvider;
 import com.thundermc.crateeffects.preview.PreviewAnimationListener;
@@ -16,9 +18,11 @@ public class CrateEffects extends JavaPlugin {
     private EffectConfig effectConfig;
     private ShulkerOpeningProvider shulkerProvider;
     private HalloweenOpeningProvider halloweenProvider;
+    private FloatingHeadOpeningProvider floatingHeadProvider;
     private AmbientEffectManager ambientManager;
     private PreviewAnimationManager previewAnimationManager;
     private CrateHologramManager hologramManager;
+    private FloatingCrateManager floatingCrateManager;
 
     @Override
     public void onEnable() {
@@ -31,6 +35,11 @@ public class CrateEffects extends JavaPlugin {
         this.hologramManager = new CrateHologramManager(this);
         this.hologramManager.load();
         Bukkit.getPluginManager().registerEvents(this.hologramManager, this);
+
+        // Gestor de Cajas Flotantes Escaladas (Cabeza Base64 / ItemsAdder / Material + Hitbox Interaction)
+        this.floatingCrateManager = new FloatingCrateManager(this);
+        this.floatingCrateManager.load();
+        Bukkit.getPluginManager().registerEvents(this.floatingCrateManager, this);
 
         // Registro de Listeners desacoplados
         Bukkit.getPluginManager().registerEvents(new FireworkDamageListener(this), this);
@@ -72,6 +81,11 @@ public class CrateEffects extends JavaPlugin {
                 ec.getOpeningManager().loadProvider(this.halloweenProvider);
                 getLogger().info("Provider de animacion 'halloween' registrado con exito en ExcellentCrates.");
 
+                // 3. Floating Head / Model CS:GO
+                this.floatingHeadProvider = new FloatingHeadOpeningProvider(this, ec, "floating_head");
+                ec.getOpeningManager().loadProvider(this.floatingHeadProvider);
+                getLogger().info("Provider de animacion 'floating_head' registrado con exito en ExcellentCrates.");
+
             } catch (Throwable t) {
                 getLogger().warning("Error al registrar providers en ExcellentCrates: " + t.getMessage());
             }
@@ -80,6 +94,9 @@ public class CrateEffects extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (floatingCrateManager != null) {
+            floatingCrateManager.stop();
+        }
         if (hologramManager != null) {
             hologramManager.stop();
         }
@@ -115,5 +132,13 @@ public class CrateEffects extends JavaPlugin {
 
     public CrateHologramManager getHologramManager() {
         return hologramManager;
+    }
+
+    public FloatingCrateManager getFloatingCrateManager() {
+        return floatingCrateManager;
+    }
+
+    public FloatingHeadOpeningProvider getFloatingHeadProvider() {
+        return floatingHeadProvider;
     }
 }

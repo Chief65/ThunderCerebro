@@ -31,11 +31,7 @@ public class FancyAnimCommand implements CommandExecutor, TabCompleter {
     private final AnimationEngine animationEngine;
 
     private static final List<String> ROOT_SUBCOMMANDS = Arrays.asList(
-            "titleitem", "desc", "ambient", "animate", "play", "preset", "list", "info", "default", "reload"
-    );
-
-    private static final List<String> DESC_SUBCOMMANDS = Arrays.asList(
-            "add", "set", "remove", "clear", "list", "info", "default"
+            "titleitem", "ambient", "animate", "play", "preset", "list", "info", "default", "reload"
     );
 
     private static final List<String> ANIMATION_TYPES = Arrays.asList(
@@ -74,11 +70,11 @@ public class FancyAnimCommand implements CommandExecutor, TabCompleter {
         String sub = args[0].toLowerCase();
         switch (sub) {
             case "titleitem", "item" -> handleTitleItem(sender, args, label);
-            case "desc", "descripcion", "description" -> handleDesc(sender, args, label);
             case "ambient", "ambiental" -> handleAmbient(sender, args, label);
             case "animate", "animar" -> handleAnimate(sender, args, label);
             case "play", "gesto" -> handlePlay(sender, args, label);
             case "preset" -> handlePreset(sender, args, label);
+            case "hidetag" -> handleHideTag(sender, args, label);
             case "list", "listar" -> handleList(sender);
             case "info" -> handleInfo(sender, args, label);
             case "default", "defecto" -> handleDefault(sender, args, label);
@@ -86,17 +82,6 @@ public class FancyAnimCommand implements CommandExecutor, TabCompleter {
             default -> sendHelp(sender, label);
         }
         return true;
-    }
-
-    /**
-     * Intercepta y despacha comandos directos como /npcs desc ... o /npc desc ...
-     */
-    public void handleDescDirect(CommandSender sender, String[] args, String label) {
-        if (!sender.hasPermission("fancyanimations.admin")) {
-            sender.sendMessage(ChatColor.RED + "No tienes permiso para ejecutar este comando.");
-            return;
-        }
-        handleDesc(sender, args, label);
     }
 
     /**
@@ -212,177 +197,6 @@ public class FancyAnimCommand implements CommandExecutor, TabCompleter {
         sender.sendMessage(ChatColor.GREEN + "Ítem flotante " + ChatColor.GOLD + normalizedId + ChatColor.GREEN + " asignado encima del título del NPC " + ChatColor.AQUA + npcName + ChatColor.GREEN + ".");
     }
 
-    public void handleDesc(CommandSender sender, String[] args, String label) {
-        String[] cleanArgs;
-        if (args.length > 0 && (args[0].equalsIgnoreCase("desc") || args[0].equalsIgnoreCase("descripcion") || args[0].equalsIgnoreCase("description"))) {
-            cleanArgs = Arrays.copyOfRange(args, 1, args.length);
-        } else {
-            cleanArgs = args;
-        }
-
-        if (cleanArgs.length == 0) {
-            sendDescHelp(sender, label);
-            return;
-        }
-
-        String action = cleanArgs[0].toLowerCase();
-        switch (action) {
-            case "add", "set", "crear", "poner" -> handleDescAdd(sender, cleanArgs, label);
-            case "remove", "rem", "delete", "del", "clear", "quitar", "borrar" -> handleDescRemove(sender, cleanArgs, label);
-            case "list", "listar" -> handleDescList(sender);
-            case "default", "defecto" -> handleDescDefault(sender, cleanArgs, label);
-            case "info", "get", "ver" -> handleDescInfo(sender, cleanArgs, label);
-            default -> sendDescHelp(sender, label);
-        }
-    }
-
-    private void handleDescAdd(CommandSender sender, String[] args, String label) {
-        if (args.length < 2) {
-            sender.sendMessage(ChatColor.YELLOW + "Uso: /" + label + " desc add [npc] <texto de descripción>");
-            return;
-        }
-
-        Npc targetNpc = findNpc(args[1]);
-        String descriptionText;
-
-        if (targetNpc != null && args.length >= 3) {
-            // Caso explícito: /npcs desc add <npc> <texto...>
-            descriptionText = String.join(" ", Arrays.copyOfRange(args, 2, args.length));
-        } else {
-            // Caso contextual: /npcs desc add <texto...> mirando a un NPC
-            if (sender instanceof Player player) {
-                targetNpc = getTargetNpc(player, 10.0);
-                if (targetNpc != null) {
-                    descriptionText = String.join(" ", Arrays.copyOfRange(args, 1, args.length));
-                } else {
-                    if (findNpc(args[1]) != null) {
-                        sender.sendMessage(ChatColor.YELLOW + "Falta el texto de la descripción. Uso: /" + label + " desc add " + args[1] + " <texto>");
-                        return;
-                    }
-                    sender.sendMessage(ChatColor.RED + "No estás apuntando a ningún NPC y no se encontró el NPC '" + args[1] + "'.");
-                    sender.sendMessage(ChatColor.YELLOW + "Apunta a un NPC con la mira o indica su nombre: /" + label + " desc add [npc] <texto>");
-                    return;
-                }
-            } else {
-                if (targetNpc == null) {
-                    sender.sendMessage(ChatColor.RED + "NPC no encontrado: " + args[1]);
-                    return;
-                }
-                sender.sendMessage(ChatColor.YELLOW + "Uso desde consola: /" + label + " desc add <npc> <texto>");
-                return;
-            }
-        }
-
-        String npcKey = targetNpc.getData().getName();
-        configManager.setNpcDescription(npcKey, descriptionText);
-        if (targetNpc.getData().getId() != null) {
-            configManager.setNpcDescription(targetNpc.getData().getId(), descriptionText);
-        }
-
-        sender.sendMessage(ChatColor.GREEN + "Descripción asignada al NPC " + ChatColor.AQUA + npcKey + ChatColor.GREEN + ":");
-        sender.sendMessage(DisplayNameManager.parseText("  " + descriptionText));
-    }
-
-    private void handleDescRemove(CommandSender sender, String[] args, String label) {
-        Npc targetNpc = null;
-        if (args.length >= 2) {
-            targetNpc = findNpc(args[1]);
-            if (targetNpc == null) {
-                sender.sendMessage(ChatColor.RED + "NPC no encontrado: " + args[1]);
-                return;
-            }
-        } else if (sender instanceof Player player) {
-            targetNpc = getTargetNpc(player, 10.0);
-            if (targetNpc == null) {
-                sender.sendMessage(ChatColor.RED + "No estás apuntando a ningún NPC. Especifica el nombre: /" + label + " desc remove <npc>");
-                return;
-            }
-        } else {
-            sender.sendMessage(ChatColor.YELLOW + "Uso desde consola: /" + label + " desc remove <npc>");
-            return;
-        }
-
-        String npcKey = targetNpc.getData().getName();
-        configManager.removeNpcDescription(npcKey);
-        if (targetNpc.getData().getId() != null) {
-            configManager.removeNpcDescription(targetNpc.getData().getId());
-        }
-
-        sender.sendMessage(ChatColor.GREEN + "Descripción personalizada eliminada para el NPC " + ChatColor.AQUA + npcKey + ChatColor.GREEN + ".");
-        sender.sendMessage(ChatColor.GRAY + "Ahora mostrará la descripción por defecto: " + ChatColor.WHITE + configManager.getDefaultDescription());
-    }
-
-    private void handleDescDefault(CommandSender sender, String[] args, String label) {
-        if (args.length < 2) {
-            sender.sendMessage(ChatColor.GRAY + "Descripción por defecto actual: ");
-            sender.sendMessage(DisplayNameManager.parseText("  " + configManager.getDefaultDescription()));
-            sender.sendMessage(ChatColor.YELLOW + "Para cambiarla: /" + label + " desc default <texto...>");
-            return;
-        }
-
-        String newDefault = String.join(" ", Arrays.copyOfRange(args, 1, args.length));
-        configManager.setDefaultDescription(newDefault);
-        sender.sendMessage(ChatColor.GREEN + "Descripción por defecto para NPCs actualizada a:");
-        sender.sendMessage(DisplayNameManager.parseText("  " + newDefault));
-    }
-
-    private void handleDescList(CommandSender sender) {
-        Map<String, String> descs = configManager.getNpcDescriptions();
-        sender.sendMessage(ChatColor.GOLD + "=== Descripciones de NPCs (" + descs.size() + ") ===");
-        sender.sendMessage(ChatColor.GRAY + "Por defecto: " + ChatColor.RESET);
-        sender.sendMessage(DisplayNameManager.parseText("  " + configManager.getDefaultDescription()));
-        if (descs.isEmpty()) {
-            sender.sendMessage(ChatColor.YELLOW + "No hay descripciones personalizadas asignadas a NPCs.");
-            return;
-        }
-        for (Map.Entry<String, String> entry : descs.entrySet()) {
-            sender.sendMessage(ChatColor.AQUA + "- " + entry.getKey() + ChatColor.GRAY + ":");
-            sender.sendMessage(DisplayNameManager.parseText("    " + entry.getValue()));
-        }
-    }
-
-    private void handleDescInfo(CommandSender sender, String[] args, String label) {
-        Npc targetNpc = null;
-        if (args.length >= 2) {
-            targetNpc = findNpc(args[1]);
-            if (targetNpc == null) {
-                sender.sendMessage(ChatColor.RED + "NPC no encontrado: " + args[1]);
-                return;
-            }
-        } else if (sender instanceof Player player) {
-            targetNpc = getTargetNpc(player, 10.0);
-            if (targetNpc == null) {
-                sender.sendMessage(ChatColor.RED + "No estás apuntando a ningún NPC. Uso: /" + label + " desc info [npc]");
-                return;
-            }
-        } else {
-            sender.sendMessage(ChatColor.YELLOW + "Uso desde consola: /" + label + " desc info <npc>");
-            return;
-        }
-
-        String name = targetNpc.getData().getName();
-        String custom = configManager.getNpcDescription(name);
-        sender.sendMessage(ChatColor.GOLD + "=== Descripción del NPC: " + ChatColor.AQUA + name + ChatColor.GOLD + " ===");
-        if (custom != null && !custom.trim().isEmpty()) {
-            sender.sendMessage(ChatColor.GRAY + "Tipo: " + ChatColor.GREEN + "Personalizada");
-            sender.sendMessage(ChatColor.GRAY + "Texto: ");
-            sender.sendMessage(DisplayNameManager.parseText("  " + custom));
-        } else {
-            sender.sendMessage(ChatColor.GRAY + "Tipo: " + ChatColor.DARK_AQUA + "Por defecto");
-            sender.sendMessage(ChatColor.GRAY + "Texto: ");
-            sender.sendMessage(DisplayNameManager.parseText("  " + configManager.getDefaultDescription()));
-        }
-    }
-
-    private void sendDescHelp(CommandSender sender, String label) {
-        sender.sendMessage(ChatColor.GOLD + "=== Gestión de Descripciones de NPCs ===");
-        sender.sendMessage(ChatColor.YELLOW + "/" + label + " desc add [npc] <texto...> " + ChatColor.GRAY + "- Asigna una descripción al NPC (apuntando o por nombre)");
-        sender.sendMessage(ChatColor.YELLOW + "/" + label + " desc remove [npc] " + ChatColor.GRAY + "- Elimina la descripción personalizada");
-        sender.sendMessage(ChatColor.YELLOW + "/" + label + " desc list " + ChatColor.GRAY + "- Lista los NPCs con descripción personalizada");
-        sender.sendMessage(ChatColor.YELLOW + "/" + label + " desc info [npc] " + ChatColor.GRAY + "- Muestra la descripción del NPC");
-        sender.sendMessage(ChatColor.YELLOW + "/" + label + " desc default <texto...> " + ChatColor.GRAY + "- Modifica el texto por defecto");
-    }
-
     private void handleAmbient(CommandSender sender, String[] args, String label) {
         if (args.length < 3) {
             sender.sendMessage(ChatColor.YELLOW + "Uso: /" + label + " ambient <npc> <on|off>");
@@ -476,6 +290,17 @@ public class FancyAnimCommand implements CommandExecutor, TabCompleter {
         } else {
             sender.sendMessage(ChatColor.RED + "Preset no reconocido. Usa 'ambient' o 'none'.");
         }
+    }
+
+    private void handleHideTag(CommandSender sender, String[] args, String label) {
+        if (args.length < 3) {
+            sender.sendMessage(ChatColor.YELLOW + "Uso: /" + label + " hidetag <npc> <on|off>");
+            return;
+        }
+        String targetName = args[1];
+        boolean hide = args[2].equalsIgnoreCase("on") || args[2].equalsIgnoreCase("true");
+        configManager.setHideDisplayName(targetName, hide);
+        sender.sendMessage(ChatColor.GREEN + "Holograma de FancyAnimations " + (hide ? "ocultado" : "mostrado") + " para " + ChatColor.WHITE + targetName);
     }
 
     private void handleList(CommandSender sender) {
@@ -628,10 +453,6 @@ public class FancyAnimCommand implements CommandExecutor, TabCompleter {
     private void sendHelp(CommandSender sender, String label) {
         sender.sendMessage(ChatColor.GOLD + "=== FancyAnimations (Addon Oficial ThunderMC) ===");
         sender.sendMessage(ChatColor.YELLOW + "/npc titleitem [npc] <ID_OBJETO|hand|none> " + ChatColor.GRAY + "- Asigna un ítem flotante encima del título del NPC");
-        sender.sendMessage(ChatColor.YELLOW + "/" + label + " desc add [npc] <texto...> " + ChatColor.GRAY + "- Asigna una descripción interactiva al Action Bar");
-        sender.sendMessage(ChatColor.YELLOW + "/" + label + " desc remove [npc] " + ChatColor.GRAY + "- Elimina la descripción personalizada del NPC");
-        sender.sendMessage(ChatColor.YELLOW + "/" + label + " desc list " + ChatColor.GRAY + "- Lista los NPCs con descripción personalizada");
-        sender.sendMessage(ChatColor.YELLOW + "/" + label + " desc default <texto...> " + ChatColor.GRAY + "- Cambia el texto por defecto ('Npc clickeable')");
         sender.sendMessage(ChatColor.YELLOW + "/" + label + " ambient <npc> <on|off> " + ChatColor.GRAY + "- Activa/desactiva el paquete ambiental");
         sender.sendMessage(ChatColor.YELLOW + "/" + label + " animate <npc> <tipo> <on|off> " + ChatColor.GRAY + "- Controla una animación específica");
         sender.sendMessage(ChatColor.YELLOW + "/" + label + " play <npc> <gesto> " + ChatColor.GRAY + "- Reproduce un gesto inmediato");
@@ -659,10 +480,6 @@ public class FancyAnimCommand implements CommandExecutor, TabCompleter {
                 StringUtil.copyPartialMatches(args[1], options, completions);
                 Collections.sort(completions);
                 return completions;
-            } else if ("desc".equals(sub)) {
-                StringUtil.copyPartialMatches(args[1], DESC_SUBCOMMANDS, completions);
-                Collections.sort(completions);
-                return completions;
             } else if (Arrays.asList("ambient", "animate", "play", "preset", "info").contains(sub)) {
                 List<String> npcNames = getNpcNames();
                 StringUtil.copyPartialMatches(args[1], npcNames, completions);
@@ -682,14 +499,6 @@ public class FancyAnimCommand implements CommandExecutor, TabCompleter {
                 StringUtil.copyPartialMatches(args[2], options, completions);
                 Collections.sort(completions);
                 return completions;
-            } else if ("desc".equals(sub)) {
-                String descSub = args[1].toLowerCase();
-                if (Arrays.asList("add", "set", "remove", "clear", "info").contains(descSub)) {
-                    List<String> npcNames = getNpcNames();
-                    StringUtil.copyPartialMatches(args[2], npcNames, completions);
-                    Collections.sort(completions);
-                    return completions;
-                }
             } else if ("ambient".equals(sub)) {
                 StringUtil.copyPartialMatches(args[2], BOOLEAN_VALUES, completions);
             } else if ("animate".equals(sub)) {

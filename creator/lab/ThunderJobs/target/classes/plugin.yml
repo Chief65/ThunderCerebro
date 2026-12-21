@@ -1,0 +1,26 @@
+name: ThunderJobs
+version: 1.0.0
+main: com.thundermc.jobs.ThunderJobsPlugin
+api-version: '1.21'
+author: 'Sr Ramos & ThunderStudios'
+description: 'Sistema ligero de 3 trabajos con tope diario, racha y BossBar para ThunderMC 1.21.11'
+softdepend: [Vault, PlaceholderAPI, ItemsAdder, packetevents]
+
+commands:
+  trabajos:
+    description: Abre el menú de trabajos o gestiona tu trabajo actual
+    aliases: [jobs, job, trabajo]
+    permission: thunderjobs.use
+    permission-message: "§cNo tienes permiso para usar este comando."
+  thunderjobs:
+    description: Comandos administrativos de ThunderJobs
+    permission: thunderjobs.admin
+    permission-message: "§cNo tienes permiso para usar este comando."
+
+permissions:
+  thunderjobs.use:
+    description: Permite usar /trabajos y trabajar
+    default: true
+  thunderjobs.admin:
+    description: Permite recargar y administrar ThunderJobs
+    default: op

@@ -791,13 +791,13 @@ public class CampManager {
             for (Entity ent : camp.spawnLocation.getWorld().getEntities()) {
                 String tag = ent.getPersistentDataContainer().get(campIdKey, PersistentDataType.STRING);
                 if (camp.id.equalsIgnoreCase(tag)) {
-                    ent.remove();
+                    removeEntityAndLinked(ent);
                 }
             }
         }
         for (UUID uuid : camp.activeEntities) {
             Entity ent = Bukkit.getEntity(uuid);
-            if (ent != null) ent.remove();
+            if (ent != null) removeEntityAndLinked(ent);
         }
         camp.activeEntities.clear();
         camp.minibossUuid = null;
@@ -833,6 +833,25 @@ public class CampManager {
 
         if (keepIdleHologram && camp.isReady()) {
             createOrUpdateHologram(camp);
+        }
+    }
+
+    private void removeEntityAndLinked(Entity root) {
+        if (root == null || root instanceof Player) return;
+        Set<UUID> visited = new HashSet<>();
+        removeLinkedRecursive(root, visited);
+    }
+
+    private void removeLinkedRecursive(Entity ent, Set<UUID> visited) {
+        if (ent == null || ent instanceof Player || !visited.add(ent.getUniqueId())) return;
+        Entity vehicle = ent.getVehicle();
+        List<Entity> passengers = new ArrayList<>(ent.getPassengers());
+        ent.remove();
+        for (Entity p : passengers) {
+            removeLinkedRecursive(p, visited);
+        }
+        if (vehicle != null) {
+            removeLinkedRecursive(vehicle, visited);
         }
     }
 

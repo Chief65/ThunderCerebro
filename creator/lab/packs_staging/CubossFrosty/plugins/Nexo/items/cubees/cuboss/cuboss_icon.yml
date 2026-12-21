@@ -1,0 +1,61 @@
+cubees-icon-conduit:
+  material: GOLDEN_HORSE_ARMOR
+  Pack:
+    custom_model_data: 7191269
+    texture: cubees:cuboss_cubees/cubee-conduit
+cubees-icon-crystal:
+  material: GOLDEN_HORSE_ARMOR
+  Pack:
+    custom_model_data: 7191270
+    texture: cubees:cuboss_cubees/cubee-crystal
+cubees-icon-feral:
+  material: GOLDEN_HORSE_ARMOR
+  Pack:
+    custom_model_data: 7191271
+    texture: cubees:cuboss_cubees/cubee-feral
+cubees-icon-frosty:
+  material: GOLDEN_HORSE_ARMOR
+  Pack:
+    custom_model_data: 7191272
+    texture: cubees:cuboss_cubees/cubee-frosty
+cubees-icon-golem:
+  material: GOLDEN_HORSE_ARMOR
+  Pack:
+    custom_model_data: 7191273
+    texture: cubees:cuboss_cubees/cubee-golem
+cubees-icon-imperial:
+  material: GOLDEN_HORSE_ARMOR
+  Pack:
+    custom_model_data: 7191274
+    texture: cubees:cuboss_cubees/cubee-imperial
+cubees-icon-inferno:
+  material: GOLDEN_HORSE_ARMOR
+  Pack:
+    custom_model_data: 7191275
+    texture: cubees:cuboss_cubees/cubee-inferno
+cubees-icon-rubiks:
+  material: GOLDEN_HORSE_ARMOR
+  Pack:
+    custom_model_data: 7191276
+    texture: cubees:cuboss_cubees/cubee-rubiks
+cubees-icon-runic:
+  material: GOLDEN_HORSE_ARMOR
+  Pack:
+    custom_model_data: 7191277
+    texture: cubees:cuboss_cubees/cubee-runic
+cubees-icon-slime:
+  material: GOLDEN_HORSE_ARMOR
+  Pack:
+    custom_model_data: 7191278
+    texture: cubees:cuboss_cubees/cubee-slime
+cubees-icon-undead:
+  material: GOLDEN_HORSE_ARMOR
+  Pack:
+    custom_model_data: 7191279
+    texture: cubees:cuboss_cubees/cubee-undead
+cubees-icon-void:
+  material: GOLDEN_HORSE_ARMOR
+  Pack:
+    custom_model_data: 7191280
+    texture: cubees:cuboss_cubees/cubee-void
+#3082f7778c6698775e93c91166a8bff6

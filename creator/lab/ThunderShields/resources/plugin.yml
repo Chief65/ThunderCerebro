@@ -1,0 +1,17 @@
+name: ThunderShields
+version: 2.0.0-PAPER
+main: com.thundermc.shields.ThunderShields
+api-version: '1.21'
+author: ThunderStudios
+description: Escudos custom unificados con resurreccion tipo totem y toggle Shift+Click derecho.
+softdepend: [WorldGuard, ExecutableItems]
+commands:
+  thundershields:
+    description: Gestiona ThunderShields (give, reload, status, inspect)
+    permission: thundershields.admin
+    aliases: [tshields, escudos]
+    usage: /tshields <give|reload|status|inspect>
+permissions:
+  thundershields.admin:
+    description: Administrar ThunderShields
+    default: op

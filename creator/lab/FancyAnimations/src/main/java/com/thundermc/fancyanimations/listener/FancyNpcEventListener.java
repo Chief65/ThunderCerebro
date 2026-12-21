@@ -130,26 +130,7 @@ public class FancyNpcEventListener implements Listener {
         String message = event.getMessage().trim();
         String lower = message.toLowerCase();
 
-        if (lower.startsWith("/npcs desc") || lower.startsWith("/npc desc") || lower.startsWith("/fanim desc") || lower.startsWith("/npcdesc")) {
-            event.setCancelled(true);
-            Player player = event.getPlayer();
-            if (!player.hasPermission("fancyanimations.admin")) {
-                player.sendMessage(ChatColor.RED + "No tienes permiso para ejecutar este comando.");
-                return;
-            }
-
-            String rawWithoutSlash = message.substring(1).trim();
-            String[] parts = rawWithoutSlash.split("\\s+");
-            if (parts.length > 0) {
-                String[] subArgs;
-                if (parts[0].equalsIgnoreCase("npcdesc")) {
-                    subArgs = parts;
-                } else {
-                    subArgs = Arrays.copyOfRange(parts, 1, parts.length);
-                }
-                cmdHandler.handleDescDirect(player, subArgs, parts[0]);
-            }
-        } else if (lower.startsWith("/npcs titleitem") || lower.startsWith("/npc titleitem") || lower.startsWith("/fanim titleitem") || lower.startsWith("/npctitleitem")) {
+        if (lower.startsWith("/npcs titleitem") || lower.startsWith("/npc titleitem") || lower.startsWith("/fanim titleitem") || lower.startsWith("/npctitleitem")) {
             event.setCancelled(true);
             Player player = event.getPlayer();
             if (!player.hasPermission("fancyanimations.admin")) {
@@ -177,19 +158,7 @@ public class FancyNpcEventListener implements Listener {
         String message = event.getCommand().trim();
         String lower = message.toLowerCase();
 
-        if (lower.startsWith("npcs desc") || lower.startsWith("npc desc") || lower.startsWith("fanim desc") || lower.startsWith("npcdesc")) {
-            event.setCancelled(true);
-            String[] parts = message.split("\\s+");
-            if (parts.length > 0) {
-                String[] subArgs;
-                if (parts[0].equalsIgnoreCase("npcdesc")) {
-                    subArgs = parts;
-                } else {
-                    subArgs = Arrays.copyOfRange(parts, 1, parts.length);
-                }
-                cmdHandler.handleDescDirect(event.getSender(), subArgs, parts[0]);
-            }
-        } else if (lower.startsWith("npcs titleitem") || lower.startsWith("npc titleitem") || lower.startsWith("fanim titleitem") || lower.startsWith("npctitleitem")) {
+        if (lower.startsWith("npcs titleitem") || lower.startsWith("npc titleitem") || lower.startsWith("fanim titleitem") || lower.startsWith("npctitleitem")) {
             event.setCancelled(true);
             String[] parts = message.split("\\s+");
             if (parts.length > 0) {
@@ -218,9 +187,6 @@ public class FancyNpcEventListener implements Listener {
                 java.util.List<String> current = new java.util.ArrayList<>(event.getCompletions());
                 if ("titleitem".startsWith(rest.toLowerCase()) && !current.contains("titleitem")) {
                     current.add("titleitem");
-                }
-                if ("desc".startsWith(rest.toLowerCase()) && !current.contains("desc")) {
-                    current.add("desc");
                 }
                 event.setCompletions(current);
             } else if (rest.toLowerCase().startsWith("titleitem ")) {

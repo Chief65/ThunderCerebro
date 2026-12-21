@@ -1,0 +1,68 @@
+info:
+  namespace: thunder_menu
+font_images:
+  menu_p1_bg:
+    path: gui/menu_p1_bg
+    scale_ratio: 176
+    y_position: -4
+    symbol: "\uEF50"
+  menu_p2_bg:
+    path: gui/menu_p2_bg
+    scale_ratio: 176
+    y_position: -4
+    symbol: "\uEF51"
+  menu_perfil_bg:
+    path: gui/menu_perfil_bg
+    scale_ratio: 176
+    y_position: -4
+    symbol: "\uEF52"
+items:
+  transparent_slot:
+    display_name: " "
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/transparent_slot.png
+  card_trabajos:
+    display_name: "&#FFAA00&lTrabajos"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/card_trabajos
+  card_pase:
+    display_name: "&#FEEB00&lPase de Temporada"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/card_pase
+  card_drops:
+    display_name: "&#3CDB10&lLootbox"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/card_drops
+  card_warps:
+    display_name: "&#34B0F3&lWarps & Mapa 2D"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/card_warps
+  card_subastas:
+    display_name: "&#FFAA00&lSubastas"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/card_subastas
+  card_tienda:
+    display_name: "&#59E91F&lTienda de Objetos"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/card_tienda
+  card_cosmeticos:
+    display_name: "&#A84EDE&lCosméticos"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/card_cosmeticos

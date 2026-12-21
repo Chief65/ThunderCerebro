@@ -1,0 +1,15 @@
+name: ThunderEventMigrator
+version: 1.0.0
+main: com.thunderstudios.migrator.ThunderEventMigratorPlugin
+api-version: '1.21'
+softdepend: [FancyNpcs, FancyHolograms, ThunderHalloweenCore, ThunderRaidBoss, ExcellentCrates, ThunderCamps]
+commands:
+  emig:
+    description: Exporta e importa regiones completas de eventos con construccion, NPCs, hologramas, crates y configs
+    aliases: [eventmigrator]
+    permission: thundereventmigrator.admin
+
+permissions:
+  thundereventmigrator.admin:
+    description: Permite exportar e importar paquetes del evento
+    default: op

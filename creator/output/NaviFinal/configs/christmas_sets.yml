@@ -1,0 +1,369 @@
+info:
+  namespace: christmas_set
+equipments:
+  tejida:
+    type: armor
+    layer_1: armor/tejida/layer_1
+    layer_2: armor/tejida/layer_2
+  reforzada:
+    type: armor
+    layer_1: armor/reforzada/layer_1
+    layer_2: armor/reforzada/layer_2
+  guarnecida:
+    type: armor
+    layer_1: armor/guarnecida/layer_1
+    layer_2: armor/guarnecida/layer_2
+  guardia_del_norte:
+    type: armor
+    layer_1: armor/guardia_del_norte/layer_1
+    layer_2: armor/guardia_del_norte/layer_2
+  estrella_del_norte:
+    type: armor
+    layer_1: armor/estrella_del_norte/layer_1
+    layer_2: armor/estrella_del_norte/layer_2
+items:
+  navicasco1:
+    name: "&f&lCasco Armadura Tejida"
+    permission: tejida
+    material: IRON_HELMET
+    graphics:
+      model: item/tejida/helmet
+    durability:
+      max_durability: 275
+    equipment:
+      slot_attribute_modifiers:
+        armor: 9
+        armor_toughness: 1.0
+  navipechera1:
+    display_name: "&f&lPechera Armadura Tejida"
+    permission: tejida
+    resource:
+      material: IRON_CHESTPLATE
+      generate: true
+      textures:
+      - item/tejida/chestplate
+    durability:
+      max_custom_durability: 398
+    equipment:
+      id: christmas_set:tejida
+    specific_properties:
+      armor:
+        slot: chest
+    attribute_modifiers:
+      chest:
+        armor: 7
+        armorToughness: 1.0
+  navipantalones1:
+    display_name: "&f&lPantalones Armadura Tejida"
+    permission: tejida
+    resource:
+      material: IRON_LEGGINGS
+      generate: true
+      textures:
+      - item/tejida/leggings
+    durability:
+      max_custom_durability: 371
+    equipment:
+      id: christmas_set:tejida
+    specific_properties:
+      armor:
+        slot: legs
+    attribute_modifiers:
+      legs:
+        armor: 5
+        armorToughness: 1.0
+  navibotas1:
+    display_name: "&f&lBotas Armadura Tejida"
+    permission: tejida
+    resource:
+      material: IRON_BOOTS
+      generate: true
+      textures:
+      - item/tejida/boots
+    durability:
+      max_custom_durability: 324
+    equipment:
+      id: christmas_set:tejida
+    specific_properties:
+      armor:
+        slot: FEET
+    attribute_modifiers:
+      feet:
+        armor: 3
+        armorToughness: 1.0
+  navicasco2:
+    name: "&e&lCasco Armadura Reforzada"
+    permission: reforzada
+    material: IRON_HELMET
+    graphics:
+      model: item/reforzada/helmet
+    durability:
+      max_durability: 340
+    equipment:
+      slot_attribute_modifiers:
+        armor: 10
+        armor_toughness: 1.5
+  navipechera2:
+    display_name: "&e&lPechera Armadura Reforzada"
+    permission: reforzada
+    resource:
+      material: IRON_CHESTPLATE
+      generate: true
+      textures:
+      - item/reforzada/chestplate
+    durability:
+      max_custom_durability: 493
+    equipment:
+      id: christmas_set:reforzada
+    specific_properties:
+      armor:
+        slot: chest
+    attribute_modifiers:
+      chest:
+        armor: 8
+        armorToughness: 1.5
+  navipantalones2:
+    display_name: "&e&lPantalones Armadura Reforzada"
+    permission: reforzada
+    resource:
+      material: IRON_LEGGINGS
+      generate: true
+      textures:
+      - item/reforzada/leggings
+    durability:
+      max_custom_durability: 459
+    equipment:
+      id: christmas_set:reforzada
+    specific_properties:
+      armor:
+        slot: legs
+    attribute_modifiers:
+      legs:
+        armor: 6
+        armorToughness: 1.5
+  navibotas2:
+    display_name: "&e&lBotas Armadura Reforzada"
+    permission: reforzada
+    resource:
+      material: IRON_BOOTS
+      generate: true
+      textures:
+      - item/reforzada/boots
+    durability:
+      max_custom_durability: 401
+    equipment:
+      id: christmas_set:reforzada
+    specific_properties:
+      armor:
+        slot: FEET
+    attribute_modifiers:
+      feet:
+        armor: 4
+        armorToughness: 1.5
+  navicasco3:
+    name: "&6&lCasco Armadura Guarnecida"
+    permission: guarnecida
+    material: IRON_HELMET
+    graphics:
+      model: item/guarnecida/helmet
+    durability:
+      max_durability: 410
+    equipment:
+      slot_attribute_modifiers:
+        armor: 11
+        armor_toughness: 2.0
+  navipechera3:
+    display_name: "&6&lPechera Armadura Guarnecida"
+    permission: guarnecida
+    resource:
+      material: IRON_CHESTPLATE
+      generate: true
+      textures:
+      - item/guarnecida/chestplate
+    durability:
+      max_custom_durability: 594
+    equipment:
+      id: christmas_set:guarnecida
+    specific_properties:
+      armor:
+        slot: chest
+    attribute_modifiers:
+      chest:
+        armor: 9
+        armorToughness: 2.0
+  navipantalones3:
+    display_name: "&6&lPantalones Armadura Guarnecida"
+    permission: guarnecida
+    resource:
+      material: IRON_LEGGINGS
+      generate: true
+      textures:
+      - item/guarnecida/leggings
+    durability:
+      max_custom_durability: 553
+    equipment:
+      id: christmas_set:guarnecida
+    specific_properties:
+      armor:
+        slot: legs
+    attribute_modifiers:
+      legs:
+        armor: 7
+        armorToughness: 2.0
+  navibotas3:
+    display_name: "&6&lBotas Armadura Guarnecida"
+    permission: guarnecida
+    resource:
+      material: IRON_BOOTS
+      generate: true
+      textures:
+      - item/guarnecida/boots
+    durability:
+      max_custom_durability: 483
+    equipment:
+      id: christmas_set:guarnecida
+    specific_properties:
+      armor:
+        slot: FEET
+    attribute_modifiers:
+      feet:
+        armor: 5
+        armorToughness: 2.0
+  navicasco4:
+    name: "&b&lCasco Guardia del Norte"
+    permission: guardia_del_norte
+    material: IRON_HELMET
+    graphics:
+      model: item/guardia_del_norte/helmet
+    durability:
+      max_durability: 490
+    equipment:
+      slot_attribute_modifiers:
+        armor: 12
+        armor_toughness: 2.5
+  navipechera4:
+    display_name: "&b&lPechera Guardia del Norte"
+    permission: guardia_del_norte
+    resource:
+      material: IRON_CHESTPLATE
+      generate: true
+      textures:
+      - item/guardia_del_norte/chestplate
+    durability:
+      max_custom_durability: 710
+    equipment:
+      id: christmas_set:guardia_del_norte
+    specific_properties:
+      armor:
+        slot: chest
+    attribute_modifiers:
+      chest:
+        armor: 10
+        armorToughness: 2.5
+  navipantalones4:
+    display_name: "&b&lPantalones Guardia del Norte"
+    permission: guardia_del_norte
+    resource:
+      material: IRON_LEGGINGS
+      generate: true
+      textures:
+      - item/guardia_del_norte/leggings
+    durability:
+      max_custom_durability: 661
+    equipment:
+      id: christmas_set:guardia_del_norte
+    specific_properties:
+      armor:
+        slot: legs
+    attribute_modifiers:
+      legs:
+        armor: 8
+        armorToughness: 2.5
+  navibotas4:
+    display_name: "&b&lBotas Guardia del Norte"
+    permission: guardia_del_norte
+    resource:
+      material: IRON_BOOTS
+      generate: true
+      textures:
+      - item/guardia_del_norte/boots
+    durability:
+      max_custom_durability: 578
+    equipment:
+      id: christmas_set:guardia_del_norte
+    specific_properties:
+      armor:
+        slot: FEET
+    attribute_modifiers:
+      feet:
+        armor: 6
+        armorToughness: 2.5
+  navicasco5:
+    name: "&6&l★ Casco Estrella del Norte ★"
+    permission: estrella_del_norte
+    material: IRON_HELMET
+    graphics:
+      model: item/estrella_del_norte/helmet
+    durability:
+      max_durability: 600
+    equipment:
+      slot_attribute_modifiers:
+        armor: 13
+        armor_toughness: 3.0
+  navipechera5:
+    display_name: "&6&l★ Pechera Estrella del Norte ★"
+    permission: estrella_del_norte
+    resource:
+      material: IRON_CHESTPLATE
+      generate: true
+      textures:
+      - item/estrella_del_norte/chestplate
+    durability:
+      max_custom_durability: 870
+    equipment:
+      id: christmas_set:estrella_del_norte
+    specific_properties:
+      armor:
+        slot: chest
+    attribute_modifiers:
+      chest:
+        armor: 11
+        armorToughness: 3.0
+  navipantalones5:
+    display_name: "&6&l★ Pantalones Estrella del Norte ★"
+    permission: estrella_del_norte
+    resource:
+      material: IRON_LEGGINGS
+      generate: true
+      textures:
+      - item/estrella_del_norte/leggings
+    durability:
+      max_custom_durability: 810
+    equipment:
+      id: christmas_set:estrella_del_norte
+    specific_properties:
+      armor:
+        slot: legs
+    attribute_modifiers:
+      legs:
+        armor: 9
+        armorToughness: 3.0
+  navibotas5:
+    display_name: "&6&l★ Botas Estrella del Norte ★"
+    permission: estrella_del_norte
+    resource:
+      material: IRON_BOOTS
+      generate: true
+      textures:
+      - item/estrella_del_norte/boots
+    durability:
+      max_custom_durability: 708
+    equipment:
+      id: christmas_set:estrella_del_norte
+    specific_properties:
+      armor:
+        slot: FEET
+    attribute_modifiers:
+      feet:
+        armor: 7
+        armorToughness: 3.0

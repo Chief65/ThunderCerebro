@@ -32,6 +32,7 @@ public class AmbientEffectManager {
     private BukkitTask ambientTask;
     private BukkitTask spookyEventTask;
     private int loopTicks = 0;
+    private final Map<Location, BlockDisplay> activeVibrations = new HashMap<>();
 
     public AmbientEffectManager(CrateEffects plugin) {
         this.plugin = plugin;
@@ -80,6 +81,14 @@ public class AmbientEffectManager {
             spookyEventTask.cancel();
             spookyEventTask = null;
         }
+        // En un /reload las tareas de vibracion se cancelaban antes de
+        // restaurar el bloque falso, dejando AIR visible a los clientes.
+        for (Map.Entry<Location, BlockDisplay> entry : activeVibrations.entrySet()) {
+            BlockDisplay display = entry.getValue();
+            if (display.isValid()) display.remove();
+            restoreRealBlock(entry.getKey(), null);
+        }
+        activeVibrations.clear();
     }
 
     private void renderContinuousAmbient() {
@@ -153,15 +162,16 @@ public class AmbientEffectManager {
             dir.setFacing(org.bukkit.block.BlockFace.WEST);
         }
 
-        // Ocultar bloque en clientes cercanos
-        sendBlockFake(loc, Material.AIR);
-
-        // Spawneo de BlockDisplay tembloroso (sin glow a peticion del Sr Ramos)
+        // Generar el display antes de ocultar el bloque: si el spawn falla,
+        // el cliente no queda viendo AIR permanentemente.
         BlockDisplay vibratingDisplay = world.spawn(center, BlockDisplay.class, d -> {
             d.setBlock(pData);
             d.setGlowing(false);
             d.setPersistent(false);
         });
+        Location vibrationKey = loc.getBlock().getLocation();
+        activeVibrations.put(vibrationKey, vibratingDisplay);
+        sendBlockFake(loc, Material.AIR);
 
         // Tarea de vibracion en alta frecuencia
         new BukkitRunnable() {
@@ -204,6 +214,7 @@ public class AmbientEffectManager {
                 if (vibratingDisplay != null && vibratingDisplay.isValid()) {
                     vibratingDisplay.remove();
                 }
+                activeVibrations.remove(vibrationKey, vibratingDisplay);
                 restoreRealBlock(loc, pData);
             }
         }.runTaskTimer(plugin, 1L, 1L);
@@ -283,11 +294,12 @@ public class AmbientEffectManager {
 
     private void restoreRealBlock(Location loc, BlockData data) {
         try {
-            Block b = loc.getBlock();
-            b.setBlockData(data, false);
+            // Se habia enviado un bloque falso solo al cliente. NO se debe
+            // reescribir el bloque real: un jugador pudo cambiarlo entretanto.
+            BlockData realData = loc.getBlock().getBlockData();
             for (Player p : loc.getWorld().getPlayers()) {
                 if (p.getLocation().distanceSquared(loc) < 2304.0) {
-                    p.sendBlockChange(loc, data);
+                    p.sendBlockChange(loc, realData);
                 }
             }
         } catch (Throwable ignored) {}

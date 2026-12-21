@@ -1,0 +1,89 @@
+christmas_helmet:
+  itemname: christmas Helmet
+  material: CHAINMAIL_HELMET
+  Pack:
+    generate_model: true
+    parent_model: item/generated
+    textures: christmasset/christmasarmor/christmas_helmet
+    custom_model_data: 9902
+  trim_pattern: nexo:christmas
+  ItemFlags:
+  - HIDE_ARMOR_TRIM
+  Components:
+    equippable:
+      slot: HEAD
+      model: nexo:christmas
+christmas_chestplate:
+  itemname: christmas Chestplate
+  material: CHAINMAIL_CHESTPLATE
+  Pack:
+    generate_model: true
+    parent_model: item/generated
+    textures: christmasset/christmasarmor/christmas_chestplate
+    custom_model_data: 9901
+  trim_pattern: nexo:christmas
+  ItemFlags:
+  - HIDE_ARMOR_TRIM
+  Components:
+    equippable:
+      slot: CHEST
+      model: nexo:christmas
+christmas_leggings:
+  itemname: christmas Leggings
+  material: CHAINMAIL_LEGGINGS
+  Pack:
+    generate_model: true
+    parent_model: item/generated
+    textures: christmasset/christmasarmor/christmas_leggings
+    custom_model_data: 9901
+  trim_pattern: nexo:christmas
+  ItemFlags:
+  - HIDE_ARMOR_TRIM
+  Components:
+    equippable:
+      slot: LEGS
+      model: nexo:christmas
+christmas_boots:
+  itemname: christmas Boots
+  material: CHAINMAIL_BOOTS
+  Pack:
+    generate_model: true
+    parent_model: item/generated
+    textures: christmasset/christmasarmor/christmas_boots
+    custom_model_data: 9901
+  trim_pattern: nexo:christmas
+  ItemFlags:
+  - HIDE_ARMOR_TRIM
+  Components:
+    equippable:
+      slot: FEET
+      model: nexo:christmas
+christmashat:
+  itemname: christmas Hat
+  material: PAPER
+  Pack:
+    model: christmasset/christmashat
+    custom_model_data: 9900
+  Components:
+    equippable:
+      slot: HEAD
+santahead:
+  itemname: Santa Head
+  material: PAPER
+  Pack:
+    model: christmasset/santahead
+    custom_model_data: 9903
+  Components:
+    equippable:
+      slot: HEAD
+wings:
+  itemname: Wings
+  material: PAPER
+  Pack:
+    model: christmasset/wings
+    custom_model_data: 9904
+  Components:
+    equippable:
+      slot: HEAD
+
+#3682086e2e7e3b77001e68d606dcf426

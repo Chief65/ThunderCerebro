@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "thunder:christmas_progression_christmas_nivel_4_chestplate",
+      "materials": {
+        "default": "entity_alphatest",
+        "enchanted": "entity_alphatest_glint"
+      },
+      "textures": {
+        "default": "textures/entity/thunder_christmas_progression_christmas_nivel_4_chestplate",
+        "enchanted": "textures/misc/enchanted_item_glint"
+      },
+      "geometry": {
+        "default": "geometry.thunder.christmas_progression_christmas_nivel_4_chestplate"
+      },
+      "animations": {
+        "hold": "animation.thunder.christmas_progression_christmas_nivel_4_chestplate.hold",
+        "first_person": "animation.thunder.christmas_progression_christmas_nivel_4_chestplate.first_person"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "first_person": "c.is_first_person"
+          },
+          {
+            "hold": "!c.is_first_person"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.item_default"
+      ]
+    }
+  }
+}

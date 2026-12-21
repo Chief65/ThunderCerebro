@@ -116,35 +116,41 @@ holograms:
         - "&7ᴄʟɪᴄᴋ ᴘᴀʀᴀ ᴀʙʀɪʀ!fondo"
 
     mitica:
+      y_offset: 2.35
       lines:
         - "&#B01111&lM&#B61515&lI&#BD1919&lT&#C31E1E&lI&#CA2222&lC&#D02626&lA!scale:2!fondo!brillo"
         - "&7ᴄʟɪᴄᴋ ᴘᴀʀᴀ ᴀʙʀɪʀ!fondo"
 
     limitada:
+      y_offset: 2.45
       lines:
         - "!preview"
-        - "&#FF8B2D&lL&#FFD031&lI&#DCFF39&lM&#A5FF3F&lI&#6DFF45&lT&#3BFFC7&lE&#58D0FF&lD&#5489FF&l!scale:2!fondo!brillo"
+        - "&#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA!scale:2!fondo!brillo"
         - "&7ᴄʟɪᴄᴋ ᴘᴀʀᴀ ᴀʙʀɪʀ!fondo"
 
     limited:
+      y_offset: 2.45
       lines:
         - "!preview"
         - "&#FF8B2D&lL&#FFD031&lI&#DCFF39&lM&#A5FF3F&lI&#6DFF45&lT&#3BFFC7&lE&#58D0FF&lD&#5489FF&l!scale:2!fondo!brillo"
         - "&7ᴄʟɪᴄᴋ ᴘᴀʀᴀ ᴀʙʀɪʀ!fondo"
 
     rara:
+      y_offset: 2.25
       lines:
-        - "&#008DFF&lR&#0AA1FF&lA&#13B4FF&lR&#1DC8FF&lA!scale:2!fondo"
+        - "&#008DFF&lR&#0AA1FF&lA&#13B4FF&lR&#1DC8FF&lA!scale:2!fondo!brillo"
         - "&7ᴄʟɪᴄᴋ ᴘᴀʀᴀ ᴀʙʀɪʀ!fondo"
 
     super:
+      y_offset: 2.20
       lines:
         - "&#00D202&lS&#00E102&lU&#00F002&lP&#00FF02&lER!scale:2!fondo"
         - "&7ᴄʟɪᴄᴋ ᴘᴀʀᴀ ᴀʙʀɪʀ!fondo"
 
     consumibles:
+      y_offset: 2.30
       lines:
-        - "&#A84EDE&lE&#9B45DF&lP&#8E3CE0&lI&#8033E1&lC&#732AE2&lA!scale:2!fondo"
+        - "&#A84EDE&lE&#9B45DF&lP&#8E3CE0&lI&#8033E1&lC&#732AE2&lA!scale:2!fondo!brillo"
         - "&7ᴄʟɪᴄᴋ ᴘᴀʀᴀ ᴀʙʀɪʀ!fondo"
 
     halloween:
@@ -154,6 +160,125 @@ holograms:
         - "&7ᴄʟɪᴄᴋ ᴘᴀʀᴀ ᴀʙʀɪʀ!fondo"
 
     vote:
+      y_offset: 2.20
       lines:
-        - "&#00D202&lS&#00E102&lU&#00F002&lP&#00FF02&lER!scale:2!fondo"
+        - "&#00D202&lS&#00E102&lU&#00F002&lP&#00FF02&lER!scale:2!fondo!brillo"
         - "&7ᴄʟɪᴄᴋ ᴘᴀʀᴀ ᴀʙʀɪʀ!fondo"
+
+# ==============================================================================
+#            Cajas Flotantes Escaladas (Conectadas a ExcellentCrates)
+#  - Soporta 3 tipos por caja:
+#      * type: head       -> Cabeza con textura (Base64, URL textures.minecraft.net o hash corto)
+#      * type: itemsadder -> Modelo/Item 3D de ItemsAdder (namespace:id)
+#      * type: material   -> Material vanilla (+ custom_model_data opcional)
+#  - Hitbox Interaction invisible: Clic Der = Abrir, Clic Izq = Preview
+#  - Animacion recomendada en ExcellentCrates: Animation.Id: floating_head
+# ==============================================================================
+floating_crates:
+  enabled: true
+  hide_physical_block: true
+  crates:
+    # 1. Caja SUPER (vote) — Cofre Esmeralda Reforzado 3D (sin rotacion, solo flotacion)
+    vote:
+      enabled: true
+      type: itemsadder
+      value: "thunder_crates:crate_super"
+      scale: 1.55
+      y_offset: 1.10
+      bob_amplitude: 0.14
+      bob_speed: 0.08
+      spin_speed: 0.0
+      fixed_yaw: -90.0
+      tilt_angle: 0.0
+      glow: false
+      glow_color: "#4BFD00"
+      particle: "DUST"
+      particle_color: "#4BFD00"
+      particle_count: 2
+      hitbox_width: 1.25
+      hitbox_height: 1.25
+      display_transform: "FIXED"
+
+    # 2. Caja RARA (rara) — Relicario de Zafiro Glacial 3D (sin rotacion, solo flotacion)
+    rara:
+      enabled: true
+      type: itemsadder
+      value: "thunder_crates:crate_rara"
+      scale: 1.65
+      y_offset: 1.15
+      bob_amplitude: 0.14
+      bob_speed: 0.08
+      spin_speed: 0.0
+      fixed_yaw: -90.0
+      tilt_angle: 0.0
+      glow: false
+      glow_color: "#1DC8FF"
+      particle: "SNOWFLAKE"
+      particle_color: "#1DC8FF"
+      particle_count: 2
+      hitbox_width: 1.30
+      hitbox_height: 1.30
+      display_transform: "FIXED"
+
+    # 3. Caja EPICA (consumibles) — Cofre Arcano Abierto de Amatista 3D
+    consumibles:
+      enabled: true
+      type: itemsadder
+      value: "thunder_crates:crate_epica"
+      scale: 1.70
+      y_offset: 1.18
+      bob_amplitude: 0.14
+      bob_speed: 0.08
+      spin_speed: 0.0
+      fixed_yaw: -90.0
+      tilt_angle: 0.0
+      glow: false
+      glow_color: "#A84EDE"
+      particle: "DUST"
+      particle_color: "#A84EDE"
+      particle_count: 3
+      hitbox_width: 1.35
+      hitbox_height: 1.35
+      display_transform: "FIXED"
+
+    # 4. Caja MITICA (mitica) — Cofre Demoniaco de Obsidiana y Magma 3D
+    mitica:
+      enabled: true
+      type: itemsadder
+      value: "thunder_crates:crate_mitica"
+      scale: 1.78
+      y_offset: 1.22
+      bob_amplitude: 0.14
+      bob_speed: 0.08
+      spin_speed: 0.0
+      fixed_yaw: -90.0
+      tilt_angle: 0.0
+      glow: false
+      glow_color: "#D02626"
+      particle: "FLAME"
+      particle_color: "#D02626"
+      particle_count: 2
+      hitbox_width: 1.40
+      hitbox_height: 1.40
+      display_transform: "FIXED"
+
+    # 5. Caja DIVINA (limitada) — Cofre Celestial de Oro, Alas y Halo 3D
+    limitada:
+      enabled: true
+      type: itemsadder
+      value: "thunder_crates:crate_divina"
+      scale: 1.88
+      y_offset: 1.28
+      bob_amplitude: 0.14
+      bob_speed: 0.08
+      spin_speed: 0.0
+      fixed_yaw: -90.0
+      tilt_angle: 0.0
+      glow: false
+      glow_color: "#EFFF00"
+      particle: "END_ROD"
+      particle_color: "#EFFF00"
+      particle_count: 2
+      hitbox_width: 1.50
+      hitbox_height: 1.50
+      display_transform: "FIXED"

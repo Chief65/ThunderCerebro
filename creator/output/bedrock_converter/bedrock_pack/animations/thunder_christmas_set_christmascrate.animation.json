@@ -1,0 +1,49 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.thunder.christmas_set_christmascrate.hold": {
+      "loop": true,
+      "bones": {
+        "item": {
+          "rotation": [
+            -55,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            0,
+            -1
+          ],
+          "scale": [
+            0.4,
+            0.4,
+            0.4
+          ]
+        }
+      }
+    },
+    "animation.thunder.christmas_set_christmascrate.first_person": {
+      "loop": true,
+      "bones": {
+        "item": {
+          "rotation": [
+            -0.0,
+            0.0,
+            0.0
+          ],
+          "position": [
+            0,
+            1,
+            0
+          ],
+          "scale": [
+            0.4,
+            0.4,
+            0.4
+          ]
+        }
+      }
+    }
+  }
+}

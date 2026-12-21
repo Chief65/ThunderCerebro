@@ -1,0 +1,24 @@
+Events:
+  christmas_aura_estrella:
+    type: repetitive
+    repetitive_time: 10
+    conditions:
+      - '%player_armor_helmet% == IRON_HELMET'
+      - '%player_armor_helmet_name% contains Estrella del Norte'
+    actions:
+      default:
+        - 'console_command: execute at %player% run particle minecraft:dust{color:[1.0,0.18,0.18],scale:1.0} ~ ~1.0 ~ 0.45 0.55 0.45 0 2'
+        - 'console_command: execute at %player% run particle minecraft:dust{color:[0.18,0.95,0.35],scale:1.0} ~ ~1.0 ~ 0.45 0.55 0.45 0 2'
+        - 'console_command: execute at %player% run particle minecraft:dust{color:[1.0,0.85,0.2],scale:1.0} ~ ~1.0 ~ 0.45 0.55 0.45 0 2'
+        - 'console_command: execute at %player% run particle minecraft:dust{color:[0.3,0.85,1.0],scale:1.0} ~ ~1.0 ~ 0.45 0.55 0.45 0 2'
+        - 'console_command: execute at %player% run particle minecraft:end_rod ~ ~1.7 ~ 0.35 0.35 0.35 0.01 1'
+  christmas_aura_guardia:
+    type: repetitive
+    repetitive_time: 15
+    conditions:
+      - '%player_armor_helmet% == IRON_HELMET'
+      - '%player_armor_helmet_name% contains Guardia del Norte'
+    actions:
+      default:
+        - 'console_command: execute at %player% run particle minecraft:dust{color:[0.35,0.85,1.0],scale:0.9} ~ ~1.0 ~ 0.4 0.5 0.4 0 2'
+        - 'console_command: execute at %player% run particle minecraft:snowflake ~ ~1.3 ~ 0.35 0.4 0.35 0.01 2'

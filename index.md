@@ -30,6 +30,7 @@ Catálogo unificado y centralizado de la base de conocimiento de **ThunderCerebr
 - **[[wiki/concepts/deluxemenus_standards|Estándares DeluxeMenus]]**: Reglas de diseño UX/UI, slots, paletas y ergonomía en inventarios de cofres.
 - **[[wiki/concepts/estandar_embeds_discord|Estándar de Embeds Discord]]**: Especificación de diseño UI, paleta #FEEB00, tipografía Small Caps, 1-click copy y menú interactivo.
 - **[[wiki/concepts/estandar_dialogos_npcs|Estándar de Diálogos de NPCs]]**: Especificación oficial de diálogos ActionBar (cabeza `ObjectContents.playerHead`, color `#FEEB00`, cursor `&7▌`, typewriter y sonidos).
+- **[[wiki/concepts/disenos_importados_patrones_calidad|Patrones de Diseño, Optimización y Calidad 3D]]**: Síntesis técnica de los 65 namespaces importados (furniture `item_display`, atlas compartido `plny_*`, capas `_anim` de `nazgul_*` y presupuestos de cubos).
 - **[[wiki/concepts/framework-cognitivo-operativo|Framework Cognitivo Operativo]]**: Primeros principios, active recall y sesiones con cierre riguroso.
 
 ## 🏢 Entidades, Herramientas & Sistemas
@@ -54,7 +55,9 @@ Catálogo unificado y centralizado de la base de conocimiento de **ThunderCerebr
 - **[[wiki/entities/thundermc/core-infrastructure/crateeffects|CrateEffects (Addon Desacoplado)]]**: Motor cosmético y celebratorio desacoplado para ExcellentCrates (fuegos artificiales sin daño, espirales de partículas y fanfarria al recibir recompensas).
 - **[[wiki/entities/thundermc/core-infrastructure/nlogin|nLogin (Autenticación Proxy & Core)]]**: Motor de autenticación, comandos de auditoría IP y persistencia en MariaDB/MySQL.
 - **[[wiki/entities/thundermc/core-infrastructure/geyser-floodgate-linking|Vinculación Java-Bedrock (Floodgate & Geyser)]]**: Arquitectura de Local Linking para unificar cuentas, contraseñas e inventarios en red cracked.
+- **[[wiki/entities/thundermc/core-infrastructure/conversor-itemsadder-bedrock|Conversor ItemsAdder → Bedrock (.mcpack + Geyser)]]**: Script Python (`ia_to_bedrock.py`) adaptado a ItemsAdder 4.0.18 de Pruebas que convierte modelos 3D/2D a `.mcpack` y `custom_mappings` de Geyser.
 - **[[Plan de Monetizacion/plan-monetizacion-thundermc|Plan Maestro de Monetización]]**: Documento maestro operativo de comercialización y Tebex.
+- **[[wiki/entities/thunderbridge_extension|ThunderBridge Local (Extensión Edge & Automatización)]]**: Extensión Manifest V3 autónoma para aplicar archivos `.zip` en Ace Editor de Tebex (`Save As Draft`) y suite Python local.
 
 ## 📚 Desgloses de Fuentes
 - **[[wiki/sources/lerfing-essential-mobs-pack|Desglose Pack MythicMobs de Lerfing]]**: Especificación técnica de los 255 mobs (`Lerfing_Essential_Mobs.yml`), 165 skills (`Lerfing_Skills_ES.yml`), 29 proyectiles (`Bullets.yml`) y auditoría de referencias rotas.

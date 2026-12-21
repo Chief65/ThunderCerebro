@@ -1,0 +1,26 @@
+name: ThunderChat
+version: 1.0.0
+main: com.thunderstudios.chat.ThunderChatPlugin
+api-version: '1.21'
+author: ThunderStudios
+description: Plugin ligero de chat con soporte MiniMessage, cabeza del jugador y prefix cromatico.
+softdepend:
+  - Vault
+  - PlaceholderAPI
+
+commands:
+  thunderchat:
+    description: Comando principal de ThunderChat
+    aliases: [tc, tchat]
+    usage: /thunderchat <reload|test|help>
+
+permissions:
+  thunderchat.admin:
+    description: Permite recargar la configuracion y usar comandos administrativos
+    default: op
+  thunderchat.minimessage:
+    description: Permite usar etiquetas visuales de MiniMessage en el chat
+    default: op
+  thunderchat.minimessage.all:
+    description: Permite usar todas las etiquetas de MiniMessage en el chat (incluyendo click/hover)
+    default: op

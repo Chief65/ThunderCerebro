@@ -25,6 +25,14 @@ import java.util.Map;
 
 public class AtlasGuiManager {
 
+    private static final String GLYPH_MAP_2D = "\uEF20";
+    private static final String GLYPH_WARPS_MID = "\uEF21";
+    private static final String GLYPH_WARPS_FIRST = "\uEF22";
+    private static final String GLYPH_WARPS_LAST = "\uEF23";
+    private static final String GLYPH_WARP_OPTIONS = "\uEF24";
+
+    private static final int[] WARP_TITLE_CENTERS = {33, 87, 141};
+
     private final ThunderAtlasPlugin plugin;
 
     public AtlasGuiManager(ThunderAtlasPlugin plugin) {
@@ -32,7 +40,7 @@ public class AtlasGuiManager {
     }
 
     public void openInteractiveMap(Player player) {
-        Component title = TextUtil.centerGuiTitle("\uEF20", "Mapa 2D - ThunderMC");
+        Component title = TextUtil.centerGuiTitle(GLYPH_MAP_2D, "MAPA 2D");
         AtlasHolder holder = new AtlasHolder(ViewType.MAP_2D);
         Inventory inv = Bukkit.createInventory(holder, 54, title);
         holder.setInventory(inv);
@@ -59,7 +67,7 @@ public class AtlasGuiManager {
             lore.add(" &8| &7Distancia: &f" + distText);
             lore.add(" &8| &7Coords: &8" + (int) z.getWarpX() + ", " + (int) z.getWarpY() + ", " + (int) z.getWarpZ());
             lore.add("");
-            lore.add("&a▶ Click Izq: &fViaje Rápido");
+            lore.add("&e▶ Click Izq: &fOpciones de Viaje");
             lore.add("&b▶ Click Der: &fCinemática de Zona");
 
             ItemStack pin = createIaItem(
@@ -270,19 +278,33 @@ public class AtlasGuiManager {
         int totalPages = Math.max(1, (int) Math.ceil(totalZones / 3.0));
         int page = Math.max(0, Math.min(requestedPage, totalPages - 1));
 
-        String headerTitle = totalPages > 1
-                ? "Warps (" + (page + 1) + "/" + totalPages + ")"
-                : "Warps - Zonas del Mapa";
-        Component title = TextUtil.centerGuiTitle("\uEF21", headerTitle);
+        // Títulos en Fila 0 (arriba de cada tarjeta pixelart, mismo estilo limpio que el Dashboard)
+        String[] cardLabels = new String[3];
+        String[] cardColors = new String[3];
+        int startIdx = page * 3;
+        for (int card = 0; card < 3; card++) {
+            int zoneIdx = startIdx + card;
+            cardLabels[card] = (zoneIdx < totalZones) ? allZones.get(zoneIdx).getName() : "";
+            cardColors[card] = (zoneIdx < totalZones) ? allZones.get(zoneIdx).getHexColor() : null;
+        }
+
+        String bgGlyph;
+        if (totalPages <= 1 || page == 0) {
+            bgGlyph = GLYPH_WARPS_FIRST;
+        } else if (page + 1 >= totalPages) {
+            bgGlyph = GLYPH_WARPS_LAST;
+        } else {
+            bgGlyph = GLYPH_WARPS_MID;
+        }
+
+        Component title = TextUtil.buildRow0PillTitle(bgGlyph, "WARPS", WARP_TITLE_CENTERS, cardLabels, cardColors);
         AtlasHolder holder = new AtlasHolder(ViewType.WARPS_LIST, null, page);
         Inventory inv = Bukkit.createInventory(holder, 54, title);
         holder.setInventory(inv);
 
-        int discovered = plugin.getPlayerDataManager().getDiscoveredCount(player.getUniqueId());
         AtlasZone nearest = plugin.getZoneManager().findNearestZone(player.getLocation());
 
-        // 3 tarjetas grandes pixel art de 3x4 slots por pagina (filas 0..3, cols 0..2, 3..5, 6..8)
-        int startIdx = page * 3;
+        // 3 tarjetas grandes pixel art de 3x4 slots por pagina en Filas 1..4 (Fila 0 limpia para los títulos arriba)
         for (int card = 0; card < 3; card++) {
             int zoneIdx = startIdx + card;
             if (zoneIdx >= totalZones) break;
@@ -292,7 +314,7 @@ public class AtlasGuiManager {
             boolean isDiscovered = plugin.getPlayerDataManager().hasDiscovered(player.getUniqueId(), z.getId());
             String distText = formatDistance(player, z);
 
-            String displayTitle = "&" + z.getHexColor() + "&l✦ " + z.getName();
+            String displayTitle = "&" + z.getHexColor() + "&l" + z.getName();
             List<String> lore = new ArrayList<>();
             lore.add("&8" + z.getSubtitle());
             lore.add("");
@@ -301,13 +323,11 @@ public class AtlasGuiManager {
             lore.add(" &8| &7Estado: " + (isHere ? "&e★ Estás aquí" : (isDiscovered ? "&a✔ Descubierta" : "&7✖ Sin explorar")));
             lore.add(" &8| &7Distancia: &f" + distText);
             lore.add("");
-            lore.add("&a▶ Click Izq: &fViaje Rápido");
-            lore.add("&b▶ Click Der: &fVer Cinemática");
+            lore.add("&7▶ Click para abrir opciones");
 
             int baseCol = card * 3;
-            int centerSlot = 9 + (baseCol + 1); // Fila 1, columna central -> slots 10, 13, 16
+            int centerSlot = 18 + (baseCol + 1); // Fila 2, columna central -> slots 19, 22, 25
 
-            // Sprite 3x4 pixel art centrado en la tarjeta (sin glow para mantener nitidez del arte)
             ItemStack artCard = createIaItemWithFallback(
                     z.getWarpCardIaId(),
                     "thunder_atlas:warp_default",
@@ -324,99 +344,257 @@ public class AtlasGuiManager {
                     false
             );
 
-            for (int r = 0; r < 4; r++) {
+            for (int r = 1; r <= 4; r++) {
                 for (int c = 0; c < 3; c++) {
                     int s = r * 9 + (baseCol + c);
                     inv.setItem(s, s == centerSlot ? artCard : hitbox.clone());
                     holder.bindSlotZone(s, z.getId());
                 }
             }
-
-            // Fila 4: Botón SPYGLASS centrado debajo de la tarjeta 3x4 (slots 37, 40, 43)
-            // Activa/desactiva guía GPS con flechas luminosas hacia esa zona (Click Der = cinemática preview)
-            int spyglassSlot = 36 + (baseCol + 1);
-            boolean guidingHere = plugin.getNavigationManager().isNavigatingTo(player.getUniqueId(), z.getId());
-            List<String> spyLore = new ArrayList<>();
-            spyLore.add("&8Guía GPS & Preview de Ruta");
-            spyLore.add("");
-            spyLore.add("&7Activa flechas luminosas animadas");
-            spyLore.add("&7que te indican el camino hasta");
-            spyLore.add("&" + z.getHexColor() + z.getName() + " &7paso a paso.");
-            spyLore.add("");
-            spyLore.add(" &8| &7Distancia: &f" + distText);
-            spyLore.add(" &8| &7Estado GPS: " + (guidingHere ? "&a✔ Activo" : "&7Inactivo"));
-            spyLore.add("");
-            spyLore.add(guidingHere ? "&c▶ Click Izq: &fDetener flechas guía" : "&e▶ Click Izq: &fActivar flechas hacia aquí");
-            spyLore.add("&b▶ Click Der: &fPreview cinemática aérea");
-
-            ItemStack spyglass = new ItemStack(Material.SPYGLASS);
-            applyMeta(
-                    spyglass,
-                    guidingHere
-                            ? "&a&l✔ Guía Activa &8| &" + z.getHexColor() + "&l" + z.getName()
-                            : "&#FEEB00&lCómo Llegar &8| &" + z.getHexColor() + "&l" + z.getName(),
-                    spyLore,
-                    guidingHere
-            );
-            inv.setItem(spyglassSlot, spyglass);
-            holder.bindSpyglassZone(spyglassSlot, z.getId());
         }
 
-        // Navbar inferior (Fila 5: slots 45, 47, 49, 51, 53)
+        // Navbar inferior limpia (Fila 5: 45 Mapa 2D, 48 Pág. Anterior, 49 Cerrar, 50 Pág. Siguiente, 53 Dashboard)
         inv.setItem(45, createModelItem(
                 "ommited_diseno_20261205:cuboide/item/ia_auto/iconic_scroll_open",
                 Material.MAP,
-                "&#4DB2FF&l← Ver Mapa 2D",
-                List.of("&7Volver a la vista aérea 2D", "&7de SpawnBrutal."),
+                "&#4DB2FF&lMapa 2D",
+                List.of("&7Abrir vista aérea interactiva", "&7de SpawnBrutal."),
                 false
         ));
 
+        int displayPageNum = page + 1;
         if (page > 0) {
-            inv.setItem(47, createModelItem(
-                    "ommited_diseno_20261205:hmccosmetics/item/ia_auto/arrow_back",
+            ItemStack prev = createIaItem(
+                    "thunder_levels:arrow_back",
                     Material.ARROW,
-                    "&#FEEB00&l◀ Página Anterior",
+                    "&e← Página Anterior &8(" + displayPageNum + "/" + totalPages + ")",
                     List.of("&7Ir a la página &f" + page + "&7/&f" + totalPages),
                     false
-            ));
+            );
+            setStackAmount(prev, displayPageNum);
+            inv.setItem(48, prev);
         }
 
-        inv.setItem(49, createModelItem(
-                "ommited_diseno_20261205:cuboide/item/ia_auto/iconic_compass",
-                Material.COMPASS,
-                "&#FEEB00&lTour Introductorio",
-                List.of(
-                        "&7Cinemática completa recorriendo",
-                        "&7las " + totalZones + " zonas con narración.",
-                        "",
-                        " &8| &7Descubiertas: &#FEEB00" + discovered + "&8/&f" + totalZones,
-                        " &8| &7Página: &f" + (page + 1) + "&8/&f" + totalPages,
-                        "",
-                        "&e▶ Click para iniciar"
-                ),
-                true
-        ));
+        ItemStack closeBtn = new ItemStack(Material.DARK_OAK_DOOR);
+        applyMeta(closeBtn, "&cCerrar Menú", List.of("&7Salir del menú de warps"), false);
+        inv.setItem(49, closeBtn);
 
         if (page + 1 < totalPages) {
-            inv.setItem(51, createModelItem(
-                    "ommited_diseno_20261205:hmccosmetics/item/ia_auto/arrow_next",
+            ItemStack next = createIaItem(
+                    "thunder_levels:arrow_next",
                     Material.ARROW,
-                    "&#FEEB00&lPágina Siguiente ▶",
+                    "&ePágina Siguiente → &8(" + displayPageNum + "/" + totalPages + ")",
                     List.of("&7Ir a la página &f" + (page + 2) + "&7/&f" + totalPages),
                     false
-            ));
+            );
+            setStackAmount(next, displayPageNum);
+            inv.setItem(50, next);
         }
 
         inv.setItem(53, createModelItem(
-                "ommited_diseno_20261205:cuboide/item/ia_auto/iconic_cross",
-                Material.BARRIER,
-                "&c&lCerrar",
-                List.of("&7Salir del menú de warps"),
+                "ommited_diseno_20261205:cuboide/item/ia_auto/iconic_book",
+                Material.BOOK,
+                "&#FEEB00&l← Dashboard",
+                List.of("&7Volver al Menú General (/menu)"),
                 false
         ));
 
         player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 0.7f, 1.15f);
         player.openInventory(inv);
+    }
+
+    /**
+     * Submenú de opciones del Warp (54 slots) manteniendo el pixelart 3x4 en el centro:
+     * - Fila 0: Títulos arriba (TP Directo | <Zona> | Como llegar)
+     * - Centro (Filas 1..4, cols 3..5, ancla slot 22): Pixelart 3x4 del destino
+     * - Izquierda (slot 19): Teletransporte Directo (nivel + compra de permiso + cooldown + prioridad de rangos)
+     * - Derecha (slot 25): Cómo Llegar (flechas GPS luminosas en el suelo, gratis y sin cooldown)
+     * - Fila 5 (Navbar): 45 Volver a Warps | 49 Cerrar | 53 Mapa 2D
+     */
+    public void openWarpOptionsMenu(Player player, AtlasZone zone, int returnPage) {
+        if (zone == null) return;
+
+        Component title = TextUtil.buildRow0PillTitle(
+                GLYPH_WARP_OPTIONS,
+                "WARPS",
+                WARP_TITLE_CENTERS,
+                new String[]{"Teleport", zone.getName(), "Ruta GPS"},
+                new String[]{"#FEC800", zone.getHexColor(), "#18A6F0"}
+        );
+        AtlasHolder holder = new AtlasHolder(ViewType.WARP_OPTIONS, zone.getId(), Math.max(0, returnPage));
+        Inventory inv = Bukkit.createInventory(holder, 54, title);
+        holder.setInventory(inv);
+
+        String distText = formatDistance(player, zone);
+        AtlasZone nearest = plugin.getZoneManager().findNearestZone(player.getLocation());
+        boolean isHere = nearest != null && nearest.getId().equals(zone.getId()) && isInAtlasWorld(player);
+        boolean isDiscovered = plugin.getPlayerDataManager().hasDiscovered(player.getUniqueId(), zone.getId());
+        var tp = plugin.getTeleportEffectManager().evaluateDirectTp(player);
+
+        // Centro (Filas 1..4, cols 3..5, ancla slot 22): Pixelart 3x4 de la zona
+        String zoneTitle = "&" + zone.getHexColor() + "&l" + zone.getName();
+        List<String> zoneLore = new ArrayList<>();
+        zoneLore.add("&8" + zone.getSubtitle());
+        zoneLore.add("");
+        zoneLore.addAll(zone.getDescription());
+        zoneLore.add("");
+        zoneLore.add(" &8| &7Estado: " + (isHere ? "&e★ Estás aquí" : (isDiscovered ? "&a✔ Descubierta" : "&7✖ Sin explorar")));
+        zoneLore.add(" &8| &7Distancia: &f" + distText);
+
+        ItemStack artCard = createIaItemWithFallback(
+                zone.getWarpCardIaId(),
+                "thunder_atlas:warp_default",
+                zone.getFallbackMaterial(),
+                zoneTitle,
+                zoneLore,
+                false
+        );
+        ItemStack hitbox = createIaItem(
+                "thunder_atlas:invisible_hitbox",
+                Material.LIGHT_GRAY_STAINED_GLASS_PANE,
+                zoneTitle,
+                zoneLore,
+                false
+        );
+        for (int r = 1; r <= 4; r++) {
+            for (int c = 3; c <= 5; c++) {
+                int s = r * 9 + c;
+                inv.setItem(s, s == 22 ? artCard : hitbox.clone());
+            }
+        }
+
+        // Izquierda (Slot 19): Teletransporte Directo
+        ItemStack tpItem;
+        List<String> tpLore = new ArrayList<>();
+        tpLore.add("&8ᴠɪᴀᴊᴇ ɪɴꜱᴛᴀɴᴛᴀɴᴇᴏ · &" + zone.getHexColor() + zone.getName());
+        tpLore.add("");
+
+        if (tp.hasAccess()) {
+            if (tp.cooldownRemainingSec() > 0L) {
+                tpLore.add(" &7Tu viaje rápido está recargando.");
+                tpLore.add("");
+                tpLore.add(" &8| &fCooldown restante: &c" + com.thundermc.atlas.manager.TeleportEffectManager.formatDuration(tp.cooldownRemainingSec()));
+                if (tp.rankDisplay() != null) {
+                    tpLore.add(" &8| &fPrioridad activa: " + tp.rankDisplay());
+                } else {
+                    tpLore.add(" &8| &7Los &eRangos &7tienen cooldown reducido");
+                    tpLore.add(" &8| &7y canalización prioritaria.");
+                }
+                tpLore.add("");
+                tpLore.add("&c✖ Espera antes de teletransportarte");
+
+                tpItem = new ItemStack(Material.CLOCK);
+                applyMeta(tpItem, "&c&l⏳ En Cooldown", tpLore, false);
+            } else {
+                tpLore.add(" &fViaja al instante hacia &" + zone.getHexColor() + zone.getName() + "&f.");
+                tpLore.add("");
+                tpLore.add(" &8| &fDistancia: &e" + distText);
+                tpLore.add(" &8| &fCooldown: &e" + com.thundermc.atlas.manager.TeleportEffectManager.formatDuration(tp.effectiveCooldownSec()));
+                if (tp.rankDisplay() != null) {
+                    tpLore.add(" &8| &fPrioridad: " + tp.rankDisplay() + " &a✔");
+                } else {
+                    tpLore.add(" &8| &fEstado: &a✔ Permiso desbloqueado");
+                }
+                tpLore.add("");
+                tpLore.add("&a▶ Click para teletransportarte");
+
+                tpItem = new ItemStack(Material.ENDER_PEARL);
+                applyMeta(tpItem, "&a&l⚡ Teletransporte Directo", tpLore, true);
+            }
+        } else if (tp.meetsLevel()) {
+            tpLore.add(" &fHas alcanzado el nivel requerido.");
+            tpLore.add(" &fDesbloquea el permiso permanente");
+            tpLore.add(" &fde Teletransporte Directo.");
+            tpLore.add("");
+            tpLore.add(" &8| &fNivel: &a✔ " + tp.currentLevel() + "&8/&7" + tp.requiredLevel());
+            if (tp.discountPercent() > 0) {
+                tpLore.add(" &8| &fPrecio: &#59E91F$" + com.thundermc.atlas.manager.TeleportEffectManager.formatMoney(tp.finalPrice())
+                        + " &8(&e-" + tp.discountPercent() + "% " + tp.rankDisplay() + "&8)");
+            } else {
+                tpLore.add(" &8| &fPrecio: &#59E91F$" + com.thundermc.atlas.manager.TeleportEffectManager.formatMoney(tp.finalPrice()));
+            }
+            tpLore.add(" &8| &fCooldown al desbloquear: &e" + com.thundermc.atlas.manager.TeleportEffectManager.formatDuration(tp.effectiveCooldownSec()));
+            tpLore.add("");
+            tpLore.add("&e▶ Click para comprar permiso");
+
+            tpItem = new ItemStack(Material.GOLD_INGOT);
+            applyMeta(tpItem, "&#FEEB00&lDesbloquear Teletransporte", tpLore, true);
+        } else {
+            tpLore.add(" &7Necesitas subir de nivel y comprar");
+            tpLore.add(" &7el permiso para viajar al instante.");
+            tpLore.add("");
+            tpLore.add(" &8| &fNivel requerido: &c" + tp.currentLevel() + "&8/&e" + tp.requiredLevel());
+            tpLore.add(" &8| &fPrecio del permiso: &#59E91F$" + com.thundermc.atlas.manager.TeleportEffectManager.formatMoney(tp.finalPrice()));
+            tpLore.add(" &8| &fCooldown base: &e" + com.thundermc.atlas.manager.TeleportEffectManager.formatDuration(tp.effectiveCooldownSec()));
+            tpLore.add("");
+            tpLore.add(" &e★ &7Los jugadores con &eRango &7tienen");
+            tpLore.add("   &7prioridad y menos espera.");
+            tpLore.add("");
+            tpLore.add("&c✖ Bloqueado hasta Nivel " + tp.requiredLevel());
+
+            tpItem = new ItemStack(Material.BARRIER);
+            applyMeta(tpItem, "&c&lTeletransporte Bloqueado", tpLore, false);
+        }
+        inv.setItem(19, tpItem);
+
+        // Derecha (Slot 25): Cómo Llegar (Flechas GPS luminosas en el suelo)
+        boolean guidingHere = plugin.getNavigationManager().isNavigatingTo(player.getUniqueId(), zone.getId());
+        List<String> gpsLore = new ArrayList<>();
+        gpsLore.add("&8ɢᴜɪᴀ ɢᴘꜱ · ꜰʟᴇᴄʜᴀꜱ ᴇɴ ᴇʟ ꜱᴜᴇʟᴏ");
+        gpsLore.add("");
+        gpsLore.add(" &fActiva flechas verdes luminosas");
+        gpsLore.add(" &fque te guiarán paso a paso hasta");
+        gpsLore.add(" &" + zone.getHexColor() + zone.getName() + "&f.");
+        gpsLore.add("");
+        gpsLore.add(" &8| &fDistancia: &e" + distText);
+        gpsLore.add(" &8| &fCosto: &aGratis &8· &fSin cooldown");
+        gpsLore.add(" &8| &fEstado: " + (guidingHere ? "&a✔ Guía Activa" : "&7Inactivo"));
+        gpsLore.add("");
+        gpsLore.add(guidingHere ? "&c▶ Click para detener las flechas" : "&e▶ Click para activar flechas guía");
+
+        ItemStack gpsItem = new ItemStack(Material.SPYGLASS);
+        applyMeta(
+                gpsItem,
+                guidingHere ? "&a&l✔ Guía Activa" : "&#FEEB00&lCómo Llegar",
+                gpsLore,
+                guidingHere
+        );
+        inv.setItem(25, gpsItem);
+
+        // Navbar inferior (Fila 5: 45 Volver a Warps, 49 Cerrar, 53 Mapa 2D)
+        inv.setItem(45, createIaItem(
+                "thunder_levels:arrow_back",
+                Material.ARROW,
+                "&e← Volver a Warps",
+                List.of("&7Regresar a la lista de destinos"),
+                false
+        ));
+
+        ItemStack closeBtn = new ItemStack(Material.DARK_OAK_DOOR);
+        applyMeta(closeBtn, "&cCerrar Menú", List.of("&7Salir del menú"), false);
+        inv.setItem(49, closeBtn);
+
+        inv.setItem(53, createModelItem(
+                "ommited_diseno_20261205:cuboide/item/ia_auto/iconic_scroll_open",
+                Material.MAP,
+                "&#4DB2FF&lVer Mapa 2D",
+                List.of("&7Abrir el mapa interactivo 2D"),
+                false
+        ));
+
+        player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 0.7f, 1.2f);
+        player.openInventory(inv);
+    }
+
+    private void setStackAmount(ItemStack item, int amount) {
+        if (item == null) return;
+        int clamped = Math.max(1, Math.min(64, amount));
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null && clamped > 1) {
+            meta.setMaxStackSize(64);
+            item.setItemMeta(meta);
+        }
+        item.setAmount(clamped);
     }
 
     private ItemStack createPlayerLocationHead(Player player, AtlasZone nearest, int discovered, int totalZones) {
@@ -536,6 +714,7 @@ public class AtlasGuiManager {
     public enum ViewType {
         MAP_2D,
         WARPS_LIST,
+        WARP_OPTIONS,
         MAP_EDITOR
     }
 

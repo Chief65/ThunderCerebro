@@ -1,0 +1,36 @@
+# ==============================================================================
+# ThunderMenu v1.0.0 - Core del Menú General de ThunderMC
+# ==============================================================================
+settings:
+  prefix: "&8[&#FEEB00&lThunderMC&8] &r"
+
+store:
+  url: "https://tienda.thundermc.net"
+  title: "&#59E91F&lTIENDA OFICIAL DE THUNDERMC"
+  subtitle: "&7Apoya al servidor y desbloquea rangos, Zafiros y beneficios exclusivos."
+
+commands:
+  trabajos: "trabajos"
+  pase: "bp"
+  drops: "lootbox"
+  subastas: "ah"
+  tienda-objetos: "mercado"
+  cosmeticos: "cosmeticos"
+  mapa: "mapa"
+  warps: "warps"
+  guia: "guia"
+  niveles: "nivel"
+  hogares: "homes"
+  protecciones: "prote"
+  monturas: "mount"
+  discord: "vincular"
+  economia-console: "dm open info_economia %player%"
+
+models:
+  transparent-slot: "thunder_menu:transparent_slot"
+  arrow-back: "thunder_levels:arrow_back"
+  arrow-next: "thunder_levels:arrow_next"
+  lootbox-icon: "thunder_drops:drop_super"
+  drops-chest-item-model: "ommited_diseno_20261205:cuboide/item/ia_auto/iconic_chest"
+  shopping-cart-item-model: "ommited_diseno_20261205:cuboide/item/ia_auto/iconic_shopping_cart"
+  guide-book-item-model: "ommited_diseno_20261205:cuboide/item/ia_auto/iconic_book"

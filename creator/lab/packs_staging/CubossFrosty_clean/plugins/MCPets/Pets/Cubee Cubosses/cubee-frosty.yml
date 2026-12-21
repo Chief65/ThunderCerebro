@@ -1,0 +1,15 @@
+Id: cubee-frosty
+MythicMob: cubee-frosty
+Permission: mcpet.cubee-frosty
+Mountable: false
+Distance: 6
+SpawnRange: 3
+ComingBackRange: 4
+Icon:
+  Name: §#8edafa Frosty Cubee
+  Description:
+  - §7"Brrrrrrr so freeezzzy!!" §8§o- Frosty Cubee
+  Material: GOLDEN_HORSE_ARMOR
+  CustomModelData: 7191272
+
+#5853e29e33ece58ec363fac394331be7

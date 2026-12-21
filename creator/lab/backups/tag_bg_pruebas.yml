@@ -1,0 +1,38 @@
+info:
+  namespace: thunder_tags
+font_images:
+  bg_left:
+    path: font/bg_left
+    scale_ratio: 10
+    y_position: 8
+    symbol: "\uEA01"
+  bg_mid_1:
+    path: font/bg_mid_1
+    scale_ratio: 10
+    y_position: 8
+    symbol: "\uEA02"
+  bg_mid_2:
+    path: font/bg_mid_2
+    scale_ratio: 10
+    y_position: 8
+    symbol: "\uEA03"
+  bg_mid_4:
+    path: font/bg_mid_4
+    scale_ratio: 10
+    y_position: 8
+    symbol: "\uEA04"
+  bg_mid_8:
+    path: font/bg_mid_8
+    scale_ratio: 10
+    y_position: 8
+    symbol: "\uEA05"
+  bg_mid_16:
+    path: font/bg_mid_16
+    scale_ratio: 10
+    y_position: 8
+    symbol: "\uEA06"
+  bg_right:
+    path: font/bg_right
+    scale_ratio: 10
+    y_position: 8
+    symbol: "\uEA07"

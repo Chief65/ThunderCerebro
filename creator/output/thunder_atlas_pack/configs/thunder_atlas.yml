@@ -11,6 +11,21 @@ font_images:
     scale_ratio: 176
     y_position: -4
     symbol: "\uEF21"
+  atlas_warps_first_bg:
+    path: gui/atlas_warps_first_bg
+    scale_ratio: 176
+    y_position: -4
+    symbol: "\uEF22"
+  atlas_warps_last_bg:
+    path: gui/atlas_warps_last_bg
+    scale_ratio: 176
+    y_position: -4
+    symbol: "\uEF23"
+  atlas_warp_opt_bg:
+    path: gui/atlas_warp_opt_bg
+    scale_ratio: 176
+    y_position: -4
+    symbol: "\uEF24"
 items:
   pin_gold:
     display_name: "Marcador de Mapa"

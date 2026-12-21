@@ -1,0 +1,39 @@
+
+CubeeParticle-frost_breathing_1:
+  Model: 4534101
+  Id: LIGHT_GRAY_DYE 
+  Display: '&f frost_breathing_1'
+CubeeParticle-frost_breathing_2:
+  Model: 4534102
+  Id: LIGHT_GRAY_DYE 
+  Display: '&f frost_breathing_2'
+CubeeParticle-frost_breathing_3:
+  Model: 4534103
+  Id: LIGHT_GRAY_DYE 
+  Display: '&f frost_breathing_3'
+CubeeParticle-frost_breathing_4:
+  Model: 4534104
+  Id: LIGHT_GRAY_DYE 
+  Display: '&f frost_breathing_4'
+CubeeParticle-frost_breathing_5:
+  Model: 4534105
+  Id: LIGHT_GRAY_DYE 
+  Display: '&f frost_breathing_5'
+CubeeParticle-frost_breathing_6:
+  Model: 4534106
+  Id: LIGHT_GRAY_DYE 
+  Display: '&f frost_breathing_6'
+CubeeParticle-frost_breathing_7:
+  Model: 4534107
+  Id: LIGHT_GRAY_DYE 
+  Display: '&f frost_breathing_7'
+CubeeParticle-frost_breathing_8:
+  Model: 4534108
+  Id: LIGHT_GRAY_DYE 
+  Display: '&f frost_breathing_8'
+CubeeParticle-snowflakes:
+  Model: 4534109
+  Id: LIGHT_GRAY_DYE 
+  Display: '&f snowflakes'
+
+#5853e29e33ece58ec363fac394331be7

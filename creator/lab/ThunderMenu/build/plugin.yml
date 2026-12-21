@@ -1,0 +1,35 @@
+name: ThunderMenu
+version: 1.0.0
+main: com.thundermc.menu.ThunderMenuPlugin
+api-version: "1.21"
+author: ThunderStudios
+description: Core oficial del Menú General de ThunderMC (Tarjetas Pixelart 3x4 en 2 páginas + Mi Perfil + Java/Bedrock)
+softdepend:
+  - ItemsAdder
+  - PlaceholderAPI
+  - floodgate
+  - Vault
+  - DeluxeMenus
+
+commands:
+  menu:
+    description: Abre el Menú General de ThunderMC
+    aliases: [menugeneral, inicio, hubmenu]
+    usage: /menu [1|2|perfil]
+  perfil:
+    description: Abre tu submenú personal de Mi Perfil
+    aliases: [miperfil, profile]
+    usage: /perfil
+  thundermenu:
+    description: Administración y recarga de ThunderMenu
+    aliases: [tmenu]
+    permission: thundermenu.admin
+    usage: /thundermenu <reload>
+
+permissions:
+  thundermenu.use:
+    description: Permite abrir el Menú General de ThunderMC
+    default: true
+  thundermenu.admin:
+    description: Permite recargar y administrar ThunderMenu
+    default: op

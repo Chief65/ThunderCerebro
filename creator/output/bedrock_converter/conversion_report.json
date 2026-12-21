@@ -1,0 +1,685 @@
+{
+  "total_converted": 89,
+  "models_3d": 50,
+  "items_2d": 39,
+  "warnings_count": 267,
+  "mcpack_path": "C:\\Users\\PC\\Desktop\\ThunderCerebro\\creator\\output\\bedrock_converter\\ThunderPruebas_Bedrock.mcpack",
+  "mappings_path": "C:\\Users\\PC\\Desktop\\ThunderCerebro\\creator\\output\\bedrock_converter\\custom_mappings\\thunder_itemsadder.json",
+  "items": [
+    {
+      "id": "christmas_set:christmascrate",
+      "material": "minecraft:paper",
+      "custom_model_data": 10007,
+      "type": "3D",
+      "model_ref": "christmas_set:crate"
+    },
+    {
+      "id": "christmas_set:christmaskey",
+      "material": "minecraft:paper",
+      "custom_model_data": 10008,
+      "type": "3D",
+      "model_ref": "christmas_set:christmaskey"
+    },
+    {
+      "id": "christmas_set:christmashat",
+      "material": "minecraft:paper",
+      "custom_model_data": 10009,
+      "type": "3D",
+      "model_ref": "christmas_set:christmashat"
+    },
+    {
+      "id": "christmas_set:christmaswings",
+      "material": "minecraft:paper",
+      "custom_model_data": 10010,
+      "type": "3D",
+      "model_ref": "christmas_set:wings"
+    },
+    {
+      "id": "christmas_set:santahead",
+      "material": "minecraft:paper",
+      "custom_model_data": 10011,
+      "type": "3D",
+      "model_ref": "christmas_set:santahead"
+    },
+    {
+      "id": "christmas_set:christmas_armor_helmet",
+      "material": "minecraft:leather_helmet",
+      "custom_model_data": 10000,
+      "type": "2D",
+      "model_ref": "christmas_set:item/ia_auto/christmas_armor_helmet"
+    },
+    {
+      "id": "christmas_progression:christmas_nivel_2_helmet",
+      "material": "minecraft:leather_helmet",
+      "custom_model_data": 10002,
+      "type": "3D",
+      "model_ref": "christmas_progression:item/christmas_nivel_2/helmet"
+    },
+    {
+      "id": "christmas_progression:christmas_nivel_3_helmet",
+      "material": "minecraft:leather_helmet",
+      "custom_model_data": 10003,
+      "type": "3D",
+      "model_ref": "christmas_progression:item/christmas_nivel_3/helmet"
+    },
+    {
+      "id": "christmas_progression:christmas_nivel_4_helmet",
+      "material": "minecraft:leather_helmet",
+      "custom_model_data": 10004,
+      "type": "3D",
+      "model_ref": "christmas_progression:item/christmas_nivel_4/helmet"
+    },
+    {
+      "id": "christmas_progression:christmas_nivel_5_helmet",
+      "material": "minecraft:leather_helmet",
+      "custom_model_data": 10005,
+      "type": "3D",
+      "model_ref": "christmas_progression:item/christmas_nivel_5/helmet"
+    },
+    {
+      "id": "christmas_set:tejida_helmet",
+      "material": "minecraft:leather_helmet",
+      "custom_model_data": 10006,
+      "type": "3D",
+      "model_ref": "christmas_set:item/tejida/helmet"
+    },
+    {
+      "id": "christmas_set:reforzada_helmet",
+      "material": "minecraft:leather_helmet",
+      "custom_model_data": 10007,
+      "type": "3D",
+      "model_ref": "christmas_set:item/reforzada/helmet"
+    },
+    {
+      "id": "christmas_set:guarnecida_helmet",
+      "material": "minecraft:leather_helmet",
+      "custom_model_data": 10008,
+      "type": "3D",
+      "model_ref": "christmas_set:item/guarnecida/helmet"
+    },
+    {
+      "id": "christmas_set:guardia_del_norte_helmet",
+      "material": "minecraft:leather_helmet",
+      "custom_model_data": 10009,
+      "type": "3D",
+      "model_ref": "christmas_set:item/guardia_del_norte/helmet"
+    },
+    {
+      "id": "christmas_set:estrella_del_norte_helmet",
+      "material": "minecraft:leather_helmet",
+      "custom_model_data": 10010,
+      "type": "3D",
+      "model_ref": "christmas_set:item/estrella_del_norte/helmet"
+    },
+    {
+      "id": "christmas_set:navicasco1",
+      "material": "minecraft:leather_helmet",
+      "custom_model_data": 10011,
+      "type": "3D",
+      "model_ref": "christmas_set:item/tejida/helmet"
+    },
+    {
+      "id": "christmas_set:navicasco2",
+      "material": "minecraft:leather_helmet",
+      "custom_model_data": 10012,
+      "type": "3D",
+      "model_ref": "christmas_set:item/reforzada/helmet"
+    },
+    {
+      "id": "christmas_set:navicasco3",
+      "material": "minecraft:leather_helmet",
+      "custom_model_data": 10013,
+      "type": "3D",
+      "model_ref": "christmas_set:item/guarnecida/helmet"
+    },
+    {
+      "id": "christmas_set:navicasco4",
+      "material": "minecraft:leather_helmet",
+      "custom_model_data": 10014,
+      "type": "3D",
+      "model_ref": "christmas_set:item/guardia_del_norte/helmet"
+    },
+    {
+      "id": "christmas_set:navicasco5",
+      "material": "minecraft:leather_helmet",
+      "custom_model_data": 10015,
+      "type": "3D",
+      "model_ref": "christmas_set:item/estrella_del_norte/helmet"
+    },
+    {
+      "id": "christmas_set:christmas_armor_chestplate",
+      "material": "minecraft:leather_chestplate",
+      "custom_model_data": 10000,
+      "type": "2D",
+      "model_ref": "christmas_set:item/ia_auto/christmas_armor_chestplate"
+    },
+    {
+      "id": "christmas_progression:christmas_nivel_1_chestplate",
+      "material": "minecraft:leather_chestplate",
+      "custom_model_data": 10001,
+      "type": "3D",
+      "model_ref": "christmas_progression:item/christmas_nivel_1/chestplate"
+    },
+    {
+      "id": "christmas_progression:christmas_nivel_2_chestplate",
+      "material": "minecraft:leather_chestplate",
+      "custom_model_data": 10002,
+      "type": "3D",
+      "model_ref": "christmas_progression:item/christmas_nivel_2/chestplate"
+    },
+    {
+      "id": "christmas_progression:christmas_nivel_3_chestplate",
+      "material": "minecraft:leather_chestplate",
+      "custom_model_data": 10003,
+      "type": "3D",
+      "model_ref": "christmas_progression:item/christmas_nivel_3/chestplate"
+    },
+    {
+      "id": "christmas_progression:christmas_nivel_4_chestplate",
+      "material": "minecraft:leather_chestplate",
+      "custom_model_data": 10004,
+      "type": "3D",
+      "model_ref": "christmas_progression:item/christmas_nivel_4/chestplate"
+    },
+    {
+      "id": "christmas_progression:christmas_nivel_5_chestplate",
+      "material": "minecraft:leather_chestplate",
+      "custom_model_data": 10005,
+      "type": "3D",
+      "model_ref": "christmas_progression:item/christmas_nivel_5/chestplate"
+    },
+    {
+      "id": "christmas_set:navipechera1",
+      "material": "minecraft:leather_chestplate",
+      "custom_model_data": 10011,
+      "type": "2D",
+      "model_ref": "christmas_set:item/ia_auto/navipechera1"
+    },
+    {
+      "id": "christmas_set:navipechera2",
+      "material": "minecraft:leather_chestplate",
+      "custom_model_data": 10012,
+      "type": "2D",
+      "model_ref": "christmas_set:item/ia_auto/navipechera2"
+    },
+    {
+      "id": "christmas_set:navipechera3",
+      "material": "minecraft:leather_chestplate",
+      "custom_model_data": 10013,
+      "type": "2D",
+      "model_ref": "christmas_set:item/ia_auto/navipechera3"
+    },
+    {
+      "id": "christmas_set:navipechera4",
+      "material": "minecraft:leather_chestplate",
+      "custom_model_data": 10014,
+      "type": "2D",
+      "model_ref": "christmas_set:item/ia_auto/navipechera4"
+    },
+    {
+      "id": "christmas_set:navipechera5",
+      "material": "minecraft:leather_chestplate",
+      "custom_model_data": 10015,
+      "type": "2D",
+      "model_ref": "christmas_set:item/ia_auto/navipechera5"
+    },
+    {
+      "id": "christmas_set:christmas_armor_leggings",
+      "material": "minecraft:leather_leggings",
+      "custom_model_data": 10000,
+      "type": "2D",
+      "model_ref": "christmas_set:item/ia_auto/christmas_armor_leggings"
+    },
+    {
+      "id": "christmas_progression:christmas_nivel_1_leggings",
+      "material": "minecraft:leather_leggings",
+      "custom_model_data": 10001,
+      "type": "3D",
+      "model_ref": "christmas_progression:item/christmas_nivel_1/leggings"
+    },
+    {
+      "id": "christmas_progression:christmas_nivel_2_leggings",
+      "material": "minecraft:leather_leggings",
+      "custom_model_data": 10002,
+      "type": "3D",
+      "model_ref": "christmas_progression:item/christmas_nivel_2/leggings"
+    },
+    {
+      "id": "christmas_progression:christmas_nivel_3_leggings",
+      "material": "minecraft:leather_leggings",
+      "custom_model_data": 10003,
+      "type": "3D",
+      "model_ref": "christmas_progression:item/christmas_nivel_3/leggings"
+    },
+    {
+      "id": "christmas_progression:christmas_nivel_4_leggings",
+      "material": "minecraft:leather_leggings",
+      "custom_model_data": 10004,
+      "type": "3D",
+      "model_ref": "christmas_progression:item/christmas_nivel_4/leggings"
+    },
+    {
+      "id": "christmas_progression:christmas_nivel_5_leggings",
+      "material": "minecraft:leather_leggings",
+      "custom_model_data": 10005,
+      "type": "3D",
+      "model_ref": "christmas_progression:item/christmas_nivel_5/leggings"
+    },
+    {
+      "id": "christmas_set:navipantalones1",
+      "material": "minecraft:leather_leggings",
+      "custom_model_data": 10011,
+      "type": "2D",
+      "model_ref": "christmas_set:item/ia_auto/navipantalones1"
+    },
+    {
+      "id": "christmas_set:navipantalones2",
+      "material": "minecraft:leather_leggings",
+      "custom_model_data": 10012,
+      "type": "2D",
+      "model_ref": "christmas_set:item/ia_auto/navipantalones2"
+    },
+    {
+      "id": "christmas_set:navipantalones3",
+      "material": "minecraft:leather_leggings",
+      "custom_model_data": 10013,
+      "type": "2D",
+      "model_ref": "christmas_set:item/ia_auto/navipantalones3"
+    },
+    {
+      "id": "christmas_set:navipantalones4",
+      "material": "minecraft:leather_leggings",
+      "custom_model_data": 10014,
+      "type": "2D",
+      "model_ref": "christmas_set:item/ia_auto/navipantalones4"
+    },
+    {
+      "id": "christmas_set:navipantalones5",
+      "material": "minecraft:leather_leggings",
+      "custom_model_data": 10015,
+      "type": "2D",
+      "model_ref": "christmas_set:item/ia_auto/navipantalones5"
+    },
+    {
+      "id": "christmas_set:christmas_armor_boots",
+      "material": "minecraft:leather_boots",
+      "custom_model_data": 10000,
+      "type": "2D",
+      "model_ref": "christmas_set:item/ia_auto/christmas_armor_boots"
+    },
+    {
+      "id": "christmas_progression:christmas_nivel_1_boots",
+      "material": "minecraft:leather_boots",
+      "custom_model_data": 10001,
+      "type": "3D",
+      "model_ref": "christmas_progression:item/christmas_nivel_1/boots"
+    },
+    {
+      "id": "christmas_progression:christmas_nivel_2_boots",
+      "material": "minecraft:leather_boots",
+      "custom_model_data": 10002,
+      "type": "3D",
+      "model_ref": "christmas_progression:item/christmas_nivel_2/boots"
+    },
+    {
+      "id": "christmas_progression:christmas_nivel_3_boots",
+      "material": "minecraft:leather_boots",
+      "custom_model_data": 10003,
+      "type": "3D",
+      "model_ref": "christmas_progression:item/christmas_nivel_3/boots"
+    },
+    {
+      "id": "christmas_progression:christmas_nivel_4_boots",
+      "material": "minecraft:leather_boots",
+      "custom_model_data": 10004,
+      "type": "3D",
+      "model_ref": "christmas_progression:item/christmas_nivel_4/boots"
+    },
+    {
+      "id": "christmas_progression:christmas_nivel_5_boots",
+      "material": "minecraft:leather_boots",
+      "custom_model_data": 10005,
+      "type": "3D",
+      "model_ref": "christmas_progression:item/christmas_nivel_5/boots"
+    },
+    {
+      "id": "christmas_set:navibotas1",
+      "material": "minecraft:leather_boots",
+      "custom_model_data": 10011,
+      "type": "2D",
+      "model_ref": "christmas_set:item/ia_auto/navibotas1"
+    },
+    {
+      "id": "christmas_set:navibotas2",
+      "material": "minecraft:leather_boots",
+      "custom_model_data": 10012,
+      "type": "2D",
+      "model_ref": "christmas_set:item/ia_auto/navibotas2"
+    },
+    {
+      "id": "christmas_set:navibotas3",
+      "material": "minecraft:leather_boots",
+      "custom_model_data": 10013,
+      "type": "2D",
+      "model_ref": "christmas_set:item/ia_auto/navibotas3"
+    },
+    {
+      "id": "christmas_set:navibotas4",
+      "material": "minecraft:leather_boots",
+      "custom_model_data": 10014,
+      "type": "2D",
+      "model_ref": "christmas_set:item/ia_auto/navibotas4"
+    },
+    {
+      "id": "christmas_set:navibotas5",
+      "material": "minecraft:leather_boots",
+      "custom_model_data": 10015,
+      "type": "2D",
+      "model_ref": "christmas_set:item/ia_auto/navibotas5"
+    },
+    {
+      "id": "cubees:cubees-icon-conduit",
+      "material": "minecraft:golden_horse_armor",
+      "custom_model_data": 7191269,
+      "type": "2D",
+      "model_ref": "cubees:item/ia_auto/cubees-icon-conduit"
+    },
+    {
+      "id": "cubees:cubees-icon-crystal",
+      "material": "minecraft:golden_horse_armor",
+      "custom_model_data": 7191270,
+      "type": "2D",
+      "model_ref": "cubees:item/ia_auto/cubees-icon-crystal"
+    },
+    {
+      "id": "cubees:cubees-icon-feral",
+      "material": "minecraft:golden_horse_armor",
+      "custom_model_data": 7191271,
+      "type": "2D",
+      "model_ref": "cubees:item/ia_auto/cubees-icon-feral"
+    },
+    {
+      "id": "cubees:cubees-icon-frosty",
+      "material": "minecraft:golden_horse_armor",
+      "custom_model_data": 7191272,
+      "type": "2D",
+      "model_ref": "cubees:item/ia_auto/cubees-icon-frosty"
+    },
+    {
+      "id": "cubees:cubees-icon-golem",
+      "material": "minecraft:golden_horse_armor",
+      "custom_model_data": 7191273,
+      "type": "2D",
+      "model_ref": "cubees:item/ia_auto/cubees-icon-golem"
+    },
+    {
+      "id": "cubees:cubees-icon-imperial",
+      "material": "minecraft:golden_horse_armor",
+      "custom_model_data": 7191274,
+      "type": "2D",
+      "model_ref": "cubees:item/ia_auto/cubees-icon-imperial"
+    },
+    {
+      "id": "cubees:cubees-icon-inferno",
+      "material": "minecraft:golden_horse_armor",
+      "custom_model_data": 7191275,
+      "type": "2D",
+      "model_ref": "cubees:item/ia_auto/cubees-icon-inferno"
+    },
+    {
+      "id": "cubees:cubees-icon-rubiks",
+      "material": "minecraft:golden_horse_armor",
+      "custom_model_data": 7191276,
+      "type": "2D",
+      "model_ref": "cubees:item/ia_auto/cubees-icon-rubiks"
+    },
+    {
+      "id": "cubees:cubees-icon-runic",
+      "material": "minecraft:golden_horse_armor",
+      "custom_model_data": 7191277,
+      "type": "2D",
+      "model_ref": "cubees:item/ia_auto/cubees-icon-runic"
+    },
+    {
+      "id": "cubees:cubees-icon-slime",
+      "material": "minecraft:golden_horse_armor",
+      "custom_model_data": 7191278,
+      "type": "2D",
+      "model_ref": "cubees:item/ia_auto/cubees-icon-slime"
+    },
+    {
+      "id": "cubees:cubees-icon-undead",
+      "material": "minecraft:golden_horse_armor",
+      "custom_model_data": 7191279,
+      "type": "2D",
+      "model_ref": "cubees:item/ia_auto/cubees-icon-undead"
+    },
+    {
+      "id": "cubees:cubees-icon-void",
+      "material": "minecraft:golden_horse_armor",
+      "custom_model_data": 7191280,
+      "type": "2D",
+      "model_ref": "cubees:item/ia_auto/cubees-icon-void"
+    },
+    {
+      "id": "cubees:frost_breathing_1",
+      "material": "minecraft:light_gray_dye",
+      "custom_model_data": 4534101,
+      "type": "2D",
+      "model_ref": "cubees:item/ia_auto/frost_breathing_1"
+    },
+    {
+      "id": "cubees:frost_breathing_2",
+      "material": "minecraft:light_gray_dye",
+      "custom_model_data": 4534102,
+      "type": "2D",
+      "model_ref": "cubees:item/ia_auto/frost_breathing_2"
+    },
+    {
+      "id": "cubees:frost_breathing_3",
+      "material": "minecraft:light_gray_dye",
+      "custom_model_data": 4534103,
+      "type": "2D",
+      "model_ref": "cubees:item/ia_auto/frost_breathing_3"
+    },
+    {
+      "id": "cubees:frost_breathing_4",
+      "material": "minecraft:light_gray_dye",
+      "custom_model_data": 4534104,
+      "type": "2D",
+      "model_ref": "cubees:item/ia_auto/frost_breathing_4"
+    },
+    {
+      "id": "cubees:frost_breathing_5",
+      "material": "minecraft:light_gray_dye",
+      "custom_model_data": 4534105,
+      "type": "2D",
+      "model_ref": "cubees:item/ia_auto/frost_breathing_5"
+    },
+    {
+      "id": "cubees:frost_breathing_6",
+      "material": "minecraft:light_gray_dye",
+      "custom_model_data": 4534106,
+      "type": "2D",
+      "model_ref": "cubees:item/ia_auto/frost_breathing_6"
+    },
+    {
+      "id": "cubees:frost_breathing_8",
+      "material": "minecraft:light_gray_dye",
+      "custom_model_data": 4534108,
+      "type": "2D",
+      "model_ref": "cubees:item/ia_auto/frost_breathing_8"
+    },
+    {
+      "id": "cubees:snowflakes",
+      "material": "minecraft:light_gray_dye",
+      "custom_model_data": 4534109,
+      "type": "3D",
+      "model_ref": "cubees:particles/snowflakes"
+    },
+    {
+      "id": "cubees:frost_breathing_7",
+      "material": "minecraft:light_gray_dye",
+      "custom_model_data": 4534107,
+      "type": "2D",
+      "model_ref": "cubees:item/ia_auto/frost_breathing_7"
+    },
+    {
+      "id": "christmas_set:christmasaxe",
+      "material": "minecraft:diamond_axe",
+      "custom_model_data": 10000,
+      "type": "3D",
+      "model_ref": "christmas_set:christmasaxe"
+    },
+    {
+      "id": "christmas_set:christmashammer",
+      "material": "minecraft:diamond_axe",
+      "custom_model_data": 10001,
+      "type": "3D",
+      "model_ref": "christmas_set:christmashammer"
+    },
+    {
+      "id": "christmas_set:christmasbow",
+      "material": "minecraft:bow",
+      "custom_model_data": 10000,
+      "type": "3D",
+      "model_ref": "christmas_set:bow_2"
+    },
+    {
+      "id": "christmas_set:christmascrossbow",
+      "material": "minecraft:crossbow",
+      "custom_model_data": 10000,
+      "type": "3D",
+      "model_ref": "christmas_set:crossbow_firework"
+    },
+    {
+      "id": "christmas_set:christmasfishingrod",
+      "material": "minecraft:fishing_rod",
+      "custom_model_data": 10000,
+      "type": "3D",
+      "model_ref": "christmas_set:fishing_rod_cast"
+    },
+    {
+      "id": "christmas_set:christmaspickaxe",
+      "material": "minecraft:diamond_pickaxe",
+      "custom_model_data": 10000,
+      "type": "3D",
+      "model_ref": "christmas_set:pickaxe"
+    },
+    {
+      "id": "christmas_set:christmashoe",
+      "material": "minecraft:diamond_hoe",
+      "custom_model_data": 10000,
+      "type": "3D",
+      "model_ref": "christmas_set:christmashoe"
+    },
+    {
+      "id": "christmas_set:christmasshield",
+      "material": "minecraft:shield",
+      "custom_model_data": 10000,
+      "type": "3D",
+      "model_ref": "christmas_set:shield_blocking"
+    },
+    {
+      "id": "christmas_set:christmasshovel",
+      "material": "minecraft:diamond_shovel",
+      "custom_model_data": 10000,
+      "type": "3D",
+      "model_ref": "christmas_set:christmasshovel"
+    },
+    {
+      "id": "christmas_set:christmasspear",
+      "material": "minecraft:diamond_sword",
+      "custom_model_data": 10000,
+      "type": "3D",
+      "model_ref": "christmas_set:christmasspear"
+    },
+    {
+      "id": "christmas_set:christmasstaff",
+      "material": "minecraft:diamond_sword",
+      "custom_model_data": 10001,
+      "type": "3D",
+      "model_ref": "christmas_set:christmasstaff"
+    },
+    {
+      "id": "christmas_set:christmassword",
+      "material": "minecraft:diamond_sword",
+      "custom_model_data": 10002,
+      "type": "3D",
+      "model_ref": "christmas_set:christmassword"
+    },
+    {
+      "id": "christmas_set:christmastrident",
+      "material": "minecraft:diamond_sword",
+      "custom_model_data": 10003,
+      "type": "3D",
+      "model_ref": "christmas_set:christmastrident"
+    },
+    {
+      "id": "christmas_set:candycane",
+      "material": "minecraft:stick",
+      "custom_model_data": 10000,
+      "type": "3D",
+      "model_ref": "christmas_set:candycane"
+    },
+    {
+      "id": "christmas_set:christmasmace",
+      "material": "minecraft:mace",
+      "custom_model_data": 10000,
+      "type": "3D",
+      "model_ref": "christmas_set:christmasmace"
+    }
+  ],
+  "warnings": [
+    "christmas_set:christmascrate: Elemento 1: cara plana (grosor 0) expandida a 0.02 para evitar Z-fighting.",
+    "christmas_set:christmascrate: Elemento 2: cara plana (grosor 0) expandida a 0.02 para evitar Z-fighting.",
+    "christmas_set:christmascrate: Elemento 3: cara plana (grosor 0) expandida a 0.02 para evitar Z-fighting.",
+    "christmas_set:christmascrate: Elemento 4: cara plana (grosor 0) expandida a 0.02 para evitar Z-fighting.",
+    "christmas_set:christmascrate: Elemento 5: cara plana (grosor 0) expandida a 0.02 para evitar Z-fighting.",
+    "christmas_set:christmascrate: Elemento 7: cara plana (grosor 0) expandida a 0.02 para evitar Z-fighting.",
+    "christmas_set:christmascrate: Elemento 9: cara plana (grosor 0) expandida a 0.02 para evitar Z-fighting.",
+    "christmas_set:christmascrate: Elemento 11: cara plana (grosor 0) expandida a 0.02 para evitar Z-fighting.",
+    "christmas_set:christmascrate: Elemento 18: cara plana (grosor 0) expandida a 0.02 para evitar Z-fighting.",
+    "christmas_set:christmascrate: Elemento 19: cara plana (grosor 0) expandida a 0.02 para evitar Z-fighting.",
+    "christmas_set:christmascrate: Elemento 24: cara plana (grosor 0) expandida a 0.02 para evitar Z-fighting.",
+    "christmas_set:christmascrate: Elemento 29: cara plana (grosor 0) expandida a 0.02 para evitar Z-fighting.",
+    "christmas_set:christmascrate: Elemento 37: cara plana (grosor 0) expandida a 0.02 para evitar Z-fighting.",
+    "christmas_set:christmascrate: Elemento 38: cara plana (grosor 0) expandida a 0.02 para evitar Z-fighting.",
+    "christmas_set:christmascrate: Elemento 39: cara plana (grosor 0) expandida a 0.02 para evitar Z-fighting.",
+    "christmas_set:christmascrate: Elemento 40: cara plana (grosor 0) expandida a 0.02 para evitar Z-fighting.",
+    "christmas_set:christmascrate: Elemento 41: cara plana (grosor 0) expandida a 0.02 para evitar Z-fighting.",
+    "christmas_set:christmascrate: Elemento 42: cara plana (grosor 0) expandida a 0.02 para evitar Z-fighting.",
+    "christmas_set:christmascrate: Elemento 44: cara plana (grosor 0) expandida a 0.02 para evitar Z-fighting.",
+    "christmas_set:christmascrate: Elemento 45: cara plana (grosor 0) expandida a 0.02 para evitar Z-fighting.",
+    "christmas_set:christmascrate: Elemento 46: cara plana (grosor 0) expandida a 0.02 para evitar Z-fighting.",
+    "christmas_set:christmascrate: Elemento 47: cara plana (grosor 0) expandida a 0.02 para evitar Z-fighting.",
+    "christmas_set:christmascrate: Elemento 65: cara plana (grosor 0) expandida a 0.02 para evitar Z-fighting.",
+    "christmas_set:christmascrate: Elemento 69: cara plana (grosor 0) expandida a 0.02 para evitar Z-fighting.",
+    "christmas_set:christmaskey: Elemento 1: cara plana (grosor 0) expandida a 0.02 para evitar Z-fighting.",
+    "christmas_set:christmaskey: Elemento 3: cara plana (grosor 0) expandida a 0.02 para evitar Z-fighting.",
+    "christmas_set:christmaskey: Elemento 4: cara plana (grosor 0) expandida a 0.02 para evitar Z-fighting.",
+    "christmas_set:christmaskey: Elemento 5: cara plana (grosor 0) expandida a 0.02 para evitar Z-fighting.",
+    "christmas_set:christmaskey: Elemento 6: cara plana (grosor 0) expandida a 0.02 para evitar Z-fighting.",
+    "christmas_set:christmaskey: Elemento 10: cara plana (grosor 0) expandida a 0.02 para evitar Z-fighting.",
+    "christmas_set:christmaskey: Elemento 11: cara plana (grosor 0) expandida a 0.02 para evitar Z-fighting.",
+    "christmas_set:christmaskey: Elemento 12: cara plana (grosor 0) expandida a 0.02 para evitar Z-fighting.",
+    "christmas_set:christmaskey: Elemento 13: cara plana (grosor 0) expandida a 0.02 para evitar Z-fighting.",
+    "christmas_set:christmaskey: Elemento 14: cara plana (grosor 0) expandida a 0.02 para evitar Z-fighting.",
+    "christmas_set:christmaswings: Elemento 0: cara plana (grosor 0) expandida a 0.02 para evitar Z-fighting.",
+    "christmas_set:christmaswings: Elemento 1: cara plana (grosor 0) expandida a 0.02 para evitar Z-fighting.",
+    "christmas_set:christmaswings: Elemento 2: cara plana (grosor 0) expandida a 0.02 para evitar Z-fighting.",
+    "christmas_set:christmaswings: Elemento 7: cara plana (grosor 0) expandida a 0.02 para evitar Z-fighting.",
+    "christmas_set:christmaswings: Elemento 8: cara plana (grosor 0) expandida a 0.02 para evitar Z-fighting.",
+    "christmas_set:christmaswings: Elemento 9: cara plana (grosor 0) expandida a 0.02 para evitar Z-fighting.",
+    "christmas_set:navicasco5: textura 2D 'ia:110' no encontrada.",
+    "christmas_progression:christmas_nivel_1_helmet: textura 2D 'ia:102' no encontrada.",
+    "christmas_set:tejida_chestplate (CMD 10006 en LEATHER_CHESTPLATE): modelo 'christmas_set:item/tejida/chestplate' no encontrado en generated.zip.",
+    "christmas_set:reforzada_chestplate (CMD 10007 en LEATHER_CHESTPLATE): modelo 'christmas_set:item/reforzada/chestplate' no encontrado en generated.zip.",
+    "christmas_set:guarnecida_chestplate (CMD 10008 en LEATHER_CHESTPLATE): modelo 'christmas_set:item/guarnecida/chestplate' no encontrado en generated.zip.",
+    "christmas_set:guardia_del_norte_chestplate (CMD 10009 en LEATHER_CHESTPLATE): modelo 'christmas_set:item/guardia_del_norte/chestplate' no encontrado en generated.zip.",
+    "christmas_set:estrella_del_norte_chestplate (CMD 10010 en LEATHER_CHESTPLATE): modelo 'christmas_set:item/estrella_del_norte/chestplate' no encontrado en generated.zip.",
+    "christmas_set:tejida_leggings (CMD 10006 en LEATHER_LEGGINGS): modelo 'christmas_set:item/tejida/leggings' no encontrado en generated.zip.",
+    "christmas_set:reforzada_leggings (CMD 10007 en LEATHER_LEGGINGS): modelo 'christmas_set:item/reforzada/leggings' no encontrado en generated.zip.",
+    "christmas_set:guarnecida_leggings (CMD 10008 en LEATHER_LEGGINGS): modelo 'christmas_set:item/guarnecida/leggings' no encontrado en generated.zip."
+  ]
+}

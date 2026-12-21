@@ -597,7 +597,7 @@ public class HalloweenGuiManager {
         infoLore.add("  &8▪ &fFabricar Esencia de Boss: &e+" + plugin.getConfig().getInt("points.craft-essence", 25) + " pts");
         infoLore.add("  &8▪ &fCanjear Llave Halloween: &e+" + plugin.getConfig().getInt("points.craft-key", 100) + " pts");
         infoLore.add("  &8▪ &fDerrotar al Jefe: &e+" + plugin.getConfig().getInt("points.boss-participation", 40) + " a +" + plugin.getConfig().getInt("points.boss-top1", 150) + " pts");
-        infoLore.add("  &8▪ &fDonar al Rescate de Boss: &e+" + plugin.getConfig().getInt("points.donate-money-points", 10) + " / +" + plugin.getConfig().getInt("points.donate-souls-points", 15) + " pts");
+        infoLore.add("  &8▪ &fDonar Dinero al Rescate de Boss: &e+" + plugin.getConfig().getInt("points.donate-money-points", 10) + " pts");
         infoLore.add("");
         infoLore.addAll(plugin.getConfig().getStringList("top-rewards-lore.top1"));
         infoLore.addAll(plugin.getConfig().getStringList("top-rewards-lore.top2"));
@@ -888,7 +888,6 @@ public class HalloweenGuiManager {
 
         for (int i = 0; i < amounts.length; i++) {
             int amount = amounts[i];
-            int earnedPts = Math.max(1, (int) Math.round(((double) amount / baseUnit) * basePts));
             boolean canAfford = playerSouls >= amount;
 
             ItemStack pane = buildItem(
@@ -898,7 +897,7 @@ public class HalloweenGuiManager {
                             "&8ᴅᴏɴᴀᴄɪᴏɴ ᴅɪʀᴇᴄᴛᴀ",
                             "",
                             " &7Tus Almas: &3" + ColorUtil.formatNum(playerSouls),
-                            " &7Aporte al Top: &e+" + earnedPts + " pts",
+                            " &7Ayuda al progreso comunitario",
                             "",
                             canAfford ? "&a▶ ᴄʟɪᴄᴋ ᴘᴀʀᴀ ᴅᴏɴᴀʀ" : "&c✘ ɴᴏ ᴛɪᴇɴᴇꜱ ꜱᴜꜰɪᴄɪᴇɴᴛᴇꜱ ᴀʟᴍᴀꜱ"
                     ),
@@ -1249,10 +1248,6 @@ public class HalloweenGuiManager {
             };
             if (amount <= 0) return;
 
-            int baseUnit = Math.max(1, plugin.getConfig().getInt("points.donate-souls-unit", 25));
-            int basePts = plugin.getConfig().getInt("points.donate-souls-points", 15);
-            int earnedPts = Math.max(1, (int) Math.round(((double) amount / baseUnit) * basePts));
-
             if (!bridge.takeSouls(player, amount)) {
                 player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1.0f, 1.0f);
                 player.sendMessage(ColorUtil.color(prefix + "&cNo tienes &3" + amount + " Almas &cpara donar."));
@@ -1260,14 +1255,13 @@ public class HalloweenGuiManager {
             }
 
             stats.soulsDonated += amount;
-            stats.points += earnedPts;
             db.savePlayerAsync(stats);
             db.addGlobalSoulsDonated(amount);
             plugin.getGameplayManager().recalculateCommunityTiers();
 
             player.playSound(player.getLocation(), Sound.BLOCK_SOUL_SAND_PLACE, 1.0f, 1.2f);
             player.playSound(player.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1.0f, 1.25f);
-            player.sendMessage(ColorUtil.color(prefix + "&aHas donado &3" + amount + " Almas &aal Rescate de Boss &8(&e+" + earnedPts + " Puntos&8)&a."));
+            player.sendMessage(ColorUtil.color(prefix + "&aHas donado &3" + amount + " Almas &aal Rescate de Boss."));
             openDonateSoulsMenu(player);
             return;
         }

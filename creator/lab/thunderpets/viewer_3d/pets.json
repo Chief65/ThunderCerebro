@@ -1,0 +1,102 @@
+{
+  "calabaza_flotante": {
+    "id": "calabaza_flotante",
+    "name": "Jack [Mascota]",
+    "quality": "LIMITED",
+    "type": "HALF_BODY",
+    "isPlayerSkin": false,
+    "assets": {
+      "head": "assets/calabaza_flotante_head.png",
+      "armor": "assets/calabaza_flotante_armor.png",
+      "item": "assets/calabaza_flotante_item.png"
+    },
+    "bobbing": {
+      "enabled": true,
+      "amplitude": 0.12,
+      "speed": 0.08
+    },
+    "particles": {
+      "enabled": true,
+      "type": "DUST",
+      "color": "#FF6600",
+      "count": 1,
+      "intervalTicks": 4,
+      "yOffset": 0.15
+    }
+  },
+  "mini_guerrero": {
+    "id": "mini_guerrero",
+    "name": "Mini Guerrero [Mascota]",
+    "quality": "LIMITED",
+    "type": "HALF_BODY",
+    "isPlayerSkin": true,
+    "assets": {
+      "head": "assets/mini_guerrero_head.png",
+      "armor": "assets/mini_guerrero_armor.png",
+      "item": "assets/mini_guerrero_item.png"
+    },
+    "bobbing": {
+      "enabled": true,
+      "amplitude": 0.1,
+      "speed": 0.07
+    },
+    "particles": {
+      "enabled": true,
+      "type": "DUST",
+      "color": "#FFF099",
+      "count": 1,
+      "intervalTicks": 10,
+      "yOffset": 0.15
+    }
+  },
+  "ghostface": {
+    "id": "ghostface",
+    "name": "Ghostface [Mascota]",
+    "quality": "LIMITED",
+    "type": "HALF_BODY",
+    "isPlayerSkin": false,
+    "assets": {
+      "head": "assets/ghostface_head.png",
+      "armor": "assets/ghostface_armor.png",
+      "item": "assets/ghostface_item.png"
+    },
+    "bobbing": {
+      "enabled": true,
+      "amplitude": 0.11,
+      "speed": 0.07
+    },
+    "particles": {
+      "enabled": true,
+      "type": "SMOKE",
+      "color": "#FF6600",
+      "count": 1,
+      "intervalTicks": 4,
+      "yOffset": 0.15
+    }
+  },
+  "michael_myers": {
+    "id": "michael_myers",
+    "name": "Michael Myers [Mascota]",
+    "quality": "LIMITED",
+    "type": "HALF_BODY",
+    "isPlayerSkin": false,
+    "assets": {
+      "head": "assets/michael_myers_head.png",
+      "armor": "assets/michael_myers_armor.png",
+      "item": "assets/michael_myers_item.png"
+    },
+    "bobbing": {
+      "enabled": true,
+      "amplitude": 0.1,
+      "speed": 0.06
+    },
+    "particles": {
+      "enabled": true,
+      "type": "DUST",
+      "color": "#7A99AC",
+      "count": 1,
+      "intervalTicks": 8,
+      "yOffset": 0.15
+    }
+  }
+}

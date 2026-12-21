@@ -8,6 +8,7 @@ softdepend:
   - ItemsAdder
   - Multiverse-Core
   - PlaceholderAPI
+  - Vault
 
 commands:
   mapa:
@@ -26,3 +27,18 @@ permissions:
   thunderatlas.admin:
     description: Permite configurar warps, camaras y recargar ThunderAtlas
     default: op
+  thunderatlas.tp.unlocked:
+    description: Permite usar el teletransporte directo en warps sin comprarlo
+    default: false
+  thunderatlas.tp.bypass:
+    description: Omite requisitos de nivel y compra en teletransporte directo
+    default: op
+  thunderatlas.rank.tier1:
+    description: Prioridad de teletransporte Rango Nivel 1 (descuento y menor cooldown)
+    default: false
+  thunderatlas.rank.tier2:
+    description: Prioridad de teletransporte Rango Nivel 2 (bypass y cooldown bajo)
+    default: false
+  thunderatlas.rank.tier3:
+    description: Prioridad de teletransporte Rango Nivel 3 (bypass y cooldown minimo)
+    default: false

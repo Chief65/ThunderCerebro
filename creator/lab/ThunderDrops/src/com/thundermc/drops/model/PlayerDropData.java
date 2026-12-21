@@ -5,9 +5,12 @@ import java.util.UUID;
 public class PlayerDropData {
 
     private final UUID uuid;
-    private volatile int standardCount;
-    private volatile int epicCount;
-    private volatile int divineCount;
+    private volatile int superCount;
+    private volatile int raraCount;
+    private volatile int epicaCount;
+    private volatile int miticaCount;
+    private volatile int divinaCount;
+    private volatile int jefesCount;
 
     private volatile int totalOpened;
     private volatile int pityEpic;
@@ -18,6 +21,7 @@ public class PlayerDropData {
     private volatile int epicaWon;
     private volatile int miticaWon;
     private volatile int divinaWon;
+    private volatile int bossWon;
 
     private volatile boolean fastGuiMode;
     private volatile boolean dirty;
@@ -29,40 +33,60 @@ public class PlayerDropData {
     public UUID getUuid() { return uuid; }
 
     public int getCount(DropTier tier) {
+        if (tier == null) return 0;
         return switch (tier) {
-            case STANDARD -> standardCount;
-            case EPIC_PLUS -> epicCount;
-            case DIVINE -> divineCount;
+            case SUPER -> superCount;
+            case RARA -> raraCount;
+            case EPICA -> epicaCount;
+            case MITICA -> miticaCount;
+            case DIVINA -> divinaCount;
+            case JEFES -> jefesCount;
         };
     }
 
     public int getTotalDrops() {
-        return standardCount + epicCount + divineCount;
+        return superCount + raraCount + epicaCount + miticaCount + divinaCount + jefesCount;
     }
 
     public void addDrops(DropTier tier, int amount) {
-        if (amount <= 0) return;
+        if (tier == null || amount <= 0) return;
         switch (tier) {
-            case STANDARD -> standardCount += amount;
-            case EPIC_PLUS -> epicCount += amount;
-            case DIVINE -> divineCount += amount;
+            case SUPER -> superCount += amount;
+            case RARA -> raraCount += amount;
+            case EPICA -> epicaCount += amount;
+            case MITICA -> miticaCount += amount;
+            case DIVINA -> divinaCount += amount;
+            case JEFES -> jefesCount += amount;
         }
         dirty = true;
     }
 
     public boolean consumeDrop(DropTier tier) {
+        if (tier == null) return false;
         switch (tier) {
-            case STANDARD -> {
-                if (standardCount <= 0) return false;
-                standardCount--;
+            case SUPER -> {
+                if (superCount <= 0) return false;
+                superCount--;
             }
-            case EPIC_PLUS -> {
-                if (epicCount <= 0) return false;
-                epicCount--;
+            case RARA -> {
+                if (raraCount <= 0) return false;
+                raraCount--;
             }
-            case DIVINE -> {
-                if (divineCount <= 0) return false;
-                divineCount--;
+            case EPICA -> {
+                if (epicaCount <= 0) return false;
+                epicaCount--;
+            }
+            case MITICA -> {
+                if (miticaCount <= 0) return false;
+                miticaCount--;
+            }
+            case DIVINA -> {
+                if (divinaCount <= 0) return false;
+                divinaCount--;
+            }
+            case JEFES -> {
+                if (jefesCount <= 0) return false;
+                jefesCount--;
             }
         }
         dirty = true;
@@ -71,29 +95,39 @@ public class PlayerDropData {
 
     public void recordOpening(DropRarity finalRarity) {
         totalOpened++;
-        if (finalRarity.getIndex() >= DropRarity.EPICA.getIndex()) {
-            pityEpic = 0;
+        if (finalRarity.isBoss()) {
+            bossWon++;
         } else {
-            pityEpic++;
-        }
-        if (finalRarity.getIndex() >= DropRarity.MITICA.getIndex()) {
-            pityMythic = 0;
-        } else {
-            pityMythic++;
-        }
-        switch (finalRarity) {
-            case SUPER -> superWon++;
-            case RARA -> raraWon++;
-            case EPICA -> epicaWon++;
-            case MITICA -> miticaWon++;
-            case DIVINA -> divinaWon++;
+            if (finalRarity.getIndex() >= DropRarity.EPICA.getIndex()) {
+                pityEpic = 0;
+            } else {
+                pityEpic++;
+            }
+            if (finalRarity.getIndex() >= DropRarity.MITICA.getIndex()) {
+                pityMythic = 0;
+            } else {
+                pityMythic++;
+            }
+            switch (finalRarity) {
+                case SUPER -> superWon++;
+                case RARA -> raraWon++;
+                case EPICA -> epicaWon++;
+                case MITICA -> miticaWon++;
+                case DIVINA -> divinaWon++;
+                default -> {}
+            }
         }
         dirty = true;
     }
 
-    public int getStandardCount() { return standardCount; }
-    public int getEpicCount() { return epicCount; }
-    public int getDivineCount() { return divineCount; }
+    public int getStandardCount() { return superCount; }
+    public int getSuperCount() { return superCount; }
+    public int getRaraCount() { return raraCount; }
+    public int getEpicCount() { return epicaCount; }
+    public int getMiticaCount() { return miticaCount; }
+    public int getDivineCount() { return divinaCount; }
+    public int getJefesCount() { return jefesCount; }
+
     public int getTotalOpened() { return totalOpened; }
     public int getPityEpic() { return pityEpic; }
     public int getPityMythic() { return pityMythic; }
@@ -102,6 +136,7 @@ public class PlayerDropData {
     public int getEpicaWon() { return epicaWon; }
     public int getMiticaWon() { return miticaWon; }
     public int getDivinaWon() { return divinaWon; }
+    public int getBossWon() { return bossWon; }
     public boolean isFastGuiMode() { return fastGuiMode; }
     public boolean isDirty() { return dirty; }
 
@@ -110,11 +145,15 @@ public class PlayerDropData {
         this.dirty = true;
     }
 
-    public void loadFromDb(int std, int ep, int div, int opened, int pEpic, int pMythic,
-                           int sW, int rW, int eW, int mW, int dW, boolean fast) {
-        this.standardCount = Math.max(0, std);
-        this.epicCount = Math.max(0, ep);
-        this.divineCount = Math.max(0, div);
+    public void loadFromDb(int sup, int rar, int ep, int mit, int div, int boss,
+                           int opened, int pEpic, int pMythic,
+                           int sW, int rW, int eW, int mW, int dW, int bW, boolean fast) {
+        this.superCount = Math.max(0, sup);
+        this.raraCount = Math.max(0, rar);
+        this.epicaCount = Math.max(0, ep);
+        this.miticaCount = Math.max(0, mit);
+        this.divinaCount = Math.max(0, div);
+        this.jefesCount = Math.max(0, boss);
         this.totalOpened = Math.max(0, opened);
         this.pityEpic = Math.max(0, pEpic);
         this.pityMythic = Math.max(0, pMythic);
@@ -123,6 +162,7 @@ public class PlayerDropData {
         this.epicaWon = Math.max(0, eW);
         this.miticaWon = Math.max(0, mW);
         this.divinaWon = Math.max(0, dW);
+        this.bossWon = Math.max(0, bW);
         this.fastGuiMode = fast;
         this.dirty = false;
     }

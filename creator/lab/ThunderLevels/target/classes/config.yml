@@ -1,0 +1,129 @@
+# =========================================================================
+# ThunderLevels - Progresión 1-100 en 5 Franjas (20 niveles por franja)
+# =========================================================================
+
+settings:
+  max-level: 100
+  bossbar-duration-seconds: 5
+  playtime-interval-seconds: 60
+  playtime-xp: 25
+  playtime-afk-timeout-seconds: 120
+
+  # Curva de XP requerida para pasar del nivel N al N+1:
+  # xpRequired(N) = base + (N * linear) + (N * N * quadratic)
+  xp-curve:
+    base: 100
+    linear: 60
+    quadratic: 12
+
+# 5 Franjas de 20 niveles cada una
+tiers:
+  bronce:
+    name: "Bronce"
+    min-level: 1
+    max-level: 20
+    color-start: "#CD7F32"
+    color-end: "#E8A864"
+    symbol: "\uE961"
+    ascension-cost: 0.0
+    icon: "COPPER_INGOT"
+  plata:
+    name: "Plata"
+    min-level: 21
+    max-level: 40
+    color-start: "#B8C4D4"
+    color-end: "#FFFFFF"
+    symbol: "\uE962"
+    ascension-cost: 25000.0
+    icon: "IRON_INGOT"
+  oro:
+    name: "Oro"
+    min-level: 41
+    max-level: 60
+    color-start: "#FEEB00"
+    color-end: "#FF9E00"
+    symbol: "\uE963"
+    ascension-cost: 100000.0
+    icon: "GOLD_INGOT"
+  diamante:
+    name: "Diamante"
+    min-level: 61
+    max-level: 80
+    color-start: "#34B0F3"
+    color-end: "#A8F4FF"
+    symbol: "\uE964"
+    ascension-cost: 350000.0
+    icon: "DIAMOND"
+  netherite:
+    name: "Netherite"
+    min-level: 81
+    max-level: 100
+    color-start: "#8A568C"
+    color-end: "#E088FF"
+    symbol: "\uE965"
+    ascension-cost: 1000000.0
+    icon: "NETHERITE_INGOT"
+
+# Recompensas al alcanzar niveles específicos (opcional, ampliable)
+level-rewards:
+  5:
+    - "eco give %player% 500"
+  10:
+    - "eco give %player% 1000"
+  15:
+    - "eco give %player% 1500"
+  20:
+    - "eco give %player% 2500"
+  21:
+    - "eco give %player% 3000"
+  41:
+    - "eco give %player% 10000"
+  61:
+    - "eco give %player% 25000"
+  81:
+    - "eco give %player% 50000"
+  100:
+    - "eco give %player% 250000"
+
+xp-sources:
+  custom-crops: 30
+  mining:
+    COAL_ORE: 15
+    DEEPSLATE_COAL_ORE: 15
+    COPPER_ORE: 15
+    DEEPSLATE_COPPER_ORE: 15
+    IRON_ORE: 25
+    DEEPSLATE_IRON_ORE: 25
+    GOLD_ORE: 35
+    DEEPSLATE_GOLD_ORE: 35
+    REDSTONE_ORE: 25
+    DEEPSLATE_REDSTONE_ORE: 25
+    LAPIS_ORE: 25
+    DEEPSLATE_LAPIS_ORE: 25
+    DIAMOND_ORE: 75
+    DEEPSLATE_DIAMOND_ORE: 75
+    EMERALD_ORE: 100
+    DEEPSLATE_EMERALD_ORE: 100
+    ANCIENT_DEBRIS: 200
+    STONE: 2
+    DEEPSLATE: 2
+  mobs:
+    ZOMBIE: 20
+    SKELETON: 20
+    SPIDER: 20
+    CAVE_SPIDER: 25
+    CREEPER: 30
+    ENDERMAN: 50
+    BLAZE: 40
+    WITHER_SKELETON: 60
+    WITHER: 500
+    ENDER_DRAGON: 1000
+
+messages:
+  prefix: "&8[&#FEEB00&lNivel&8] &r"
+  level-up: "&a¡Subiste al nivel &f%level% &7(%tier%&7)&a!"
+  ascension-ready: "&6&l¡ASCENSIÓN DISPONIBLE! &eHas llegado al tope de &f%tier%&e. Usa &a/nivel &epara ascender a &f%next_tier% &7(&a$%cost%&7)&e."
+  ascension-success: "&6❖ &f%player% &aha ascendido a la franja &f%tier% &7(Nivel %level%)&a! &6❖"
+  not-enough-money: "&cNecesitas &e$%cost% &cpara ascender a &f%next_tier%&c."
+  not-ready: "&cAún necesitas completar la XP del nivel %level% para ascender."
+  max-level: "&d&l¡Has alcanzado el Nivel Máximo 100 (Netherite)!"

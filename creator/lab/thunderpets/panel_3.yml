@@ -1,0 +1,85 @@
+title: Generated panel_3
+type: inventory
+rows: 6
+layout:
+  '10':
+  - item_iron_bars_10
+  '11':
+  - item_iron_bars_11
+  '12':
+  - item_iron_bars_12
+  '13':
+  - item_iron_bars_13
+  '14':
+  - item_iron_bars_14
+  '15':
+  - item_iron_bars_15
+  '16':
+  - item_iron_bars_16
+  '27':
+  - item_knowledge_book_27
+  '28':
+  - item_orange_stained_glass_pane_28
+  '29':
+  - item_orange_stained_glass_pane_29
+  '30':
+  - item_black_stained_glass_pane_30
+  '31':
+  - item_dark_oak_door_31
+  '32':
+  - item_black_stained_glass_pane_32
+  '33':
+  - item_orange_stained_glass_pane_33
+  '34':
+  - item_orange_stained_glass_pane_34
+  '35':
+  - item_hopper_35
+items:
+  item_iron_bars_10:
+    material: IRON_BARS
+    stack: 1
+  item_iron_bars_11:
+    material: IRON_BARS
+    stack: 1
+  item_iron_bars_12:
+    material: IRON_BARS
+    stack: 1
+  item_iron_bars_13:
+    material: IRON_BARS
+    stack: 1
+  item_iron_bars_14:
+    material: IRON_BARS
+    stack: 1
+  item_iron_bars_15:
+    material: IRON_BARS
+    stack: 1
+  item_iron_bars_16:
+    material: IRON_BARS
+    stack: 1
+  item_knowledge_book_27:
+    material: KNOWLEDGE_BOOK
+    stack: 1
+  item_orange_stained_glass_pane_28:
+    material: ORANGE_STAINED_GLASS_PANE
+    stack: 1
+  item_orange_stained_glass_pane_29:
+    material: ORANGE_STAINED_GLASS_PANE
+    stack: 1
+  item_black_stained_glass_pane_30:
+    material: BLACK_STAINED_GLASS_PANE
+    stack: 1
+  item_dark_oak_door_31:
+    material: DARK_OAK_DOOR
+    stack: 1
+  item_black_stained_glass_pane_32:
+    material: BLACK_STAINED_GLASS_PANE
+    stack: 1
+  item_orange_stained_glass_pane_33:
+    material: ORANGE_STAINED_GLASS_PANE
+    stack: 1
+  item_orange_stained_glass_pane_34:
+    material: ORANGE_STAINED_GLASS_PANE
+    stack: 1
+  item_hopper_35:
+    material: HOPPER
+    stack: 1

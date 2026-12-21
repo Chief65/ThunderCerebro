@@ -11,6 +11,16 @@ font_images:
     scale_ratio: 176
     y_position: -4
     symbol: "\uEF41"
+  lootbox_icon:
+    path: gui/lootbox_icon
+    scale_ratio: 14
+    y_position: 10
+    symbol: "\uEF42"
+  drops_vault_p2_bg:
+    path: gui/drops_vault_p2_bg
+    scale_ratio: 176
+    y_position: -4
+    symbol: "\uEF43"
 items:
   transparent_slot:
     display_name: " "
@@ -19,41 +29,18 @@ items:
       generate: true
       textures:
         - item/transparent_slot.png
-  drop_super:
-    display_name: "&#3CDB10&lThunderDrop Super"
+  count_one:
+    display_name: " "
     resource:
       material: PAPER
-      generate: true
-      textures:
-        - item/drop_super.png
-  drop_rara:
-    display_name: "&#1DC8FF&lThunderDrop Raro"
+      generate: false
+      model_path: item/count_one
+  count_zero:
+    display_name: " "
     resource:
       material: PAPER
-      generate: true
-      textures:
-        - item/drop_rara.png
-  drop_epica:
-    display_name: "&#732AE2&lThunderDrop Épico"
-    resource:
-      material: PAPER
-      generate: true
-      textures:
-        - item/drop_epica.png
-  drop_mitica:
-    display_name: "&#D02626&lThunderDrop Mítico"
-    resource:
-      material: PAPER
-      generate: true
-      textures:
-        - item/drop_mitica.png
-  drop_divina:
-    display_name: "&#EFFF00&lThunderDrop Divino"
-    resource:
-      material: PAPER
-      generate: true
-      textures:
-        - item/drop_divina.png
+      generate: false
+      model_path: item/count_zero
   drop_burst:
     display_name: "&e✦"
     resource:
@@ -61,21 +48,457 @@ items:
       generate: true
       textures:
         - item/drop_burst.png
+  big_drop_burst:
+    display_name: "&e✦"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_drop_burst
+  big_drop_burst_peak:
+    display_name: "&e✦"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_drop_burst_peak
+  lootbox_empty:
+    display_name: "&7Lootbox Vacía"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/lootbox_empty.png
+  big_lootbox_empty:
+    display_name: "&7Lootbox Vacía"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_lootbox_empty
+  drop_super:
+    display_name: "&#3CDB10&lLootbox Super"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/drop_super.png
+  lootbox_open_super:
+    display_name: "&#3CDB10&lLootbox Super"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/lootbox_open_super.png
   big_drop_super:
-    display_name: "&#3CDB10&lThunderDrop Estándar"
+    display_name: "&#3CDB10&lLootbox Super"
     resource:
       material: PAPER
       generate: false
       model_path: item/big_drop_super
+  big_drop_super_hit:
+    display_name: "&#3CDB10&lLootbox Super"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_drop_super_hit
+  big_drop_super_pop:
+    display_name: "&#3CDB10&lLootbox Super"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_drop_super_pop
+  big_lootbox_open_super:
+    display_name: "&#3CDB10&lLootbox Super"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_lootbox_open_super
+  big_lootbox_open_super_peak:
+    display_name: "&#3CDB10&lLootbox Super"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_lootbox_open_super_peak
+  lootbox_totem_super:
+    display_name: "&#3CDB10&lLootbox Super"
+    resource:
+      material: TOTEM_OF_UNDYING
+      generate: true
+      textures:
+        - item/lootbox_totem_super.png
+  drop_rara:
+    display_name: "&#1DC8FF&lLootbox Rara"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/drop_rara.png
+  lootbox_open_rara:
+    display_name: "&#1DC8FF&lLootbox Rara"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/lootbox_open_rara.png
+  big_drop_rara:
+    display_name: "&#1DC8FF&lLootbox Rara"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_drop_rara
+  big_drop_rara_hit:
+    display_name: "&#1DC8FF&lLootbox Rara"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_drop_rara_hit
+  big_drop_rara_pop:
+    display_name: "&#1DC8FF&lLootbox Rara"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_drop_rara_pop
+  big_lootbox_open_rara:
+    display_name: "&#1DC8FF&lLootbox Rara"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_lootbox_open_rara
+  big_lootbox_open_rara_peak:
+    display_name: "&#1DC8FF&lLootbox Rara"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_lootbox_open_rara_peak
+  lootbox_totem_rara:
+    display_name: "&#1DC8FF&lLootbox Rara"
+    resource:
+      material: TOTEM_OF_UNDYING
+      generate: true
+      textures:
+        - item/lootbox_totem_rara.png
+  drop_epica:
+    display_name: "&#732AE2&lLootbox Épica"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/drop_epica.png
+  lootbox_open_epica:
+    display_name: "&#732AE2&lLootbox Épica"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/lootbox_open_epica.png
   big_drop_epica:
-    display_name: "&#732AE2&lThunderDrop Épico+"
+    display_name: "&#732AE2&lLootbox Épica"
     resource:
       material: PAPER
       generate: false
       model_path: item/big_drop_epica
+  big_drop_epica_hit:
+    display_name: "&#732AE2&lLootbox Épica"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_drop_epica_hit
+  big_drop_epica_pop:
+    display_name: "&#732AE2&lLootbox Épica"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_drop_epica_pop
+  big_lootbox_open_epica:
+    display_name: "&#732AE2&lLootbox Épica"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_lootbox_open_epica
+  big_lootbox_open_epica_peak:
+    display_name: "&#732AE2&lLootbox Épica"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_lootbox_open_epica_peak
+  lootbox_totem_epica:
+    display_name: "&#732AE2&lLootbox Épica"
+    resource:
+      material: TOTEM_OF_UNDYING
+      generate: true
+      textures:
+        - item/lootbox_totem_epica.png
+  drop_mitica:
+    display_name: "&#D02626&lLootbox Mítica"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/drop_mitica.png
+  lootbox_open_mitica:
+    display_name: "&#D02626&lLootbox Mítica"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/lootbox_open_mitica.png
+  big_drop_mitica:
+    display_name: "&#D02626&lLootbox Mítica"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_drop_mitica
+  big_drop_mitica_hit:
+    display_name: "&#D02626&lLootbox Mítica"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_drop_mitica_hit
+  big_drop_mitica_pop:
+    display_name: "&#D02626&lLootbox Mítica"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_drop_mitica_pop
+  big_lootbox_open_mitica:
+    display_name: "&#D02626&lLootbox Mítica"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_lootbox_open_mitica
+  big_lootbox_open_mitica_peak:
+    display_name: "&#D02626&lLootbox Mítica"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_lootbox_open_mitica_peak
+  lootbox_totem_mitica:
+    display_name: "&#D02626&lLootbox Mítica"
+    resource:
+      material: TOTEM_OF_UNDYING
+      generate: true
+      textures:
+        - item/lootbox_totem_mitica.png
+  lootbox_totem_open_mitica:
+    display_name: "&#D02626&lLootbox Mítica"
+    resource:
+      material: TOTEM_OF_UNDYING
+      generate: true
+      textures:
+        - item/lootbox_totem_open_mitica.png
+  drop_divina:
+    display_name: "&#EFFF00&lLootbox Divina"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/drop_divina.png
+  lootbox_open_divina:
+    display_name: "&#EFFF00&lLootbox Divina"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/lootbox_open_divina.png
   big_drop_divina:
-    display_name: "&#EFFF00&lThunderDrop Divino"
+    display_name: "&#EFFF00&lLootbox Divina"
     resource:
       material: PAPER
       generate: false
       model_path: item/big_drop_divina
+  big_drop_divina_hit:
+    display_name: "&#EFFF00&lLootbox Divina"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_drop_divina_hit
+  big_drop_divina_pop:
+    display_name: "&#EFFF00&lLootbox Divina"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_drop_divina_pop
+  big_lootbox_open_divina:
+    display_name: "&#EFFF00&lLootbox Divina"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_lootbox_open_divina
+  big_lootbox_open_divina_peak:
+    display_name: "&#EFFF00&lLootbox Divina"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_lootbox_open_divina_peak
+  lootbox_totem_divina:
+    display_name: "&#EFFF00&lLootbox Divina"
+    resource:
+      material: TOTEM_OF_UNDYING
+      generate: true
+      textures:
+        - item/lootbox_totem_divina.png
+  lootbox_totem_open_divina:
+    display_name: "&#EFFF00&lLootbox Divina"
+    resource:
+      material: TOTEM_OF_UNDYING
+      generate: true
+      textures:
+        - item/lootbox_totem_open_divina.png
+  drop_boss_1:
+    display_name: "&#FF6A1A&lLootbox Jefes · Nv. I"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/drop_boss_1.png
+  lootbox_open_boss_1:
+    display_name: "&#FF6A1A&lLootbox Jefes · Nv. I"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/lootbox_open_boss_1.png
+  big_drop_boss_1:
+    display_name: "&#FF6A1A&lLootbox Jefes · Nv. I"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_drop_boss_1
+  big_drop_boss_1_hit:
+    display_name: "&#FF6A1A&lLootbox Jefes · Nv. I"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_drop_boss_1_hit
+  big_drop_boss_1_pop:
+    display_name: "&#FF6A1A&lLootbox Jefes · Nv. I"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_drop_boss_1_pop
+  big_lootbox_open_boss_1:
+    display_name: "&#FF6A1A&lLootbox Jefes · Nv. I"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_lootbox_open_boss_1
+  big_lootbox_open_boss_1_peak:
+    display_name: "&#FF6A1A&lLootbox Jefes · Nv. I"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_lootbox_open_boss_1_peak
+  lootbox_totem_boss_1:
+    display_name: "&#FF6A1A&lLootbox Jefes · Nv. I"
+    resource:
+      material: TOTEM_OF_UNDYING
+      generate: true
+      textures:
+        - item/lootbox_totem_boss_1.png
+  drop_boss_2:
+    display_name: "&#E61C5D&lLootbox Jefes · Nv. II"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/drop_boss_2.png
+  lootbox_open_boss_2:
+    display_name: "&#E61C5D&lLootbox Jefes · Nv. II"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/lootbox_open_boss_2.png
+  big_drop_boss_2:
+    display_name: "&#E61C5D&lLootbox Jefes · Nv. II"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_drop_boss_2
+  big_drop_boss_2_hit:
+    display_name: "&#E61C5D&lLootbox Jefes · Nv. II"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_drop_boss_2_hit
+  big_drop_boss_2_pop:
+    display_name: "&#E61C5D&lLootbox Jefes · Nv. II"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_drop_boss_2_pop
+  big_lootbox_open_boss_2:
+    display_name: "&#E61C5D&lLootbox Jefes · Nv. II"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_lootbox_open_boss_2
+  big_lootbox_open_boss_2_peak:
+    display_name: "&#E61C5D&lLootbox Jefes · Nv. II"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_lootbox_open_boss_2_peak
+  lootbox_totem_boss_2:
+    display_name: "&#E61C5D&lLootbox Jefes · Nv. II"
+    resource:
+      material: TOTEM_OF_UNDYING
+      generate: true
+      textures:
+        - item/lootbox_totem_boss_2.png
+  drop_boss_3:
+    display_name: "&#FFB800&lLootbox Jefes · Nv. III"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/drop_boss_3.png
+  lootbox_open_boss_3:
+    display_name: "&#FFB800&lLootbox Jefes · Nv. III"
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/lootbox_open_boss_3.png
+  big_drop_boss_3:
+    display_name: "&#FFB800&lLootbox Jefes · Nv. III"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_drop_boss_3
+  big_drop_boss_3_hit:
+    display_name: "&#FFB800&lLootbox Jefes · Nv. III"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_drop_boss_3_hit
+  big_drop_boss_3_pop:
+    display_name: "&#FFB800&lLootbox Jefes · Nv. III"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_drop_boss_3_pop
+  big_lootbox_open_boss_3:
+    display_name: "&#FFB800&lLootbox Jefes · Nv. III"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_lootbox_open_boss_3
+  big_lootbox_open_boss_3_peak:
+    display_name: "&#FFB800&lLootbox Jefes · Nv. III"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/big_lootbox_open_boss_3_peak
+  lootbox_totem_boss_3:
+    display_name: "&#FFB800&lLootbox Jefes · Nv. III"
+    resource:
+      material: TOTEM_OF_UNDYING
+      generate: true
+      textures:
+        - item/lootbox_totem_boss_3.png
+  lootbox_totem_open_boss_3:
+    display_name: "&#FFB800&lLootbox Jefes · Nv. III"
+    resource:
+      material: TOTEM_OF_UNDYING
+      generate: true
+      textures:
+        - item/lootbox_totem_open_boss_3.png

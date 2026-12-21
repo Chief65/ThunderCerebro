@@ -1,0 +1,29 @@
+# Configuracion de ThunderChat (Paper 1.21.11 / MiniMessage)
+
+# Prefix de los comandos del plugin.
+# Amarillo custom (#FEEB00) con sombra custom cromatica (#00E5FF -> #55AAFF -> #CC44FF -> #FF2E93)
+command-prefix: "<bold><#FEEB00><shadow:#00E5FFFF>Thu</shadow><shadow:#55AAFFFF>nd</shadow><shadow:#CC44FFFF>er</shadow><shadow:#FF2E93FF>MC:</shadow></#FEEB00></bold> "
+
+# Formato del chat en MiniMessage.
+# Placeholders disponibles:
+#   <prefix>       - Prefix de Vault (si esta instalado)
+#   <suffix>       - Suffix de Vault (si esta instalado)
+#   <player_head>  - Cabeza 2D del jugador en el chat (ObjectContents.playerHead)
+#   <name>         - Nombre del jugador
+#   <displayname>  - DisplayName del jugador
+#   <message>      - Mensaje del jugador
+chat-format: "%thunderlevels_formatted_mm% <prefix><player_head> <white><name></white> <dark_gray>»</dark_gray> <gray><message></gray>"
+
+# Si esta en true, intenta resolver placeholders de PlaceholderAPI en el chat-format (requiere PlaceholderAPI).
+use-placeholderapi: true
+
+# Si esta en true, el prefijo de Vault con codigos legacy (&a, &#FEEB00) se convierte automaticamente a Adventure.
+parse-legacy-vault-prefix: true
+
+messages:
+  no-permission: "<red>No tienes permiso para ejecutar este comando.</red>"
+  reloaded: "<green>Configuracion recargada correctamente.</green>"
+  help-header: "<gray>Comandos disponibles:</gray>"
+  help-reload: "<#FEEB00>/tc reload</#FEEB00> <dark_gray>-</dark_gray> <gray>Recarga config.yml</gray>"
+  help-test: "<#FEEB00>/tc test [texto]</#FEEB00> <dark_gray>-</dark_gray> <gray>Muestra una vista previa del prefix y tu cabeza</gray>"
+  test-preview: "<gray>Vista previa del chat:</gray>"

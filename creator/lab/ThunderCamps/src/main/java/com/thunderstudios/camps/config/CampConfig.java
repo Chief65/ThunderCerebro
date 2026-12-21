@@ -248,13 +248,14 @@ public class CampConfig {
             int min = getInt(map, "min", 1);
             int max = getInt(map, "max", min);
             double chance = getDouble(map, "chance", 1.0);
+            double decay = getDouble(map, "weighted-decay", 1.0);
             String command = map.containsKey("command") ? String.valueOf(map.get("command")) : null;
 
             if (map.containsKey("itemedit")) {
                 String ieId = String.valueOf(map.get("itemedit"));
                 ItemStack ieStack = getItemEditStack(ieId);
                 if (ieStack != null) {
-                    outItems.add(new RewardEntry(ieStack, min, max, chance, ieId, command));
+                    outItems.add(new RewardEntry(ieStack, min, max, chance, ieId, command, decay));
                 } else {
                     plugin.getLogger().warning("[ThunderCamps] ItemEdit ID no encontrado en server-database.yml: " + ieId);
                 }
@@ -262,7 +263,7 @@ public class CampConfig {
             }
 
             if (map.containsKey("itemstack") && map.get("itemstack") instanceof ItemStack stack) {
-                outItems.add(new RewardEntry(stack, min, max, chance, null, command));
+                outItems.add(new RewardEntry(stack, min, max, chance, null, command, decay));
                 continue;
             }
 
@@ -270,14 +271,21 @@ public class CampConfig {
                 Material mat = Material.matchMaterial(String.valueOf(map.get("material")).toUpperCase());
                 if (mat != null && mat != Material.AIR) {
                     ItemStack stack = new ItemStack(mat, 1);
-                    if (map.containsKey("name")) {
-                        ItemMeta meta = stack.getItemMeta();
-                        if (meta != null) {
+                    ItemMeta meta = stack.getItemMeta();
+                    if (meta != null) {
+                        if (map.containsKey("name")) {
                             meta.displayName(TextUtil.legacy(String.valueOf(map.get("name"))));
-                            stack.setItemMeta(meta);
                         }
+                        if (map.get("lore") instanceof List<?> rawLore) {
+                            List<net.kyori.adventure.text.Component> loreComp = new ArrayList<>();
+                            for (Object line : rawLore) {
+                                loreComp.add(TextUtil.legacy(String.valueOf(line)));
+                            }
+                            meta.lore(loreComp);
+                        }
+                        stack.setItemMeta(meta);
                     }
-                    outItems.add(new RewardEntry(stack, min, max, chance, null, command));
+                    outItems.add(new RewardEntry(stack, min, max, chance, null, command, decay));
                 }
             }
         }

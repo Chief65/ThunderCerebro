@@ -1,0 +1,11 @@
+info:
+  namespace: cubees
+items:
+  cubees-icon-frosty:
+    display_name: "&e"
+    resource:
+      material: GOLDEN_HORSE_ARMOR
+      generate: true
+      textures:
+      - cuboss_cubees/cubee-frosty
+      model_id: 7191272

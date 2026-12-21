@@ -6,7 +6,9 @@ import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Gestiona la configuración global, los presets ambientales, los hologramas virtuales bicapa y sonidos.
@@ -56,11 +58,6 @@ public class ConfigManager {
     private double subtitleHeightOffset = 2.02;
     private double subtitleScale = 1.0;
 
-    // Action Bar al apuntar
-    private boolean hoverActionBarEnabled = true;
-    private String defaultDescription = "&fNpc clickeable";
-    private String hoverActionBarText = "&fNpc clickeable";
-
     // Sonidos
     private boolean ambientSoundEnabled = true;
     private String ambientSoundName = "ENTITY_VILLAGER_AMBIENT";
@@ -77,8 +74,8 @@ public class ConfigManager {
     private final Map<String, NpcAnimationProfile> npcProfiles = new HashMap<>();
     private final Map<String, String> npcCustomDisplayNames = new HashMap<>();
     private final Map<String, String> npcCustomSubtitles = new HashMap<>();
-    private final Map<String, String> npcDescriptions = new HashMap<>();
     private final Map<String, String> npcTitleItems = new HashMap<>();
+    private final Set<String> npcHiddenTags = new HashSet<>();
 
     public ConfigManager(JavaPlugin plugin) {
         this.plugin = plugin;
@@ -181,15 +178,6 @@ public class ConfigManager {
             }
         }
 
-        // Action Bar al apuntar
-        ConfigurationSection bar = config.getConfigurationSection("hover-action-bar");
-        if (bar != null) {
-            this.hoverActionBarEnabled = bar.getBoolean("enabled", true);
-            this.defaultDescription = bar.getString("default-description", "&fNpc clickeable");
-            String rawText = bar.getString("text", "&fNpc clickeable");
-            this.hoverActionBarText = (rawText != null) ? rawText : "&fNpc clickeable";
-        }
-
         // Sonidos
         ConfigurationSection snd = config.getConfigurationSection("sounds");
         if (snd != null) {
@@ -214,8 +202,8 @@ public class ConfigManager {
         this.npcProfiles.clear();
         this.npcCustomDisplayNames.clear();
         this.npcCustomSubtitles.clear();
-        this.npcDescriptions.clear();
         this.npcTitleItems.clear();
+        this.npcHiddenTags.clear();
 
         ConfigurationSection npcsSection = config.getConfigurationSection("npcs");
         if (npcsSection != null) {
@@ -240,11 +228,11 @@ public class ConfigManager {
                     if (npcSec.contains("subtitle")) {
                         this.npcCustomSubtitles.put(key.toLowerCase(), npcSec.getString("subtitle"));
                     }
-                    if (npcSec.contains("description")) {
-                        this.npcDescriptions.put(key.toLowerCase(), npcSec.getString("description"));
-                    }
                     if (npcSec.contains("title-item")) {
                         this.npcTitleItems.put(key.toLowerCase(), npcSec.getString("title-item"));
+                    }
+                    if (npcSec.getBoolean("hide-displayname", false)) {
+                        this.npcHiddenTags.add(key.toLowerCase());
                     }
                 }
             }
@@ -301,15 +289,10 @@ public class ConfigManager {
         config.set("display-names.bedrock-adaptation.particles", bedrockParticlesEnabled);
         config.set("display-names.bedrock-adaptation.hover-sound", bedrockHoverSoundEnabled);
 
-        // Guardar action bar
-        config.set("hover-action-bar.enabled", hoverActionBarEnabled);
-        config.set("hover-action-bar.default-description", defaultDescription);
-        config.set("hover-action-bar.text", hoverActionBarText);
+        // Eliminar cualquier rastro legacy de hover-action-bar
+        config.set("hover-action-bar", null);
 
-        // Guardar descripciones y title-items
-        for (Map.Entry<String, String> entry : npcDescriptions.entrySet()) {
-            config.set("npcs." + entry.getKey() + ".description", entry.getValue());
-        }
+        // Guardar title-items
         for (Map.Entry<String, String> entry : npcTitleItems.entrySet()) {
             config.set("npcs." + entry.getKey() + ".title-item", entry.getValue());
         }
@@ -472,14 +455,6 @@ public class ConfigManager {
         return subtitleScale;
     }
 
-    public boolean isHoverActionBarEnabled() {
-        return hoverActionBarEnabled;
-    }
-
-    public String getHoverActionBarText() {
-        return hoverActionBarText;
-    }
-
     public boolean isAmbientSoundEnabled() {
         return ambientSoundEnabled;
     }
@@ -516,50 +491,6 @@ public class ConfigManager {
         return clickSoundPitch;
     }
 
-    public String getDefaultDescription() {
-        return defaultDescription;
-    }
-
-    public void setDefaultDescription(String defaultDescription) {
-        this.defaultDescription = defaultDescription;
-        save();
-    }
-
-    public Map<String, String> getNpcDescriptions() {
-        return java.util.Collections.unmodifiableMap(npcDescriptions);
-    }
-
-    public String getNpcDescription(String npcNameOrId) {
-        if (npcNameOrId == null) return null;
-        return npcDescriptions.get(npcNameOrId.toLowerCase());
-    }
-
-    public String getEffectiveDescription(String npcNameOrId) {
-        String custom = getNpcDescription(npcNameOrId);
-        if (custom != null && !custom.trim().isEmpty()) {
-            return custom;
-        }
-        return defaultDescription;
-    }
-
-    public void setNpcDescription(String npcNameOrId, String description) {
-        if (npcNameOrId == null) return;
-        String key = npcNameOrId.toLowerCase();
-        npcDescriptions.put(key, description);
-        FileConfiguration config = plugin.getConfig();
-        config.set("npcs." + key + ".description", description);
-        plugin.saveConfig();
-    }
-
-    public void removeNpcDescription(String npcNameOrId) {
-        if (npcNameOrId == null) return;
-        String key = npcNameOrId.toLowerCase();
-        npcDescriptions.remove(key);
-        FileConfiguration config = plugin.getConfig();
-        config.set("npcs." + key + ".description", null);
-        plugin.saveConfig();
-    }
-
     public double getTitleItemHeightOffset() {
         return titleItemHeightOffset;
     }
@@ -592,6 +523,24 @@ public class ConfigManager {
         npcTitleItems.remove(key);
         FileConfiguration config = plugin.getConfig();
         config.set("npcs." + key + ".title-item", null);
+        plugin.saveConfig();
+    }
+
+    public boolean isHideDisplayName(String npcNameOrId) {
+        if (npcNameOrId == null) return false;
+        return npcHiddenTags.contains(npcNameOrId.toLowerCase());
+    }
+
+    public void setHideDisplayName(String npcNameOrId, boolean hide) {
+        if (npcNameOrId == null) return;
+        String key = npcNameOrId.toLowerCase();
+        if (hide) {
+            npcHiddenTags.add(key);
+        } else {
+            npcHiddenTags.remove(key);
+        }
+        FileConfiguration config = plugin.getConfig();
+        config.set("npcs." + key + ".hide-displayname", hide ? true : null);
         plugin.saveConfig();
     }
 

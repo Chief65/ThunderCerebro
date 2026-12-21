@@ -144,24 +144,46 @@ waves:
 default-rewards:
   title: "&6✦ Botín del Campamento ✦"
   items:
-    - material: DIAMOND
-      min: 2
-      max: 5
-      chance: 0.85
-    - material: EMERALD
-      min: 4
-      max: 10
-      chance: 0.90
-    - material: GOLD_INGOT
-      min: 6
-      max: 14
-      chance: 0.95
-    - material: GOLDEN_APPLE
-      min: 1
-      max: 3
-      chance: 0.65
-    - material: EXPERIENCE_BOTTLE
-      min: 8
+    - itemedit: fragmentoboss
+      min: 3
       max: 16
-      chance: 0.80
+      chance: 1.0
+      weighted-decay: 0.80
+    - itemedit: esenciadeboss
+      min: 1
+      max: 6
+      chance: 0.75
+      weighted-decay: 0.65
+    - material: LIGHT_BLUE_CANDLE
+      name: "&#00D4FF✦ Llave Rara ✦"
+      lore:
+        - "&7Haz clic para reclamar"
+        - "&b1x Llave Rara"
+      command: "excellentcrates key give %player% rara %amount%"
+      min: 1
+      max: 1
+      chance: 0.35
+    - material: TOTEM_OF_UNDYING
+      min: 1
+      max: 2
+      chance: 0.40
+      weighted-decay: 0.40
+    - material: DRAGON_BREATH
+      name: "&#FF6A00🎃 &6&lBooster de Fragmentos &#FF8C00x2 &8(&7Personal 1h&8)"
+      lore:
+        - "&7Haz clic para reclamar"
+        - "&eMultiplicador personal x2 (1h)"
+      command: "halloween givebooster %player% personal_x2 %amount%"
+      min: 1
+      max: 1
+      chance: 0.04
+    - material: DRAGON_BREATH
+      name: "&#FF6A00🎃 &6&lBooster de Fragmentos &#FF6A00&lx3 &8(&7Personal 1h&8)"
+      lore:
+        - "&7Haz clic para reclamar"
+        - "&6Multiplicador personal x3 (1h)"
+      command: "halloween givebooster %player% personal_x3 %amount%"
+      min: 1
+      max: 1
+      chance: 0.015
   commands: []

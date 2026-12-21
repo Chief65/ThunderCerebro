@@ -30,21 +30,8 @@ public class RaidBossListener implements Listener {
 
     @EventHandler(priority = EventPriority.LOWEST)
     public void onCommandPreprocess(PlayerCommandPreprocessEvent event) {
-        Player player = event.getPlayer();
-        if (!player.hasPermission("thunderraidboss.admin") && !player.isOp()) return;
-
-        String raw = event.getMessage().trim().toLowerCase(Locale.ROOT);
-        if (raw.equals("//pos 1") || raw.equals("/pos 1")) {
-            event.setCancelled(true);
-            manager.setPos1(player, null);
-        } else if (raw.equals("//pos1")) {
-            manager.setPos1(player, null);
-        } else if (raw.equals("//pos 2") || raw.equals("/pos 2")) {
-            event.setCancelled(true);
-            manager.setPos2(player, null);
-        } else if (raw.equals("//pos2")) {
-            manager.setPos2(player, null);
-        }
+        // No interceptar //pos1 ni //pos2 de WorldEdit para evitar sobrescribir la arena del Boss accidentalmente.
+        // Usar /raidboss pos1, /raidboss pos2, /raidboss setboss o el cetro (/raidboss wand).
     }
 
     @EventHandler

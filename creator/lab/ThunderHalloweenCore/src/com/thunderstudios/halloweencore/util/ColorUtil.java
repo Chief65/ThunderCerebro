@@ -114,4 +114,51 @@ public final class ColorUtil {
         }
         return out.toString();
     }
+
+    public record HoloStyle(String text, float scale, int backgroundAlpha, boolean shadow) {}
+
+    /**
+     * Parsea etiquetas estilo ThunderMC (!scale:1.5, !fondo, !fondo:160, !sombra, !nosombra)
+     * en una lista de líneas de holograma, devolviendo el texto limpio y los atributos resultantes.
+     */
+    public static HoloStyle parseHoloTags(List<String> lines, float defaultScale, int defaultAlpha, boolean defaultShadow) {
+        float scale = defaultScale;
+        int alpha = Math.max(0, Math.min(255, defaultAlpha));
+        boolean shadow = defaultShadow;
+        List<String> cleaned = new ArrayList<>(lines.size());
+
+        for (String raw : lines) {
+            if (raw == null) {
+                cleaned.add("");
+                continue;
+            }
+            String line = raw;
+            java.util.regex.Matcher sm = java.util.regex.Pattern.compile("(?i)!scale:([0-9]+(?:\\.[0-9]+)?)").matcher(line);
+            if (sm.find()) {
+                try {
+                    scale = Math.max(0.1f, Float.parseFloat(sm.group(1)));
+                } catch (NumberFormatException ignored) {}
+                line = sm.replaceAll("");
+            }
+            java.util.regex.Matcher fm = java.util.regex.Pattern.compile("(?i)!fondo:([0-9]+)").matcher(line);
+            if (fm.find()) {
+                try {
+                    alpha = Math.max(0, Math.min(255, Integer.parseInt(fm.group(1))));
+                } catch (NumberFormatException ignored) {}
+                line = fm.replaceAll("");
+            } else if (line.toLowerCase(java.util.Locale.ROOT).contains("!fondo")) {
+                alpha = 160;
+                line = line.replaceAll("(?i)!fondo", "");
+            }
+            if (line.toLowerCase(java.util.Locale.ROOT).contains("!nosombra")) {
+                shadow = false;
+                line = line.replaceAll("(?i)!nosombra", "");
+            } else if (line.toLowerCase(java.util.Locale.ROOT).contains("!sombra")) {
+                shadow = true;
+                line = line.replaceAll("(?i)!sombra", "");
+            }
+            cleaned.add(line.trim());
+        }
+        return new HoloStyle(String.join("\n", cleaned), scale, alpha, shadow);
+    }
 }

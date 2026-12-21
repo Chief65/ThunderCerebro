@@ -3,6 +3,7 @@ package com.thundermc.drops.command;
 import com.thundermc.drops.ThunderDropsPlugin;
 import com.thundermc.drops.manager.DropManager;
 import com.thundermc.drops.model.DropRarity;
+import com.thundermc.drops.model.DropTier;
 import com.thundermc.drops.model.PlayerDropData;
 import com.thundermc.drops.util.TextUtil;
 import org.bukkit.Bukkit;
@@ -22,6 +23,8 @@ import java.util.Map;
 
 public class DropsCommand implements CommandExecutor, TabCompleter {
 
+    private static final List<String> TIER_SUGGESTIONS = List.of("super", "rara", "epica", "mitica", "divina", "jefes");
+
     private final ThunderDropsPlugin plugin;
 
     public DropsCommand(ThunderDropsPlugin plugin) {
@@ -31,7 +34,7 @@ public class DropsCommand implements CommandExecutor, TabCompleter {
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         String name = command.getName().toLowerCase(Locale.ROOT);
-        if (name.equals("drops")) {
+        if (name.equals("lootbox") || name.equals("drops")) {
             return handlePlayer(sender, args);
         }
         return handleAdmin(sender, args);
@@ -39,25 +42,28 @@ public class DropsCommand implements CommandExecutor, TabCompleter {
 
     private boolean handlePlayer(CommandSender sender, String[] args) {
         if (!(sender instanceof Player player)) {
-            sender.sendMessage("Solo jugadores pueden abrir ThunderDrops.");
+            sender.sendMessage("Solo jugadores pueden abrir Lootboxes.");
             return true;
         }
         if (args.length == 0) {
-            plugin.getDropsGui().openVault(player);
+            plugin.getDropsGui().openVault(player, 1);
             return true;
         }
         String sub = args[0].toLowerCase(Locale.ROOT);
         switch (sub) {
-            case "abrir", "open" -> plugin.getCeremonyManager().startFromVault(player);
-            case "odds", "premios", "probabilidades" -> plugin.getDropsGui().openOdds(player, DropRarity.SUPER);
-            case "modo", "mode" -> {
-                PlayerDropData data = plugin.getDropManager().getPlayerData(player.getUniqueId());
-                boolean next = !data.isFastGuiMode();
-                data.setFastGuiMode(next);
-                player.sendMessage(TextUtil.legacy(plugin.getDropManager().getPrefix()
-                        + "&7Modo de apertura cambiado a: " + (next ? "&eRápido (GUI)" : "&aCeremonia 3D Interactiva")));
+            case "abrir", "open" -> {
+                if (args.length >= 2) {
+                    DropTier tier = DropTier.fromId(args[1]);
+                    if (tier != null) {
+                        plugin.getCeremonyManager().startFromVault(player, tier);
+                        return true;
+                    }
+                }
+                plugin.getCeremonyManager().startAnyFromVault(player);
             }
-            default -> plugin.getDropsGui().openVault(player);
+            case "odds", "premios", "probabilidades" -> plugin.getDropsGui().openOdds(player, DropRarity.SUPER, 1);
+            case "2", "p2", "jefes" -> plugin.getDropsGui().openVault(player, 2);
+            default -> plugin.getDropsGui().openVault(player, 1);
         }
         return true;
     }
@@ -69,7 +75,7 @@ public class DropsCommand implements CommandExecutor, TabCompleter {
         }
         DropManager dm = plugin.getDropManager();
         if (args.length == 0) {
-            sender.sendMessage(TextUtil.legacy(dm.getPrefix() + "&eUso: /td <give|giveall|open|item|stats|reload>"));
+            sender.sendMessage(TextUtil.legacy(dm.getPrefix() + "&eUso: /lbadmin <give|giveall|open|item|stats|reload>"));
             return true;
         }
 
@@ -77,15 +83,14 @@ public class DropsCommand implements CommandExecutor, TabCompleter {
         switch (sub) {
             case "reload" -> {
                 dm.loadConfig();
-                sender.sendMessage(TextUtil.legacy(dm.getPrefix() + "&aThunderDrops recargado correctamente."));
+                sender.sendMessage(TextUtil.legacy(dm.getPrefix() + "&aLootbox recargado correctamente."));
             }
             case "give" -> {
-                // Formas válidas:
-                // /td give <jugador> <cantidad>                   -> guarda ThunderDrops estándar en Bóveda
-                // /td give <jugador> <super|rara|epica|mitica|divina> [cantidad]
-                //   -> si es super: guarda en Bóveda; si es rara/epica/mitica/divina: apertura inmediata (no guardable!)
+                // Todas las calidades y Jefes son acumulables en la Bóveda:
+                // /lbadmin give <jugador> <cantidad> -> Super
+                // /lbadmin give <jugador> <super|rara|epica|mitica|divina|jefes> [cantidad]
                 if (args.length < 2) {
-                    sender.sendMessage(TextUtil.legacy("&cUso: /td give <jugador> <cantidad|rareza> [cantidad]"));
+                    sender.sendMessage(TextUtil.legacy("&cUso: /lbadmin give <jugador> <super|rara|epica|mitica|divina|jefes|cantidad> [cantidad]"));
                     return true;
                 }
                 Player target = Bukkit.getPlayerExact(args[1]);
@@ -94,15 +99,14 @@ public class DropsCommand implements CommandExecutor, TabCompleter {
                     return true;
                 }
 
-                DropRarity rar = args.length >= 3 ? parseRarityAlias(args[2]) : DropRarity.SUPER;
+                DropTier tier = args.length >= 3 ? DropTier.fromId(args[2]) : DropTier.SUPER;
                 int amt = 1;
-                if (args.length >= 3 && rar == null) {
-                    // args[2] es cantidad numérica directa para ThunderDrop estándar
+                if (args.length >= 3 && tier == null) {
                     try {
                         amt = Integer.parseInt(args[2]);
-                        rar = DropRarity.SUPER;
+                        tier = DropTier.SUPER;
                     } catch (NumberFormatException e) {
-                        sender.sendMessage(TextUtil.legacy("&cValor inválido: " + args[2] + ". Usa cantidad o super|rara|epica|mitica|divina."));
+                        sender.sendMessage(TextUtil.legacy("&cValor inválido: " + args[2] + ". Usa cantidad o super|rara|epica|mitica|divina|jefes."));
                         return true;
                     }
                 } else if (args.length >= 4) {
@@ -119,30 +123,30 @@ public class DropsCommand implements CommandExecutor, TabCompleter {
                     return true;
                 }
 
-                if (rar == DropRarity.SUPER) {
-                    dm.giveStandardDrops(target, amt, true);
-                    sender.sendMessage(TextUtil.legacy(dm.getPrefix() + "&aEntregados &f+" + amt + " ThunderDrop(s) &aa la Bóveda de &e" + target.getName()));
-                } else {
-                    int cap = Math.min(amt, 10);
-                    for (int i = 0; i < cap; i++) {
-                        plugin.getCeremonyManager().startImmediate(target, rar);
-                    }
-                    sender.sendMessage(TextUtil.legacy(dm.getPrefix() + "&aIniciada apertura inmediata de &f" + cap + "x " + rar.getLegacyColor() + "ThunderDrop " + rar.getDisplayName() + " &apara &e" + target.getName()));
-                }
+                dm.giveDrops(target, tier, amt, true);
+                sender.sendMessage(TextUtil.legacy(dm.getPrefix() + "&aEntregadas &f+" + amt + " "
+                        + tier.getColor() + tier.getDisplayName() + " &aa la Bóveda de &e" + target.getName()));
             }
             case "giveall" -> {
                 if (args.length < 2) {
-                    sender.sendMessage(TextUtil.legacy("&cUso: /td giveall <cantidad|rara|epica|mitica|divina>"));
+                    sender.sendMessage(TextUtil.legacy("&cUso: /lbadmin giveall <super|rara|epica|mitica|divina|jefes|cantidad> [cantidad]"));
                     return true;
                 }
-                DropRarity rar = parseRarityAlias(args[1]);
+                DropTier tier = DropTier.fromId(args[1]);
                 int amt = 1;
-                if (rar == null) {
+                if (tier == null) {
                     try {
                         amt = Integer.parseInt(args[1]);
-                        rar = DropRarity.SUPER;
+                        tier = DropTier.SUPER;
                     } catch (NumberFormatException e) {
                         sender.sendMessage(TextUtil.legacy("&cValor inválido: " + args[1]));
+                        return true;
+                    }
+                } else if (args.length >= 3) {
+                    try {
+                        amt = Integer.parseInt(args[2]);
+                    } catch (NumberFormatException e) {
+                        sender.sendMessage(TextUtil.legacy("&cCantidad inválida: " + args[2]));
                         return true;
                     }
                 }
@@ -152,18 +156,15 @@ public class DropsCommand implements CommandExecutor, TabCompleter {
                 }
                 int count = 0;
                 for (Player p : Bukkit.getOnlinePlayers()) {
-                    if (rar == DropRarity.SUPER) {
-                        dm.giveStandardDrops(p, amt, true);
-                    } else {
-                        plugin.getCeremonyManager().startImmediate(p, rar);
-                    }
+                    dm.giveDrops(p, tier, amt, true);
                     count++;
                 }
-                sender.sendMessage(TextUtil.legacy(dm.getPrefix() + "&aDrop Party enviada a &e" + count + " jugadores &8(" + rar.getLegacyColor() + rar.getDisplayName() + " x" + amt + "&8)"));
+                sender.sendMessage(TextUtil.legacy(dm.getPrefix() + "&aLootbox Party enviada a &e" + count
+                        + " jugadores &8(" + tier.getColor() + tier.getDisplayName() + " x" + amt + "&8)"));
             }
             case "open" -> {
                 if (args.length < 2) {
-                    sender.sendMessage(TextUtil.legacy("&cUso: /td open <jugador> [super|rara|epica|mitica|divina]"));
+                    sender.sendMessage(TextUtil.legacy("&cUso: /lbadmin open <jugador> [super|rara|epica|mitica|divina|jefes]"));
                     return true;
                 }
                 Player target = Bukkit.getPlayerExact(args[1]);
@@ -171,17 +172,18 @@ public class DropsCommand implements CommandExecutor, TabCompleter {
                     sender.sendMessage(TextUtil.legacy("&cJugador no encontrado en línea."));
                     return true;
                 }
-                DropRarity rar = args.length >= 3 ? parseRarityAlias(args[2]) : DropRarity.SUPER;
-                if (rar == null) {
-                    sender.sendMessage(TextUtil.legacy("&cRareza inválida. Usa: super, rara, epica, mitica o divina."));
+                DropTier tier = args.length >= 3 ? DropTier.fromId(args[2]) : DropTier.SUPER;
+                if (tier == null) {
+                    sender.sendMessage(TextUtil.legacy("&cTipo inválido. Usa: super, rara, epica, mitica, divina o jefes."));
                     return true;
                 }
-                plugin.getCeremonyManager().startImmediate(target, rar);
-                sender.sendMessage(TextUtil.legacy(dm.getPrefix() + "&aApertura inmediata " + rar.getLegacyColor() + rar.getDisplayName() + " &ainiciada para &e" + target.getName()));
+                plugin.getCeremonyManager().startImmediate(target, tier);
+                sender.sendMessage(TextUtil.legacy(dm.getPrefix() + "&aApertura inmediata " + tier.getColor()
+                        + tier.getDisplayName() + " &ainiciada para &e" + target.getName()));
             }
             case "item" -> {
                 if (args.length < 2) {
-                    sender.sendMessage(TextUtil.legacy("&cUso: /td item <jugador> [super|rara|epica|mitica|divina] [cantidad]"));
+                    sender.sendMessage(TextUtil.legacy("&cUso: /lbadmin item <jugador> [super|rara|epica|mitica|divina|jefes] [cantidad]"));
                     return true;
                 }
                 Player target = Bukkit.getPlayerExact(args[1]);
@@ -189,14 +191,14 @@ public class DropsCommand implements CommandExecutor, TabCompleter {
                     sender.sendMessage(TextUtil.legacy("&cJugador no encontrado en línea."));
                     return true;
                 }
-                DropRarity rar = args.length >= 3 ? parseRarityAlias(args[2]) : DropRarity.SUPER;
+                DropTier tier = args.length >= 3 ? DropTier.fromId(args[2]) : DropTier.SUPER;
                 int amt = 1;
-                if (args.length >= 3 && rar == null) {
+                if (args.length >= 3 && tier == null) {
                     try {
                         amt = Math.max(1, Math.min(64, Integer.parseInt(args[2])));
-                        rar = DropRarity.SUPER;
+                        tier = DropTier.SUPER;
                     } catch (NumberFormatException e) {
-                        sender.sendMessage(TextUtil.legacy("&cRareza o cantidad inválida: " + args[2]));
+                        sender.sendMessage(TextUtil.legacy("&cTipo o cantidad inválida: " + args[2]));
                         return true;
                     }
                 } else if (args.length >= 4) {
@@ -207,16 +209,17 @@ public class DropsCommand implements CommandExecutor, TabCompleter {
                         return true;
                     }
                 }
-                ItemStack orb = dm.createPhysicalDropItem(rar, amt);
-                Map<Integer, ItemStack> overflow = target.getInventory().addItem(orb);
+                ItemStack chest = dm.createPhysicalDropItem(tier, amt);
+                Map<Integer, ItemStack> overflow = target.getInventory().addItem(chest);
                 for (ItemStack extra : overflow.values()) {
                     target.getWorld().dropItemNaturally(target.getLocation(), extra);
                 }
-                sender.sendMessage(TextUtil.legacy(dm.getPrefix() + "&aEntregado orbe físico " + rar.getLegacyColor() + rar.getDisplayName() + " x" + amt + " &aa &e" + target.getName()));
+                sender.sendMessage(TextUtil.legacy(dm.getPrefix() + "&aEntregada " + tier.getColor()
+                        + tier.getDisplayName() + " &afísica x" + amt + " a &e" + target.getName()));
             }
             case "stats" -> {
                 if (args.length < 2) {
-                    sender.sendMessage(TextUtil.legacy("&cUso: /td stats <jugador>"));
+                    sender.sendMessage(TextUtil.legacy("&cUso: /lbadmin stats <jugador>"));
                     return true;
                 }
                 Player target = Bukkit.getPlayerExact(args[1]);
@@ -226,36 +229,33 @@ public class DropsCommand implements CommandExecutor, TabCompleter {
                 }
                 PlayerDropData d = dm.getPlayerData(target.getUniqueId());
                 sender.sendMessage(TextUtil.legacy(dm.getPrefix() + "&e" + target.getName()
-                        + " &8| &7Bóveda: &#3CDB10" + d.getStandardCount()
-                        + " &8| &7Abiertos: &f" + d.getTotalOpened()
+                        + " &8| &7Bóveda: &#3CDB10S:" + d.getSuperCount()
+                        + " &#1DC8FFR:" + d.getRaraCount()
+                        + " &#732AE2E:" + d.getEpicCount()
+                        + " &#D02626M:" + d.getMiticaCount()
+                        + " &#EFFF00D:" + d.getDivineCount()
+                        + " &#FF6A1AJ:" + d.getJefesCount()
+                        + " &8| &7Abiertas: &f" + d.getTotalOpened()
                         + " &8| &7Pity: &d" + d.getPityEpic() + "/" + dm.getEpicPityThreshold()
                         + " &c" + d.getPityMythic() + "/" + dm.getMythicPityThreshold()));
             }
-            default -> sender.sendMessage(TextUtil.legacy(dm.getPrefix() + "&eUso: /td <give|giveall|open|item|stats|reload>"));
+            default -> sender.sendMessage(TextUtil.legacy(dm.getPrefix() + "&eUso: /lbadmin <give|giveall|open|item|stats|reload>"));
         }
         return true;
-    }
-
-    private DropRarity parseRarityAlias(String raw) {
-        if (raw == null) return null;
-        return switch (raw.trim().toLowerCase(Locale.ROOT)) {
-            case "super", "standard", "estandar", "normal" -> DropRarity.SUPER;
-            case "rara", "raro", "rare" -> DropRarity.RARA;
-            case "epica", "epico", "epic" -> DropRarity.EPICA;
-            case "mitica", "mitico", "mythic" -> DropRarity.MITICA;
-            case "divina", "divino", "divine" -> DropRarity.DIVINA;
-            default -> null;
-        };
     }
 
     @Override
     public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         String name = command.getName().toLowerCase(Locale.ROOT);
         List<String> out = new ArrayList<>();
-        if (name.equals("drops")) {
+        if (name.equals("lootbox") || name.equals("drops")) {
             if (args.length == 1) {
-                for (String s : List.of("abrir", "odds", "modo")) {
+                for (String s : List.of("abrir", "odds", "jefes")) {
                     if (s.startsWith(args[0].toLowerCase(Locale.ROOT))) out.add(s);
+                }
+            } else if (args.length == 2 && (args[0].equalsIgnoreCase("abrir") || args[0].equalsIgnoreCase("open"))) {
+                for (String s : TIER_SUGGESTIONS) {
+                    if (s.startsWith(args[1].toLowerCase(Locale.ROOT))) out.add(s);
                 }
             }
             return out;
@@ -272,7 +272,7 @@ public class DropsCommand implements CommandExecutor, TabCompleter {
         }
         if ((args.length == 2 && args[0].equalsIgnoreCase("giveall"))
                 || (args.length == 3 && List.of("give", "open", "item").contains(args[0].toLowerCase(Locale.ROOT)))) {
-            for (String s : List.of("super", "rara", "epica", "mitica", "divina")) {
+            for (String s : TIER_SUGGESTIONS) {
                 if (s.startsWith(args[args.length - 1].toLowerCase(Locale.ROOT))) out.add(s);
             }
         }

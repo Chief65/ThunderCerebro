@@ -1,0 +1,60 @@
+name: ThunderCosmetics
+version: 2.0.0
+main: com.thunderstudios.cosmetics.ThunderCosmeticsPlugin
+api-version: '1.21'
+author: ThunderStudios
+description: Core unificado de cosmeticos (Etiquetas, Auras, Miniaturas y Colores de Chat) para ThunderMC.
+softdepend:
+  - PlaceholderAPI
+  - TAB
+  - Vault
+  - packetevents
+
+commands:
+  cosmeticos:
+    description: Abre el menu principal de cosmeticos de ThunderMC
+    aliases: [cosmetics, tc, armario]
+    permission: thundercosmetics.use
+  chatcolor:
+    description: Abre el menu de colores y formatos de chat
+    aliases: [cc]
+    permission: thundercosmetics.use
+  nickcolor:
+    description: Abre el menu de colores y efectos animados para tu nick
+    aliases: [nc, nickcolors, colornick]
+    permission: thundercosmetics.use
+  auras:
+    description: Abre el menu de auras de particulas
+    aliases: [aura]
+    permission: thundercosmetics.use
+  glow:
+    description: Abre el menu de glows luminosos
+    aliases: [glows]
+    permission: thundercosmetics.use
+  etiquetas:
+    description: Abre el menu de etiquetas cosmeticas
+    aliases: [etiqueta, tags, tag]
+    permission: thundercosmetics.use
+  alonsotags:
+    description: Comando de compatibilidad con AlonsoTags
+    permission: thundercosmetics.use
+  miniaturas:
+    description: Abre el menu de miniaturas cosmeticas
+    aliases: [miniatura, pets, pet, mascotas]
+    permission: thundercosmetics.use
+  trails:
+    description: Abre el menu de estelas de particulas
+    aliases: [trail, estelas, estela]
+    permission: thundercosmetics.use
+  mensajes:
+    description: Abre el menu de mensajes de entrada
+    aliases: [joinmessages, joinmessage, entrada]
+    permission: thundercosmetics.use
+
+permissions:
+  thundercosmetics.admin:
+    description: Acceso a todos los cosmeticos y comandos administrativos
+    default: op
+  thundercosmetics.use:
+    description: Permiso basico para usar cosmeticos
+    default: true

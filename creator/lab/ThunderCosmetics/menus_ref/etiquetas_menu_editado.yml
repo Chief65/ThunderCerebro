@@ -1,0 +1,77 @@
+# ==============================================================
+#          THUNDERCOSMETICS - CONFIG DE MENÚ: ETIQUETAS
+# ==============================================================
+
+title: "&0&l|&r &0Cosméticos &0▶ &8Etiquetas"
+category-name: "Etiquetas"
+
+lore-states:
+  selected: "&#00FC00✔ Seleccionado &8| &7Clic para quitar"
+  unlocked: "&#00FC00▶ Clic para equipar"
+  locked: "&c🔒 Bloqueado &8| &7tienda.thundermc.es"
+  preview-line: "&7Vista previa: &f{preview} &fJugador"
+
+header-empty:
+  name: "&cSin etiqueta equipada"
+  lore:
+    - "&8ɪɴꜰᴏʀᴍᴀᴄɪᴏɴ"
+    - ""
+    - " &7No tienes ningun"
+    - " &7cosmetico activo"
+    - ""
+
+empty-catalog:
+  name: "&cNo tienes cosmeticos"
+  lore:
+    - "&8ɪɴꜰᴏʀᴍᴀᴄɪᴏɴ"
+    - ""
+    - " &7Consigue cosméticos en:"
+    - " &8&l| &f&ntienda.thundermc.es"
+    - ""
+  hint-show-all: "&8(Usa el Catalejo ↗ para ver todos)"
+
+navbar:
+  store:
+    name: "&#59E91FTienda Oficial"
+    lore:
+      - "&8ʙᴏᴛᴏɴ ɪɴᴛᴇʀᴀᴄᴛɪᴠᴏ"
+      - ""
+      - "&7Desbloquea cosmeticos"
+      - ""
+      - "&a▶ Click para ir"
+  clear:
+    name: "&#FEEB00Limpiar Cosmeticos"
+    lore:
+      - "&8ʙᴏᴛᴏɴ ɪɴᴛᴇʀᴀᴄᴛɪᴠᴏ"
+      - ""
+      - " &7Retira todos los cosmeticos"
+      - " &7que tienes equipados."
+      - ""
+      - "&a▶ Clic para limpiar"
+  compass:
+    name: "&#1DC8FFCambiar Categoría"
+    lore:
+      - "&8ʙᴏᴛᴏɴ ɪɴᴛᴇʀᴀᴄᴛɪᴠᴏ"
+      - ""
+      - " &8ᴄᴀᴛᴇɢᴏʀɪᴀꜱ"
+      - " &a● Etiquetas"
+      - " &7● Aura"
+      - " &7● Miniaturas"
+      - " &7● Chatcolor"
+      - ""
+      - "&a▶ Clic para cambiar"
+  spyglass:
+    name: "&#34B0F3Catálogo Completo"
+    state-all: "&#00FC00Mostrando todos"
+    state-unlocked: "&7Solo desbloqueados"
+    lore:
+      - "&8ʙᴏᴛᴏɴ ɪɴᴛᴇʀᴀᴄᴛɪᴠᴏ"
+      - ""
+      - "&7Revisa todas las"
+      - "&7etiquetas disponibles"
+      - ""
+      - " &8ᴇꜱᴛᴀᴅᴏ"
+      - " &a● Mis Etiquetas"
+      - " &7● Catalogo Completo"
+      - ""
+      - "&a▶ Clic para alternar"

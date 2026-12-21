@@ -13,7 +13,9 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 
 public class DropDatabase {
@@ -42,8 +44,11 @@ public class DropDatabase {
                     CREATE TABLE IF NOT EXISTS player_drops (
                         uuid TEXT PRIMARY KEY,
                         standard_count INTEGER NOT NULL DEFAULT 0,
+                        rara_count INTEGER NOT NULL DEFAULT 0,
                         epic_count INTEGER NOT NULL DEFAULT 0,
+                        mitica_count INTEGER NOT NULL DEFAULT 0,
                         divine_count INTEGER NOT NULL DEFAULT 0,
+                        boss_count INTEGER NOT NULL DEFAULT 0,
                         total_opened INTEGER NOT NULL DEFAULT 0,
                         pity_epic INTEGER NOT NULL DEFAULT 0,
                         pity_mythic INTEGER NOT NULL DEFAULT 0,
@@ -52,9 +57,12 @@ public class DropDatabase {
                         epica_won INTEGER NOT NULL DEFAULT 0,
                         mitica_won INTEGER NOT NULL DEFAULT 0,
                         divina_won INTEGER NOT NULL DEFAULT 0,
+                        boss_won INTEGER NOT NULL DEFAULT 0,
                         fast_gui INTEGER NOT NULL DEFAULT 0
                     );
                     """);
+            ensurePlayerDropsColumns(st);
+
             st.execute("""
                     CREATE TABLE IF NOT EXISTS pending_drops (
                         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -79,6 +87,22 @@ public class DropDatabase {
         }
     }
 
+    private void ensurePlayerDropsColumns(Statement st) throws SQLException {
+        Set<String> cols = new HashSet<>();
+        try (ResultSet rs = st.executeQuery("PRAGMA table_info(player_drops);")) {
+            while (rs.next()) {
+                cols.add(rs.getString("name").toLowerCase());
+            }
+        }
+        String[] required = {"rara_count", "mitica_count", "boss_count", "boss_won"};
+        for (String col : required) {
+            if (!cols.contains(col)) {
+                st.execute("ALTER TABLE player_drops ADD COLUMN " + col + " INTEGER NOT NULL DEFAULT 0;");
+                plugin.getLogger().info("[Lootbox] Migración SQLite: columna '" + col + "' añadida a player_drops.");
+            }
+        }
+    }
+
     public synchronized PlayerDropData loadPlayer(UUID uuid) {
         PlayerDropData data = new PlayerDropData(uuid);
         if (connection == null) return data;
@@ -89,8 +113,11 @@ public class DropDatabase {
                 if (rs.next()) {
                     data.loadFromDb(
                             rs.getInt("standard_count"),
+                            rs.getInt("rara_count"),
                             rs.getInt("epic_count"),
+                            rs.getInt("mitica_count"),
                             rs.getInt("divine_count"),
+                            rs.getInt("boss_count"),
                             rs.getInt("total_opened"),
                             rs.getInt("pity_epic"),
                             rs.getInt("pity_mythic"),
@@ -99,6 +126,7 @@ public class DropDatabase {
                             rs.getInt("epica_won"),
                             rs.getInt("mitica_won"),
                             rs.getInt("divina_won"),
+                            rs.getInt("boss_won"),
                             rs.getInt("fast_gui") != 0
                     );
                 }
@@ -109,28 +137,34 @@ public class DropDatabase {
         return data;
     }
 
+    private static final String UPSERT_SQL = """
+            INSERT INTO player_drops (
+                uuid, standard_count, rara_count, epic_count, mitica_count, divine_count, boss_count,
+                total_opened, pity_epic, pity_mythic,
+                super_won, rara_won, epica_won, mitica_won, divina_won, boss_won, fast_gui
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(uuid) DO UPDATE SET
+                standard_count = excluded.standard_count,
+                rara_count = excluded.rara_count,
+                epic_count = excluded.epic_count,
+                mitica_count = excluded.mitica_count,
+                divine_count = excluded.divine_count,
+                boss_count = excluded.boss_count,
+                total_opened = excluded.total_opened,
+                pity_epic = excluded.pity_epic,
+                pity_mythic = excluded.pity_mythic,
+                super_won = excluded.super_won,
+                rara_won = excluded.rara_won,
+                epica_won = excluded.epica_won,
+                mitica_won = excluded.mitica_won,
+                divina_won = excluded.divina_won,
+                boss_won = excluded.boss_won,
+                fast_gui = excluded.fast_gui;
+            """;
+
     public synchronized void savePlayer(PlayerDropData data) {
         if (connection == null || data == null) return;
-        String sql = """
-                INSERT INTO player_drops (
-                    uuid, standard_count, epic_count, divine_count, total_opened,
-                    pity_epic, pity_mythic, super_won, rara_won, epica_won, mitica_won, divina_won, fast_gui
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                ON CONFLICT(uuid) DO UPDATE SET
-                    standard_count = excluded.standard_count,
-                    epic_count = excluded.epic_count,
-                    divine_count = excluded.divine_count,
-                    total_opened = excluded.total_opened,
-                    pity_epic = excluded.pity_epic,
-                    pity_mythic = excluded.pity_mythic,
-                    super_won = excluded.super_won,
-                    rara_won = excluded.rara_won,
-                    epica_won = excluded.epica_won,
-                    mitica_won = excluded.mitica_won,
-                    divina_won = excluded.divina_won,
-                    fast_gui = excluded.fast_gui;
-                """;
-        try (PreparedStatement ps = connection.prepareStatement(sql)) {
+        try (PreparedStatement ps = connection.prepareStatement(UPSERT_SQL)) {
             bindPlayer(ps, data);
             ps.executeUpdate();
             data.clearDirty();
@@ -147,28 +181,9 @@ public class DropDatabase {
         }
         if (dirtyList.isEmpty()) return;
 
-        String sql = """
-                INSERT INTO player_drops (
-                    uuid, standard_count, epic_count, divine_count, total_opened,
-                    pity_epic, pity_mythic, super_won, rara_won, epica_won, mitica_won, divina_won, fast_gui
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                ON CONFLICT(uuid) DO UPDATE SET
-                    standard_count = excluded.standard_count,
-                    epic_count = excluded.epic_count,
-                    divine_count = excluded.divine_count,
-                    total_opened = excluded.total_opened,
-                    pity_epic = excluded.pity_epic,
-                    pity_mythic = excluded.pity_mythic,
-                    super_won = excluded.super_won,
-                    rara_won = excluded.rara_won,
-                    epica_won = excluded.epica_won,
-                    mitica_won = excluded.mitica_won,
-                    divina_won = excluded.divina_won,
-                    fast_gui = excluded.fast_gui;
-                """;
         try {
             connection.setAutoCommit(false);
-            try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            try (PreparedStatement ps = connection.prepareStatement(UPSERT_SQL)) {
                 for (PlayerDropData data : dirtyList) {
                     bindPlayer(ps, data);
                     ps.addBatch();
@@ -187,23 +202,24 @@ public class DropDatabase {
 
     private void bindPlayer(PreparedStatement ps, PlayerDropData data) throws SQLException {
         ps.setString(1, data.getUuid().toString());
-        ps.setInt(2, data.getStandardCount());
-        ps.setInt(3, data.getEpicCount());
-        ps.setInt(4, data.getDivineCount());
-        ps.setInt(5, data.getTotalOpened());
-        ps.setInt(6, data.getPityEpic());
-        ps.setInt(7, data.getPityMythic());
-        ps.setInt(8, data.getSuperWon());
-        ps.setInt(9, data.getRaraWon());
-        ps.setInt(10, data.getEpicaWon());
-        ps.setInt(11, data.getMiticaWon());
-        ps.setInt(12, data.getDivinaWon());
-        ps.setInt(13, data.isFastGuiMode() ? 1 : 0);
+        ps.setInt(2, data.getSuperCount());
+        ps.setInt(3, data.getRaraCount());
+        ps.setInt(4, data.getEpicCount());
+        ps.setInt(5, data.getMiticaCount());
+        ps.setInt(6, data.getDivineCount());
+        ps.setInt(7, data.getJefesCount());
+        ps.setInt(8, data.getTotalOpened());
+        ps.setInt(9, data.getPityEpic());
+        ps.setInt(10, data.getPityMythic());
+        ps.setInt(11, data.getSuperWon());
+        ps.setInt(12, data.getRaraWon());
+        ps.setInt(13, data.getEpicaWon());
+        ps.setInt(14, data.getMiticaWon());
+        ps.setInt(15, data.getDivinaWon());
+        ps.setInt(16, data.getBossWon());
+        ps.setInt(17, data.isFastGuiMode() ? 1 : 0);
     }
 
-    /**
-     * Inserta un drop pendiente atómicamente (a prueba de desconexión/crash).
-     */
     public synchronized long insertPending(UUID uuid, String tierId, String finalRarityId, String rewardId) {
         if (connection == null) return -1L;
         String sql = "INSERT INTO pending_drops (uuid, tier, final_rarity, reward_id, created_at) VALUES (?, ?, ?, ?, ?)";

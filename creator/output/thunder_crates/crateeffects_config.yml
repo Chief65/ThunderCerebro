@@ -1,0 +1,284 @@
+# ==============================================================================
+#                      CrateEffects - ThunderMC Addon
+#    Efectos cosméticos celebratorios y desacoplados para ExcellentCrates
+# ==============================================================================
+
+# Modo depuración
+debug: false
+
+# Configuración de fuegos artificiales (ajuste sutil y no saturado)
+fireworks:
+  enabled: true
+  prevent_damage: true
+  # Reducido a 1 cohete para un clímax limpio y sin saturar
+  amount: 1
+  height_offset: 2.2
+  spread: 0.3
+
+# Efectos de partículas (estilo leve y elegante)
+particles:
+  enabled: true
+  initial_flash: true
+  spiral_helix: true
+  totem_confetti: true
+  # Densidad reducida para máxima claridad visual
+  firework_burst_count: 16
+
+# Sonidos de celebración
+sounds:
+  enabled: true
+  volume: 0.85
+  start_sound: "UI_TOAST_CHALLENGE_COMPLETE"
+  start_pitch: 1.25
+  launch_sound: "ENTITY_FIREWORK_ROCKET_LAUNCH"
+  launch_pitch: 1.15
+  climax_sound: "ENTITY_FIREWORK_ROCKET_LARGE_BLAST"
+  climax_pitch: 1.05
+
+# Paletas de color por rareza
+rarity_palettes:
+  mitica:
+    colors: ["#A335EE", "#FF007F"]
+    fade: ["#4B0082"]
+    shape: "STAR"
+    flicker: true
+    trail: false
+  epica:
+    colors: ["#9B30FF", "#00F5FF"]
+    fade: ["#5D26C1"]
+    shape: "BALL_LARGE"
+    flicker: true
+    trail: false
+  rara:
+    colors: ["#00BFFF", "#FFFFFF"]
+    fade: ["#1E90FF"]
+    shape: "BALL"
+    flicker: false
+    trail: false
+  comun:
+    colors: ["#32CD32", "#FFFFFF"]
+    fade: ["#228B22"]
+    shape: "BURST"
+    flicker: false
+    trail: false
+  default:
+    colors: ["#FFD700", "#FFFFFF"]
+    fade: ["#FFA500"]
+    shape: "BALL"
+    flicker: true
+    trail: false
+
+# ==============================================================================
+#                 Animación de Preview de Cajas (Estilo Homes)
+#   Muestra secuencialmente las recompensas al abrir la preview de cualquier caja
+# ==============================================================================
+preview_animation:
+  enabled: true
+  # Ticks de retardo entre la aparición de cada recompensa (1 tick = ultra fluido)
+  tick_delay: 1
+  # Efectos de sonido (BLOCK_NOTE_BLOCK_CHIME incremental y BLOCK_NOTE_BLOCK_BELL final)
+  sound_effects: true
+  chime_volume: 0.45
+  bell_volume: 0.7
+
+# ==============================================================================
+#                 Hologramas Custom de Cajas (Diseño ThunderMC)
+#  - Control total línea por línea por cada caja
+#  - Etiquetas inline por línea soportadas en cualquier posición de la línea:
+#      * !preview         (o !preview!scale:1.25) -> Objeto flotante 3D con el contenido de la caja en carrusel
+#      * !scale:2         (o !scale:1.5, !escala:2) -> Define el tamaño de esa línea específica
+#      * !fondo           (o !fondo:80)             -> Activa background oscuro de baja opacidad en esa línea
+#      * !brillo          (o !brillo:#RRGGBB)       -> Activa onda de brillante (automático según colores de la caja)
+# ==============================================================================
+holograms:
+  enabled: true
+  # Desactiva los hologramas nativos de ExcellentCrates para que no se dupliquen
+  disable_excellentcrates_holograms: true
+
+  # Altura respecto a la base del bloque de la caja (bajado a ras para reposar sobre la caja)
+  y_offset: 1.35
+  # Escala por defecto para las líneas de texto que no especifiquen !scale:X
+  scale: 0.90
+  # Escala por defecto del objeto flotante !preview y ticks por objeto en el carrusel
+  preview_scale: 1.25
+  preview_interval_ticks: 32
+  # Separación vertical base entre líneas (se multiplica dinámicamente por el scale de cada línea)
+  line_spacing: 0.26
+  # Opacidad (0-255) y color RGB cuando una línea incluye la etiqueta !fondo (90 = opacidad baja ~35%)
+  background_opacity: 90
+  background_rgb: "0, 0, 0"
+
+  # Configuración específica por ID de caja (línea por línea) — Sin !fondo (solo sombra limpia)
+  crates:
+    gadgets:
+      lines:
+        - "&#A84EDE&lE&#9B45DF&lP&#8E3CE0&lI&#8033E1&lC&#732AE2&lA!scale:2"
+        - "&7ᴄʟɪᴄᴋ ᴘᴀʀᴀ ᴀʙʀɪʀ"
+
+    mitica:
+      y_offset: 2.52
+      lines:
+        - "&#B01111&lM&#B61515&lI&#BD1919&lT&#C31E1E&lI&#CA2222&lC&#D02626&lA!scale:2!brillo"
+        - "&7ᴄʟɪᴄᴋ ᴘᴀʀᴀ ᴀʙʀɪʀ"
+
+    limitada:
+      y_offset: 3.10
+      lines:
+        - "!preview"
+        - "&#FD9A00&lD&#FAAE00&lI&#F7C200&lV&#F5D700&lI&#F2EB00&lN&#EFFF00&lA!scale:2!brillo"
+        - "&7ᴄʟɪᴄᴋ ᴘᴀʀᴀ ᴀʙʀɪʀ"
+
+    limited:
+      y_offset: 3.10
+      lines:
+        - "!preview"
+        - "&#FF8B2D&lL&#FFD031&lI&#DCFF39&lM&#A5FF3F&lI&#6DFF45&lT&#3BFFC7&lE&#58D0FF&lD&#5489FF&l!scale:2!brillo"
+        - "&7ᴄʟɪᴄᴋ ᴘᴀʀᴀ ᴀʙʀɪʀ"
+
+    rara:
+      y_offset: 2.32
+      lines:
+        - "&#008DFF&lR&#0AA1FF&lA&#13B4FF&lR&#1DC8FF&lA!scale:2!brillo"
+        - "&7ᴄʟɪᴄᴋ ᴘᴀʀᴀ ᴀʙʀɪʀ"
+
+    super:
+      y_offset: 2.22
+      lines:
+        - "&#00D202&lS&#00E102&lU&#00F002&lP&#00FF02&lER!scale:2"
+        - "&7ᴄʟɪᴄᴋ ᴘᴀʀᴀ ᴀʙʀɪʀ"
+
+    consumibles:
+      y_offset: 2.45
+      lines:
+        - "&#A84EDE&lE&#9B45DF&lP&#8E3CE0&lI&#8033E1&lC&#732AE2&lA!scale:2!brillo"
+        - "&7ᴄʟɪᴄᴋ ᴘᴀʀᴀ ᴀʙʀɪʀ"
+
+    halloween:
+      lines:
+        - "!preview"
+        - "&#FF6A00&lH&#FF7600&lA&#FF8200&lL&#FF8E00&lL&#FF9A00&lO&#FFA600&lW&#FFB200&lE&#FFBE00&lE&#FFCA00&lN!scale:2!brillo"
+        - "&7ᴄʟɪᴄᴋ ᴘᴀʀᴀ ᴀʙʀɪʀ"
+
+    vote:
+      y_offset: 2.22
+      lines:
+        - "&#00D202&lS&#00E102&lU&#00F002&lP&#00FF02&lER!scale:2!brillo"
+        - "&7ᴄʟɪᴄᴋ ᴘᴀʀᴀ ᴀʙʀɪʀ"
+
+# ==============================================================================
+#            Cajas Flotantes Escaladas (Conectadas a ExcellentCrates)
+#  - Soporta 3 tipos por caja:
+#      * type: head       -> Cabeza con textura (Base64, URL textures.minecraft.net o hash corto)
+#      * type: itemsadder -> Modelo/Item 3D de ItemsAdder (namespace:id)
+#      * type: material   -> Material vanilla (+ custom_model_data opcional)
+#  - Hitbox Interaction invisible: Clic Der = Abrir, Clic Izq = Preview
+#  - Animacion recomendada en ExcellentCrates: Animation.Id: floating_head
+# ==============================================================================
+floating_crates:
+  enabled: true
+  hide_physical_block: true
+  crates:
+    # 1. Caja SUPER (vote) — Cofre Roble & Esmeralda 3D
+    vote:
+      enabled: true
+      type: itemsadder
+      value: "thunder_crates:crate_super"
+      scale: 1.55
+      y_offset: 1.12
+      bob_amplitude: 0.14
+      bob_speed: 0.08
+      spin_speed: 0.0
+      fixed_yaw: -90.0
+      tilt_angle: 0.0
+      glow: false
+      glow_color: "#4BFD00"
+      particle: "DUST"
+      particle_color: "#4BFD00"
+      particle_count: 2
+      hitbox_width: 1.25
+      hitbox_height: 1.25
+      display_transform: "FIXED"
+
+    # 2. Caja RARA (rara) — Cofre Guardián Zafiro Glacial 3D
+    rara:
+      enabled: true
+      type: itemsadder
+      value: "thunder_crates:crate_rara"
+      scale: 1.62
+      y_offset: 1.15
+      bob_amplitude: 0.14
+      bob_speed: 0.08
+      spin_speed: 0.0
+      fixed_yaw: -90.0
+      tilt_angle: 0.0
+      glow: false
+      glow_color: "#1DC8FF"
+      particle: "SNOWFLAKE"
+      particle_color: "#1DC8FF"
+      particle_count: 2
+      hitbox_width: 1.30
+      hitbox_height: 1.30
+      display_transform: "FIXED"
+
+    # 3. Caja EPICA (consumibles) — Cofre Real Amatista Trapezoidal 3D
+    consumibles:
+      enabled: true
+      type: itemsadder
+      value: "thunder_crates:crate_epica"
+      scale: 1.68
+      y_offset: 1.18
+      bob_amplitude: 0.14
+      bob_speed: 0.08
+      spin_speed: 0.0
+      fixed_yaw: -90.0
+      tilt_angle: 0.0
+      glow: false
+      glow_color: "#A84EDE"
+      particle: "DUST"
+      particle_color: "#A84EDE"
+      particle_count: 3
+      hitbox_width: 1.35
+      hitbox_height: 1.35
+      display_transform: "FIXED"
+
+    # 4. Caja MITICA (mitica) — Cofre Demoníaco Colmillo y Cuernos 3D
+    mitica:
+      enabled: true
+      type: itemsadder
+      value: "thunder_crates:crate_mitica"
+      scale: 1.74
+      y_offset: 1.22
+      bob_amplitude: 0.14
+      bob_speed: 0.08
+      spin_speed: 0.0
+      fixed_yaw: -90.0
+      tilt_angle: 0.0
+      glow: false
+      glow_color: "#D02626"
+      particle: "FLAME"
+      particle_color: "#D02626"
+      particle_count: 2
+      hitbox_width: 1.40
+      hitbox_height: 1.40
+      display_transform: "FIXED"
+
+    # 5. Caja DIVINA (limitada) — Cofre Reliquia Celestial 3D (escala destacada en el altar central)
+    limitada:
+      enabled: true
+      type: itemsadder
+      value: "thunder_crates:crate_divina"
+      scale: 2.28
+      y_offset: 1.48
+      bob_amplitude: 0.14
+      bob_speed: 0.08
+      spin_speed: 0.0
+      fixed_yaw: -90.0
+      tilt_angle: 0.0
+      glow: false
+      glow_color: "#EFFF00"
+      particle: "END_ROD"
+      particle_color: "#EFFF00"
+      particle_count: 2
+      hitbox_width: 1.80
+      hitbox_height: 1.85
+      display_transform: "FIXED"

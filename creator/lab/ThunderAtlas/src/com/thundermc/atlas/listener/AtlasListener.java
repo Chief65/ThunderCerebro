@@ -30,13 +30,18 @@ public class AtlasListener implements Listener {
         if (!(e.getWhoClicked() instanceof Player player)) return;
 
         int slot = e.getRawSlot();
-        if (slot < 0 || slot >= 54) return;
+        int invSize = e.getInventory().getSize();
+        if (slot < 0 || slot >= invSize) return;
 
         if (holder.getViewType() == AtlasGuiManager.ViewType.MAP_2D) {
             if (slot < 45) {
                 AtlasZone zone = plugin.getZoneManager().getZoneByMapSlot(slot);
                 if (zone != null) {
-                    handleZoneClick(player, zone, e.isRightClick());
+                    if (e.isRightClick()) {
+                        plugin.getCinematicTourManager().startSingleZonePreview(player, zone);
+                    } else {
+                        plugin.getGuiManager().openWarpOptionsMenu(player, zone, 0);
+                    }
                 }
                 return;
             }
@@ -54,7 +59,7 @@ public class AtlasListener implements Listener {
                 }
                 case 51 -> plugin.getGuiManager().openWarpsMenu(player);
                 case 53 -> {
-                    player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 0.7f, 0.9f);
+                    player.playSound(player.getLocation(), Sound.BLOCK_WOODEN_DOOR_CLOSE, 0.65f, 1.1f);
                     player.closeInventory();
                 }
             }
@@ -64,54 +69,81 @@ public class AtlasListener implements Listener {
                 return;
             }
             handleEditorClick(player, holder, slot, e.isRightClick(), e.isShiftClick());
-        } else {
-            if (slot < 45) {
-                String spyZoneId = holder.getSpyglassZoneIdAtSlot(slot);
-                if (spyZoneId != null) {
-                    AtlasZone zone = plugin.getZoneManager().getZone(spyZoneId);
-                    if (zone != null) {
-                        if (e.isRightClick()) {
-                            plugin.getCinematicTourManager().startSingleZonePreview(player, zone);
-                        } else {
-                            plugin.getNavigationManager().toggleRoute(player, zone);
+        } else if (holder.getViewType() == AtlasGuiManager.ViewType.WARP_OPTIONS) {
+            AtlasZone zone = holder.getSelectedZoneId() != null
+                    ? plugin.getZoneManager().getZone(holder.getSelectedZoneId())
+                    : null;
+            switch (slot) {
+                case 19 -> {
+                    if (zone == null) return;
+                    var st = plugin.getTeleportEffectManager().evaluateDirectTp(player);
+                    if (st.hasAccess()) {
+                        plugin.getTeleportEffectManager().teleportToZone(player, zone);
+                    } else if (st.meetsLevel()) {
+                        if (plugin.getTeleportEffectManager().tryPurchaseTeleport(player)) {
+                            plugin.getGuiManager().openWarpOptionsMenu(player, zone, holder.getPage());
                         }
+                    } else {
+                        player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.85f, 0.95f);
+                        player.sendMessage(TextUtil.color("&c✖ Necesitas &eNivel " + st.requiredLevel()
+                                + " &cpara comprar el Teletransporte Directo &8(Tu nivel: &f" + st.currentLevel() + "&8)."));
+                        player.sendMessage(TextUtil.color(" &7Usa el botón &eCómo Llegar &7para activar gratis las flechas guía."));
                     }
-                    return;
                 }
+                case 25 -> {
+                    if (zone != null) {
+                        plugin.getNavigationManager().toggleRoute(player, zone);
+                    }
+                }
+                case 45 -> {
+                    player.playSound(player.getLocation(), Sound.ITEM_BOOK_PAGE_TURN, 0.85f, 1.0f);
+                    plugin.getGuiManager().openWarpsMenu(player, holder.getPage());
+                }
+                case 49 -> {
+                    player.playSound(player.getLocation(), Sound.BLOCK_WOODEN_DOOR_CLOSE, 0.65f, 1.1f);
+                    player.closeInventory();
+                }
+                case 53 -> plugin.getGuiManager().openInteractiveMap(player);
+                default -> {}
+            }
+        } else {
+            // WARPS_LIST: click en cualquier tarjeta (Filas 1..4) abre el submenú simple de opciones del warp
+            if (slot < 45) {
                 String zid = holder.getZoneIdAtSlot(slot);
                 AtlasZone zone = zid != null ? plugin.getZoneManager().getZone(zid) : null;
                 if (zone != null) {
-                    handleZoneClick(player, zone, e.isRightClick());
+                    plugin.getGuiManager().openWarpOptionsMenu(player, zone, holder.getPage());
                 }
                 return;
             }
             int totalPages = Math.max(1, (int) Math.ceil(plugin.getZoneManager().getZones().size() / 3.0));
             switch (slot) {
                 case 45 -> plugin.getGuiManager().openInteractiveMap(player);
-                case 47 -> {
+                case 48 -> {
                     if (holder.getPage() > 0) {
+                        player.playSound(player.getLocation(), Sound.ITEM_BOOK_PAGE_TURN, 0.85f, 1.0f);
                         plugin.getGuiManager().openWarpsMenu(player, holder.getPage() - 1);
                     }
                 }
-                case 49 -> plugin.getCinematicTourManager().startFullIntroTour(player, false);
-                case 51 -> {
+                case 49 -> {
+                    player.playSound(player.getLocation(), Sound.BLOCK_WOODEN_DOOR_CLOSE, 0.65f, 1.1f);
+                    player.closeInventory();
+                }
+                case 50 -> {
                     if (holder.getPage() + 1 < totalPages) {
+                        player.playSound(player.getLocation(), Sound.ITEM_BOOK_PAGE_TURN, 0.85f, 1.2f);
                         plugin.getGuiManager().openWarpsMenu(player, holder.getPage() + 1);
                     }
                 }
                 case 53 -> {
-                    player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 0.7f, 0.9f);
+                    player.playSound(player.getLocation(), Sound.ITEM_BOOK_PAGE_TURN, 0.85f, 1.05f);
                     player.closeInventory();
+                    Bukkit.getScheduler().runTask(plugin, () -> {
+                        if (player.isOnline()) player.performCommand("menu");
+                    });
                 }
+                default -> {}
             }
-        }
-    }
-
-    private void handleZoneClick(Player player, AtlasZone zone, boolean rightClick) {
-        if (rightClick) {
-            plugin.getCinematicTourManager().startSingleZonePreview(player, zone);
-        } else {
-            plugin.getTeleportEffectManager().teleportToZone(player, zone);
         }
     }
 

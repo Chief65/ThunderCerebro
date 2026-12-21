@@ -1,0 +1,16 @@
+name: ThunderItemDrop
+version: 1.0.0
+main: com.thundermc.itemdrop.ThunderItemDrop
+api-version: '1.21'
+author: ThunderStudios
+description: Subida masiva de items en menu de cofre completo con serializacion compatible con ItemEdit e indice rapido para IA.
+commands:
+  itemdrop:
+    description: Abre el cofre de subida rapida o gestiona items guardados.
+    permission: thunderitemdrop.admin
+    aliases: [subir, dropitems, idrop]
+    usage: /itemdrop [lote|list|get|undo|delete|clear|reload]
+permissions:
+  thunderitemdrop.admin:
+    description: Permite subir, listar, recuperar y eliminar items en ThunderItemDrop.
+    default: op

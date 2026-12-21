@@ -1,0 +1,216 @@
+christmasaxe:
+  Pack:
+    generate_model: false
+    model: christmasset/christmasaxe
+  displayname: "christmas Axe"
+  material: DIAMOND_AXE
+  permission: christmasset.christmasaxe
+christmasbow:
+  Pack:
+    generate_model: false
+    model: christmasset/bow
+    pulling_models:
+      - christmasset/bow_pulling_0
+      - christmasset/bow_pulling_1
+      - christmasset/bow_pulling_2
+  displayname: "christmas Bow"
+  material: BOW
+  permission: christmasset.bow
+christmascrossbow:
+  Pack:
+    generate_model: false
+    model: christmasset/crossbow
+    pulling_models:
+      - christmasset/crossbow_pulling_0
+      - christmasset/crossbow_pulling_1
+      - christmasset/crossbow_pulling_2
+    charged_model: christmasset/crossbow_pulling_2
+  displayname: "christmas CrossBow"
+  material: CROSSBOW
+  permission: christmasset.crossbow
+christmascrate:
+  Mechanics:
+    furniture:
+      barrier: true
+      barriers:
+        - { x: 0, y: 0, z: 0 }
+      drop:
+        loots:
+          - oraxen_item: christmascrate
+        silktouch: false
+      limited_placing:
+        floor: true
+        roof: false
+        type: DENY
+        wall: false
+      rotation: 90
+      type: ITEM_FRAME
+  Pack:
+    generate_model: false
+    model: christmasset/crate
+  displayname: "christmas Crate"
+  material: PAPER
+  permission: christmasset.crate
+christmasfishingrod:
+  Pack:
+    cast_model: christmasset/fishing_rod
+    generate_model: false
+    model: christmasset/fishing_rod_cast
+  displayname: "christmas Fishing Rod"
+  material: FISHING_ROD
+  permission: christmasset.fishingrod
+christmashammer:
+  Pack:
+    generate_model: false
+    model: christmasset/christmashammer
+  displayname: "christmas Hammer"
+  material: DIAMOND_AXE
+  permission: christmasset.christmashammer
+christmaskey:
+  Pack:
+    generate_model: false
+    model: christmasset/christmaskey
+  displayname: "christmas Key"
+  material: PAPER
+  permission: christmasset.christmaskey
+christmaspickaxe:
+  Pack:
+    generate_model: false
+    model: christmasset/pickaxe
+  displayname: "christmas Pickaxe"
+  material: DIAMOND_PICKAXE
+  permission: christmasset.christmaspickaxe
+christmashoe:
+  Pack:
+    generate_model: false
+    model: christmasset/christmashoe
+  displayname: "christmas Hoe"
+  material: DIAMOND_HOE
+  permission: christmasset.christmashoe
+christmasshield:
+  Pack:
+    blocking_model: christmasset/shield_blocking
+    generate_model: false
+    model: christmasset/shield
+  displayname: "christmas Shield"
+  material: SHIELD
+  permission: christmasset.shield
+christmasshovel:
+  Pack:
+    generate_model: false
+    model: christmasset/christmasshovel
+  displayname: "christmas Shovel"
+  material: DIAMOND_SHOVEL
+  permission: christmasset.christmasshovel
+christmasspear:
+  Pack:
+    generate_model: false
+    model: christmasset/christmasspear
+  displayname: "christmas Spear"
+  material: DIAMOND_SWORD
+  permission: christmasset.christmasspear
+christmasstaff:
+  Pack:
+    generate_model: false
+    model: christmasset/christmasstaff
+  displayname: "christmas Staff"
+  material: DIAMOND_SWORD
+  permission: christmasset.christmasstaff
+christmassword:
+  Pack:
+    generate_model: false
+    model: christmasset/christmassword
+  displayname: "christmas Sword"
+  material: DIAMOND_SWORD
+  permission: christmasset.christmassword
+christmastrident:
+  Pack:
+    generate_model: false
+    model: christmasset/christmastrident
+  displayname: "christmas Trident"
+  material: DIAMOND_SWORD
+  permission: christmasset.christmastrident
+christmashat:
+  displayname: christmas Hat
+  material: PAPER
+  AttributeModifiers:
+  - attribute: GENERIC_ARMOR
+    amount: 3
+    operation: 0
+    slot: HEAD
+    uuid: 874c9733-3f09-4183-a8a9-4e63d856a5c6
+    name: oraxen:modifier
+  - attribute: GENERIC_ARMOR_TOUGHNESS
+    amount: 2
+    operation: 0
+    slot: HEAD
+    uuid: db2004e9-b8e6-4e5d-8c00-85ec4a646c9c
+    name: oraxen:modifier
+  Pack:
+    generate_model: false
+    model: christmasset/christmashat
+    custom_model_data: 4601
+  Mechanics:
+    hat:
+      enabled: true
+santahead:
+  displayname: Santa Head
+  material: PAPER
+  AttributeModifiers:
+  - attribute: GENERIC_ARMOR
+    amount: 3
+    operation: 0
+    slot: HEAD
+    uuid: 874c9733-3f09-4183-a8a9-4e63d856a5c6
+    name: oraxen:modifier
+  - attribute: GENERIC_ARMOR_TOUGHNESS
+    amount: 2
+    operation: 0
+    slot: HEAD
+    uuid: db2004e9-b8e6-4e5d-8c00-85ec4a646c9c
+    name: oraxen:modifier
+  Pack:
+    generate_model: false
+    model: christmasset/santahead
+    custom_model_data: 4602
+  Mechanics:
+    hat:
+      enabled: true
+wings:
+  displayname: Wings
+  material: PAPER
+  AttributeModifiers:
+  - attribute: GENERIC_ARMOR
+    amount: 3
+    operation: 0
+    slot: HEAD
+    uuid: 874c9733-3f09-4183-a8a9-4e63d856a5c6
+    name: oraxen:modifier
+  - attribute: GENERIC_ARMOR_TOUGHNESS
+    amount: 2
+    operation: 0
+    slot: HEAD
+    uuid: db2004e9-b8e6-4e5d-8c00-85ec4a646c9c
+    name: oraxen:modifier
+  Pack:
+    generate_model: false
+    model: christmasset/wings
+    custom_model_data: 4603
+  Mechanics:
+    hat:
+      enabled: true
+candycane:
+  Pack:
+    generate_model: false
+    model: christmasset/candycane
+  displayname: "Candy Cane"
+  material: STICK
+  permission: christmasset.candycane
+christmasmace:
+  Pack:
+    generate_model: false
+    model: christmasset/christmasmace
+  displayname: "Christmas Mace"
+  material: MACE
+  permission: christmasset.christmasmace
+#3682086e2e7e3b77001e68d606dcf426

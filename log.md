@@ -2,6 +2,42 @@
 
 Registro cronológico e incremental de todas las operaciones realizadas en **ThunderCerebro**.
 
+## [2026-12-19] backup & schematics | Respaldo de Mundo `NUEVOSAPWN` (26.3) y Conversión a Sponge Schematic v2 (`.schem`) para 1.21.11 y 26.3
+- **Backup Inmutable Guardado**: [`raw/backups/NUEVOSAPWN_2026-12-19/`](file:///C:/Users/PC/Desktop/ThunderCerebro/raw/backups/NUEVOSAPWN_2026-12-19/) (copia íntegra del mundo 26.3 descargado vía Simple World Downloader, excluyendo `session.lock`).
+- **Entregables Generados**:
+  - [`creator/output/schematics/NUEVOSAPWN_1.21.11.schem`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/output/schematics/NUEVOSAPWN_1.21.11.schem) (`5.19 MB`, Sponge v2, `DataVersion 4671`, listo para Paper 1.21.11 / FAWE).
+  - [`creator/output/schematics/NUEVOSAPWN_26.3.schem`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/output/schematics/NUEVOSAPWN_26.3.schem) (`5.19 MB`, Sponge v2, `DataVersion 5023`, esquema nativo 26.3).
+- **Auditoría Técnica**: `832×344×706` (`202,062,848` voxels, `37,557,552` bloques no-aire, `784` bloques únicos / `4,823` estados validados 100% contra `1.21.11.jar`, `19,476` BlockEntities con NBT y tipos preservados, sin resourcepack ni mobs hostiles). Conversión de `decorated_pot.sherds` (Compound 26.3 → List 1.21.11) y limpieza de `allow_op_features` en carteles para `1.21.11`.
+
+## [2026-12-05] disenos-importados & ingest | Análisis Exhaustivo de 65 Namespaces de Modelos 3D, Furniture, Armas y Armaduras
+- **Fuentes Ingestadas**: [`raw/disenos_importados/catalogo.yml`](file:///C:/Users/PC/Desktop/ThunderCerebro/raw/disenos_importados/catalogo.yml) (23,971 líneas, ~2,050 ítems) + 65 namespaces en [`raw/disenos_importados/assets/`](file:///C:/Users/PC/Desktop/ThunderCerebro/raw/disenos_importados/assets/).
+- **Archivos Creados**:
+  - [`wiki/concepts/disenos_importados_patrones_calidad.md`](file:///C:/Users/PC/Desktop/ThunderCerebro/wiki/concepts/disenos_importados_patrones_calidad.md)
+  - [`scratch/analyze_disenos_importados.py`](file:///C:/Users/PC/Desktop/ThunderCerebro/scratch/analyze_disenos_importados.py) y [`scratch/disenos_report.json`](file:///C:/Users/PC/Desktop/ThunderCerebro/scratch/disenos_report.json)
+- **Hallazgos Clave**: Furniture con `item_display` + `hitbox` exacta (6.5–23.2 cubos de media), patrón de atlas único compartido (`plny_*`: 8–9 PNGs para 36 modelos), separación de texturas estática vs `_anim` (`nazgul_*`) y armaduras 1.21.11 con `equipment/*.json`.
+
+## [2026-12-04] bedrock-converter & sandbox | Creación de Conversor ItemsAdder (Java 1.21.11) → Bedrock Edition (`.mcpack` + Geyser)
+- **Archivos Creados**:
+  - [`creator/lab/bedrock_converter/ia_to_bedrock.py`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/bedrock_converter/ia_to_bedrock.py)
+  - [`creator/output/bedrock_converter/ThunderPruebas_Bedrock.mcpack`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/output/bedrock_converter/ThunderPruebas_Bedrock.mcpack)
+  - [`creator/output/bedrock_converter/custom_mappings/thunder_itemsadder.json`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/output/bedrock_converter/custom_mappings/thunder_itemsadder.json)
+  - [`creator/output/bedrock_converter/conversion_report.json`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/output/bedrock_converter/conversion_report.json)
+  - [`wiki/entities/thundermc/core-infrastructure/conversor-itemsadder-bedrock.md`](file:///C:/Users/PC/Desktop/ThunderCerebro/wiki/entities/thundermc/core-infrastructure/conversor-itemsadder-bedrock.md)
+- **Implementación Técnica**:
+  - Diagnóstico SFTP de Pruebas (`274758bd`: ItemsAdder `4.0.18` + ModelEngine `R4.2.0`) y Proxy Velocity (`5db0bd79`: Geyser-Velocity + `UnisonGeyser-0.13.41-release.jar` sin plugin backend en Pruebas).
+  - Conversor ejecutado sobre `generated.zip` + `items_ids_cache.yml` generando **89 ítems** (**50 modelos 3D** con atlas PNG, `attachables`, `animations` e iconos isométricos 2D + **39 ítems 2D**). Sin despliegue al Proxy por seguridad (compartido con Survival).
+
+## [2026-11-29] thunderbridge & automation | Creación de Extensión Autónoma de Edge (`ThunderBridge Local v2.0.0`) y Suite de Automatización Local
+- **Archivos Creados**:
+  - [`automation/edge_extension/manifest.json`](file:///C:/Users/PC/Desktop/ThunderCerebro/automation/edge_extension/manifest.json), [`popup.html`](file:///C:/Users/PC/Desktop/ThunderCerebro/automation/edge_extension/popup.html), [`popup.js`](file:///C:/Users/PC/Desktop/ThunderCerebro/automation/edge_extension/popup.js), [`unzip.js`](file:///C:/Users/PC/Desktop/ThunderCerebro/automation/edge_extension/unzip.js), [`icon.png`](file:///C:/Users/PC/Desktop/ThunderCerebro/automation/edge_extension/icon.png)
+  - [`automation/core/control.py`](file:///C:/Users/PC/Desktop/ThunderCerebro/automation/core/control.py), [`notify.py`](file:///C:/Users/PC/Desktop/ThunderCerebro/automation/core/notify.py), [`zip_loader.py`](file:///C:/Users/PC/Desktop/ThunderCerebro/automation/core/zip_loader.py), [`clipboard.py`](file:///C:/Users/PC/Desktop/ThunderCerebro/automation/core/clipboard.py)
+  - [`automation/tebex/assistant.py`](file:///C:/Users/PC/Desktop/ThunderCerebro/automation/tebex/assistant.py), [`uploader.py`](file:///C:/Users/PC/Desktop/ThunderCerebro/automation/tebex/uploader.py)
+  - [`automation/bridge/server.py`](file:///C:/Users/PC/Desktop/ThunderCerebro/automation/bridge/server.py)
+  - [`wiki/entities/thunderbridge_extension.md`](file:///C:/Users/PC/Desktop/ThunderCerebro/wiki/entities/thunderbridge_extension.md)
+- **Implementación Técnica**:
+  1. **Extensión Edge Autónoma (Manifest V3)**: Lector ZIP nativo con `DecompressionStream("deflate-raw")`, detección e inyección directa en **Ace Editor** de Tebex (`a.load-page`, `Save As Draft`), controles de pausa/reanudación/parada y notificaciones nativas `chrome.notifications`.
+  2. **Suite Python Local**: Control cooperativo (`ctrl.cmd`), notificaciones WinRT Toast, extracción segura anti-ZipSlip, portapapeles UTF-16LE y asistente `--watch` para `Descargas`.
+
 ## [2026-11-16] thundercamps & sandbox | Desarrollo y Despliegue de Sistema de Campamentos por Hordas (`ThunderCamps-1.0.0.jar`) + Estándar de Diálogos de NPCs
 - **Archivos Creados / Actualizados**:
   - [`creator/lab/ThunderCamps/src/main/java/com/thunderstudios/camps/ThunderCampsPlugin.java`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/ThunderCamps/src/main/java/com/thunderstudios/camps/ThunderCampsPlugin.java)
@@ -4479,3 +4515,16 @@ login/premium/config.yml.
        - docs/: Archivos Markdown de documentación (README.md, SUMMARY.md, plugins/thunderhomes.md).
        - .gitbook.yaml: Enrutamiento de raíz de documentación hacia ./docs.
      - Vinculación oficial de GitBook Sync (GitHub Files) activada y operativa contra la rama main, sincronizando la documentación web de ThunderHomes en tiempo real.
+
+---
+
+## [2026-12-21] Refinamiento de Cajas 3D v9 y Títulos Estilo Lootbox en Warps y Dashboard (Pruebas)
+
+- **Cajas 3D (`thunder_crates` v9)**:
+  - Corregido el único caso de Z-fighting en `crate_mitica` (mandíbula `y=3.62`) en [`generate_crates_3d.py`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/thunder_crates/generate_crates_3d.py).
+  - Regenerados los 5 modelos (`crate_super`, `crate_rara`, `crate_epica`, `crate_mitica`, `crate_divina`) con **0 Z-fighting** y densidad uniforme `1.5px/u`.
+  - Subido a Pruebas (`274758bd`) y ejecutado `iazip` (`Compressed in 11608ms`, `Sent to 1 players`).
+- **Títulos estilo Lootbox en Warps (`ThunderAtlas`) y Dashboard (`ThunderMenu`)**:
+  - Generada la píldora dinámica en escala de grises [`title_pill.png`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/output/thunder_menu_pack/textures/font/title_pill.png) (52×15) y actualizadas las fuentes [`row4.json`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/output/thunder_menu_pack/assets/thunder_menu/font/row4.json) y [`row4s.json`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/output/thunder_menu_pack/assets/thunder_menu/font/row4s.json) mediante [`build_title_pills.py`](file:///C:/Users/PC/Desktop/ThunderCerebro/creator/lab/thunder_title_pills/build_title_pills.py).
+  - Implementado `TitlePills.java` compartido en `ThunderMenu` y `ThunderAtlas` para renderizar píldoras teñidas por categoría con texto blanco en negrita y sombra 1px.
+  - Compilados `ThunderMenu-1.0.0.jar` (`28,915 bytes`) y `ThunderAtlas-1.0.0.jar` (`127,843 bytes`), desplegados en Pruebas (`274758bd`), reiniciado el servidor, ejecutado `iazip` (`Compressed in 7997ms`) y transferido `Dragonmil65` automáticamente a `pruebas`.

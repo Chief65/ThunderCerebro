@@ -1,0 +1,116 @@
+info:
+  namespace: cubees
+items:
+
+  cubees-icon-conduit:
+    display_name: &e
+    resource:
+      material: GOLDEN_HORSE_ARMOR
+      generate: true
+      #model_id: Define your custom Model Data 
+      textures: 
+      - cuboss_cubees/cubee-conduit
+      model_id: 7191269
+  cubees-icon-crystal:
+    display_name: &e
+    resource:
+      material: GOLDEN_HORSE_ARMOR
+      generate: true
+      #model_id: Define your custom Model Data 
+      textures: 
+      - cuboss_cubees/cubee-crystal
+      model_id: 7191270
+  cubees-icon-feral:
+    display_name: &e
+    resource:
+      material: GOLDEN_HORSE_ARMOR
+      generate: true
+      #model_id: Define your custom Model Data 
+      textures: 
+      - cuboss_cubees/cubee-feral
+      model_id: 7191271
+  cubees-icon-frosty:
+    display_name: &e
+    resource:
+      material: GOLDEN_HORSE_ARMOR
+      generate: true
+      #model_id: Define your custom Model Data 
+      textures: 
+      - cuboss_cubees/cubee-frosty
+      model_id: 7191272
+  cubees-icon-golem:
+    display_name: &e
+    resource:
+      material: GOLDEN_HORSE_ARMOR
+      generate: true
+      #model_id: Define your custom Model Data 
+      textures: 
+      - cuboss_cubees/cubee-golem
+      model_id: 7191273
+  cubees-icon-imperial:
+    display_name: &e
+    resource:
+      material: GOLDEN_HORSE_ARMOR
+      generate: true
+      #model_id: Define your custom Model Data 
+      textures: 
+      - cuboss_cubees/cubee-imperial
+      model_id: 7191274
+  cubees-icon-inferno:
+    display_name: &e
+    resource:
+      material: GOLDEN_HORSE_ARMOR
+      generate: true
+      #model_id: Define your custom Model Data 
+      textures: 
+      - cuboss_cubees/cubee-inferno
+      model_id: 7191275
+  cubees-icon-rubiks:
+    display_name: &e
+    resource:
+      material: GOLDEN_HORSE_ARMOR
+      generate: true
+      #model_id: Define your custom Model Data 
+      textures: 
+      - cuboss_cubees/cubee-rubiks
+      model_id: 7191276
+  cubees-icon-runic:
+    display_name: &e
+    resource:
+      material: GOLDEN_HORSE_ARMOR
+      generate: true
+      #model_id: Define your custom Model Data 
+      textures: 
+      - cuboss_cubees/cubee-runic
+      model_id: 7191277
+  cubees-icon-slime:
+    display_name: &e
+    resource:
+      material: GOLDEN_HORSE_ARMOR
+      generate: true
+      #model_id: Define your custom Model Data 
+      textures: 
+      - cuboss_cubees/cubee-slime
+      model_id: 7191278
+  cubees-icon-undead:
+    display_name: &e
+    resource:
+      material: GOLDEN_HORSE_ARMOR
+      generate: true
+      #model_id: Define your custom Model Data 
+      textures: 
+      - cuboss_cubees/cubee-undead
+      model_id: 7191279
+  cubees-icon-void:
+    display_name: &e
+    resource:
+      material: GOLDEN_HORSE_ARMOR
+      generate: true
+      #model_id: Define your custom Model Data 
+      textures: 
+      - cuboss_cubees/cubee-void
+      model_id: 7191280
+
+  # Air Dragon 7191281
+  # Darkness Dragon 7191282
+#3082f7778c6698775e93c91166a8bff6

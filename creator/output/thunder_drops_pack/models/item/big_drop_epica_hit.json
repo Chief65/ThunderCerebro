@@ -1,0 +1,25 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "thunder_drops:item/drop_epica"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        0,
+        0,
+        -6
+      ],
+      "translation": [
+        0,
+        -2.5,
+        0
+      ],
+      "scale": [
+        3.45,
+        2.45,
+        0.5
+      ]
+    }
+  }
+}

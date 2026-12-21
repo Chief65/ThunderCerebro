@@ -1,0 +1,46 @@
+# ==============================================================
+#                 THUNDERCOSMETICS - MENSAJES DE ENTRADA
+#             ThunderStudios Network (MC 1.21.11)
+# ==============================================================
+
+messages:
+  trueno:
+    name: "Llegada del Trueno"
+    format: "&#FEEB00⚡ &f{player} &7ha caido como un rayo en el servidor."
+    quality: "RARA"
+    permission: "thundercosmetics.joinmessage.trueno"
+    description:
+      - "&7Anuncia tu entrada al servidor"
+      - "&7con el poder de la tormenta."
+  leyenda:
+    name: "Entrada de Leyenda"
+    format: "&#FFAA00👑 &e&l{player} &7ha hecho su entrada triunfal."
+    quality: "EPICA"
+    permission: "thundercosmetics.joinmessage.leyenda"
+    description:
+      - "&7Saluda a todo el servidor con"
+      - "&7un anuncio real y dorado."
+  sigilo:
+    name: "Sombra Silenciosa"
+    format: "&8🗡 &7{player} &8se ha deslizado entre las sombras..."
+    quality: "RARA"
+    permission: "thundercosmetics.joinmessage.sigilo"
+    description:
+      - "&7Una aparicion discreta y"
+      - "&7misteriosa al conectarte."
+  galaxia:
+    name: "Viajero Estelar"
+    format: "&#A84EDE✦ &d{player} &7aterrizo desde otra dimension."
+    quality: "MITICA"
+    permission: "thundercosmetics.joinmessage.galaxia"
+    description:
+      - "&7Mensaje cosmico para quienes"
+      - "&7llegan de mundos lejanos."
+  vip_arcoiris:
+    name: "Estrella Arcoiris"
+    format: "<gradient:#ff5555:#ffff55:#55ff55:#55ffff:#ff55ff>★ {player} ha iluminado el servidor ★</gradient>"
+    quality: "DIVINA"
+    permission: "thundercosmetics.joinmessage.vip_arcoiris"
+    description:
+      - "&7Entrada multicolor vibrante"
+      - "&7que destaca en todo el chat."

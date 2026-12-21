@@ -1,0 +1,144 @@
+PAPER:
+  _iainternal:icon_left_blue: 10000
+  _iainternal:icon_right_blue: 10001
+  _iainternal:icon_search: 10002
+  _iainternal:icon_cancel: 10003
+  _iainternal:icon_arrow_chest: 10004
+  _iainternal:icon_back_orange: 10005
+  _iainternal:icon_next_orange: 10006
+  christmas_set:christmascrate: 10007
+  christmas_set:christmaskey: 10008
+  christmas_set:christmashat: 10009
+  christmas_set:christmaswings: 10010
+  christmas_set:santahead: 10011
+  christmas_set:navicasco5: 10012
+PLAYER_HEAD:
+  __manually_handled:_iainternal__player_phead_0: 10000
+  __manually_handled:_iainternal__player_parm_left_3: 10001
+  __manually_handled:_iainternal__player_pbody_2: 10002
+  __manually_handled:_iainternal__player_pleg_left_1: 10003
+  __manually_handled:_iainternal__player_pleg_right_5: 10004
+  __manually_handled:_iainternal__player_parm_right_4: 10005
+  __manually_handled:_iainternal__player_dummy_0: 10006
+  __manually_handled:_iainternal__player_dummy_1: 10007
+  __manually_handled:_iainternal__player_dummy_2: 10008
+  __manually_handled:_iainternal__player_dummy_3: 10009
+  __manually_handled:_iainternal__player_dummy_4: 10010
+  __manually_handled:_iainternal__player_dummy_5: 10011
+LEATHER_HELMET:
+  christmas_set:christmas_armor_helmet: 10000
+  christmas_progression:christmas_nivel_1_helmet: 10001
+  christmas_progression:christmas_nivel_2_helmet: 10002
+  christmas_progression:christmas_nivel_3_helmet: 10003
+  christmas_progression:christmas_nivel_4_helmet: 10004
+  christmas_progression:christmas_nivel_5_helmet: 10005
+  christmas_set:tejida_helmet: 10006
+  christmas_set:reforzada_helmet: 10007
+  christmas_set:guarnecida_helmet: 10008
+  christmas_set:guardia_del_norte_helmet: 10009
+  christmas_set:estrella_del_norte_helmet: 10010
+  christmas_set:navicasco1: 10011
+  christmas_set:navicasco2: 10012
+  christmas_set:navicasco3: 10013
+  christmas_set:navicasco4: 10014
+  christmas_set:navicasco5: 10015
+LEATHER_CHESTPLATE:
+  christmas_set:christmas_armor_chestplate: 10000
+  christmas_progression:christmas_nivel_1_chestplate: 10001
+  christmas_progression:christmas_nivel_2_chestplate: 10002
+  christmas_progression:christmas_nivel_3_chestplate: 10003
+  christmas_progression:christmas_nivel_4_chestplate: 10004
+  christmas_progression:christmas_nivel_5_chestplate: 10005
+  christmas_set:tejida_chestplate: 10006
+  christmas_set:reforzada_chestplate: 10007
+  christmas_set:guarnecida_chestplate: 10008
+  christmas_set:guardia_del_norte_chestplate: 10009
+  christmas_set:estrella_del_norte_chestplate: 10010
+  christmas_set:navipechera1: 10011
+  christmas_set:navipechera2: 10012
+  christmas_set:navipechera3: 10013
+  christmas_set:navipechera4: 10014
+  christmas_set:navipechera5: 10015
+LEATHER_LEGGINGS:
+  christmas_set:christmas_armor_leggings: 10000
+  christmas_progression:christmas_nivel_1_leggings: 10001
+  christmas_progression:christmas_nivel_2_leggings: 10002
+  christmas_progression:christmas_nivel_3_leggings: 10003
+  christmas_progression:christmas_nivel_4_leggings: 10004
+  christmas_progression:christmas_nivel_5_leggings: 10005
+  christmas_set:tejida_leggings: 10006
+  christmas_set:reforzada_leggings: 10007
+  christmas_set:guarnecida_leggings: 10008
+  christmas_set:guardia_del_norte_leggings: 10009
+  christmas_set:estrella_del_norte_leggings: 10010
+  christmas_set:navipantalones1: 10011
+  christmas_set:navipantalones2: 10012
+  christmas_set:navipantalones3: 10013
+  christmas_set:navipantalones4: 10014
+  christmas_set:navipantalones5: 10015
+LEATHER_BOOTS:
+  christmas_set:christmas_armor_boots: 10000
+  christmas_progression:christmas_nivel_1_boots: 10001
+  christmas_progression:christmas_nivel_2_boots: 10002
+  christmas_progression:christmas_nivel_3_boots: 10003
+  christmas_progression:christmas_nivel_4_boots: 10004
+  christmas_progression:christmas_nivel_5_boots: 10005
+  christmas_set:tejida_boots: 10006
+  christmas_set:reforzada_boots: 10007
+  christmas_set:guarnecida_boots: 10008
+  christmas_set:guardia_del_norte_boots: 10009
+  christmas_set:estrella_del_norte_boots: 10010
+  christmas_set:navibotas1: 10011
+  christmas_set:navibotas2: 10012
+  christmas_set:navibotas3: 10013
+  christmas_set:navibotas4: 10014
+  christmas_set:navibotas5: 10015
+GOLDEN_HORSE_ARMOR:
+  cubees:cubees-icon-conduit: 7191269
+  cubees:cubees-icon-crystal: 7191270
+  cubees:cubees-icon-feral: 7191271
+  cubees:cubees-icon-frosty: 7191272
+  cubees:cubees-icon-golem: 7191273
+  cubees:cubees-icon-imperial: 7191274
+  cubees:cubees-icon-inferno: 7191275
+  cubees:cubees-icon-rubiks: 7191276
+  cubees:cubees-icon-runic: 7191277
+  cubees:cubees-icon-slime: 7191278
+  cubees:cubees-icon-undead: 7191279
+  cubees:cubees-icon-void: 7191280
+LIGHT_GRAY_DYE:
+  cubees:frost_breathing_1: 4534101
+  cubees:frost_breathing_2: 4534102
+  cubees:frost_breathing_3: 4534103
+  cubees:frost_breathing_4: 4534104
+  cubees:frost_breathing_5: 4534105
+  cubees:frost_breathing_6: 4534106
+  cubees:frost_breathing_8: 4534108
+  cubees:snowflakes: 4534109
+  cubees:frost_breathing_7: 4534107
+DIAMOND_AXE:
+  christmas_set:christmasaxe: 10000
+  christmas_set:christmashammer: 10001
+BOW:
+  christmas_set:christmasbow: 10000
+CROSSBOW:
+  christmas_set:christmascrossbow: 10000
+FISHING_ROD:
+  christmas_set:christmasfishingrod: 10000
+DIAMOND_PICKAXE:
+  christmas_set:christmaspickaxe: 10000
+DIAMOND_HOE:
+  christmas_set:christmashoe: 10000
+SHIELD:
+  christmas_set:christmasshield: 10000
+DIAMOND_SHOVEL:
+  christmas_set:christmasshovel: 10000
+DIAMOND_SWORD:
+  christmas_set:christmasspear: 10000
+  christmas_set:christmasstaff: 10001
+  christmas_set:christmassword: 10002
+  christmas_set:christmastrident: 10003
+STICK:
+  christmas_set:candycane: 10000
+MACE:
+  christmas_set:christmasmace: 10000

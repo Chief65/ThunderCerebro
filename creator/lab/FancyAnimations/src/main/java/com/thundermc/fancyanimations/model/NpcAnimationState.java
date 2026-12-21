@@ -9,7 +9,7 @@ import java.util.Random;
  */
 public class NpcAnimationState {
 
-    private final Location baseLocation;
+    private Location baseLocation;
     private long tick = 0;
 
     // Seguimiento suave custom de cabeza y rotación
@@ -55,6 +55,12 @@ public class NpcAnimationState {
 
     public Location getBaseLocation() {
         return baseLocation;
+    }
+
+    public void setBaseLocation(Location newLoc) {
+        if (newLoc != null) {
+            this.baseLocation = newLoc.clone();
+        }
     }
 
     public long getTick() {

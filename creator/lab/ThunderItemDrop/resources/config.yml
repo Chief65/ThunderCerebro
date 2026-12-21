@@ -1,0 +1,10 @@
+# ThunderItemDrop - Configuracion
+# Si es true, los items soltados en el cofre se consumen al guardarse (ideal para creativo/admin).
+# Si es false, se devuelven al inventario del jugador (o se dropean si esta lleno).
+consume-on-save: true
+
+# Si es true y especificas un lote manual (/itemdrop navidad), el ID del item llevara el prefijo del lote.
+prefix-id-with-manual-batch: true
+
+# Sonido al guardar los items exitosamente (dejar vacio para desactivar).
+sound-on-save: ENTITY_EXPERIENCE_ORB_PICKUP

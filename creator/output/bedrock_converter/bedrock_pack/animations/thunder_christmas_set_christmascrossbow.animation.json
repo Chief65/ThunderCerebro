@@ -1,0 +1,49 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.thunder.christmas_set_christmascrossbow.hold": {
+      "loop": true,
+      "bones": {
+        "item": {
+          "rotation": [
+            -0.0,
+            0.0,
+            0.0
+          ],
+          "position": [
+            0,
+            5,
+            5.5
+          ],
+          "scale": [
+            0.8,
+            0.8,
+            0.8
+          ]
+        }
+      }
+    },
+    "animation.thunder.christmas_set_christmascrossbow.first_person": {
+      "loop": true,
+      "bones": {
+        "item": {
+          "rotation": [
+            -0.0,
+            0.0,
+            0.0
+          ],
+          "position": [
+            0,
+            5.5,
+            1
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      }
+    }
+  }
+}

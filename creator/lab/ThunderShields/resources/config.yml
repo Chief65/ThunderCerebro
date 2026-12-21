@@ -1,0 +1,62 @@
+# ThunderShields v2.0.0 - Configuracion Unificada
+resurrection:
+  enabled: true
+  disable-on-keep-inventory-gamerule: true
+  blocked-worlds: []
+
+# Reconoce copias antiguas creadas con ExecutableItems (executableitems:ei-id)
+legacy-resurrection:
+  enabled: true
+
+# Mecanica Shift + Click derecho con el escudo en la mano
+toggle:
+  enabled: true
+  require-sneak: true
+  message-enabled: "&a🛡 Modo Tótem: &lACTIVADO"
+  message-disabled: "&c🛡 Modo Tótem: &lDESACTIVADO"
+  lore-enabled: "&8● &fModo Tótem: &a✔ ACTIVADO"
+  lore-disabled: "&8● &fModo Tótem: &c✖ DESACTIVADO"
+  lore-hint: "&7Shift + Click Der. para activar/desactivar"
+
+diagnostics:
+  log-resurrections: false
+
+shields:
+  escudoigneo:
+    name: "&9Escudo Ígneo"
+    lore:
+      - "&8ᴇꜱᴄᴜᴅᴏ ᴇꜱᴘᴇᴄɪᴀʟ"
+      - ""
+      - "&7Al morir activa resurrección con:"
+      - "&8● &6Resistencia al Fuego &7(1:20)"
+      - "&8● &cFuerza II &7(0:45)"
+      - "&8● &bVelocidad II &7(0:45)"
+      - ""
+      - "&8● &fModo Tótem: &a✔ ACTIVADO"
+      - "&7Shift + Click Der. para activar/desactivar"
+  escudoviviente:
+    name: "&9Escudo Viviente"
+    lore:
+      - "&8ᴇꜱᴄᴜᴅᴏ ᴇꜱᴘᴇᴄɪᴀʟ"
+      - ""
+      - "&7Al morir activa resurrección con:"
+      - "&8● &dRegeneración II &7(1:30)"
+      - "&8● &eAbsorción III &7(0:10)"
+      - "&8● &6Resistencia al Fuego &7(0:40)"
+      - ""
+      - "&8● &fModo Tótem: &a✔ ACTIVADO"
+      - "&7Shift + Click Der. para activar/desactivar"
+  escudoreyvital:
+    name: "&9Escudo Rey Vital"
+    lore:
+      - "&8ᴇꜱᴄᴜᴅᴏ ᴇꜱᴘᴇᴄɪᴀʟ"
+      - ""
+      - "&7Al morir activa resurrección con:"
+      - "&8● &dRegeneración V &7(0:45)"
+      - "&8● &eAbsorción XI &7(0:45)"
+      - "&8● &6Resistencia al Fuego &7(1:20)"
+      - "&8● &cFuerza II &7(1:30)"
+      - "&8● &bVelocidad II &7(1:30)"
+      - ""
+      - "&8● &fModo Tótem: &a✔ ACTIVADO"
+      - "&7Shift + Click Der. para activar/desactivar"

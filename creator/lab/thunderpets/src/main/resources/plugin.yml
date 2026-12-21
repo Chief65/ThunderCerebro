@@ -16,7 +16,7 @@ permissions:
     default: true
   thunderpets.pet.*:
     description: Acceso a todas las mascotas
-    default: true
+    default: op
   thunderpets.admin:
     description: Permiso para recargar la configuracion del plugin
     default: op

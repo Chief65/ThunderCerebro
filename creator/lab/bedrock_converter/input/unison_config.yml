@@ -1,0 +1,176 @@
+# Unison for Geyser
+# Goes in Geyser's extensions folder, wherever Geyser runs (proxy or server).
+# Everything here only changes what Bedrock players see.
+# The setup screen of Unison on your servers (/unison setup) also sets the switches here: they
+# arrive with the next Bedrock join and work after the next Geyser restart.
+
+java-font:
+  # Accented letters, small caps and symbols (★ ▶ ✔) in the Java Edition font.
+  # Downloaded from Mojang once.
+  enabled: true
+  # Minecraft version whose font is used. latest = newest release.
+  version: latest
+  # How long Geyser may wait at startup for the first build.
+  wait-seconds: 60
+
+server-pack:
+  # Icons from your Java resource pack (ItemsAdder, Nexo, font images, custom fonts)
+  # instead of crossed boxes.
+  enabled: true
+  # Picks up the pack your servers send to Java players by itself.
+  # The first Bedrock join after a new pack only teaches it the link, the next joins get the icons.
+  auto-detect: true
+  # Packs to always use: links, or files next to this config.
+  # Add yours here if your servers do not send the pack to Bedrock players.
+  sources:
+  #  - https://example.com/pack.zip
+  #  - packs/my-pack.zip
+  max-size-mb: 256
+  # Your pack's own sounds and music for Bedrock players too.
+  sounds: true
+  max-sounds-mb: 64
+  # Custom items and sounds go into packs of their own, so after a change Bedrock players only
+  # download the part that changed.
+  split-pack: true
+  # Folders of your pack whose font pictures Bedrock players do not need, so the rest fits:
+  # the "file" of a font image as written in the pack, up to a folder, or a whole namespace.
+  skip-icons:
+  #  - myitems:gui/old/
+  #  - otherpack:
+
+# Custom items, armour and blocks from your Java pack (ItemsAdder, Nexo, Oraxen, CraftEngine and
+# any pack with item models) as real Bedrock items: their own icon in inventories, 3D models in
+# hands, on heads and as furniture in item displays, armour drawn on players and wolves, the
+# pack's own armour trims, and custom blocks.
+# Unison on your servers tells this extension which items exist; new ones show after the next
+# Geyser restart.
+custom-items:
+  enabled: true
+  # Custom blocks on note block, mushroom, chorus and tripwire states, cubes and other shapes.
+  blocks: true
+  # Shader armour: leather armour dyed in the colours of your pack's armour shader (the wide
+  # leather armour texture used by ItemsAdder, Oraxen and others) shows that armour.
+  shader-armor: true
+  # Your pack's own look for vanilla blocks, items and mobs (stone, swords, zombies and more),
+  # wherever Bedrock draws the same picture.
+  vanilla-textures: true
+  # Items with their own tooltip style (tooltip_style, ItemsAdder and Nexo tooltips) show its frame
+  # and background on Bedrock's PC layout. Needs Unison on your servers.
+  tooltip-styles: true
+  # Custom horse armour and llama carpets (items worn in the body slot with their own horse armour
+  # or llama carpet picture) show on Bedrock horses and llamas with that picture.
+  mount-armor: true
+  # Glass panes and iron bars show flat in menus and in hand, like on Java. Bedrock itself draws them as
+  # tilted 3D panes, which looks wrong in menus that use glass panes as fillers. Needs one Geyser restart.
+  flat-panes: true
+  # ModelEngine and BetterModel mobs: their parts become Bedrock models shown on the mobs. They come after
+  # every real item, a mob only when all its parts fit. Turn off if your own Bedrock pack draws these mobs.
+  entity-models: true
+
+# Emoji the way Java shows them. Needs Unison on your servers with geyser-extension: true.
+emoji: true
+
+java-hud:
+  # Chat always in the Minecraft font, like Java. Bedrock lets players pick a smooth font.
+  chat-font: true
+  # Shadow under the chat text while typing, like Java.
+  chat-shadow: true
+  # No dark box behind titles and the action bar, like Java.
+  no-text-background: true
+  # Chat laid out like Java on the PC layout: bottom left above the hotbar, Java's width,
+  # 10 messages that fade after 10 seconds, no dark screen while typing and a plain dark
+  # typing bar at the bottom. Phones keep theirs.
+  java-chat: true
+  # Off (recommended): while the chat is open Bedrock hides the whole HUD, as it does on its own,
+  # so the closed chat can never show behind the open one, and nothing can stay hidden afterwards.
+  # The closed chat is then Bedrock's own, moved to Java's place, so every message shows at once.
+  # On: the sidebar, hotbar and hearts stay while typing, like Java. For that the closed chat is a copy
+  # on the HUD's background, which Bedrock does not handle as reliably: on some devices it shows
+  # through the open chat, or new messages only show once the chat was opened.
+  hud-under-chat: false
+  # Menus, chests, hoppers, furnaces, signs and forms open and close at once, like Java,
+  # instead of Bedrock's slide and fade.
+  instant-screens: true
+  # Scoreboard text shadow like Java: Java draws the scoreboard without a shadow, unless the server gives the
+  # text a shadow colour. Unison sees which parts have one (title, lines) and the pack follows it.
+  scoreboard-shadow: true
+  # Scoreboard laid out like Java: its lighter background, 9 pixel lines, place and width.
+  java-sidebar: true
+  # Pictures in the scoreboard title (backgrounds and panels from TAB and other scoreboard plugins)
+  # drawn behind the Bedrock scoreboard where Java draws them. Needs gui-backgrounds and Unison on
+  # your servers; a new picture shows from the next join.
+  sidebar-pictures: true
+  # BetterHud's HUD (bars, icons, numbers) on Bedrock in the places Java shows it. Needs BetterHud with
+  # disable-to-bedrock-player: false and its pack in the server pack; new parts show from the next join.
+  betterhud: true
+
+# Hides the red numbers next to scoreboard lines, like most Java scoreboards.
+# Turn off if a scoreboard shows real numbers to Java players too (kills, top lists).
+hide-scoreboard-numbers: true
+
+# Lets Unison on your servers draw holograms for Bedrock players like Java does:
+# no box, real colours and sizes. Needs Floodgate, and Unison with holograms.renderer on.
+holograms: true
+# Bedrock players only draw these holograms up to this many blocks away (further for bigger text),
+# which keeps lobbies full of holograms smooth on phones. 0 = no limit, like Java.
+hologram-distance: 48
+
+# Icons in text like Java's <sprite:item/emerald> (items, blocks, GUI and effect icons) and
+# player heads (<head:Steve>, needs tab-list-heads) in the sidebar, tab list, name tags, chat and
+# holograms (heads not in holograms). Common icons are always there, others your servers use are
+# learned and added to the pack, Bedrock players get them from their next join. Needs Unison.
+text-icons: true
+
+# UnisonGeyser downloads its new versions from BuiltByBit with your purchase (Unison on your
+# servers tells it which one) and installs them when Geyser restarts.
+auto-update: true
+
+# Item and block displays for Bedrock players, which Geyser leaves out.
+# Needs Unison on your servers with holograms.item-displays on.
+item-displays: true
+
+# RGB colours and gradients in the scoreboard, action bar, titles, boss bars, name tags and menu titles.
+# The colours your servers use are learned and added to the pack, Bedrock players get
+# them from their next join. Needs Unison on your servers with hud.rgb-colors on.
+rgb-colors: true
+
+gui-backgrounds:
+  # Custom menu backgrounds from your Java pack (big images in menu titles) on Bedrock's PC layout.
+  # Phones keep the normal chest. Needs Unison on your servers.
+  enabled: true
+  # Fine tuning in pixels if the backgrounds sit off the slots.
+  offset-x: 0
+  offset-y: 0
+
+# Java's tab list (header, footer, players with prefixes and ping bars) for Bedrock players.
+# Shown while holding Tab on a keyboard. Works without Unison on your servers.
+tab-list: true
+# Player heads in the tab list, like Java. Skins are downloaded from textures.minecraft.net
+# and come with the next join, in a small pack of their own.
+tab-list-heads: true
+
+# Player head items (menus, inventories, in hand, dropped) with their real skin, like Java.
+# Unison on your servers tells which skins the heads use. Geyser adds them when it starts, so
+# heads seen for the first time get their skin after the next Geyser restart.
+head-items: true
+
+# Java's glowing outline for Bedrock players: glowing NPCs (FancyNpcs /npc glow, Citizens) and
+# glowing players get a thin outline in their team's colour, seen through walls like on Java.
+glowing-outlines: true
+
+# When Geyser runs on Velocity: Bedrock players get tab completion for the proxy's own commands
+# (like /server, /msg, /party), the values Java shows on Tab. Unison on your servers does the same
+# for the servers' commands. Unison does not need to be on the proxy for this any more.
+proxy-commands:
+  enabled: true
+  max-values: 40
+  # How many words deep, like /party invite <name>. 1 = only the first word.
+  words: 4
+  # Checked again this often, and after every proxy command. 0 = only after commands.
+  refresh-seconds: 120
+
+seats:
+  # Plugin seats and mounts (chairs, GSit, ModelEngine, BetterModel and MCPets mounts) the Java way:
+  # shift goes to the server instead of throwing the Bedrock rider off, so the plugin decides whether
+  # the rider gets off or the mount goes down.
+  java-shift: true

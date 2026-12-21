@@ -54,20 +54,21 @@ public class ThunderDropsPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(dropsGui, this);
 
         DropsCommand cmd = new DropsCommand(this);
-        PluginCommand dropsCmd = getCommand("drops");
+        PluginCommand dropsCmd = getCommand("lootbox");
         if (dropsCmd != null) {
             dropsCmd.setExecutor(cmd);
             dropsCmd.setTabCompleter(cmd);
         }
-        PluginCommand adminCmd = getCommand("thunderdrops");
+        PluginCommand adminCmd = getCommand("lootboxadmin");
         if (adminCmd != null) {
             adminCmd.setExecutor(cmd);
             adminCmd.setTabCompleter(cmd);
         }
 
         if (getServer().getPluginManager().isPluginEnabled("PlaceholderAPI")) {
-            new ThunderDropsExpansion(this).register();
-            getLogger().info("Expansión %thunderdrops_*% registrada en PlaceholderAPI.");
+            new ThunderDropsExpansion(this, "thunderdrops").register();
+            new ThunderDropsExpansion(this, "lootbox").register();
+            getLogger().info("Expansiones %thunderdrops_*% y %lootbox_*% registradas en PlaceholderAPI.");
         }
 
         for (Player p : Bukkit.getOnlinePlayers()) {
@@ -76,14 +77,18 @@ public class ThunderDropsPlugin extends JavaPlugin {
         }
 
         autosaveTask = Bukkit.getScheduler().runTaskTimer(this, () -> dropManager.saveAllAsync(), 6000L, 6000L);
-        getLogger().info("ThunderDrops v" + getDescription().getVersion() + " habilitado (Ceremonia 3D 4-Toques + Pity SQLite + Bóveda).");
+        getLogger().info("Lootbox (ThunderDrops) v" + getDescription().getVersion() + " habilitado (Iconic Chest Glow + Tótem Animado + Pity SQLite).");
     }
 
     @Override
     public void onDisable() {
         if (autosaveTask != null) autosaveTask.cancel();
+        if (ceremonyGui != null) ceremonyGui.shutdown();
         if (ceremonyManager != null) ceremonyManager.shutdown();
-        if (dropManager != null) dropManager.saveAllSync();
+        if (dropManager != null) {
+            dropManager.shutdownNotifications();
+            dropManager.saveAllSync();
+        }
         if (database != null) database.close();
     }
 

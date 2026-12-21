@@ -42,6 +42,27 @@ public final class SmallCapsUtil {
         return sb.toString();
     }
 
+    /**
+     * Calcula el ancho visual exacto en píxeles (Minecraft 1.21.11 default font)
+     * del texto convertido a Small Caps, descontando el 1px de avance final sin tinta.
+     */
+    public static int measureSmallCapsVisualWidthPx(String displayName) {
+        String sc = toSmallCaps(displayName);
+        if (sc.isEmpty()) return 4;
+        int total = 0;
+        for (int i = 0; i < sc.length(); i++) {
+            char c = sc.charAt(i);
+            if (c == ' ' || c == 'ɪ' || c == 'i' || c == 'l' || c == '(' || c == ')' || c == '[' || c == ']') {
+                total += 4;
+            } else if (c == '!' || c == '.' || c == ',' || c == ':' || c == ';' || c == '|' || c == '\'') {
+                total += 2;
+            } else {
+                total += 6;
+            }
+        }
+        return Math.max(4, total - 1);
+    }
+
     public static String slugify(String input) {
         if (input == null) return "punto";
         String normalized = Normalizer.normalize(input, Normalizer.Form.NFD)

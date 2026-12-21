@@ -221,6 +221,24 @@ public class DisplayNameManager {
         if (nameKey != null) destroyTitleItemForNpc(nameKey);
     }
 
+    private void destroyAllDisplaysForNpc(String key) {
+        if (key == null) return;
+        String lower = key.toLowerCase();
+        Set<UUID> track = trackingPlayers.remove(lower);
+        Integer titleId = npcTitleEntityIds.get(lower);
+        Integer subId = npcSubtitleEntityIds.get(lower);
+        if (track != null) {
+            for (UUID pUuid : track) {
+                Player p = Bukkit.getPlayer(pUuid);
+                if (p != null && p.isOnline()) {
+                    if (titleId != null) PacketUtil.destroyTextDisplay(p, titleId);
+                    if (subId != null) PacketUtil.destroyTextDisplay(p, subId);
+                }
+            }
+        }
+        destroyTitleItemForNpc(key);
+    }
+
     private void destroyTitleItemForNpc(String key) {
         String lower = key.toLowerCase();
         Set<UUID> itemTrack = trackingItemPlayers.remove(lower);
@@ -263,6 +281,12 @@ public class DisplayNameManager {
      */
     public void tickNpc(Npc npc, String npcKey, Location animLoc, Collection<Player> nearbyPlayers, Set<UUID> aimingPlayerIds) {
         if (!configManager.isDisplayNamesEnabled()) return;
+        if (configManager.isHideDisplayName(npcKey)
+                || (npc != null && npc.getData() != null && npc.getData().getName() != null
+                && configManager.isHideDisplayName(npc.getData().getName()))) {
+            destroyAllDisplaysForNpc(npcKey);
+            return;
+        }
 
         ensureNpcConfigured(npc, npcKey);
 
@@ -280,9 +304,11 @@ public class DisplayNameManager {
         float npcScale = npc.getData().getScale();
         if (npcScale <= 0) npcScale = 1.0f;
 
-        double titleOffset = configManager.getTitleHeightOffset() * npcScale;
-        double subtitleOffset = configManager.getSubtitleHeightOffset() * npcScale;
-        double titleItemOffset = configManager.getTitleItemHeightOffset() * npcScale;
+        double poseAdjust = resolvePoseHeightAdjustment(npc) * npcScale;
+        double baseOffset = (configManager.getSubtitleHeightOffset() * npcScale) + poseAdjust;
+        double subtitleOffset = baseOffset;
+        double titleOffset = baseOffset + (configManager.getTitleHeightOffset() - configManager.getSubtitleHeightOffset());
+        double titleItemOffset = baseOffset + (configManager.getTitleItemHeightOffset() - configManager.getSubtitleHeightOffset());
 
         Location titleLoc = animLoc.clone().add(0, titleOffset, 0);
         Location subtitleLoc = animLoc.clone().add(0, subtitleOffset, 0);
@@ -538,5 +564,23 @@ public class DisplayNameManager {
         cachedOriginalNames.clear();
         scaleInitializedNpcs.clear();
         resolvedItemCache.clear();
+    }
+
+    public static double resolvePoseHeightAdjustment(Npc npc) {
+        if (npc == null || npc.getData() == null || npc.getData().getAttributes() == null) {
+            return 0.0;
+        }
+        for (Map.Entry<de.oliver.fancynpcs.api.NpcAttribute, String> e : npc.getData().getAttributes().entrySet()) {
+            if (e.getKey() != null && "pose".equalsIgnoreCase(e.getKey().getName()) && e.getValue() != null) {
+                return switch (e.getValue().toLowerCase()) {
+                    case "sitting" -> -0.55;
+                    case "sleeping" -> -1.30;
+                    case "crouching", "sneaking" -> -0.30;
+                    case "swimming" -> -1.10;
+                    default -> 0.0;
+                };
+            }
+        }
+        return 0.0;
     }
 }

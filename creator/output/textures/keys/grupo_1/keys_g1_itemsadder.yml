@@ -1,0 +1,43 @@
+info:
+  namespace: thunder_keys
+items:
+  key_super_g1:
+    display_name: "&#45E068&lLlave Super (G1)"
+    permission: thunder.keys.super
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/key_super_g1.png
+  key_rara_g1:
+    display_name: "&#2EB8FF&lLlave Rara (G1)"
+    permission: thunder.keys.rara
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/key_rara_g1.png
+  key_epica_g1:
+    display_name: "&#9B4DFF&lLlave Epica (G1)"
+    permission: thunder.keys.epica
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/key_epica_g1.png
+  key_mitica_g1:
+    display_name: "&#E8273E&lLlave Mitica (G1)"
+    permission: thunder.keys.mitica
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/key_mitica_g1.png
+  key_divina_g1:
+    display_name: "&#FFB81C&lLlave Divina (G1)"
+    permission: thunder.keys.divina
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/key_divina_g1.png

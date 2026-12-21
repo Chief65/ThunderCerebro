@@ -1,0 +1,56 @@
+[
+  {
+    "id": "46eb0ca0-c49d-47e4-96cd-e2a082a548e9",
+    "name": "Sonar",
+    "price": 10.0,
+    "currency": "EUR",
+    "renewal_date": "2027-01-18",
+    "cycle": "Mensual",
+    "notes": ""
+  },
+  {
+    "id": "b1396683-5866-4e7b-b303-f2e0cbed8c22",
+    "name": "v4Guard",
+    "price": 12.0,
+    "currency": "EUR",
+    "renewal_date": "2027-01-18",
+    "cycle": "Mensual",
+    "notes": ""
+  },
+  {
+    "id": "cb941c33-f180-437f-8a1d-857e892c9fcf",
+    "name": "Bloom Host",
+    "price": 75.0,
+    "currency": "EUR",
+    "renewal_date": "2027-01-18",
+    "cycle": "Mensual",
+    "notes": ""
+  },
+  {
+    "id": "83689401-77d1-42f0-9650-69b2180f2fc4",
+    "name": "Gemini One",
+    "price": 22.0,
+    "currency": "EUR",
+    "renewal_date": "2027-01-18",
+    "cycle": "Mensual",
+    "notes": ""
+  },
+  {
+    "id": "c65df230-d35b-475b-8639-e8f553ba445a",
+    "name": "Tebex",
+    "price": 15.0,
+    "currency": "EUR",
+    "renewal_date": "2027-01-18",
+    "cycle": "Mensual",
+    "notes": ""
+  },
+  {
+    "id": "b3ff50bf-c051-4d27-a256-e8bbe6d82b81",
+    "name": "Vultam (Bot de Discord)",
+    "price": 3.0,
+    "currency": "EUR",
+    "renewal_date": "2027-01-18",
+    "cycle": "Mensual",
+    "notes": ""
+  }
+]

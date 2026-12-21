@@ -57,9 +57,6 @@ npcs:
     look-at-player: true
     cursor-glow: true
     random-gestures: false
-    description: '&fGana dinero'
-  8246c888-b3bd-4b42-b3cf-15602291366c:
-    description: '&fGana dinero'
   dashboard:
     title-item: COMPASS
   4f65a923-d450-4446-ba9f-2b806faa7fa7:
@@ -68,6 +65,22 @@ npcs:
     title-item: NETHER_STAR
   ff28444b-61cf-474d-a4de-6007fc655e40:
     title-item: NETHER_STAR
+  top1halloween:
+    hide-displayname: true
+  top2halloween:
+    hide-displayname: true
+  top3halloween:
+    hide-displayname: true
+  clown:
+    breathing: false
+    swaying: false
+    head-tilt: false
+    nodding: false
+    micro-rotation: false
+    look-at-player: false
+    cursor-glow: false
+    random-gestures: false
+    hide-displayname: true
 display-names:
   enabled: true
   subtitle: Click para ver
@@ -82,7 +95,7 @@ display-names:
   title-hover-scale: 1.85
   title-interpolation-ticks: 3
   subtitle-format: '&7ᴄʟɪᴄᴋ ᴘᴀʀᴀ ᴠᴇʀ'
-  subtitle-height-offset: 2.10
+  subtitle-height-offset: 2.1
   subtitle-scale: 1.0
   bedrock-adaptation:
     enabled: true
@@ -91,10 +104,6 @@ display-names:
   bedrock-title-hover-format: '&#FEEB00▶ &#FEEB00&l%name% &#FEEB00◀'
   title-item-height-offset: 2.78
   title-item-scale: 1.25
-hover-action-bar:
-  enabled: true
-  text: '&a▶ &fᴅᴀʟᴇ ᴄʟɪᴄᴋ ᴀʟ ɴᴘᴄ ᴘᴀʀᴀ ᴠᴇʀ'
-  default-description: '&fNpc clickeable'
 sounds:
   ambient:
     enabled: true

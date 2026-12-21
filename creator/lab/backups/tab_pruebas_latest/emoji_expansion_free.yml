@@ -1,0 +1,86 @@
+info:
+  namespace: "emoji_expansion_free"
+font_images:
+ smile:
+  show_in_gui: true
+  suggest_in_command: true
+  path: "font/emojis/smile.png"
+  scale_ratio: 10
+  y_position: 9
+
+ laugh:
+  show_in_gui: true
+  suggest_in_command: true
+  path: "font/emojis/laugh.png"
+  scale_ratio: 10
+  y_position: 9
+
+ sob:
+  show_in_gui: true
+  suggest_in_command: true
+  path: "font/emojis/sob.png"
+  scale_ratio: 10
+  y_position: 9
+
+ angry:
+  show_in_gui: true
+  suggest_in_command: true
+  path: "font/emojis/angry.png"
+  scale_ratio: 10
+  y_position: 9
+
+ thumbsup:
+  show_in_gui: true
+  suggest_in_command: true
+  path: "font/emojis/thumbsup.png"
+  scale_ratio: 10
+  y_position: 9
+
+ wink:
+  show_in_gui: true
+  suggest_in_command: true
+  path: "font/emojis/wink.png"
+  scale_ratio: 10
+  y_position: 9
+
+ skull:
+  show_in_gui: true
+  suggest_in_command: true
+  path: "font/emojis/skull.png"
+  scale_ratio: 10
+  y_position: 9
+
+ heart:
+  show_in_gui: true
+  suggest_in_command: true
+  path: "font/emojis/heart.png"
+  scale_ratio: 10
+  y_position: 9
+
+ star:
+  show_in_gui: true
+  suggest_in_command: true
+  path: "font/emojis/star.png"
+  scale_ratio: 10
+  y_position: 9
+
+ fire:
+  show_in_gui: true
+  suggest_in_command: true
+  path: "font/emojis/fire.png"
+  scale_ratio: 10
+  y_position: 9
+
+ check_mark:
+  show_in_gui: true
+  suggest_in_command: true
+  path: "font/emojis/check_mark.png"
+  scale_ratio: 10
+  y_position: 9
+
+ cross_mark:
+  show_in_gui: true
+  suggest_in_command: true
+  path: "font/emojis/cross_mark.png"
+  scale_ratio: 10
+  y_position: 9

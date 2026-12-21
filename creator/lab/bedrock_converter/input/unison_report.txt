@@ -1,0 +1,23 @@
+Custom items and blocks of your Java pack, the way Bedrock players get them.
+Written 2026-11-23 15:25:55 when Geyser started. Java pack version used for the pack's version folders: 97.
+18 items, 0 blocks (0 block states), 0 item models left to Geyser.
+
+Details:
+  minecraft:glass_pane: unison:flat_glass_pane, flat in menus and in hand like Java, Bedrock draws the block tilted otherwise
+  minecraft:white_stained_glass_pane: unison:flat_white_stained_glass_pane, flat in menus and in hand like Java, Bedrock draws the block tilted otherwise
+  minecraft:orange_stained_glass_pane: unison:flat_orange_stained_glass_pane, flat in menus and in hand like Java, Bedrock draws the block tilted otherwise
+  minecraft:magenta_stained_glass_pane: unison:flat_magenta_stained_glass_pane, flat in menus and in hand like Java, Bedrock draws the block tilted otherwise
+  minecraft:light_blue_stained_glass_pane: unison:flat_light_blue_stained_glass_pane, flat in menus and in hand like Java, Bedrock draws the block tilted otherwise
+  minecraft:yellow_stained_glass_pane: unison:flat_yellow_stained_glass_pane, flat in menus and in hand like Java, Bedrock draws the block tilted otherwise
+  minecraft:lime_stained_glass_pane: unison:flat_lime_stained_glass_pane, flat in menus and in hand like Java, Bedrock draws the block tilted otherwise
+  minecraft:pink_stained_glass_pane: unison:flat_pink_stained_glass_pane, flat in menus and in hand like Java, Bedrock draws the block tilted otherwise
+  minecraft:gray_stained_glass_pane: unison:flat_gray_stained_glass_pane, flat in menus and in hand like Java, Bedrock draws the block tilted otherwise
+  minecraft:light_gray_stained_glass_pane: unison:flat_light_gray_stained_glass_pane, flat in menus and in hand like Java, Bedrock draws the block tilted otherwise
+  minecraft:cyan_stained_glass_pane: unison:flat_cyan_stained_glass_pane, flat in menus and in hand like Java, Bedrock draws the block tilted otherwise
+  minecraft:purple_stained_glass_pane: unison:flat_purple_stained_glass_pane, flat in menus and in hand like Java, Bedrock draws the block tilted otherwise
+  minecraft:blue_stained_glass_pane: unison:flat_blue_stained_glass_pane, flat in menus and in hand like Java, Bedrock draws the block tilted otherwise
+  minecraft:brown_stained_glass_pane: unison:flat_brown_stained_glass_pane, flat in menus and in hand like Java, Bedrock draws the block tilted otherwise
+  minecraft:green_stained_glass_pane: unison:flat_green_stained_glass_pane, flat in menus and in hand like Java, Bedrock draws the block tilted otherwise
+  minecraft:red_stained_glass_pane: unison:flat_red_stained_glass_pane, flat in menus and in hand like Java, Bedrock draws the block tilted otherwise
+  minecraft:black_stained_glass_pane: unison:flat_black_stained_glass_pane, flat in menus and in hand like Java, Bedrock draws the block tilted otherwise
+  minecraft:iron_bars: unison:flat_iron_bars, flat in menus and in hand like Java, Bedrock draws the block tilted otherwise

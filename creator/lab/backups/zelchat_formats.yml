@@ -1,0 +1,36 @@
+# ################################ #
+# #                              # #
+# #          Formats             # #
+# #     you can use both         # #
+# #    legacy and minimessage    # #
+# #                              # #
+# ################################ #
+#
+# Useful Links to customize like a pro
+# https://tehbrian.xyz/legacy-to-minimessage/
+# https://docs.advntr.dev/minimessage/format.html
+# https://fsymbols.com/generators/smallcaps/
+# https://utf8-icons.com/
+
+#
+# Here you can add formats that will be used for messages
+# Follow the example below to add new formats
+#
+formats:
+  vip:
+    permission: zelchat.format.vip # Permission to use this format!
+    weight: 2 # If a player has multiple formats, the one with the highest weight will be used!
+    chat-format: vip_format
+#
+# internalFormats-formats are formats used from ZelChat itself
+# Do not delete this section!
+#
+internal-formats:
+  public-chat: # This is the default format everybody will use in chat if they don't have one!
+    chat-format: default_format
+  staff-chat: # This is the default format for staffchat!
+    chat-format: staffchat_format
+  private-chat: # This is the default format for private messages!
+    chat-format: private_message_format
+# Do no touch
+config-version: 1

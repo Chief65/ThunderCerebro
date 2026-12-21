@@ -1,0 +1,273 @@
+{
+  "resource_pack_name": "thundermc_pruebas",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "thunder_christmas_set_christmascrate": {
+      "textures": "textures/items/thunder_christmas_set_christmascrate"
+    },
+    "thunder_christmas_set_christmaskey": {
+      "textures": "textures/items/thunder_christmas_set_christmaskey"
+    },
+    "thunder_christmas_set_christmashat": {
+      "textures": "textures/items/thunder_christmas_set_christmashat"
+    },
+    "thunder_christmas_set_christmaswings": {
+      "textures": "textures/items/thunder_christmas_set_christmaswings"
+    },
+    "thunder_christmas_set_santahead": {
+      "textures": "textures/items/thunder_christmas_set_santahead"
+    },
+    "thunder_christmas_set_christmas_armor_helmet": {
+      "textures": "textures/items/thunder_christmas_set_christmas_armor_helmet"
+    },
+    "thunder_christmas_progression_christmas_nivel_2_helmet": {
+      "textures": "textures/items/thunder_christmas_progression_christmas_nivel_2_helmet"
+    },
+    "thunder_christmas_progression_christmas_nivel_3_helmet": {
+      "textures": "textures/items/thunder_christmas_progression_christmas_nivel_3_helmet"
+    },
+    "thunder_christmas_progression_christmas_nivel_4_helmet": {
+      "textures": "textures/items/thunder_christmas_progression_christmas_nivel_4_helmet"
+    },
+    "thunder_christmas_progression_christmas_nivel_5_helmet": {
+      "textures": "textures/items/thunder_christmas_progression_christmas_nivel_5_helmet"
+    },
+    "thunder_christmas_set_tejida_helmet": {
+      "textures": "textures/items/thunder_christmas_set_tejida_helmet"
+    },
+    "thunder_christmas_set_reforzada_helmet": {
+      "textures": "textures/items/thunder_christmas_set_reforzada_helmet"
+    },
+    "thunder_christmas_set_guarnecida_helmet": {
+      "textures": "textures/items/thunder_christmas_set_guarnecida_helmet"
+    },
+    "thunder_christmas_set_guardia_del_norte_helmet": {
+      "textures": "textures/items/thunder_christmas_set_guardia_del_norte_helmet"
+    },
+    "thunder_christmas_set_estrella_del_norte_helmet": {
+      "textures": "textures/items/thunder_christmas_set_estrella_del_norte_helmet"
+    },
+    "thunder_christmas_set_navicasco1": {
+      "textures": "textures/items/thunder_christmas_set_navicasco1"
+    },
+    "thunder_christmas_set_navicasco2": {
+      "textures": "textures/items/thunder_christmas_set_navicasco2"
+    },
+    "thunder_christmas_set_navicasco3": {
+      "textures": "textures/items/thunder_christmas_set_navicasco3"
+    },
+    "thunder_christmas_set_navicasco4": {
+      "textures": "textures/items/thunder_christmas_set_navicasco4"
+    },
+    "thunder_christmas_set_navicasco5": {
+      "textures": "textures/items/thunder_christmas_set_navicasco5"
+    },
+    "thunder_christmas_set_christmas_armor_chestplate": {
+      "textures": "textures/items/thunder_christmas_set_christmas_armor_chestplate"
+    },
+    "thunder_christmas_progression_christmas_nivel_1_chestplate": {
+      "textures": "textures/items/thunder_christmas_progression_christmas_nivel_1_chestplate"
+    },
+    "thunder_christmas_progression_christmas_nivel_2_chestplate": {
+      "textures": "textures/items/thunder_christmas_progression_christmas_nivel_2_chestplate"
+    },
+    "thunder_christmas_progression_christmas_nivel_3_chestplate": {
+      "textures": "textures/items/thunder_christmas_progression_christmas_nivel_3_chestplate"
+    },
+    "thunder_christmas_progression_christmas_nivel_4_chestplate": {
+      "textures": "textures/items/thunder_christmas_progression_christmas_nivel_4_chestplate"
+    },
+    "thunder_christmas_progression_christmas_nivel_5_chestplate": {
+      "textures": "textures/items/thunder_christmas_progression_christmas_nivel_5_chestplate"
+    },
+    "thunder_christmas_set_navipechera1": {
+      "textures": "textures/items/thunder_christmas_set_navipechera1"
+    },
+    "thunder_christmas_set_navipechera2": {
+      "textures": "textures/items/thunder_christmas_set_navipechera2"
+    },
+    "thunder_christmas_set_navipechera3": {
+      "textures": "textures/items/thunder_christmas_set_navipechera3"
+    },
+    "thunder_christmas_set_navipechera4": {
+      "textures": "textures/items/thunder_christmas_set_navipechera4"
+    },
+    "thunder_christmas_set_navipechera5": {
+      "textures": "textures/items/thunder_christmas_set_navipechera5"
+    },
+    "thunder_christmas_set_christmas_armor_leggings": {
+      "textures": "textures/items/thunder_christmas_set_christmas_armor_leggings"
+    },
+    "thunder_christmas_progression_christmas_nivel_1_leggings": {
+      "textures": "textures/items/thunder_christmas_progression_christmas_nivel_1_leggings"
+    },
+    "thunder_christmas_progression_christmas_nivel_2_leggings": {
+      "textures": "textures/items/thunder_christmas_progression_christmas_nivel_2_leggings"
+    },
+    "thunder_christmas_progression_christmas_nivel_3_leggings": {
+      "textures": "textures/items/thunder_christmas_progression_christmas_nivel_3_leggings"
+    },
+    "thunder_christmas_progression_christmas_nivel_4_leggings": {
+      "textures": "textures/items/thunder_christmas_progression_christmas_nivel_4_leggings"
+    },
+    "thunder_christmas_progression_christmas_nivel_5_leggings": {
+      "textures": "textures/items/thunder_christmas_progression_christmas_nivel_5_leggings"
+    },
+    "thunder_christmas_set_navipantalones1": {
+      "textures": "textures/items/thunder_christmas_set_navipantalones1"
+    },
+    "thunder_christmas_set_navipantalones2": {
+      "textures": "textures/items/thunder_christmas_set_navipantalones2"
+    },
+    "thunder_christmas_set_navipantalones3": {
+      "textures": "textures/items/thunder_christmas_set_navipantalones3"
+    },
+    "thunder_christmas_set_navipantalones4": {
+      "textures": "textures/items/thunder_christmas_set_navipantalones4"
+    },
+    "thunder_christmas_set_navipantalones5": {
+      "textures": "textures/items/thunder_christmas_set_navipantalones5"
+    },
+    "thunder_christmas_set_christmas_armor_boots": {
+      "textures": "textures/items/thunder_christmas_set_christmas_armor_boots"
+    },
+    "thunder_christmas_progression_christmas_nivel_1_boots": {
+      "textures": "textures/items/thunder_christmas_progression_christmas_nivel_1_boots"
+    },
+    "thunder_christmas_progression_christmas_nivel_2_boots": {
+      "textures": "textures/items/thunder_christmas_progression_christmas_nivel_2_boots"
+    },
+    "thunder_christmas_progression_christmas_nivel_3_boots": {
+      "textures": "textures/items/thunder_christmas_progression_christmas_nivel_3_boots"
+    },
+    "thunder_christmas_progression_christmas_nivel_4_boots": {
+      "textures": "textures/items/thunder_christmas_progression_christmas_nivel_4_boots"
+    },
+    "thunder_christmas_progression_christmas_nivel_5_boots": {
+      "textures": "textures/items/thunder_christmas_progression_christmas_nivel_5_boots"
+    },
+    "thunder_christmas_set_navibotas1": {
+      "textures": "textures/items/thunder_christmas_set_navibotas1"
+    },
+    "thunder_christmas_set_navibotas2": {
+      "textures": "textures/items/thunder_christmas_set_navibotas2"
+    },
+    "thunder_christmas_set_navibotas3": {
+      "textures": "textures/items/thunder_christmas_set_navibotas3"
+    },
+    "thunder_christmas_set_navibotas4": {
+      "textures": "textures/items/thunder_christmas_set_navibotas4"
+    },
+    "thunder_christmas_set_navibotas5": {
+      "textures": "textures/items/thunder_christmas_set_navibotas5"
+    },
+    "thunder_cubees_cubees_icon_conduit": {
+      "textures": "textures/items/thunder_cubees_cubees_icon_conduit"
+    },
+    "thunder_cubees_cubees_icon_crystal": {
+      "textures": "textures/items/thunder_cubees_cubees_icon_crystal"
+    },
+    "thunder_cubees_cubees_icon_feral": {
+      "textures": "textures/items/thunder_cubees_cubees_icon_feral"
+    },
+    "thunder_cubees_cubees_icon_frosty": {
+      "textures": "textures/items/thunder_cubees_cubees_icon_frosty"
+    },
+    "thunder_cubees_cubees_icon_golem": {
+      "textures": "textures/items/thunder_cubees_cubees_icon_golem"
+    },
+    "thunder_cubees_cubees_icon_imperial": {
+      "textures": "textures/items/thunder_cubees_cubees_icon_imperial"
+    },
+    "thunder_cubees_cubees_icon_inferno": {
+      "textures": "textures/items/thunder_cubees_cubees_icon_inferno"
+    },
+    "thunder_cubees_cubees_icon_rubiks": {
+      "textures": "textures/items/thunder_cubees_cubees_icon_rubiks"
+    },
+    "thunder_cubees_cubees_icon_runic": {
+      "textures": "textures/items/thunder_cubees_cubees_icon_runic"
+    },
+    "thunder_cubees_cubees_icon_slime": {
+      "textures": "textures/items/thunder_cubees_cubees_icon_slime"
+    },
+    "thunder_cubees_cubees_icon_undead": {
+      "textures": "textures/items/thunder_cubees_cubees_icon_undead"
+    },
+    "thunder_cubees_cubees_icon_void": {
+      "textures": "textures/items/thunder_cubees_cubees_icon_void"
+    },
+    "thunder_cubees_frost_breathing_1": {
+      "textures": "textures/items/thunder_cubees_frost_breathing_1"
+    },
+    "thunder_cubees_frost_breathing_2": {
+      "textures": "textures/items/thunder_cubees_frost_breathing_2"
+    },
+    "thunder_cubees_frost_breathing_3": {
+      "textures": "textures/items/thunder_cubees_frost_breathing_3"
+    },
+    "thunder_cubees_frost_breathing_4": {
+      "textures": "textures/items/thunder_cubees_frost_breathing_4"
+    },
+    "thunder_cubees_frost_breathing_5": {
+      "textures": "textures/items/thunder_cubees_frost_breathing_5"
+    },
+    "thunder_cubees_frost_breathing_6": {
+      "textures": "textures/items/thunder_cubees_frost_breathing_6"
+    },
+    "thunder_cubees_frost_breathing_8": {
+      "textures": "textures/items/thunder_cubees_frost_breathing_8"
+    },
+    "thunder_cubees_snowflakes": {
+      "textures": "textures/items/thunder_cubees_snowflakes"
+    },
+    "thunder_cubees_frost_breathing_7": {
+      "textures": "textures/items/thunder_cubees_frost_breathing_7"
+    },
+    "thunder_christmas_set_christmasaxe": {
+      "textures": "textures/items/thunder_christmas_set_christmasaxe"
+    },
+    "thunder_christmas_set_christmashammer": {
+      "textures": "textures/items/thunder_christmas_set_christmashammer"
+    },
+    "thunder_christmas_set_christmasbow": {
+      "textures": "textures/items/thunder_christmas_set_christmasbow"
+    },
+    "thunder_christmas_set_christmascrossbow": {
+      "textures": "textures/items/thunder_christmas_set_christmascrossbow"
+    },
+    "thunder_christmas_set_christmasfishingrod": {
+      "textures": "textures/items/thunder_christmas_set_christmasfishingrod"
+    },
+    "thunder_christmas_set_christmaspickaxe": {
+      "textures": "textures/items/thunder_christmas_set_christmaspickaxe"
+    },
+    "thunder_christmas_set_christmashoe": {
+      "textures": "textures/items/thunder_christmas_set_christmashoe"
+    },
+    "thunder_christmas_set_christmasshield": {
+      "textures": "textures/items/thunder_christmas_set_christmasshield"
+    },
+    "thunder_christmas_set_christmasshovel": {
+      "textures": "textures/items/thunder_christmas_set_christmasshovel"
+    },
+    "thunder_christmas_set_christmasspear": {
+      "textures": "textures/items/thunder_christmas_set_christmasspear"
+    },
+    "thunder_christmas_set_christmasstaff": {
+      "textures": "textures/items/thunder_christmas_set_christmasstaff"
+    },
+    "thunder_christmas_set_christmassword": {
+      "textures": "textures/items/thunder_christmas_set_christmassword"
+    },
+    "thunder_christmas_set_christmastrident": {
+      "textures": "textures/items/thunder_christmas_set_christmastrident"
+    },
+    "thunder_christmas_set_candycane": {
+      "textures": "textures/items/thunder_christmas_set_candycane"
+    },
+    "thunder_christmas_set_christmasmace": {
+      "textures": "textures/items/thunder_christmas_set_christmasmace"
+    }
+  }
+}

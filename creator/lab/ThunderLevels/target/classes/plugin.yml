@@ -1,0 +1,21 @@
+name: ThunderLevels
+version: 1.0.0
+main: com.thundermc.levels.ThunderLevelsPlugin
+api-version: '1.21'
+depend: [PlaceholderAPI]
+softdepend: [Vault, ThunderCrops, packetevents]
+description: Sistema de progresion de 100 niveles en 5 franjas (Bronce, Plata, Oro, Diamante, Netherite) para ThunderMC.
+
+commands:
+  nivel:
+    description: Abre el menu de progresion de niveles o asciende de franja.
+    aliases: [niveles, level, levels, rankup]
+  thunderlevels:
+    description: Comandos administrativos de ThunderLevels.
+    aliases: [tl, tlevels]
+    permission: thunderlevels.admin
+
+permissions:
+  thunderlevels.admin:
+    description: Acceso completo a los comandos administrativos de ThunderLevels.
+    default: op

@@ -17,13 +17,11 @@ commands:
       - fancyanimations
       - ambient
     permission: fancyanimations.admin
-    usage: /<command> [ambient|animate|play|preset|default|list|info|reload|desc]
+    usage: /<command> [titleitem|ambient|animate|play|preset|default|list|info|reload]
   npcs:
-    description: Control y gestión de descripciones y animaciones de NPCs
-    aliases:
-      - npcdesc
+    description: Control y gestión de animaciones de NPCs
     permission: fancyanimations.admin
-    usage: /<command> desc <add|remove|list|default> ...
+    usage: /<command> [titleitem|ambient|animate|play|preset|list|info|reload]
 
 permissions:
   fancyanimations.admin:

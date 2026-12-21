@@ -1,0 +1,38 @@
+info:
+  namespace: thunder_keys
+items:
+  key_super_3d:
+    display_name: '&#45E068&lLlave Super 3D'
+    permission: thunder.keys.super
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/key_super_3d
+  key_rara_3d:
+    display_name: '&#2EB8FF&lLlave Rara 3D'
+    permission: thunder.keys.rara
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/key_rara_3d
+  key_epica_3d:
+    display_name: '&#9B4DFF&lLlave Epica 3D'
+    permission: thunder.keys.epica
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/key_epica_3d
+  key_mitica_3d:
+    display_name: '&#E8273E&lLlave Mitica 3D'
+    permission: thunder.keys.mitica
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/key_mitica_3d
+  key_divina_3d:
+    display_name: '&#FFB81C&lLlave Divina 3D'
+    permission: thunder.keys.divina
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/key_divina_3d

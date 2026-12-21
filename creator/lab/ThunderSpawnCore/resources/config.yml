@@ -7,19 +7,19 @@ settings:
 
 holograms:
   # Altura sobre los pies del jugador al crear/mover un punto
-  height-offset: 23.0
-  # Escala por defecto (x5 respecto a 2.5 = 12.5)
-  default-scale: 12.5
+  height-offset: 3.0
+  # Escala por defecto
+  default-scale: 24.0
+  # Separación vertical de la línea de color respecto al texto (en unidades sin escalar; -0.25 = salto estándar, -0.14 = pegada al texto)
+  underline-y-offset: -0.14
   # Distancia de visibilidad en bloques (400 = visible en todo SpawnBrutal)
   visibility-distance: 400
   # Billboard: CENTER (visible desde cualquier ángulo/vuelo) o VERTICAL
   billboard: "CENTER"
   text-shadow: true
   see-through: false
-  # Estilo de línea por defecto: FINO (&m espacios tachados con color hex aleatorio)
+  # Estilo de línea por defecto: FINO (&m espacios tachados con color hex aleatorio, autoajustado al ancho exacto del texto)
   underline-style: "FINO"
-  # Longitud base de la barra de color
-  min-underline-spaces: 14
   # Prefijo interno en FancyHolograms para identificar puntos del Core
   hologram-prefix: "tsc_pt_"
 

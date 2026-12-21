@@ -1,0 +1,15 @@
+C:\Users\PC\Desktop\ThunderCerebro\creator\lab\ThunderDrops\src\com\thundermc\drops\ThunderDropsPlugin.java
+C:\Users\PC\Desktop\ThunderCerebro\creator\lab\ThunderDrops\src\com\thundermc\drops\ceremony\DropCeremonyGui.java
+C:\Users\PC\Desktop\ThunderCerebro\creator\lab\ThunderDrops\src\com\thundermc\drops\ceremony\DropCeremonyManager.java
+C:\Users\PC\Desktop\ThunderCerebro\creator\lab\ThunderDrops\src\com\thundermc\drops\command\DropsCommand.java
+C:\Users\PC\Desktop\ThunderCerebro\creator\lab\ThunderDrops\src\com\thundermc\drops\database\DropDatabase.java
+C:\Users\PC\Desktop\ThunderCerebro\creator\lab\ThunderDrops\src\com\thundermc\drops\gui\DropsGui.java
+C:\Users\PC\Desktop\ThunderCerebro\creator\lab\ThunderDrops\src\com\thundermc\drops\hook\ThunderDropsExpansion.java
+C:\Users\PC\Desktop\ThunderCerebro\creator\lab\ThunderDrops\src\com\thundermc\drops\listener\PlayerLifecycleListener.java
+C:\Users\PC\Desktop\ThunderCerebro\creator\lab\ThunderDrops\src\com\thundermc\drops\manager\DropManager.java
+C:\Users\PC\Desktop\ThunderCerebro\creator\lab\ThunderDrops\src\com\thundermc\drops\model\DropRarity.java
+C:\Users\PC\Desktop\ThunderCerebro\creator\lab\ThunderDrops\src\com\thundermc\drops\model\DropReward.java
+C:\Users\PC\Desktop\ThunderCerebro\creator\lab\ThunderDrops\src\com\thundermc\drops\model\DropTier.java
+C:\Users\PC\Desktop\ThunderCerebro\creator\lab\ThunderDrops\src\com\thundermc\drops\model\PendingDrop.java
+C:\Users\PC\Desktop\ThunderCerebro\creator\lab\ThunderDrops\src\com\thundermc\drops\model\PlayerDropData.java
+C:\Users\PC\Desktop\ThunderCerebro\creator\lab\ThunderDrops\src\com\thundermc\drops\util\TextUtil.java

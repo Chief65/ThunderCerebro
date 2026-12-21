@@ -130,7 +130,7 @@ public class PlayerDataManager {
         double progress = Math.min(1.0, Math.max(0.0, (double) currentXp / (double) maxTierXp));
 
         String title = ChatColor.translateAlternateColorCodes('&',
-                rank.getDisplayName() + " " + tier.getRomanNumeral() + " &8[&eEtapa " + milestoneNum + "/5&8] &f(" + currentXp + "/" + maxTierXp + " XP)");
+                rank.getDisplayName() + " " + tier.getRomanNumeral() + " &8[&eEtapa " + milestoneNum + "/5&8] &7(" + currentXp + "/" + maxTierXp + " XP)");
 
         BossBar bar = pd.getBossBar();
         if (bar == null) {

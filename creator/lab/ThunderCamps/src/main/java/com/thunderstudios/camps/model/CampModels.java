@@ -85,18 +85,24 @@ public final class CampModels {
         public final double chance;
         public final String itemEditId;
         public final String command;
+        public final double weightedDecay;
 
         public RewardEntry(ItemStack item, int minAmount, int maxAmount, double chance) {
-            this(item, minAmount, maxAmount, chance, null, null);
+            this(item, minAmount, maxAmount, chance, null, null, 1.0);
         }
 
         public RewardEntry(ItemStack item, int minAmount, int maxAmount, double chance, String itemEditId, String command) {
+            this(item, minAmount, maxAmount, chance, itemEditId, command, 1.0);
+        }
+
+        public RewardEntry(ItemStack item, int minAmount, int maxAmount, double chance, String itemEditId, String command, double weightedDecay) {
             this.item = item.clone();
             this.minAmount = Math.max(1, minAmount);
             this.maxAmount = Math.max(this.minAmount, maxAmount);
             this.chance = Math.max(0.0, Math.min(1.0, chance));
             this.itemEditId = itemEditId;
             this.command = command;
+            this.weightedDecay = (Double.isFinite(weightedDecay) && weightedDecay > 0.0 && weightedDecay <= 1.0) ? weightedDecay : 1.0;
         }
     }
 
@@ -159,6 +165,7 @@ public final class CampModels {
         public long emptyAtMillis = 0L;
         public boolean lootGenerated = false;
         public boolean commandsExecuted = false;
+        public final Set<UUID> openedByPlayers = new HashSet<>();
         public long lastLeashCheckMillis = 0L;
         public Inventory rewardInventory = null;
         public final Map<Integer, RewardSlot> rewardSlots = new HashMap<>();
@@ -188,6 +195,7 @@ public final class CampModels {
             this.emptyAtMillis = 0L;
             this.lootGenerated = false;
             this.commandsExecuted = false;
+            this.openedByPlayers.clear();
             this.lastLeashCheckMillis = 0L;
             if (this.rewardInventory != null) {
                 this.rewardInventory.clear();

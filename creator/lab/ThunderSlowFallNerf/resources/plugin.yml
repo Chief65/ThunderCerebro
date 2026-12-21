@@ -1,0 +1,17 @@
+name: ThunderSlowFallNerf
+version: 1.0.0
+main: com.thundermc.slowfallnerf.ThunderSlowFallNerf
+api-version: '1.21'
+author: ThunderStudios
+description: Cooldown de Caida Lenta durante combate (integracion PvPManager).
+softdepend: [PvPManager]
+commands:
+  slowfallnerf:
+    description: Gestiona ThunderSlowFallNerf
+    permission: thunderslowfallnerf.admin
+    aliases: [sfn]
+    usage: /slowfallnerf reload
+permissions:
+  thunderslowfallnerf.admin:
+    description: Permite recargar la configuracion de ThunderSlowFallNerf
+    default: op

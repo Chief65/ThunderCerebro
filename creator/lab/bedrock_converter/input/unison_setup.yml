@@ -1,0 +1,3 @@
+# The last Unison setup written into config.yml. Unison sends it again with every Bedrock
+# join, only a newer setup changes config.yml. Delete this file to take the current one again.
+applied: 1795451057988

@@ -2,6 +2,7 @@ package com.thunderstudios.halloweencore.cinematic;
 
 import com.thunderstudios.halloweencore.ThunderHalloweenCorePlugin;
 import com.thunderstudios.halloweencore.database.HalloweenDatabase;
+import com.thunderstudios.halloweencore.util.BedrockCompat;
 import com.thunderstudios.halloweencore.util.ColorUtil;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.title.Title;
@@ -155,7 +156,8 @@ public class ValeriaCinematicManager {
         final boolean tourEnabled = plugin.getConfig().getBoolean("valeria.cinematic.tour-enabled", true);
         final List<ShotDef> tourShots = tourEnabled ? loadTourShots() : Collections.emptyList();
         final int charsPerTick = Math.max(1, plugin.getConfig().getInt("valeria.dialogue.chars-per-tick", 1));
-        final Component headPrefix = resolveValeriaHeadPrefix();
+        final boolean isBedrock = BedrockCompat.isBedrock(player);
+        final Component headPrefix = isBedrock ? Component.empty() : resolveValeriaHeadPrefix();
 
         ActiveCinematic session = new ActiveCinematic(player, openMenuOnFinish);
         activeSessions.put(player.getUniqueId(), session);
@@ -216,7 +218,14 @@ public class ValeriaCinematicManager {
                     }
 
                     // Mantener al jugador mirando fijamente a Valeria sin moverse de ahí
-                    player.teleport(valeriaLookLoc);
+                    Location pLoc = player.getLocation();
+                    if (!isBedrock
+                            || !pLoc.getWorld().equals(valeriaLookLoc.getWorld())
+                            || pLoc.distanceSquared(valeriaLookLoc) > 0.01
+                            || Math.abs(pLoc.getYaw() - valeriaLookLoc.getYaw()) > 1.5f
+                            || Math.abs(pLoc.getPitch() - valeriaLookLoc.getPitch()) > 1.5f) {
+                        player.teleport(valeriaLookLoc);
+                    }
 
                     DialoguePart part = dialogueParts.get(partIndex);
                     String fullColored = coloredDialogueTexts.get(partIndex);
@@ -234,8 +243,9 @@ public class ValeriaCinematicManager {
                     boolean stillTyping = revealedChars < totalChars;
 
                     String sliced = ColorUtil.typewriterSlice(fullColored, revealedChars);
-                    String cursor = stillTyping ? ColorUtil.color("&7▌") : "";
-                    player.sendActionBar(headPrefix.append(ColorUtil.component(sliced + cursor)));
+                    String cursor = stillTyping ? ColorUtil.color(isBedrock ? "&7|" : "&7▌") : "";
+                    String out = isBedrock ? BedrockCompat.sanitize(sliced + cursor) : (sliced + cursor);
+                    player.sendActionBar(headPrefix.append(ColorUtil.component(out)));
 
                     // Sonido tick-tick mientras aparecen las letras en el ActionBar
                     if (stillTyping && (tickInPart % 2 == 0)) {
@@ -277,8 +287,8 @@ public class ValeriaCinematicManager {
                                 Duration.ofMillis(250)
                         );
                         player.showTitle(Title.title(
-                                ColorUtil.component(shot.title),
-                                ColorUtil.component(shot.subtitle),
+                                BedrockCompat.componentFor(player, shot.title),
+                                BedrockCompat.componentFor(player, shot.subtitle),
                                 times
                         ));
                     }
@@ -289,8 +299,13 @@ public class ValeriaCinematicManager {
                     currentShotVisibleLen = ColorUtil.countVisibleChars(currentShotColoredActionbar);
                 }
 
+                int minTextTicks = currentShotVisibleLen > 0
+                        ? ((int) Math.ceil((double) currentShotVisibleLen / (double) charsPerTick) + 45)
+                        : 0;
+                int effectiveDuration = Math.max(1, Math.max(shot.durationTicks, minTextTicks));
+
                 // Movimiento suave de cámara
-                double t = (double) tickInShot / (double) Math.max(1, shot.durationTicks);
+                double t = (double) tickInShot / (double) effectiveDuration;
                 double smooth = easeInOutCubic(t);
 
                 double cx = lerp(shot.startX, shot.endX, smooth);
@@ -307,15 +322,16 @@ public class ValeriaCinematicManager {
                     int revealed = Math.min(currentShotVisibleLen, (tickInShot + 1) * charsPerTick);
                     boolean typing = revealed < currentShotVisibleLen;
                     String slice = ColorUtil.typewriterSlice(currentShotColoredActionbar, revealed);
-                    String cursor = typing ? ColorUtil.color("&7▌") : "";
-                    player.sendActionBar(headPrefix.append(ColorUtil.component(slice + cursor)));
+                    String cursor = typing ? ColorUtil.color(isBedrock ? "&7|" : "&7▌") : "";
+                    String out = isBedrock ? BedrockCompat.sanitize(slice + cursor) : (slice + cursor);
+                    player.sendActionBar(headPrefix.append(ColorUtil.component(out)));
                     if (typing && (tickInShot % 2 == 0)) {
                         playTickSound(player);
                     }
                 }
 
                 tickInShot++;
-                if (tickInShot >= shot.durationTicks) {
+                if (tickInShot >= effectiveDuration) {
                     shotIndex++;
                     tickInShot = 0;
                 }

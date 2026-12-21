@@ -1,0 +1,38 @@
+info:
+  namespace: thunder_crates
+items:
+  crate_super:
+    display_name: '&#3CDB10&lCaja Super 3D'
+    permission: thunder.crates.super
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/crate_super
+  crate_rara:
+    display_name: '&#1DC8FF&lCaja Rara 3D'
+    permission: thunder.crates.rara
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/crate_rara
+  crate_epica:
+    display_name: '&#732AE2&lCaja Epica 3D'
+    permission: thunder.crates.epica
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/crate_epica
+  crate_mitica:
+    display_name: '&#D02626&lCaja Mitica 3D'
+    permission: thunder.crates.mitica
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/crate_mitica
+  crate_divina:
+    display_name: '&#EFFF00&lCaja Divina 3D'
+    permission: thunder.crates.divina
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/crate_divina

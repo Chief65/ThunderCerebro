@@ -34,15 +34,16 @@ public class PointsHologramModule implements SpawnModule {
     private final File pointsFile;
     private final Map<String, SpawnPoint> points = new LinkedHashMap<>();
 
-    private double heightOffset = 23.0;
-    private float defaultScale = 12.5f;
+    private double heightOffset = 3.0;
+    private float defaultScale = 24.0f;
+    private float underlineYOffset = -0.14f;
     private int visibilityDistance = 400;
     private Display.Billboard billboard = Display.Billboard.CENTER;
     private boolean textShadow = true;
     private boolean seeThrough = false;
     private String underlineStyle = "FINO";
-    private int minUnderlineSpaces = 14;
     private String hologramPrefix = "tsc_pt_";
+    private static final String UNDERLINE_SUFFIX = "_line";
 
     public PointsHologramModule(ThunderSpawnCorePlugin plugin) {
         this.plugin = plugin;
@@ -78,8 +79,9 @@ public class PointsHologramModule implements SpawnModule {
     }
 
     private void loadConfigSettings() {
-        heightOffset = plugin.getConfig().getDouble("holograms.height-offset", 23.0);
-        defaultScale = clampScale((float) plugin.getConfig().getDouble("holograms.default-scale", 12.5));
+        heightOffset = plugin.getConfig().getDouble("holograms.height-offset", 3.0);
+        defaultScale = clampScale((float) plugin.getConfig().getDouble("holograms.default-scale", 24.0));
+        underlineYOffset = clampUnderlineOffset((float) plugin.getConfig().getDouble("holograms.underline-y-offset", -0.14));
         visibilityDistance = Math.max(16, plugin.getConfig().getInt("holograms.visibility-distance", 400));
         String bb = plugin.getConfig().getString("holograms.billboard", "CENTER").trim().toUpperCase(Locale.ROOT);
         try {
@@ -90,7 +92,6 @@ public class PointsHologramModule implements SpawnModule {
         textShadow = plugin.getConfig().getBoolean("holograms.text-shadow", true);
         seeThrough = plugin.getConfig().getBoolean("holograms.see-through", false);
         underlineStyle = plugin.getConfig().getString("holograms.underline-style", "FINO").trim().toUpperCase(Locale.ROOT);
-        minUnderlineSpaces = Math.max(6, plugin.getConfig().getInt("holograms.min-underline-spaces", 14));
         hologramPrefix = plugin.getConfig().getString("holograms.hologram-prefix", "tsc_pt_");
     }
 
@@ -107,22 +108,31 @@ public class PointsHologramModule implements SpawnModule {
         return hologramPrefix + pointId;
     }
 
-    public List<String> buildHologramLines(SpawnPoint pt) {
+    public String getUnderlineHologramName(String pointId) {
+        return hologramPrefix + pointId + UNDERLINE_SUFFIX;
+    }
+
+    public List<String> buildTitleLines(SpawnPoint pt) {
         String smallCaps = SmallCapsUtil.toSmallCaps(pt.getDisplayName());
-        String line1 = "&f" + smallCaps;
+        return List.of("&f" + smallCaps);
+    }
+
+    public List<String> buildUnderlineLines(SpawnPoint pt) {
         String hex = pt.getHexColor();
-        int width = Math.max(minUnderlineSpaces, Math.min(28, pt.getDisplayName().length() + 4));
+        int textPx = SmallCapsUtil.measureSmallCapsVisualWidthPx(pt.getDisplayName());
 
         return switch (underlineStyle) {
-            case "FINO", "THIN" -> List.of(line1, "&#" + hex + "&m" + " ".repeat(width));
+            case "FINO", "THIN" -> {
+                int spaces = Math.max(1, Math.round((textPx - 1.0f) / 4.0f));
+                yield List.of("&#" + hex + "&m" + " ".repeat(spaces));
+            }
             case "ALTO", "TALL" -> {
-                int blocks = Math.max(8, width / 2 + 2);
-                yield List.of(line1, "&#" + hex + "&l" + "█".repeat(blocks));
+                int blocks = Math.max(1, Math.round(textPx / 10.0f));
+                yield List.of("&#" + hex + "&l" + "█".repeat(blocks));
             }
             case "PIN" -> {
-                int blocks = Math.max(8, width / 2 + 2);
+                int blocks = Math.max(1, Math.round(textPx / 10.0f));
                 yield List.of(
-                        line1,
                         "&#" + hex + "&l" + "▄".repeat(blocks),
                         "&#" + hex + "&l┃",
                         "&#" + hex + "&l┃",
@@ -131,10 +141,44 @@ public class PointsHologramModule implements SpawnModule {
                 );
             }
             default -> { // GRUESO (4px solid colored bar)
-                int blocks = Math.max(8, width / 2 + 2);
-                yield List.of(line1, "&#" + hex + "&l" + "▄".repeat(blocks));
+                int blocks = Math.max(1, Math.round(textPx / 10.0f));
+                yield List.of("&#" + hex + "&l" + "▄".repeat(blocks));
             }
         };
+    }
+
+    private float computeUnderlineScaleX(SpawnPoint pt, float baseScale) {
+        int textPx = SmallCapsUtil.measureSmallCapsVisualWidthPx(pt.getDisplayName());
+        return switch (underlineStyle) {
+            case "FINO", "THIN" -> {
+                int spaces = Math.max(1, Math.round((textPx - 1.0f) / 4.0f));
+                float barRenderedPx = spaces * 4.0f + 1.0f;
+                yield baseScale * (textPx / barRenderedPx);
+            }
+            case "ALTO", "TALL", "GRUESO" -> {
+                int blocks = Math.max(1, Math.round(textPx / 10.0f));
+                float barRenderedPx = blocks * 10.0f;
+                yield baseScale * (textPx / barRenderedPx);
+            }
+            case "PIN" -> baseScale; // No deformar el palo vertical ┃ ni la punta ▼
+            default -> {
+                int blocks = Math.max(1, Math.round(textPx / 10.0f));
+                float barRenderedPx = blocks * 10.0f;
+                yield baseScale * (textPx / barRenderedPx);
+            }
+        };
+    }
+
+    public float getUnderlineYOffset() {
+        return underlineYOffset;
+    }
+
+    public float setUnderlineYOffset(float offset) {
+        underlineYOffset = clampUnderlineOffset(offset);
+        plugin.getConfig().set("holograms.underline-y-offset", round2(underlineYOffset));
+        plugin.saveConfig();
+        syncAllToFancyHolograms();
+        return underlineYOffset;
     }
 
     public String getUnderlineStyle() {
@@ -156,21 +200,24 @@ public class PointsHologramModule implements SpawnModule {
         int count = 0;
         for (SpawnPoint pt : points.values()) {
             pt.setY(round2(pt.getY() + deltaY));
-            if (pt.isVisible()) upsertFancyHologram(pt);
+            if (pt.isVisible()) upsertFancyHologram(pt, false);
             count++;
         }
+        saveFancyHolograms();
         savePoints();
         return count;
     }
 
     public int rescaleAll(float newScale) {
         float clamped = clampScale(newScale);
+        defaultScale = clamped;
         int count = 0;
         for (SpawnPoint pt : points.values()) {
             pt.setScale(clamped);
-            if (pt.isVisible()) upsertFancyHologram(pt);
+            if (pt.isVisible()) upsertFancyHologram(pt, false);
             count++;
         }
+        saveFancyHolograms();
         plugin.getConfig().set("holograms.default-scale", round2(clamped));
         plugin.saveConfig();
         savePoints();
@@ -287,12 +334,13 @@ public class PointsHologramModule implements SpawnModule {
         for (SpawnPoint pt : points.values()) {
             pt.setVisible(visible);
             if (visible) {
-                upsertFancyHologram(pt);
+                upsertFancyHologram(pt, false);
             } else {
-                removeFancyHologram(pt.getId());
+                removeFancyHologram(pt.getId(), false);
             }
             count++;
         }
+        saveFancyHolograms();
         savePoints();
         return count;
     }
@@ -309,8 +357,9 @@ public class PointsHologramModule implements SpawnModule {
     public int deleteAll() {
         int count = points.size();
         for (String id : new ArrayList<>(points.keySet())) {
-            removeFancyHologram(id);
+            removeFancyHologram(id, false);
         }
+        saveFancyHolograms();
         points.clear();
         savePoints();
         return count;
@@ -347,10 +396,13 @@ public class PointsHologramModule implements SpawnModule {
 
             SpawnPoint pt = new SpawnPoint(id, name, hex, worldName, x, y, zCoord, defaultScale, true);
             points.put(id, pt);
-            upsertFancyHologram(pt);
+            upsertFancyHologram(pt, false);
             imported++;
         }
-        if (imported > 0) savePoints();
+        if (imported > 0) {
+            saveFancyHolograms();
+            savePoints();
+        }
         return imported;
     }
 
@@ -359,11 +411,12 @@ public class PointsHologramModule implements SpawnModule {
         int synced = 0;
         for (SpawnPoint pt : points.values()) {
             if (pt.isVisible()) {
-                if (upsertFancyHologram(pt)) synced++;
+                if (upsertFancyHologram(pt, false)) synced++;
             } else {
-                removeFancyHologram(pt.getId());
+                removeFancyHologram(pt.getId(), false);
             }
         }
+        saveFancyHolograms();
         return synced;
     }
 
@@ -378,53 +431,39 @@ public class PointsHologramModule implements SpawnModule {
     }
 
     private boolean upsertFancyHologram(SpawnPoint pt) {
+        return upsertFancyHologram(pt, true);
+    }
+
+    private boolean upsertFancyHologram(SpawnPoint pt, boolean save) {
         if (!isFancyHologramsAvailable()) return false;
         Location loc = pt.toLocation();
         if (loc == null) return false;
 
         try {
             HologramManager hm = FancyHologramsPlugin.get().getHologramManager();
-            String holoName = getHologramName(pt.getId());
-            List<String> lines = buildHologramLines(pt);
-            Optional<Hologram> existingOpt = hm.getHologram(holoName);
+            String titleHoloName = getHologramName(pt.getId());
+            String lineHoloName = getUnderlineHologramName(pt.getId());
 
-            if (existingOpt.isPresent() && existingOpt.get().getData() instanceof TextHologramData data) {
-                Hologram holo = existingOpt.get();
-                data.setLocation(loc);
-                data.setText(lines);
-                data.setBackground(Hologram.TRANSPARENT);
-                data.setTextShadow(textShadow);
-                data.setSeeThrough(seeThrough);
-                data.setTextAlignment(TextDisplay.TextAlignment.CENTER);
-                data.setBillboard(billboard);
-                data.setScale(new Vector3f(pt.getScale(), pt.getScale(), pt.getScale()));
-                data.setVisibilityDistance(visibilityDistance);
-                data.setPersistent(true);
-                holo.forceUpdate();
-                holo.refreshForViewers();
-                hm.saveHolograms();
-                return true;
-            }
+            List<String> titleLines = buildTitleLines(pt);
+            List<String> underlineLines = buildUnderlineLines(pt);
 
-            if (existingOpt.isPresent()) {
-                hm.removeHologram(existingOpt.get());
-            }
+            float scale = pt.getScale();
+            Vector3f titleScaleVec = new Vector3f(scale, scale, scale);
+            float lineScaleX = computeUnderlineScaleX(pt, scale);
+            Vector3f lineScaleVec = new Vector3f(lineScaleX, scale, scale);
+            Vector3f titleTranslation = new Vector3f(0f, 0f, 0f);
 
-            TextHologramData data = new TextHologramData(holoName, loc);
-            data.setText(lines);
-            data.setBackground(Hologram.TRANSPARENT);
-            data.setTextShadow(textShadow);
-            data.setSeeThrough(seeThrough);
-            data.setTextAlignment(TextDisplay.TextAlignment.CENTER);
-            data.setBillboard(billboard);
-            data.setScale(new Vector3f(pt.getScale(), pt.getScale(), pt.getScale()));
-            data.setVisibilityDistance(visibilityDistance);
-            data.setPersistent(true);
+            // TextDisplay crece hacia arriba desde su ancla (0.25 bloques por línea a escala 1.0).
+            // Desplazamos en espacio de billboard para acercar la línea de color al texto.
+            float extraLinesOffset = (underlineLines.size() - 1) * 0.25f;
+            float styleAdjust = "ALTO".equals(underlineStyle) || "TALL".equals(underlineStyle) ? -0.075f : 0f;
+            float translatedY = (underlineYOffset + styleAdjust - extraLinesOffset) * scale;
+            Vector3f lineTranslation = new Vector3f(0f, translatedY, 0f);
 
-            Hologram holo = hm.create(data);
-            hm.addHologram(holo);
-            holo.refreshForViewers();
-            hm.saveHolograms();
+            upsertSingleTextHologram(hm, titleHoloName, loc, titleLines, titleScaleVec, titleTranslation);
+            upsertSingleTextHologram(hm, lineHoloName, loc, underlineLines, lineScaleVec, lineTranslation);
+
+            if (save) hm.saveHolograms();
             return true;
         } catch (Throwable t) {
             plugin.getLogger().warning("Error sincronizando holograma " + pt.getId() + " en FancyHolograms: " + t.getMessage());
@@ -432,17 +471,79 @@ public class PointsHologramModule implements SpawnModule {
         }
     }
 
+    private void upsertSingleTextHologram(HologramManager hm, String holoName, Location loc,
+                                          List<String> lines, Vector3f scale, Vector3f translation) {
+        Optional<Hologram> existingOpt = hm.getHologram(holoName);
+        if (existingOpt.isPresent() && existingOpt.get().getData() instanceof TextHologramData data) {
+            Hologram holo = existingOpt.get();
+            data.setLocation(loc);
+            data.setText(lines);
+            data.setBackground(Hologram.TRANSPARENT);
+            data.setTextShadow(textShadow);
+            data.setSeeThrough(seeThrough);
+            data.setTextAlignment(TextDisplay.TextAlignment.CENTER);
+            data.setBillboard(billboard);
+            data.setScale(new Vector3f(scale));
+            data.setTranslation(new Vector3f(translation));
+            data.setVisibilityDistance(visibilityDistance);
+            data.setPersistent(true);
+            holo.forceUpdate();
+            holo.refreshForViewers();
+            return;
+        }
+
+        if (existingOpt.isPresent()) {
+            hm.removeHologram(existingOpt.get());
+        }
+
+        TextHologramData data = new TextHologramData(holoName, loc);
+        data.setText(lines);
+        data.setBackground(Hologram.TRANSPARENT);
+        data.setTextShadow(textShadow);
+        data.setSeeThrough(seeThrough);
+        data.setTextAlignment(TextDisplay.TextAlignment.CENTER);
+        data.setBillboard(billboard);
+        data.setScale(new Vector3f(scale));
+        data.setTranslation(new Vector3f(translation));
+        data.setVisibilityDistance(visibilityDistance);
+        data.setPersistent(true);
+
+        Hologram holo = hm.create(data);
+        hm.addHologram(holo);
+        holo.refreshForViewers();
+    }
+
     private void removeFancyHologram(String pointId) {
+        removeFancyHologram(pointId, true);
+    }
+
+    private void removeFancyHologram(String pointId, boolean save) {
         if (!isFancyHologramsAvailable()) return;
         try {
             HologramManager hm = FancyHologramsPlugin.get().getHologramManager();
-            String holoName = getHologramName(pointId);
-            hm.getHologram(holoName).ifPresent(holo -> {
-                hm.removeHologram(holo);
-                hm.saveHolograms();
-            });
+            boolean changed = false;
+            Optional<Hologram> titleOpt = hm.getHologram(getHologramName(pointId));
+            if (titleOpt.isPresent()) {
+                hm.removeHologram(titleOpt.get());
+                changed = true;
+            }
+            Optional<Hologram> lineOpt = hm.getHologram(getUnderlineHologramName(pointId));
+            if (lineOpt.isPresent()) {
+                hm.removeHologram(lineOpt.get());
+                changed = true;
+            }
+            if (save && changed) hm.saveHolograms();
         } catch (Throwable t) {
             plugin.getLogger().warning("Error eliminando holograma " + pointId + ": " + t.getMessage());
+        }
+    }
+
+    private void saveFancyHolograms() {
+        if (!isFancyHologramsAvailable()) return;
+        try {
+            FancyHologramsPlugin.get().getHologramManager().saveHolograms();
+        } catch (Throwable t) {
+            plugin.getLogger().warning("Error guardando hologramas en FancyHolograms: " + t.getMessage());
         }
     }
 
@@ -500,6 +601,10 @@ public class PointsHologramModule implements SpawnModule {
 
     private float clampScale(float s) {
         return Math.max(0.25f, Math.min(35.0f, s));
+    }
+
+    private float clampUnderlineOffset(float offset) {
+        return Math.max(-0.50f, Math.min(0.0f, offset));
     }
 
     private double round2(double v) {

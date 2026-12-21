@@ -1,0 +1,294 @@
+info:
+  namespace: christmas_progression
+equipments:
+  christmas_nivel_1:
+    type: armor
+    layer_1: armor/christmas_nivel_1/layer_1
+    layer_2: armor/christmas_nivel_1/layer_2
+  christmas_nivel_2:
+    type: armor
+    layer_1: armor/christmas_nivel_2/layer_1
+    layer_2: armor/christmas_nivel_2/layer_2
+  christmas_nivel_3:
+    type: armor
+    layer_1: armor/christmas_nivel_3/layer_1
+    layer_2: armor/christmas_nivel_3/layer_2
+  christmas_nivel_4:
+    type: armor
+    layer_1: armor/christmas_nivel_4/layer_1
+    layer_2: armor/christmas_nivel_4/layer_2
+  christmas_nivel_5:
+    type: armor
+    layer_1: armor/christmas_nivel_5/layer_1
+    layer_2: armor/christmas_nivel_5/layer_2
+items:
+  christmas_nivel_1_helmet:
+    name: Casco Christmas 1 · Tejida
+    permission: christmas_nivel_1
+    material: IRON_HELMET
+    graphics:
+      model: item/christmas_nivel_1/helmet
+    durability:
+      max_durability: 275
+    equipment:
+      slot_attribute_modifiers:
+        armor: 9
+        armor_toughness: 1
+  christmas_nivel_1_chestplate:
+    name: Pechera Christmas 1 · Tejida
+    permission: christmas_nivel_1
+    material: IRON_CHESTPLATE
+    graphics:
+      model: item/christmas_nivel_1/chestplate
+    durability:
+      max_durability: 400
+    equipment:
+      id: christmas_progression:christmas_nivel_1
+    attribute_modifiers:
+      chest:
+        armor: 7
+        armorToughness: 1
+  christmas_nivel_1_leggings:
+    name: Grebas Christmas 1 · Tejida
+    permission: christmas_nivel_1
+    material: IRON_LEGGINGS
+    graphics:
+      model: item/christmas_nivel_1/leggings
+    durability:
+      max_durability: 375
+    equipment:
+      id: christmas_progression:christmas_nivel_1
+    attribute_modifiers:
+      legs:
+        armor: 5
+        armorToughness: 1
+  christmas_nivel_1_boots:
+    name: Botas Christmas 1 · Tejida
+    permission: christmas_nivel_1
+    material: IRON_BOOTS
+    graphics:
+      model: item/christmas_nivel_1/boots
+    durability:
+      max_durability: 325
+    equipment:
+      id: christmas_progression:christmas_nivel_1
+    attribute_modifiers:
+      feet:
+        armor: 3
+        armorToughness: 1
+  christmas_nivel_2_helmet:
+    name: Casco Christmas 2 · Reforzada
+    permission: christmas_nivel_2
+    material: IRON_HELMET
+    graphics:
+      model: item/christmas_nivel_2/helmet
+    durability:
+      max_durability: 275
+    equipment:
+      slot_attribute_modifiers:
+        armor: 9
+        armor_toughness: 1
+  christmas_nivel_2_chestplate:
+    name: Pechera Christmas 2 · Reforzada
+    permission: christmas_nivel_2
+    material: IRON_CHESTPLATE
+    graphics:
+      model: item/christmas_nivel_2/chestplate
+    durability:
+      max_durability: 400
+    equipment:
+      id: christmas_progression:christmas_nivel_2
+    attribute_modifiers:
+      chest:
+        armor: 7
+        armorToughness: 1
+  christmas_nivel_2_leggings:
+    name: Grebas Christmas 2 · Reforzada
+    permission: christmas_nivel_2
+    material: IRON_LEGGINGS
+    graphics:
+      model: item/christmas_nivel_2/leggings
+    durability:
+      max_durability: 375
+    equipment:
+      id: christmas_progression:christmas_nivel_2
+    attribute_modifiers:
+      legs:
+        armor: 5
+        armorToughness: 1
+  christmas_nivel_2_boots:
+    name: Botas Christmas 2 · Reforzada
+    permission: christmas_nivel_2
+    material: IRON_BOOTS
+    graphics:
+      model: item/christmas_nivel_2/boots
+    durability:
+      max_durability: 325
+    equipment:
+      id: christmas_progression:christmas_nivel_2
+    attribute_modifiers:
+      feet:
+        armor: 3
+        armorToughness: 1
+  christmas_nivel_3_helmet:
+    name: Casco Christmas 3 · Guarnecida
+    permission: christmas_nivel_3
+    material: IRON_HELMET
+    graphics:
+      model: item/christmas_nivel_3/helmet
+    durability:
+      max_durability: 275
+    equipment:
+      slot_attribute_modifiers:
+        armor: 9
+        armor_toughness: 1
+  christmas_nivel_3_chestplate:
+    name: Pechera Christmas 3 · Guarnecida
+    permission: christmas_nivel_3
+    material: IRON_CHESTPLATE
+    graphics:
+      model: item/christmas_nivel_3/chestplate
+    durability:
+      max_durability: 400
+    equipment:
+      id: christmas_progression:christmas_nivel_3
+    attribute_modifiers:
+      chest:
+        armor: 7
+        armorToughness: 1
+  christmas_nivel_3_leggings:
+    name: Grebas Christmas 3 · Guarnecida
+    permission: christmas_nivel_3
+    material: IRON_LEGGINGS
+    graphics:
+      model: item/christmas_nivel_3/leggings
+    durability:
+      max_durability: 375
+    equipment:
+      id: christmas_progression:christmas_nivel_3
+    attribute_modifiers:
+      legs:
+        armor: 5
+        armorToughness: 1
+  christmas_nivel_3_boots:
+    name: Botas Christmas 3 · Guarnecida
+    permission: christmas_nivel_3
+    material: IRON_BOOTS
+    graphics:
+      model: item/christmas_nivel_3/boots
+    durability:
+      max_durability: 325
+    equipment:
+      id: christmas_progression:christmas_nivel_3
+    attribute_modifiers:
+      feet:
+        armor: 3
+        armorToughness: 1
+  christmas_nivel_4_helmet:
+    name: Casco Christmas 4 · Guardia del Norte
+    permission: christmas_nivel_4
+    material: IRON_HELMET
+    graphics:
+      model: item/christmas_nivel_4/helmet
+    durability:
+      max_durability: 275
+    equipment:
+      slot_attribute_modifiers:
+        armor: 9
+        armor_toughness: 1
+  christmas_nivel_4_chestplate:
+    name: Pechera Christmas 4 · Guardia del Norte
+    permission: christmas_nivel_4
+    material: IRON_CHESTPLATE
+    graphics:
+      model: item/christmas_nivel_4/chestplate
+    durability:
+      max_durability: 400
+    equipment:
+      id: christmas_progression:christmas_nivel_4
+    attribute_modifiers:
+      chest:
+        armor: 7
+        armorToughness: 1
+  christmas_nivel_4_leggings:
+    name: Grebas Christmas 4 · Guardia del Norte
+    permission: christmas_nivel_4
+    material: IRON_LEGGINGS
+    graphics:
+      model: item/christmas_nivel_4/leggings
+    durability:
+      max_durability: 375
+    equipment:
+      id: christmas_progression:christmas_nivel_4
+    attribute_modifiers:
+      legs:
+        armor: 5
+        armorToughness: 1
+  christmas_nivel_4_boots:
+    name: Botas Christmas 4 · Guardia del Norte
+    permission: christmas_nivel_4
+    material: IRON_BOOTS
+    graphics:
+      model: item/christmas_nivel_4/boots
+    durability:
+      max_durability: 325
+    equipment:
+      id: christmas_progression:christmas_nivel_4
+    attribute_modifiers:
+      feet:
+        armor: 3
+        armorToughness: 1
+  christmas_nivel_5_helmet:
+    name: Casco Christmas 5 · Estrella del Norte
+    permission: christmas_nivel_5
+    material: IRON_HELMET
+    graphics:
+      model: item/christmas_nivel_5/helmet
+    durability:
+      max_durability: 275
+    equipment:
+      slot_attribute_modifiers:
+        armor: 9
+        armor_toughness: 1
+  christmas_nivel_5_chestplate:
+    name: Pechera Christmas 5 · Estrella del Norte
+    permission: christmas_nivel_5
+    material: IRON_CHESTPLATE
+    graphics:
+      model: item/christmas_nivel_5/chestplate
+    durability:
+      max_durability: 400
+    equipment:
+      id: christmas_progression:christmas_nivel_5
+    attribute_modifiers:
+      chest:
+        armor: 7
+        armorToughness: 1
+  christmas_nivel_5_leggings:
+    name: Grebas Christmas 5 · Estrella del Norte
+    permission: christmas_nivel_5
+    material: IRON_LEGGINGS
+    graphics:
+      model: item/christmas_nivel_5/leggings
+    durability:
+      max_durability: 375
+    equipment:
+      id: christmas_progression:christmas_nivel_5
+    attribute_modifiers:
+      legs:
+        armor: 5
+        armorToughness: 1
+  christmas_nivel_5_boots:
+    name: Botas Christmas 5 · Estrella del Norte
+    permission: christmas_nivel_5
+    material: IRON_BOOTS
+    graphics:
+      model: item/christmas_nivel_5/boots
+    durability:
+      max_durability: 325
+    equipment:
+      id: christmas_progression:christmas_nivel_5
+    attribute_modifiers:
+      feet:
+        armor: 3
+        armorToughness: 1

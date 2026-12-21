@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "ThunderMC Pruebas Bedrock Pack",
+    "description": "Modelos 3D y texturas convertidos desde ItemsAdder Java 1.21.11",
+    "uuid": "1057095a-e003-c2c7-18e2-46db373e064e",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      20,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "5e1f42c2-e376-32f2-c768-43e4ded03a48",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

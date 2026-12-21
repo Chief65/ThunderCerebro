@@ -1,0 +1,609 @@
+# ==============================================================
+#                 THUNDERCOSMETICS - ETIQUETAS
+#             ThunderStudios Network (MC 1.21.11)
+# ==============================================================
+
+Tags:
+  new-tag:
+    Displayname: "Starter"
+    Tag: "{COLOR}[NEW]"
+    Permission: "none"
+    Default-color: "&6"
+    Quality: "SUPER"
+    Description:
+      - "&7Etiqueta de bienvenida para"
+      - "&7nuevos aventureros de ThunderMC."
+  limited:
+    Displayname: "Limited"
+    Tag: "&#FF4B4B&l¡&#FF8B2D&lL&#FFD031&lI&#DCFF39&lM&#A5FF3F&lI&#6DFF45&lT&#3BFFC7&lE&#58D0FF&lD&#5489FF&l!"
+    Permission: "none"
+    Default-color: "&c"
+    Quality: "LIMITED"
+    Description:
+      - "&7Distintivo especial de edicion"
+      - "&7limitada en el chat."
+  trueno_legendario:
+    Displayname: "⚡ TRUENO ⚡"
+    Tag: "&8[&6⚡ &e&lTRUENO &6⚡&8]"
+    Permission: "alonsotags.tag.trueno_legendario"
+    Default-color: "&6"
+    Quality: "DIVINA"
+    Description:
+      - "&7El emblema supremo de la"
+      - "&7tormenta electrica en ThunderMC."
+  veterano:
+    Displayname: "🛡️ VETERANO"
+    Tag: "&8[&b🛡️ VETERANO&8]"
+    Permission: "alonsotags.tag.veterano"
+    Default-color: "&b"
+    Quality: "EPICA"
+    Description:
+      - "&7Reconocimiento para jugadores"
+      - "&7con historia en la network."
+  king-hex-tag:
+    Displayname: "👑 REY"
+    Tag: "&#fcaa03&l[&#fcb403&lK&#fcbe03&lI&#fcc703&lN&#fcd103&lG&#fcdb03&l]"
+    Permission: "alonsotags.tag.king-hex"
+    Default-color: "&#fcaa03"
+    Quality: "DIVINA"
+    Description:
+      - "&7Corona dorada con degradado"
+      - "&7para los reyes del servidor."
+  pincalabaza:
+    Displayname: "Pin 🎃"
+    Tag: "{COLOR}🎃"
+    Permission: "alonsotags.halloween.calabaza"
+    Default-color: "&6"
+    Quality: "DIVINA"
+    Description:
+      - "&7Pin exclusivo de coleccion"
+      - "&7con tematica de calabaza."
+  pinmurcielago:
+    Displayname: "Pin 🦇"
+    Tag: "{COLOR}🦇"
+    Permission: "alonsotags.halloween.murcielago"
+    Default-color: "&6"
+    Quality: "DIVINA"
+    Description:
+      - "&7Pin exclusivo nocturno con"
+      - "&7icono de murcielago."
+  tagboss:
+    Displayname: "Etiqueta ʙᴏꜱꜱ"
+    Tag: "&#FEBA17ʙ&#FECC3Cᴏ&#FFDE60ꜱ&#FFF085ꜱ"
+    Permission: "alonsotags.halloween.boss"
+    Default-color: "&6"
+    Quality: "DIVINA"
+    Description:
+      - "&7Emblema dorado reservado para"
+      - "&7quienes derrotan a los jefes."
+  Spain:
+    Displayname: "Spain"
+    Tag: "&#F52727&nᴇ&#F5F527&nꜱ&#F52727&nᴘ&r"
+    Permission: "alonsotags.mundial.spain"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a Spain."
+  Argentina:
+    Displayname: "Argentina"
+    Tag: "&#6CACE4&nᴀ&#FFFFFF&nʀ&#6CACE4&nɢ&r"
+    Permission: "alonsotags.mundial.argentina"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a Argentina."
+  Inglaterra:
+    Displayname: "Inglaterra"
+    Tag: "&#CF142B&nɪ&#FFFFFF&nɴ&#CF142B&nɢ&r"
+    Permission: "alonsotags.mundial.inglaterra"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a Inglaterra."
+  Francia:
+    Displayname: "Francia"
+    Tag: "&#0055A4&nꜰ&#FFFFFF&nʀ&#EF4135&nᴀ&r"
+    Permission: "alonsotags.mundial.francia"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a Francia."
+  Marruecos:
+    Displayname: "Marruecos"
+    Tag: "&#C1272D&nᴍ&#006233&nᴀ&#C1272D&nʀ&r"
+    Permission: "alonsotags.mundial.marruecos"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a Marruecos."
+  Belgica:
+    Displayname: "Belgica"
+    Tag: "&#000000&nʙ&#FAE042&nᴇ&#ED2939&nʟ&r"
+    Permission: "alonsotags.mundial.belgica"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a Belgica."
+  Noruega:
+    Displayname: "Noruega"
+    Tag: "&#BA0C2F&nɴ&#00205B&nᴏ&#BA0C2F&nʀ&r"
+    Permission: "alonsotags.mundial.noruega"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a Noruega."
+  Suiza:
+    Displayname: "Suiza"
+    Tag: "&#FF0000&nꜱ&#FFFFFF&nᴜ&#FF0000&nɪ&r"
+    Permission: "alonsotags.mundial.suiza"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a Suiza."
+  Brasil:
+    Displayname: "Brasil"
+    Tag: "&#009739&nʙ&#FEDD00&nʀ&#002776&nᴀ&r"
+    Permission: "alonsotags.mundial.brasil"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a Brasil."
+  Portugal:
+    Displayname: "Portugal"
+    Tag: "&#046A38&nᴘ&#DA291C&nᴏ&#046A38&nʀ&r"
+    Permission: "alonsotags.mundial.portugal"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a Portugal."
+  EstadosUnidos:
+    Displayname: "EstadosUnidos"
+    Tag: "&#B22234&nᴜ&#FFFFFF&nꜱ&#3C3B6E&nᴀ&r"
+    Permission: "alonsotags.mundial.estadosunidos"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a EstadosUnidos."
+  Mexico:
+    Displayname: "Mexico"
+    Tag: "&#006341&nᴍ&#FFFFFF&nᴇ&#CE1126&nx&r"
+    Permission: "alonsotags.mundial.mexico"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a Mexico."
+  Suiza2:
+    Displayname: "Suiza2"
+    Tag: "&#FF0000&nꜱ&#FFFFFF&nᴜ&#FF0000&nɪ&r"
+    Permission: "alonsotags.mundial.suiza"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a Suiza2."
+  Egipto:
+    Displayname: "Egipto"
+    Tag: "&#CE1126&nᴇ&#FFFFFF&nɢ&#000000&nɪ&r"
+    Permission: "alonsotags.mundial.egipto"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a Egipto."
+  Canada:
+    Displayname: "Canada"
+    Tag: "&#FF0000&nᴄ&#FFFFFF&nᴀ&#FF0000&nɴ&r"
+    Permission: "alonsotags.mundial.canada"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a Canada."
+  Paraguay:
+    Displayname: "Paraguay"
+    Tag: "&#D52B1E&nᴘ&#FFFFFF&nᴀ&#0038A8&nʀ&r"
+    Permission: "alonsotags.mundial.paraguay"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a Paraguay."
+  Austria:
+    Displayname: "Austria"
+    Tag: "&#ED2939&nᴀ&#FFFFFF&nᴜ&#ED2939&nᴛ&r"
+    Permission: "alonsotags.mundial.austria"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a Austria."
+  Croacia:
+    Displayname: "Croacia"
+    Tag: "&#FF0000&nᴄ&#FFFFFF&nʀ&#171796&nᴏ&r"
+    Permission: "alonsotags.mundial.croacia"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a Croacia."
+  Argelia:
+    Displayname: "Argelia"
+    Tag: "&#006233&nᴀ&#FFFFFF&nʟ&#006233&nɢ&r"
+    Permission: "alonsotags.mundial.argelia"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a Argelia."
+  Alemania:
+    Displayname: "Alemania"
+    Tag: "&#000000&nᴀ&#DD0000&nʟ&#FFCE00&nᴇ&r"
+    Permission: "alonsotags.mundial.alemania"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a Alemania."
+  PaisesBajos:
+    Displayname: "PaisesBajos"
+    Tag: "&#AE1C28&nɴ&#FFFFFF&nᴇ&#21468B&nᴅ&r"
+    Permission: "alonsotags.mundial.paisesbajos"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a PaisesBajos."
+  Suecia:
+    Displayname: "Suecia"
+    Tag: "&#006AA7&nꜱ&#FECC02&nᴜ&#006AA7&nᴇ&r"
+    Permission: "alonsotags.mundial.suecia"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a Suecia."
+  Japon:
+    Displayname: "Japon"
+    Tag: "&#FFFFFF&nᴊ&#BC002D&nᴀ&#FFFFFF&nᴘ&r"
+    Permission: "alonsotags.mundial.japon"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a Japon."
+  CostaDeMarfil:
+    Displayname: "CostaDeMarfil"
+    Tag: "&#FF8200&nᴄ&#FFFFFF&nᴅ&#009E60&nᴍ&r"
+    Permission: "alonsotags.mundial.costademarfil"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a CostaDeMarfil."
+  Bosnia:
+    Displayname: "Bosnia"
+    Tag: "&#002395&nʙ&#FECB00&nɪ&#FFFFFF&nʜ&r"
+    Permission: "alonsotags.mundial.bosnia"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a Bosnia."
+  Senegal:
+    Displayname: "Senegal"
+    Tag: "&#00853F&nꜱ&#FDEF42&nᴇ&#E31B23&nɴ&r"
+    Permission: "alonsotags.mundial.senegal"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a Senegal."
+  RDCongo:
+    Displayname: "RDCongo"
+    Tag: "&#007FFF&nʀ&#F7D618&nᴅ&#CE1021&nᴄ&r"
+    Permission: "alonsotags.mundial.rdcongo"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a RDCongo."
+  Ghana:
+    Displayname: "Ghana"
+    Tag: "&#CE1126&nɢ&#FCD116&nʜ&#006B3F&nᴀ&r"
+    Permission: "alonsotags.mundial.ghana"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a Ghana."
+  Ecuador:
+    Displayname: "Ecuador"
+    Tag: "&#FFDD00&nᴇ&#034EA2&nᴄ&#ED1C24&nᴜ&r"
+    Permission: "alonsotags.mundial.ecuador"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a Ecuador."
+  Australia:
+    Displayname: "Australia"
+    Tag: "&#00008B&nᴀ&#FFFFFF&nᴜ&#FF0000&nꜱ&r"
+    Permission: "alonsotags.mundial.australia"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a Australia."
+  CaboVerde:
+    Displayname: "CaboVerde"
+    Tag: "&#003893&nᴄ&#FFFFFF&nʙ&#CF2027&nᴠ&r"
+    Permission: "alonsotags.mundial.caboverde"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a CaboVerde."
+  Sudafrica:
+    Displayname: "Sudafrica"
+    Tag: "&#000000&nʀ&#FFB612&nꜱ&#007A4D&nᴀ&r"
+    Permission: "alonsotags.mundial.sudafrica"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a Sudafrica."
+  Uruguay:
+    Displayname: "Uruguay"
+    Tag: "&#FFFFFF&nᴜ&#75AADB&nʀ&#FCD116&nᴜ&r"
+    Permission: "alonsotags.mundial.uruguay"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a Uruguay."
+  ArabiaSaudi:
+    Displayname: "ArabiaSaudi"
+    Tag: "&#006C35&nᴋ&#FFFFFF&nꜱ&#006C35&nᴀ&r"
+    Permission: "alonsotags.mundial.arabiasaudi"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a ArabiaSaudi."
+  CoreaDelSur:
+    Displayname: "CoreaDelSur"
+    Tag: "&#FFFFFF&nᴋ&#CD2E3A&nᴏ&#0047A0&nʀ&r"
+    Permission: "alonsotags.mundial.coreadelsur"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a CoreaDelSur."
+  Chequia:
+    Displayname: "Chequia"
+    Tag: "&#FFFFFF&nᴄ&#D7141A&nᴢ&#11457E&nᴇ&r"
+    Permission: "alonsotags.mundial.chequia"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a Chequia."
+  Catar:
+    Displayname: "Catar"
+    Tag: "&#8D1B3D&nǫ&#FFFFFF&nᴀ&#8D1B3D&nᴛ&r"
+    Permission: "alonsotags.mundial.catar"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a Catar."
+  Turquia:
+    Displayname: "Turquia"
+    Tag: "&#E30A17&nᴛ&#FFFFFF&nᴜ&#E30A17&nʀ&r"
+    Permission: "alonsotags.mundial.turquia"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a Turquia."
+  Curazao:
+    Displayname: "Curazao"
+    Tag: "&#002B7F&nᴄ&#F9E814&nᴜ&#FFFFFF&nᴡ&r"
+    Permission: "alonsotags.mundial.curazao"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a Curazao."
+  Haiti:
+    Displayname: "Haiti"
+    Tag: "&#00209F&nʜ&#D21034&nᴀ&#00209F&nɪ&r"
+    Permission: "alonsotags.mundial.haiti"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a Haiti."
+  Tunez:
+    Displayname: "Tunez"
+    Tag: "&#E70013&nᴛ&#FFFFFF&nᴜ&#E70013&nɴ&r"
+    Permission: "alonsotags.mundial.tunez"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a Tunez."
+  NuevaZelanda:
+    Displayname: "NuevaZelanda"
+    Tag: "&#00247D&nɴ&#CC142B&nᴢ&#FFFFFF&nʟ&r"
+    Permission: "alonsotags.mundial.nuevazelanda"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a NuevaZelanda."
+  Iran:
+    Displayname: "Iran"
+    Tag: "&#239F40&nɪ&#FFFFFF&nʀ&#DA0000&nɴ&r"
+    Permission: "alonsotags.mundial.iran"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a Iran."
+  Irak:
+    Displayname: "Irak"
+    Tag: "&#CE1126&nɪ&#FFFFFF&nʀ&#000000&nǫ&r"
+    Permission: "alonsotags.mundial.irak"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a Irak."
+  Jordania:
+    Displayname: "Jordania"
+    Tag: "&#000000&nᴊ&#FFFFFF&nᴏ&#007A3D&nʀ&r"
+    Permission: "alonsotags.mundial.jordania"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a Jordania."
+  Uzbekistan:
+    Displayname: "Uzbekistan"
+    Tag: "&#0099B5&nᴜ&#FFFFFF&nᴢ&#1EB53A&nʙ&r"
+    Permission: "alonsotags.mundial.uzbekistan"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a Uzbekistan."
+  Panama:
+    Displayname: "Panama"
+    Tag: "&#005293&nᴘ&#FFFFFF&nᴀ&#DA121A&nɴ&r"
+    Permission: "alonsotags.mundial.panama"
+    Default-color: "&7"
+    Quality: "DIVINA"
+    Description:
+      - "&7Coleccion exclusiva Mundial 2026"
+      - "&7para representar a Panama."
+  og:
+    Displayname: "og"
+    Tag: "&#27C2F5ᴏ&#27C2F5ɢ"
+    Permission: "alonsotags.leyendas.og"
+    Default-color: "&7"
+    Quality: "RARA"
+    Description:
+      - "&7Etiqueta cosmetica clasica"
+      - "&7de la coleccion de ThunderMC."
+  67:
+    Displayname: "67"
+    Tag: "{COLOR}₆⁷"
+    Permission: "alonsotags.pins.67"
+    Default-color: "&7"
+    Quality: "RARA"
+    Description:
+      - "&7Etiqueta cosmetica clasica"
+      - "&7de la coleccion de ThunderMC."
+  feliz:
+    Displayname: "feliz"
+    Tag: "{COLOR}☺"
+    Permission: "alonsotags.pins.feliz"
+    Default-color: "&7"
+    Quality: "RARA"
+    Description:
+      - "&7Etiqueta cosmetica clasica"
+      - "&7de la coleccion de ThunderMC."
+  calavera:
+    Displayname: "calavera"
+    Tag: "{COLOR}☠"
+    Permission: "alonsotags.pins.calavera"
+    Default-color: "&7"
+    Quality: "RARA"
+    Description:
+      - "&7Etiqueta cosmetica clasica"
+      - "&7de la coleccion de ThunderMC."
+  Minero:
+    Displayname: "Minero"
+    Tag: "{COLOR}⛏"
+    Permission: "alonsotags.pins.minero"
+    Default-color: "&7"
+    Quality: "RARA"
+    Description:
+      - "&7Etiqueta cosmetica clasica"
+      - "&7de la coleccion de ThunderMC."
+  Cazador:
+    Displayname: "Cazador"
+    Tag: "{COLOR}🗡"
+    Permission: "alonsotags.pins.cazador"
+    Default-color: "&7"
+    Quality: "RARA"
+    Description:
+      - "&7Etiqueta cosmetica clasica"
+      - "&7de la coleccion de ThunderMC."
+  campeon:
+    Displayname: "campeon"
+    Tag: "{COLOR}🏹"
+    Permission: "alonsotags.pins.campeon"
+    Default-color: "&7"
+    Quality: "RARA"
+    Description:
+      - "&7Etiqueta cosmetica clasica"
+      - "&7de la coleccion de ThunderMC."
+  hack:
+    Displayname: "hack"
+    Tag: "{COLOR}ʜᴀᴄᴋ"
+    Permission: "alonsotags.random.hack"
+    Default-color: "&a"
+    Quality: "RARA"
+    Description:
+      - "&7Etiqueta cosmetica clasica"
+      - "&7de la coleccion de ThunderMC."
+  op:
+    Displayname: "op"
+    Tag: "&#FF4B4B&k||&#FC1616ᴏᴘ&#FF4B4B&k||"
+    Permission: "alonsotags.exclusivos.op"
+    Default-color: "&f"
+    Quality: "RARA"
+    Description:
+      - "&7Etiqueta cosmetica clasica"
+      - "&7de la coleccion de ThunderMC."
+  luna:
+    Displayname: "luna"
+    Tag: "{COLOR}☽"
+    Permission: "alonsotags.random.luna"
+    Default-color: "&d☽"
+    Quality: "RARA"
+    Description:
+      - "&7Etiqueta cosmetica clasica"
+      - "&7de la coleccion de ThunderMC."
+  zzz:
+    Displayname: "zzz"
+    Tag: "{COLOR}ZzZ"
+    Permission: "alonsotags.random.zzz"
+    Default-color: "&d"
+    Quality: "RARA"
+    Description:
+      - "&7Etiqueta cosmetica clasica"
+      - "&7de la coleccion de ThunderMC."
+  off:
+    Displayname: "off"
+    Tag: "{COLOR}ᴏꜰꜰ"
+    Permission: "alonsotags.random.off"
+    Default-color: "&d"
+    Quality: "RARA"
+    Description:
+      - "&7Etiqueta cosmetica clasica"
+      - "&7de la coleccion de ThunderMC."

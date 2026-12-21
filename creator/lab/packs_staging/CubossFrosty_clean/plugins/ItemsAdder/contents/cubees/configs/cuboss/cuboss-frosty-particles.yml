@@ -1,0 +1,75 @@
+info:
+  namespace: cubees
+items:
+  frost_breathing_1:
+    display_name: &e
+    resource:
+      material: light_gray_dye
+      generate: true
+      textures: 
+      - particles/frost_breathing_1
+      model_id: 4534101
+  frost_breathing_2:
+    display_name: &e
+    resource:
+      material: light_gray_dye
+      generate: true
+      textures: 
+      - particles/frost_breathing_2
+      model_id: 4534102
+  frost_breathing_3:
+    display_name: &e
+    resource:
+      material: light_gray_dye
+      generate: true
+      textures: 
+      - particles/frost_breathing_3
+      model_id: 4534103
+  frost_breathing_4:
+    display_name: &e
+    resource:
+      material: light_gray_dye
+      generate: true
+      textures: 
+      - particles/frost_breathing_4
+      model_id: 4534104
+  frost_breathing_5:
+    display_name: &e
+    resource:
+      material: light_gray_dye
+      generate: true
+      textures: 
+      - particles/frost_breathing_5
+      model_id: 4534105
+  frost_breathing_6:
+    display_name: &e
+    resource:
+      material: light_gray_dye
+      generate: true
+      textures: 
+      - particles/frost_breathing_6
+      model_id: 4534106
+  frost_breathing_7:
+    display_name: &e
+    resource:
+      material: light_gray_dye
+      generate: true
+      textures: 
+      - particles/frost_breathing_7
+      model_id: 4534101
+  frost_breathing_8:
+    display_name: &e
+    resource:
+      material: light_gray_dye
+      generate: true
+      textures: 
+      - particles/frost_breathing_8
+      model_id: 4534108 
+  snowflakes:
+    display_name: &e
+    resource:
+      material: light_gray_dye
+      generate: false
+      model_path: particles/snowflakes
+      model_id: 4534109
+#5853e29e33ece58ec363fac394331be7

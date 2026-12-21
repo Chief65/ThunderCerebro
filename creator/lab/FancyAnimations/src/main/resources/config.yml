@@ -88,16 +88,6 @@ display-names:
     hover-sound: true
 
 # ========================================================
-#   Action Bar al Apuntar (Cursor Hover)
-# ========================================================
-hover-action-bar:
-  enabled: true
-  # Texto por defecto desplegado en el action bar al apuntar si el NPC no tiene descripción personalizada:
-  default-description: "&fNpc clickeable"
-  # Formato clásico de fallback
-  text: "&fNpc clickeable"
-
-# ========================================================
 #   Efectos de Sonido (Inmersión Auditiva)
 # ========================================================
 sounds:

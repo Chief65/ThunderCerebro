@@ -1,0 +1,47 @@
+frost_breathing_1:
+  material: light_gray_dye
+  Pack:
+    custom_model_data: 4534101
+    texture: cubees:particles/frost_breathing_1
+frost_breathing_2:
+  material: light_gray_dye
+  Pack:
+    custom_model_data: 4534102
+    texture: cubees:particles/frost_breathing_2
+frost_breathing_3:
+  material: light_gray_dye
+  Pack:
+    custom_model_data: 4534103
+    texture: cubees:particles/frost_breathing_3
+frost_breathing_4:
+  material: light_gray_dye
+  Pack:
+    custom_model_data: 4534104
+    texture: cubees:particles/frost_breathing_4
+frost_breathing_5:
+  material: light_gray_dye
+  Pack:
+    custom_model_data: 4534105
+    texture: cubees:particles/frost_breathing_5
+frost_breathing_6:
+  material: light_gray_dye
+  Pack:
+    custom_model_data: 4534106
+    texture: cubees:particles/frost_breathing_6
+frost_breathing_7:
+  material: light_gray_dye
+  Pack:
+    custom_model_data: 4534107
+    texture: cubees:particles/frost_breathing_7
+frost_breathing_8:
+  material: light_gray_dye
+  Pack:
+    custom_model_data: 4534108
+    texture: cubees:particles/frost_breathing_8
+snowflakes:
+  material: light_gray_dye
+  Pack:
+    custom_model_data: 4534109
+    texture: cubees:particles/snowflakes
+
+#3082f7778c6698775e93c91166a8bff6

@@ -1,0 +1,32 @@
+name: ThunderProbe
+version: 1.0.0
+main: com.thunderstudios.probe.ThunderProbePlugin
+api-version: '1.21'
+author: ThunderStudios
+description: Internal QA Stress-Testing, NMS Synthetic Player Simulator & Telemetry Suite for Paper 1.21.11
+softdepend:
+  - Vault
+  - Essentials
+  - PlaceholderAPI
+  - WorldGuard
+  - MythicMobs
+  - DeluxeMenus
+  - ExcellentCrates
+  - PacketEvents
+  - PvPManager
+  - FancyNpcs
+  - FancyHolograms
+  - ThunderCosmetics
+  - ThunderHomes
+
+commands:
+  tprobe:
+    description: Control ThunderProbe QA stress tests, synthetic bots, and telemetry audits
+    usage: /tprobe <status|start|stop|spawn|despawn|botcmd|audit|report|runs|cleanup|reload>
+    aliases: [tpb, probe]
+    permission: thunderprobe.admin
+
+permissions:
+  thunderprobe.admin:
+    description: Full administrative control over ThunderProbe
+    default: op

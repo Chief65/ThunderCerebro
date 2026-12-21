@@ -1,0 +1,39 @@
+  nav_baston:
+    name: "Aura Corona Navidena"
+    particle: "DUST"
+    style: "MINIMAL_CROWN"
+    color: "#E62E2D"
+    secondary-color: "#FFFFFF"
+    size: 0.65
+    interval-ticks: 1
+    quality: "LIMITED"
+    permission: "thundercosmetics.aura.nav_baston"
+    description:
+      - "&7Corona minimalista roja y blanca"
+      - "&7flotando sobre tu cabeza."
+  nav_navidad:
+    name: "Aura Arbol de Navidad"
+    particle: "DUST"
+    style: "CHRISTMAS_TREE"
+    color: "#1E8449"
+    secondary-color: "#E62E2D"
+    size: 0.90
+    interval-ticks: 1
+    quality: "LIMITED"
+    permission: "thundercosmetics.aura.nav_navidad"
+    description:
+      - "&7Espiral en cono verde y rojo"
+      - "&7coronada con estrella dorada."
+  nav_estrella:
+    name: "Aura Nevada Blanca"
+    particle: "DUST"
+    style: "SNOWFALL"
+    color: "#FFFFFF"
+    secondary-particle: "SNOWFLAKE"
+    size: 0.80
+    interval-ticks: 1
+    quality: "LIMITED"
+    permission: "thundercosmetics.aura.nav_estrella"
+    description:
+      - "&7Suaves copos blancos de nieve"
+      - "&7cayendo cerca de ti."

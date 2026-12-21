@@ -1,0 +1,153 @@
+info:
+  namespace: christmas_set
+items:
+  christmasaxe:
+    display_name: christmas Axe
+    permission: christmasset.christmasaxe
+    resource:
+      generate: false
+      material: DIAMOND_AXE
+      model_path: christmasaxe
+  christmasbow:
+    display_name: christmas Bow
+    permission: christmasset.bow
+    resource:
+      generate: false
+      material: BOW
+      model_path: bow
+  christmascrossbow:
+    display_name: christmas Crossbow
+    permission: christmasset.crossbow
+    resource:
+      generate: false
+      material: CROSSBOW
+      model_path: crossbow
+  christmascrate:
+    display_name: "christmas Crate"
+    permission: christmasset.crate
+    resource:
+      material: PAPER
+      generate: false
+      model_path: crate
+    behaviours:
+      furniture:
+        light_level: 13
+  christmasfishingrod:
+    display_name: christmas Fishing Rod
+    permission: christmasset.fishingrod
+    resource:
+      generate: false
+      material: FISHING_ROD
+      model_path: fishing_rod
+  christmashammer:
+    display_name: christmas Hammer
+    permission: christmasset.christmashammer
+    resource:
+      generate: false
+      material: DIAMOND_AXE
+      model_path: christmashammer
+  christmaskey:
+    display_name: christmas Key
+    permission: christmasset.christmaskey
+    resource:
+      generate: false
+      material: PAPER
+      model_path: christmaskey
+  christmaspickaxe:
+    display_name: Christmas Pickaxe
+    permission: christmasset.christmaspickaxe
+    resource:
+      generate: false
+      material: DIAMOND_PICKAXE
+      model_path: pickaxe
+  christmashoe:
+    display_name: christmas Hoe
+    permission: christmasset.christmashoe
+    resource:
+      generate: false
+      material: DIAMOND_HOE
+      model_path: christmashoe
+  christmasshield:
+    display_name: christmas Shield
+    permission: christmasset.shield
+    resource:
+      generate: false
+      material: SHIELD
+      model_path: shield
+  christmasshovel:
+    display_name: christmas Shovel
+    permission: christmasset.christmasshovel
+    resource:
+      generate: false
+      material: DIAMOND_SHOVEL
+      model_path: christmasshovel
+  christmasspear:
+    display_name: christmas Spear
+    permission: christmasset.christmasspear
+    resource:
+      generate: false
+      material: DIAMOND_SWORD
+      model_path: christmasspear
+  christmasstaff:
+    display_name: christmas Staff
+    permission: christmasset.christmasstaff
+    resource:
+      generate: false
+      material: DIAMOND_SWORD
+      model_path: christmasstaff
+  christmassword:
+    display_name: christmas Sword
+    permission: christmasset.christmassword
+    resource:
+      generate: false
+      material: DIAMOND_SWORD
+      model_path: christmassword
+  christmastrident:
+    display_name: christmas Trident
+    permission: christmasset.christmastrident
+    resource:
+      generate: false
+      material: DIAMOND_SWORD
+      model_path: christmastrident
+  candycane:
+    display_name: Candy Cane
+    permission: christmasset.candycane
+    resource:
+      generate: false
+      material: STICK
+      model_path: candycane
+  christmashat:
+    display_name: christmas Hat
+    permission: christmasset.christmashat
+    behaviours:
+      hat: true
+    resource:
+      generate: false
+      material: PAPER
+      model_path: christmashat
+  christmaswings:
+    display_name: christmas Wings
+    permission: christmasset.christmaswings
+    behaviours:
+      hat: true
+    resource:
+      generate: false
+      material: PAPER
+      model_path: wings
+  santahead:
+    display_name: Santa Head
+    permission: christmasset.santahead
+    behaviours:
+      hat: true
+    resource:
+      generate: false
+      material: PAPER
+      model_path: santahead
+  christmasmace:
+    display_name: christmas Mace
+    permission: christmasset.christmasmace
+    resource:
+      generate: false
+      material: MACE
+      model_path: christmasmace
+#3682086e2e7e3b77001e68d606dcf426

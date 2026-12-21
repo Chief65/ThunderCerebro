@@ -1,0 +1,1625 @@
+{
+  "runId": 2,
+  "startedAtMs": 1797784497305,
+  "endedAtMs": 1797784612684,
+  "mode": "ACTIVE_SANDBOX",
+  "scenario": "FULL_RPG",
+  "targetBots": 5,
+  "peakBots": 0,
+  "realPlayersPeak": 2,
+  "serverVersion": "1.21.11-126-3f5728e (MC: 1.21.11)",
+  "maxHeapMb": 1640,
+  "pluginCount": 58,
+  "status": "CLOSED_SHUTDOWN",
+  "healthScore": 0,
+  "sampleCount": 52,
+  "tpsMin": 15.680007808562573,
+  "tpsAvg": 17.364727382894213,
+  "msptAvg": 24.359658437188834,
+  "msptP95Peak": 5901.021262,
+  "msptMax": 5901.021262,
+  "heapMinMb": 1053,
+  "heapPeakMb": 1476,
+  "gcTotalCount": 49,
+  "gcTotalMs": 9593,
+  "chunksPeak": 818,
+  "entitiesPeak": 113,
+  "packetsSuppressed": 1898,
+  "totalSpikeHits": 35,
+  "totalExceptionOccurrences": 2034,
+  "lagSpikes": [
+    {
+      "culprit_plugin": "ItemsAdder",
+      "culprit_frame": "dev.lone.itemsadder.resourcepack.ad.u:5545",
+      "hits": 5,
+      "max_ms": 4480,
+      "avg_ms": 3352.8,
+      "sample_stacktrace": "  at java.desktop/sun.awt.image.ByteInterleavedRaster.getDataElements(ByteInterleavedRaster.java:360)\n  at java.desktop/sun.awt.image.ByteInterleavedRaster.setDataElements(ByteInterleavedRaster.java:642)\n  at java.desktop/sun.awt.image.ByteInterleavedRaster.setRect(ByteInterleavedRaster.java:1176)\n  at java.desktop/com.sun.imageio.plugins.png.PNGImageReader.decodePass(PNGImageReader.java:1310)\n  at java.desktop/com.sun.imageio.plugins.png.PNGImageReader.decodeImage(PNGImageReader.java:1379)\n  at java.desktop/com.sun.imageio.plugins.png.PNGImageReader.readImage(PNGImageReader.java:1519)\n  at java.desktop/com.sun.imageio.plugins.png.PNGImageReader.read(PNGImageReader.java:1845)\n  at java.desktop/javax.imageio.ImageReader.read(ImageReader.java:938)\n  at ItemsAdder_4.0.18.jar//dev.lone.itemsadder.resourcepack.ad.u(SourceFile:5545)\n  at ItemsAdder_4.0.18.jar//dev.lone.itemsadder.resourcepack.ad.t(SourceFile:5501)\n  at ItemsAdder_4.0.18.jar//dev.lone.itemsadder.resourcepack.ad.aU(SourceFile:5432)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.ac.a(SourceFile:282)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.ac.a(SourceFile:104)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.d.a(SourceFile:1192)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.d.b(SourceFile:1187)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.yy.a(SourceFile:138)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.d.b(SourceFile:679)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.d.a(SourceFile:1116)\n  at org.bukkit.craftbukkit.scheduler.CraftTask.run(CraftTask.java:78)\n  at org.bukkit.craftbukkit.scheduler.CraftScheduler.mainThreadHeartbeat(CraftScheduler.java:474)\n  at net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1756)\n  at net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:1611)\n  at net.minecraft.server.dedicated.DedicatedServer.tickServer(DedicatedServer.java:427)\n  at net.minecraft.server.MinecraftServer.processPacketsAndTick(MinecraftServer.java:1667)\n  at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1335)\n  at net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:388)\n  at java.base/java.lang.Thread.run(Thread.java:1583)\n"
+    },
+    {
+      "culprit_plugin": "TouchEdit",
+      "culprit_frame": "es.touchedit.GlobalUpdater.activate:190",
+      "hits": 4,
+      "max_ms": 198,
+      "avg_ms": 130.0,
+      "sample_stacktrace": "  at net.minecraft.network.chat.MutableComponent.equals(MutableComponent.java:107)\n  at net.minecraft.core.component.PatchedDataComponentMap.isPatchSanitized(PatchedDataComponentMap.java:46)\n  at net.minecraft.core.component.PatchedDataComponentMap.fromPatch(PatchedDataComponentMap.java:33)\n  at net.minecraft.world.item.ItemStack.<init>(ItemStack.java:278)\n  at com.mojang.serialization.DataResult$Instance.ap3(DataResult.java:456)\n  at com.mojang.serialization.codecs.RecordCodecBuilder$Instance$5.decode(RecordCodecBuilder.java:321)\n  at com.mojang.serialization.codecs.RecordCodecBuilder$2.decode(RecordCodecBuilder.java:107)\n  at com.mojang.serialization.MapCodec$RecursiveMapCodec.decode(MapCodec.java:113)\n  at com.mojang.serialization.codecs.RecordCodecBuilder$Instance$3.decode(RecordCodecBuilder.java:249)\n  at com.mojang.serialization.codecs.RecordCodecBuilder$2.decode(RecordCodecBuilder.java:107)\n  at com.mojang.serialization.MapDecoder.lambda$compressedDecode$1(MapDecoder.java:52)\n  at com.mojang.serialization.DataResult$Success.flatMap(DataResult.java:201)\n  at com.mojang.serialization.MapDecoder.compressedDecode(MapDecoder.java:52)\n  at com.mojang.serialization.MapCodec$MapCodecCodec.decode(MapCodec.java:159)\n  at com.mojang.serialization.Decoder.parse(Decoder.java:18)\n  at net.minecraft.world.level.storage.TagValueInput$TypedListWrapper$1.computeNext(TagValueInput.java:421)\n  at com.google.common.collect.AbstractIterator.tryToComputeNext(AbstractIterator.java:141)\n  at com.google.common.collect.AbstractIterator.hasNext(AbstractIterator.java:136)\n  at net.minecraft.world.ContainerHelper.loadAllItems(ContainerHelper.java:41)\n  at net.minecraft.world.level.block.entity.ChestBlockEntity.loadAdditional(ChestBlockEntity.java:122)\n  at net.minecraft.world.level.block.entity.BlockEntity.loadWithComponents(BlockEntity.java:111)\n  at net.minecraft.world.level.block.entity.BlockEntity.loadStatic(BlockEntity.java:216)\n  at net.minecraft.world.level.chunk.storage.SerializableChunkData.lambda$postLoadChunk$11(SerializableChunkData.java:686)\n  at net.minecraft.world.level.chunk.LevelChunk.runPostLoad(LevelChunk.java:631)\n  at ca.spottedleaf.moonrise.patches.chunk_system.scheduling.task.ChunkFullTask.run(ChunkFullTask.java:80)\n  at ca.spottedleaf.concurrentutil.executor.queue.PrioritisedTaskQueue$PrioritisedQueuedTask.execute(PrioritisedTaskQueue.java:345)\n  at ca.spottedleaf.concurrentutil.executor.queue.PrioritisedTaskQueue.executeTask(PrioritisedTaskQueue.java:126)\n  at ca.spottedleaf.moonrise.patches.chunk_system.scheduling.ChunkTaskScheduler.executeMainThreadTask(ChunkTaskScheduler.java:338)\n  ... (18 more frames)"
+    },
+    {
+      "culprit_plugin": "ItemsAdder",
+      "culprit_frame": "dev.lone.itemsadder.utils.json.c.N:95",
+      "hits": 3,
+      "max_ms": 5745,
+      "avg_ms": 5494.0,
+      "sample_stacktrace": "  at java.base/sun.nio.ch.UnixFileDispatcherImpl.read0(Native Method)\n  at java.base/sun.nio.ch.UnixFileDispatcherImpl.read(UnixFileDispatcherImpl.java:51)\n  at java.base/sun.nio.ch.IOUtil.readIntoNativeBuffer(IOUtil.java:340)\n  at java.base/sun.nio.ch.IOUtil.read(IOUtil.java:306)\n  at java.base/sun.nio.ch.IOUtil.read(IOUtil.java:283)\n  at java.base/sun.nio.ch.FileChannelImpl.read(FileChannelImpl.java:234)\n  at java.base/sun.nio.ch.ChannelInputStream.read(ChannelInputStream.java:74)\n  at java.base/sun.nio.ch.ChannelInputStream.read(ChannelInputStream.java:103)\n  at java.base/sun.nio.cs.StreamDecoder.readBytes(StreamDecoder.java:350)\n  at java.base/sun.nio.cs.StreamDecoder.implRead(StreamDecoder.java:393)\n  at java.base/sun.nio.cs.StreamDecoder.lockedRead(StreamDecoder.java:217)\n  at java.base/sun.nio.cs.StreamDecoder.read(StreamDecoder.java:171)\n  at java.base/java.io.InputStreamReader.read(InputStreamReader.java:188)\n  at java.base/java.io.BufferedReader.read1(BufferedReader.java:223)\n  at java.base/java.io.BufferedReader.implRead(BufferedReader.java:314)\n  at java.base/java.io.BufferedReader.read(BufferedReader.java:296)\n  at com.alibaba.fastjson2.JSONReaderUTF16.<init>(JSONReaderUTF16.java:308)\n  at com.alibaba.fastjson2.JSONReader.of(JSONReader.java:3483)\n  at ItemsAdder_4.0.18.jar//dev.lone.itemsadder.utils.json.c.N(SourceFile:95)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.azq.Bt(SourceFile:26)\n  at ItemsAdder_4.0.18.jar//dev.lone.itemsadder.resourcepack.ad.yI(SourceFile:1819)\n  at ItemsAdder_4.0.18.jar//dev.lone.itemsadder.resourcepack.ad.za(SourceFile:6079)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.ac.a(SourceFile:289)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.ac.a(SourceFile:104)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.d.a(SourceFile:1192)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.d.b(SourceFile:1187)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.yy.a(SourceFile:138)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.d.b(SourceFile:679)\n  ... (10 more frames)"
+    },
+    {
+      "culprit_plugin": "Paper/NMS",
+      "culprit_frame": "net.minecraft.server.MinecraftServer.recordTaskExecutionTimeWhileWaiting:1235",
+      "hits": 2,
+      "max_ms": 1875,
+      "avg_ms": 1097.0,
+      "sample_stacktrace": "  at java.base/jdk.internal.misc.Unsafe.park(Native Method)\n  at java.base/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:269)\n  at net.minecraft.server.MinecraftServer.recordTaskExecutionTimeWhileWaiting(MinecraftServer.java:1235)\n  at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1341)\n  at net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:388)\n  at java.base/java.lang.Thread.run(Thread.java:1583)\n"
+    },
+    {
+      "culprit_plugin": "ItemsAdder",
+      "culprit_frame": "dev.lone.itemsadder.resourcepack.ad.yI:1819",
+      "hits": 1,
+      "max_ms": 4988,
+      "avg_ms": 4988.0,
+      "sample_stacktrace": "  at java.base/java.util.ArrayList.indexOfRange(ArrayList.java:299)\n  at java.base/java.util.ArrayList.indexOf(ArrayList.java:286)\n  at java.base/java.util.ArrayList.contains(ArrayList.java:275)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.an.R(SourceFile:505)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.azr.C(SourceFile:121)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.azq.Bt(SourceFile:26)\n  at ItemsAdder_4.0.18.jar//dev.lone.itemsadder.resourcepack.ad.yI(SourceFile:1819)\n  at ItemsAdder_4.0.18.jar//dev.lone.itemsadder.resourcepack.ad.za(SourceFile:6079)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.ac.a(SourceFile:289)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.ac.a(SourceFile:104)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.d.a(SourceFile:1192)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.d.b(SourceFile:1187)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.yy.a(SourceFile:138)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.d.b(SourceFile:679)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.d.a(SourceFile:1116)\n  at org.bukkit.craftbukkit.scheduler.CraftTask.run(CraftTask.java:78)\n  at org.bukkit.craftbukkit.scheduler.CraftScheduler.mainThreadHeartbeat(CraftScheduler.java:474)\n  at net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1756)\n  at net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:1611)\n  at net.minecraft.server.dedicated.DedicatedServer.tickServer(DedicatedServer.java:427)\n  at net.minecraft.server.MinecraftServer.processPacketsAndTick(MinecraftServer.java:1667)\n  at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1335)\n  at net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:388)\n  at java.base/java.lang.Thread.run(Thread.java:1583)\n"
+    },
+    {
+      "culprit_plugin": "ItemsAdder",
+      "culprit_frame": "dev.lone.itemsadder.resourcepack.ad.u:5561",
+      "hits": 1,
+      "max_ms": 4733,
+      "avg_ms": 4733.0,
+      "sample_stacktrace": "  at java.desktop/com.sun.imageio.plugins.png.IDATOutputStream.<init>(PNGImageWriter.java:174)\n  at java.desktop/com.sun.imageio.plugins.png.PNGImageWriter.write_IDAT(PNGImageWriter.java:1047)\n  at java.desktop/com.sun.imageio.plugins.png.PNGImageWriter.write(PNGImageWriter.java:1298)\n  at ItemsAdder_4.0.18.jar//dev.lone.itemsadder.resourcepack.ad.u(SourceFile:5561)\n  at ItemsAdder_4.0.18.jar//dev.lone.itemsadder.resourcepack.ad.t(SourceFile:5501)\n  at ItemsAdder_4.0.18.jar//dev.lone.itemsadder.resourcepack.ad.aU(SourceFile:5432)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.ac.a(SourceFile:282)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.ac.a(SourceFile:104)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.d.a(SourceFile:1192)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.d.b(SourceFile:1187)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.yy.a(SourceFile:138)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.d.b(SourceFile:679)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.d.a(SourceFile:1116)\n  at org.bukkit.craftbukkit.scheduler.CraftTask.run(CraftTask.java:78)\n  at org.bukkit.craftbukkit.scheduler.CraftScheduler.mainThreadHeartbeat(CraftScheduler.java:474)\n  at net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1756)\n  at net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:1611)\n  at net.minecraft.server.dedicated.DedicatedServer.tickServer(DedicatedServer.java:427)\n  at net.minecraft.server.MinecraftServer.processPacketsAndTick(MinecraftServer.java:1667)\n  at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1335)\n  at net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:388)\n  at java.base/java.lang.Thread.run(Thread.java:1583)\n"
+    },
+    {
+      "culprit_plugin": "ItemsAdder",
+      "culprit_frame": "dev.lone.itemsadder.resourcepack.ad.u:5532",
+      "hits": 1,
+      "max_ms": 3969,
+      "avg_ms": 3969.0,
+      "sample_stacktrace": "  at java.base/sun.nio.ch.UnixFileDispatcherImpl.read0(Native Method)\n  at java.base/sun.nio.ch.UnixFileDispatcherImpl.read(UnixFileDispatcherImpl.java:51)\n  at java.base/sun.nio.ch.IOUtil.readIntoNativeBuffer(IOUtil.java:340)\n  at java.base/sun.nio.ch.IOUtil.read(IOUtil.java:306)\n  at java.base/sun.nio.ch.IOUtil.read(IOUtil.java:283)\n  at java.base/sun.nio.ch.FileChannelImpl.read(FileChannelImpl.java:234)\n  at java.base/sun.nio.ch.ChannelInputStream.read(ChannelInputStream.java:74)\n  at java.base/sun.nio.ch.ChannelInputStream.read(ChannelInputStream.java:103)\n  at java.base/sun.nio.ch.ChannelInputStream.readNBytes(ChannelInputStream.java:176)\n  at ItemsAdder_4.0.18.jar//dev.lone.itemsadder.resourcepack.ad.u(SourceFile:5532)\n  at ItemsAdder_4.0.18.jar//dev.lone.itemsadder.resourcepack.ad.t(SourceFile:5501)\n  at ItemsAdder_4.0.18.jar//dev.lone.itemsadder.resourcepack.ad.aU(SourceFile:5432)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.ac.a(SourceFile:282)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.ac.a(SourceFile:104)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.d.a(SourceFile:1192)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.d.b(SourceFile:1187)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.yy.a(SourceFile:138)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.d.b(SourceFile:679)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.d.a(SourceFile:1116)\n  at org.bukkit.craftbukkit.scheduler.CraftTask.run(CraftTask.java:78)\n  at org.bukkit.craftbukkit.scheduler.CraftScheduler.mainThreadHeartbeat(CraftScheduler.java:474)\n  at net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1756)\n  at net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:1611)\n  at net.minecraft.server.dedicated.DedicatedServer.tickServer(DedicatedServer.java:427)\n  at net.minecraft.server.MinecraftServer.processPacketsAndTick(MinecraftServer.java:1667)\n  at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1335)\n  at net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:388)\n  at java.base/java.lang.Thread.run(Thread.java:1583)\n"
+    },
+    {
+      "culprit_plugin": "Paper/NMS",
+      "culprit_frame": "net.minecraft.server.level.ServerLevel.tick:836",
+      "hits": 1,
+      "max_ms": 3790,
+      "avg_ms": 3790.0,
+      "sample_stacktrace": "  at net.minecraft.server.level.ServerLevel.tick(ServerLevel.java:836)\n  at net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1819)\n  at net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:1611)\n  at net.minecraft.server.dedicated.DedicatedServer.tickServer(DedicatedServer.java:427)\n  at net.minecraft.server.MinecraftServer.processPacketsAndTick(MinecraftServer.java:1667)\n  at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1335)\n  at net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:388)\n  at java.base/java.lang.Thread.run(Thread.java:1583)\n"
+    },
+    {
+      "culprit_plugin": "ItemsAdder",
+      "culprit_frame": "dev.lone.itemsadder.resourcepack.ad.u:5541",
+      "hits": 1,
+      "max_ms": 3462,
+      "avg_ms": 3462.0,
+      "sample_stacktrace": "  at java.base/java.io.UnixFileSystem.delete0(Native Method)\n  at java.base/java.io.UnixFileSystem.delete(UnixFileSystem.java:269)\n  at java.base/java.io.File.delete(File.java:1075)\n  at java.desktop/javax.imageio.stream.FileCacheImageInputStream$StreamDisposerRecord.dispose(FileCacheImageInputStream.java:295)\n  at java.desktop/javax.imageio.stream.FileCacheImageInputStream.close(FileCacheImageInputStream.java:254)\n  at ItemsAdder_4.0.18.jar//dev.lone.itemsadder.resourcepack.ad.u(SourceFile:5541)\n  at ItemsAdder_4.0.18.jar//dev.lone.itemsadder.resourcepack.ad.t(SourceFile:5501)\n  at ItemsAdder_4.0.18.jar//dev.lone.itemsadder.resourcepack.ad.aU(SourceFile:5432)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.ac.a(SourceFile:282)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.ac.a(SourceFile:104)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.d.a(SourceFile:1192)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.d.b(SourceFile:1187)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.yy.a(SourceFile:138)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.d.b(SourceFile:679)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.d.a(SourceFile:1116)\n  at org.bukkit.craftbukkit.scheduler.CraftTask.run(CraftTask.java:78)\n  at org.bukkit.craftbukkit.scheduler.CraftScheduler.mainThreadHeartbeat(CraftScheduler.java:474)\n  at net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1756)\n  at net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:1611)\n  at net.minecraft.server.dedicated.DedicatedServer.tickServer(DedicatedServer.java:427)\n  at net.minecraft.server.MinecraftServer.processPacketsAndTick(MinecraftServer.java:1667)\n  at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1335)\n  at net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:388)\n  at java.base/java.lang.Thread.run(Thread.java:1583)\n"
+    },
+    {
+      "culprit_plugin": "ItemsAdder",
+      "culprit_frame": "dev.lone.itemsadder.resourcepack.ad.u:5581",
+      "hits": 1,
+      "max_ms": 1390,
+      "avg_ms": 1390.0,
+      "sample_stacktrace": "  at org.apache.logging.log4j.core.impl.Log4jLogEvent$Builder.<init>(Log4jLogEvent.java:141)\n  at org.apache.logging.log4j.core.impl.Log4jLogEvent.createMemento(Log4jLogEvent.java:1006)\n  at org.apache.logging.log4j.core.impl.Log4jLogEvent.createMemento(Log4jLogEvent.java:1018)\n  at org.apache.logging.log4j.core.appender.AsyncAppender.append(AsyncAppender.java:165)\n  at org.apache.logging.log4j.core.config.AppenderControl.tryCallAppender(AppenderControl.java:160)\n  at org.apache.logging.log4j.core.config.AppenderControl.callAppender0(AppenderControl.java:133)\n  at org.apache.logging.log4j.core.config.AppenderControl.callAppenderPreventRecursion(AppenderControl.java:124)\n  at org.apache.logging.log4j.core.config.AppenderControl.callAppender(AppenderControl.java:88)\n  at org.apache.logging.log4j.core.config.LoggerConfig.callAppenders(LoggerConfig.java:711)\n  at org.apache.logging.log4j.core.config.LoggerConfig.processLogEvent(LoggerConfig.java:669)\n  at org.apache.logging.log4j.core.config.LoggerConfig.log(LoggerConfig.java:645)\n  at org.apache.logging.log4j.core.config.LoggerConfig.log(LoggerConfig.java:589)\n  at org.apache.logging.log4j.core.config.AwaitCompletionReliabilityStrategy.log(AwaitCompletionReliabilityStrategy.java:92)\n  at org.apache.logging.log4j.core.Logger.log(Logger.java:187)\n  at org.apache.logging.log4j.spi.AbstractLogger.tryLogMessage(AbstractLogger.java:2970)\n  at org.apache.logging.log4j.spi.AbstractLogger.logMessageTrackRecursion(AbstractLogger.java:2922)\n  at org.apache.logging.log4j.spi.AbstractLogger.logMessageSafely(AbstractLogger.java:2904)\n  at org.apache.logging.log4j.spi.AbstractLogger.logMessage(AbstractLogger.java:2648)\n  at org.apache.logging.log4j.spi.AbstractLogger.logIfEnabled(AbstractLogger.java:2587)\n  at org.apache.logging.log4j.spi.AbstractLogger.error(AbstractLogger.java:824)\n  at org.bukkit.craftbukkit.util.ForwardLogHandler.publish(ForwardLogHandler.java:32)\n  at java.logging/java.util.logging.Logger.log(Logger.java:983)\n  at java.logging/java.util.logging.Logger.doLog(Logger.java:1010)\n  at java.logging/java.util.logging.Logger.log(Logger.java:1033)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.bbd.a(SourceFile:119)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.bce.error(SourceFile:60)\n  at ItemsAdder_4.0.18.jar//dev.lone.itemsadder.resourcepack.ad.u(SourceFile:5581)\n  at ItemsAdder_4.0.18.jar//dev.lone.itemsadder.resourcepack.ad.t(SourceFile:5501)\n  ... (17 more frames)"
+    },
+    {
+      "culprit_plugin": "ItemsAdder",
+      "culprit_frame": "dev.lone.itemsadder.resourcepack.generator.file.data.f.<init>:20",
+      "hits": 1,
+      "max_ms": 886,
+      "avg_ms": 886.0,
+      "sample_stacktrace": "  at java.base/sun.nio.fs.UnixNativeDispatcher.open(UnixNativeDispatcher.java:69)\n  at java.base/sun.nio.fs.UnixChannelFactory.open(UnixChannelFactory.java:258)\n  at java.base/sun.nio.fs.UnixChannelFactory.newFileChannel(UnixChannelFactory.java:133)\n  at java.base/sun.nio.fs.UnixChannelFactory.newFileChannel(UnixChannelFactory.java:146)\n  at java.base/sun.nio.fs.UnixFileSystemProvider.newByteChannel(UnixFileSystemProvider.java:259)\n  at java.base/java.nio.file.Files.newByteChannel(Files.java:380)\n  at java.base/java.nio.file.Files.newByteChannel(Files.java:432)\n  at java.base/java.nio.file.spi.FileSystemProvider.newInputStream(FileSystemProvider.java:420)\n  at java.base/java.nio.file.Files.newInputStream(Files.java:160)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.an.b(SourceFile:440)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.an.a(SourceFile:418)\n  at ItemsAdder_4.0.18.jar//dev.lone.itemsadder.resourcepack.generator.file.data.f.<init>(SourceFile:20)\n  at ItemsAdder_4.0.18.jar//dev.lone.itemsadder.resourcepack.generator.file.data.e.<init>(SourceFile:19)\n  at ItemsAdder_4.0.18.jar//dev.lone.itemsadder.resourcepack.generator.file.data.e.f(SourceFile:36)\n  at ItemsAdder_4.0.18.jar//dev.lone.itemsadder.resourcepack.generator.file.data.e.R(SourceFile:44)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.qs.<init>(SourceFile:2231)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.ac.a(SourceFile:240)\n  at java.base/java.util.LinkedHashMap.forEach(LinkedHashMap.java:986)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.ac.a(SourceFile:217)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.ac.a(SourceFile:104)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.d.a(SourceFile:1192)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.d.b(SourceFile:1187)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.yy.a(SourceFile:138)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.d.b(SourceFile:679)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.d.a(SourceFile:1116)\n  at org.bukkit.craftbukkit.scheduler.CraftTask.run(CraftTask.java:78)\n  at org.bukkit.craftbukkit.scheduler.CraftScheduler.mainThreadHeartbeat(CraftScheduler.java:474)\n  at net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1756)\n  ... (6 more frames)"
+    },
+    {
+      "culprit_plugin": "Paper/NMS",
+      "culprit_frame": "org.bukkit.craftbukkit.util.CraftChatMessage.fromJSON:247",
+      "hits": 1,
+      "max_ms": 663,
+      "avg_ms": 663.0,
+      "sample_stacktrace": "  at com.google.gson.stream.JsonReader.<init>(JsonReader.java:267)\n  at com.google.gson.Gson.newJsonReader(Gson.java:1077)\n  at com.google.gson.Gson.fromJson(Gson.java:1258)\n  at com.google.gson.Gson.fromJson(Gson.java:1169)\n  at com.google.gson.Gson.fromJson(Gson.java:1106)\n  at org.bukkit.craftbukkit.util.CraftChatMessage.fromJSON(CraftChatMessage.java:247)\n  at beer.devs.fastnbt.nms.nbt.impl.DataComponents_v1_21_11.setItemName(DataComponents_v1_21_11.java:255)\n  at beer.devs.fastnbt.nms.nbt.NItem.setItemNameUnchecked(NItem.java:446)\n  at beer.devs.fastnbt.nms.nbt.NItem.setItemName(NItem.java:439)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.qm.b(SourceFile:825)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.sv.aR(SourceFile:337)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.d.b(SourceFile:907)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.d.c(SourceFile:674)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.bcp.i(SourceFile:147)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.d.a(SourceFile:671)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.yp.b(SourceFile:158)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.yy.a(SourceFile:136)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.yy.onCommand(SourceFile:43)\n  at org.bukkit.command.PluginCommand.execute(PluginCommand.java:45)\n  at io.papermc.paper.command.brigadier.bukkit.BukkitCommandNode$BukkitBrigCommand.run(BukkitCommandNode.java:83)\n  at com.mojang.brigadier.context.ContextChain.runExecutable(ContextChain.java:73)\n  at net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:30)\n  at net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:13)\n  at net.minecraft.commands.execution.UnboundEntryAction.lambda$bind$0(UnboundEntryAction.java:8)\n  at net.minecraft.commands.execution.CommandQueueEntry.execute(CommandQueueEntry.java:5)\n  at net.minecraft.commands.execution.ExecutionContext.runCommandQueue(ExecutionContext.java:104)\n  at net.minecraft.commands.Commands.executeCommandInContext(Commands.java:469)\n  at net.minecraft.commands.Commands.performCommand(Commands.java:374)\n  ... (11 more frames)"
+    },
+    {
+      "culprit_plugin": "MythicMobs",
+      "culprit_frame": "io.lumine.mythic.core.config.ConfigExecutor.load:479",
+      "hits": 1,
+      "max_ms": 633,
+      "avg_ms": 633.0,
+      "sample_stacktrace": "  at MythicMobs-5.11.2.jar//io.lumine.mythic.core.config.ConfigExecutor.load(ConfigExecutor.java:479)\n  at MythicMobs-5.11.2.jar//io.lumine.mythic.core.config.ConfigExecutor.load(ConfigExecutor.java:55)\n  at MythicMobs-5.11.2.jar//io.lumine.mythic.bukkit.utils.plugin.ReloadableModule.reload(ReloadableModule.java:19)\n  at MythicMobs-5.11.2.jar//io.lumine.mythic.bukkit.commands.ReloadCommand.doReloadPart1(ReloadCommand.java:131)\n  at MythicMobs-5.11.2.jar//io.lumine.mythic.bukkit.commands.ReloadCommand.onCommand(ReloadCommand.java:78)\n  at MythicMobs-5.11.2.jar//io.lumine.mythic.bukkit.utils.commands.Command.onCommand(Command.java:64)\n  at MythicMobs-5.11.2.jar//io.lumine.mythic.bukkit.utils.commands.Command.onCommand(Command.java:55)\n  at org.bukkit.command.PluginCommand.execute(PluginCommand.java:45)\n  at io.papermc.paper.command.brigadier.bukkit.BukkitCommandNode$BukkitBrigCommand.run(BukkitCommandNode.java:83)\n  at com.mojang.brigadier.context.ContextChain.runExecutable(ContextChain.java:73)\n  at net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:30)\n  at net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:13)\n  at net.minecraft.commands.execution.UnboundEntryAction.lambda$bind$0(UnboundEntryAction.java:8)\n  at net.minecraft.commands.execution.CommandQueueEntry.execute(CommandQueueEntry.java:5)\n  at net.minecraft.commands.execution.ExecutionContext.runCommandQueue(ExecutionContext.java:104)\n  at net.minecraft.commands.Commands.executeCommandInContext(Commands.java:469)\n  at net.minecraft.commands.Commands.performCommand(Commands.java:374)\n  at org.bukkit.craftbukkit.CraftServer.dispatchCommand(CraftServer.java:944)\n  at org.bukkit.Bukkit.dispatchCommand(Bukkit.java:1103)\n  at ItemsAdder_4.0.18.jar//dev.lone.itemsadder.Core.OtherPlugins.MythicMobs.MythicMobsHook.reload(SourceFile:47)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.eo.a(SourceFile:479)\n  at co.aikar.timings.TimedEventExecutor.execute(TimedEventExecutor.java:80)\n  at org.bukkit.plugin.RegisteredListener.callEvent(RegisteredListener.java:71)\n  at io.papermc.paper.plugin.manager.PaperEventManager.callEvent(PaperEventManager.java:54)\n  at io.papermc.paper.plugin.manager.PaperPluginManagerImpl.callEvent(PaperPluginManagerImpl.java:131)\n  at org.bukkit.plugin.SimplePluginManager.callEvent(SimplePluginManager.java:628)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.bev.b(SourceFile:82)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.d.a(SourceFile:1084)\n  ... (9 more frames)"
+    },
+    {
+      "culprit_plugin": "MythicMobs",
+      "culprit_frame": "io.lumine.mythic.core.skills.SkillMechanic.init:156",
+      "hits": 1,
+      "max_ms": 380,
+      "avg_ms": 380.0,
+      "sample_stacktrace": "  at java.base/java.util.regex.Pattern$BitClass.<init>(Pattern.java:3665)\n  at java.base/java.util.regex.Pattern.clazz(Pattern.java:2798)\n  at java.base/java.util.regex.Pattern.sequence(Pattern.java:2315)\n  at java.base/java.util.regex.Pattern.expr(Pattern.java:2245)\n  at java.base/java.util.regex.Pattern.compile(Pattern.java:1945)\n  at java.base/java.util.regex.Pattern.<init>(Pattern.java:1576)\n  at java.base/java.util.regex.Pattern.compile(Pattern.java:1101)\n  at java.base/java.util.regex.Pattern.matches(Pattern.java:1220)\n  at java.base/java.lang.String.matches(String.java:2958)\n  at MythicMobs-5.11.2.jar//io.lumine.mythic.core.skills.SkillMechanic.init(SkillMechanic.java:156)\n  at MythicMobs-5.11.2.jar//io.lumine.mythic.core.skills.SkillMechanic.<init>(SkillMechanic.java:71)\n  at MythicMobs-5.11.2.jar//io.lumine.mythic.core.skills.mechanics.DelaySkill.<init>(DelaySkill.java:23)\n  at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)\n  at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)\n  at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)\n  at MythicMobs-5.11.2.jar//io.lumine.mythic.core.skills.SkillExecutor.getMechanic(SkillExecutor.java:475)\n  at MythicMobs-5.11.2.jar//io.lumine.mythic.core.skills.MetaSkill.lambda$new$1(MetaSkill.java:80)\n  at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n  at MythicMobs-5.11.2.jar//io.lumine.mythic.core.skills.MetaSkill.lambda$new$2(MetaSkill.java:76)\n  at java.base/java.util.HashMap.forEach(HashMap.java:1429)\n  at MythicMobs-5.11.2.jar//io.lumine.mythic.core.skills.MetaSkill.<init>(MetaSkill.java:68)\n  at MythicMobs-5.11.2.jar//io.lumine.mythic.core.skills.SkillExecutor.loadSkills(SkillExecutor.java:132)\n  at MythicMobs-5.11.2.jar//io.lumine.mythic.core.config.ConfigExecutor.load(ConfigExecutor.java:463)\n  at MythicMobs-5.11.2.jar//io.lumine.mythic.core.config.ConfigExecutor.load(ConfigExecutor.java:55)\n  at MythicMobs-5.11.2.jar//io.lumine.mythic.bukkit.utils.plugin.ReloadableModule.reload(ReloadableModule.java:19)\n  at MythicMobs-5.11.2.jar//io.lumine.mythic.bukkit.commands.ReloadCommand.doReloadPart1(ReloadCommand.java:131)\n  at MythicMobs-5.11.2.jar//io.lumine.mythic.bukkit.commands.ReloadCommand.onCommand(ReloadCommand.java:78)\n  at MythicMobs-5.11.2.jar//io.lumine.mythic.bukkit.utils.commands.Command.onCommand(Command.java:64)\n  ... (31 more frames)"
+    },
+    {
+      "culprit_plugin": "Paper/NMS",
+      "culprit_frame": "io.papermc.paper.command.brigadier.bukkit.BukkitCommandNode$BukkitBrigCommand.run:83",
+      "hits": 1,
+      "max_ms": 358,
+      "avg_ms": 358.0,
+      "sample_stacktrace": "  at org.yaml.snakeyaml.parser.ParserImpl.peekEvent(ParserImpl.java:161)\n  at org.yaml.snakeyaml.comments.CommentEventsCollector$1.peek(CommentEventsCollector.java:57)\n  at org.yaml.snakeyaml.comments.CommentEventsCollector$1.peek(CommentEventsCollector.java:43)\n  at org.yaml.snakeyaml.comments.CommentEventsCollector.collectEvents(CommentEventsCollector.java:136)\n  at org.yaml.snakeyaml.comments.CommentEventsCollector.collectEvents(CommentEventsCollector.java:116)\n  at org.yaml.snakeyaml.composer.Composer.composeMappingNode(Composer.java:330)\n  at org.yaml.snakeyaml.composer.Composer.composeNode(Composer.java:209)\n  at org.yaml.snakeyaml.composer.Composer.composeValueNode(Composer.java:369)\n  at org.yaml.snakeyaml.composer.Composer.composeMappingChildren(Composer.java:348)\n  at org.yaml.snakeyaml.composer.Composer.composeMappingNode(Composer.java:323)\n  at org.yaml.snakeyaml.composer.Composer.composeNode(Composer.java:209)\n  at org.yaml.snakeyaml.composer.Composer.composeValueNode(Composer.java:369)\n  at org.yaml.snakeyaml.composer.Composer.composeMappingChildren(Composer.java:348)\n  at org.yaml.snakeyaml.composer.Composer.composeMappingNode(Composer.java:323)\n  at org.yaml.snakeyaml.composer.Composer.composeNode(Composer.java:209)\n  at org.yaml.snakeyaml.composer.Composer.composeValueNode(Composer.java:369)\n  at org.yaml.snakeyaml.composer.Composer.composeMappingChildren(Composer.java:348)\n  at org.yaml.snakeyaml.composer.Composer.composeMappingNode(Composer.java:323)\n  at org.yaml.snakeyaml.composer.Composer.composeNode(Composer.java:209)\n  at org.yaml.snakeyaml.composer.Composer.getNode(Composer.java:131)\n  at org.yaml.snakeyaml.composer.Composer.getSingleNode(Composer.java:157)\n  at org.yaml.snakeyaml.Yaml.compose(Yaml.java:575)\n  at org.bukkit.configuration.file.YamlConfiguration.loadFromString(YamlConfiguration.java:105)\n  at org.bukkit.configuration.file.FileConfiguration.load(FileConfiguration.java:160)\n  at org.bukkit.configuration.file.FileConfiguration.load(FileConfiguration.java:128)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.bdh.a(SourceFile:85)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.bbf.a(SourceFile:345)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.bbf.<init>(SourceFile:367)\n  ... (30 more frames)"
+    },
+    {
+      "culprit_plugin": "Paper/NMS",
+      "culprit_frame": "net.minecraft.advancements.criterion.SimpleCriterionTrigger.trigger:50",
+      "hits": 1,
+      "max_ms": 245,
+      "avg_ms": 245.0,
+      "sample_stacktrace": "  at net.minecraft.advancements.criterion.SimpleCriterionTrigger.trigger(SimpleCriterionTrigger.java:50)\n  at net.minecraft.advancements.criterion.RecipeUnlockedTrigger.trigger(RecipeUnlockedTrigger.java:20)\n  at net.minecraft.stats.ServerRecipeBook.addRecipes(ServerRecipeBook.java:77)\n  at net.minecraft.server.level.ServerPlayer.awardRecipes(ServerPlayer.java:2060)\n  at net.minecraft.server.level.ServerPlayer.awardRecipesByKey(ServerPlayer.java:2073)\n  at net.minecraft.advancements.AdvancementRewards.grant(AdvancementRewards.java:78)\n  at net.minecraft.server.PlayerAdvancements.award(PlayerAdvancements.java:192)\n  at net.minecraft.advancements.CriterionTrigger$Listener.run(CriterionTrigger.java:21)\n  at net.minecraft.advancements.criterion.SimpleCriterionTrigger.trigger(SimpleCriterionTrigger.java:64)\n  at net.minecraft.advancements.criterion.PlayerTrigger.trigger(PlayerTrigger.java:20)\n  at net.minecraft.server.level.ServerPlayer.tick(ServerPlayer.java:757)\n  at net.minecraft.server.level.ServerLevel.tickNonPassenger(ServerLevel.java:1354)\n  at net.minecraft.world.level.Level.guardEntityTick(Level.java:1428)\n  at net.minecraft.server.level.ServerLevel.lambda$tick$4(ServerLevel.java:854)\n  at net.minecraft.world.level.entity.EntityTickList.forEach(EntityTickList.java:39)\n  at net.minecraft.server.level.ServerLevel.tick(ServerLevel.java:836)\n  at net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1819)\n  at net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:1611)\n  at net.minecraft.server.dedicated.DedicatedServer.tickServer(DedicatedServer.java:427)\n  at net.minecraft.server.MinecraftServer.processPacketsAndTick(MinecraftServer.java:1667)\n  at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1335)\n  at net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:388)\n  at java.base/java.lang.Thread.run(Thread.java:1583)\n"
+    },
+    {
+      "culprit_plugin": "Paper/NMS",
+      "culprit_frame": "net.minecraft.util.debug.ServerDebugSubscribers.getSubscribersFor:23",
+      "hits": 1,
+      "max_ms": 233,
+      "avg_ms": 233.0,
+      "sample_stacktrace": "  at net.minecraft.util.debug.ServerDebugSubscribers.getSubscribersFor(ServerDebugSubscribers.java:23)\n  at net.minecraft.util.debug.ServerDebugSubscribers.hasAnySubscriberFor(ServerDebugSubscribers.java:49)\n  at net.minecraft.server.dedicated.DedicatedServer.endMetricsRecordingTick(DedicatedServer.java:981)\n  at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1350)\n  at net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:388)\n  at java.base/java.lang.Thread.run(Thread.java:1583)\n"
+    },
+    {
+      "culprit_plugin": "Paper/NMS",
+      "culprit_frame": "net.minecraft.server.MinecraftServer.runServer:1303",
+      "hits": 1,
+      "max_ms": 191,
+      "avg_ms": 191.0,
+      "sample_stacktrace": "  at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1303)\n  at net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:388)\n  at java.base/java.lang.Thread.run(Thread.java:1583)\n"
+    },
+    {
+      "culprit_plugin": "Paper/NMS",
+      "culprit_frame": "net.minecraft.util.profiling.Profiler.startUsing:22",
+      "hits": 1,
+      "max_ms": 149,
+      "avg_ms": 149.0,
+      "sample_stacktrace": "  at java.base/java.lang.ThreadLocal$ThreadLocalMap.set(ThreadLocal.java:563)\n  at java.base/java.lang.ThreadLocal.setInitialValue(ThreadLocal.java:228)\n  at java.base/java.lang.ThreadLocal.get(ThreadLocal.java:194)\n  at java.base/java.lang.ThreadLocal.get(ThreadLocal.java:172)\n  at net.minecraft.util.profiling.Profiler.startUsing(Profiler.java:22)\n  at net.minecraft.util.profiling.Profiler.use(Profiler.java:17)\n  at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1334)\n  at net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:388)\n  at java.base/java.lang.Thread.run(Thread.java:1583)\n"
+    },
+    {
+      "culprit_plugin": "Paper/NMS",
+      "culprit_frame": "net.minecraft.server.level.ServerChunkCache.runDistanceManagerUpdates:433",
+      "hits": 1,
+      "max_ms": 119,
+      "avg_ms": 119.0,
+      "sample_stacktrace": "  at net.minecraft.server.level.ServerChunkCache.runDistanceManagerUpdates(ServerChunkCache.java:433)\n  at net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.pollTask(ServerChunkCache.java:828)\n  at net.minecraft.server.level.ServerChunkCache.pollTask(ServerChunkCache.java:429)\n  at net.minecraft.server.MinecraftServer.tickMidTickTasks(MinecraftServer.java:425)\n  at net.minecraft.server.MinecraftServer.moonrise$executeMidTickTasks(MinecraftServer.java:446)\n  at net.minecraft.server.level.ServerLevel.moonrise$midTickTasks(ServerLevel.java:346)\n  at net.minecraft.world.level.Level.tickBlockEntities(Level.java:1415)\n  at net.minecraft.server.level.ServerLevel.tick(ServerLevel.java:862)\n  at net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1819)\n  at net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:1611)\n  at net.minecraft.server.dedicated.DedicatedServer.tickServer(DedicatedServer.java:427)\n  at net.minecraft.server.MinecraftServer.processPacketsAndTick(MinecraftServer.java:1667)\n  at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1335)\n  at net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:388)\n  at java.base/java.lang.Thread.run(Thread.java:1583)\n"
+    },
+    {
+      "culprit_plugin": "WorldGuard",
+      "culprit_frame": "com.sk89q.worldguard.protection.managers.index.ChunkHashTable.getOrCreate:114",
+      "hits": 1,
+      "max_ms": 114,
+      "avg_ms": 114.0,
+      "sample_stacktrace": "  at worldguard-bukkit-7.0.15.jar//com.sk89q.worldguard.protection.managers.index.ChunkHashTable.getOrCreate(ChunkHashTable.java:114)\n  at worldguard-bukkit-7.0.15.jar//com.sk89q.worldguard.protection.managers.index.ChunkHashTable.bias(ChunkHashTable.java:166)\n  at worldguard-bukkit-7.0.15.jar//com.sk89q.worldguard.protection.managers.RegionManager.loadChunk(RegionManager.java:157)\n  at worldguard-bukkit-7.0.15.jar//com.sk89q.worldguard.bukkit.BukkitRegionContainer$1.onChunkLoad(BukkitRegionContainer.java:83)\n  at co.aikar.timings.TimedEventExecutor.execute(TimedEventExecutor.java:80)\n  at org.bukkit.plugin.RegisteredListener.callEvent(RegisteredListener.java:71)\n  at io.papermc.paper.plugin.manager.PaperEventManager.callEvent(PaperEventManager.java:54)\n  at io.papermc.paper.plugin.manager.PaperPluginManagerImpl.callEvent(PaperPluginManagerImpl.java:131)\n  at org.bukkit.plugin.SimplePluginManager.callEvent(SimplePluginManager.java:628)\n  at net.minecraft.world.level.chunk.LevelChunk.loadCallback(LevelChunk.java:651)\n  at ca.spottedleaf.moonrise.paper.util.BaseChunkSystemHooks.onChunkBorder(BaseChunkSystemHooks.java:95)\n  at ca.spottedleaf.moonrise.patches.chunk_system.scheduling.NewChunkHolder.handleFullStatusChange(NewChunkHolder.java:1253)\n  at ca.spottedleaf.moonrise.patches.chunk_system.scheduling.ChunkHolderManager.processPendingFullUpdate(ChunkHolderManager.java:1492)\n  at ca.spottedleaf.moonrise.patches.chunk_system.scheduling.ChunkHolderManager.processTicketUpdates(ChunkHolderManager.java:1452)\n  at net.minecraft.server.level.ServerChunkCache.runDistanceManagerUpdates(ServerChunkCache.java:433)\n  at net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.pollTask(ServerChunkCache.java:828)\n  at net.minecraft.util.thread.BlockableEventLoop.managedBlock(BlockableEventLoop.java:161)\n  at net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.managedBlock(ServerChunkCache.java:795)\n  at net.minecraft.server.level.ServerChunkCache.syncLoad(ServerChunkCache.java:120)\n  at net.minecraft.server.level.ServerChunkCache.getChunkFallback(ServerChunkCache.java:154)\n  at net.minecraft.server.level.ServerChunkCache.getChunk(ServerChunkCache.java:317)\n  at org.bukkit.craftbukkit.CraftWorld.loadChunk(CraftWorld.java:530)\n  at TouchEdit-2.3.2-thundermc.jar//es.touchedit.GlobalUpdater.activate(GlobalUpdater.java:190)\n  at TouchEdit-2.3.2-thundermc.jar//es.touchedit.GlobalUpdater.tick(GlobalUpdater.java:166)\n  at org.bukkit.craftbukkit.scheduler.CraftTask.run(CraftTask.java:78)\n  at org.bukkit.craftbukkit.scheduler.CraftScheduler.mainThreadHeartbeat(CraftScheduler.java:474)\n  at net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1756)\n  at net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:1611)\n  ... (5 more frames)"
+    },
+    {
+      "culprit_plugin": "Paper/NMS",
+      "culprit_frame": "org.bukkit.craftbukkit.inventory.CraftContainer$1.getTopInventory:57",
+      "hits": 1,
+      "max_ms": 110,
+      "avg_ms": 110.0,
+      "sample_stacktrace": "  at org.bukkit.craftbukkit.inventory.CraftContainer$1.getTopInventory(CraftContainer.java:57)\n  at org.bukkit.event.inventory.InventoryEvent.getInventory(InventoryEvent.java:34)\n  at Unison-0.17.43-release.jar//u.ae.onOpen(Unknown Source)\n  at co.aikar.timings.TimedEventExecutor.execute(TimedEventExecutor.java:80)\n  at org.bukkit.plugin.RegisteredListener.callEvent(RegisteredListener.java:71)\n  at io.papermc.paper.plugin.manager.PaperEventManager.callEvent(PaperEventManager.java:54)\n  at io.papermc.paper.plugin.manager.PaperPluginManagerImpl.callEvent(PaperPluginManagerImpl.java:131)\n  at org.bukkit.plugin.SimplePluginManager.callEvent(SimplePluginManager.java:628)\n  at org.bukkit.craftbukkit.event.CraftEventFactory.callInventoryOpenEventWithTitle(CraftEventFactory.java:1406)\n  at org.bukkit.craftbukkit.event.CraftEventFactory.callInventoryOpenEventWithTitle(CraftEventFactory.java:1390)\n  at org.bukkit.craftbukkit.entity.CraftHumanEntity.openCustomInventory(CraftHumanEntity.java:374)\n  at org.bukkit.craftbukkit.entity.CraftHumanEntity.openInventory(CraftHumanEntity.java:358)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.bio.cG(SourceFile:344)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.zk.j(SourceFile:484)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.zk.bw(SourceFile:428)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.xp.onCommand(SourceFile:39)\n  at org.bukkit.command.PluginCommand.execute(PluginCommand.java:45)\n  at io.papermc.paper.command.brigadier.bukkit.BukkitCommandNode$BukkitBrigCommand.run(BukkitCommandNode.java:83)\n  at com.mojang.brigadier.context.ContextChain.runExecutable(ContextChain.java:73)\n  at net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:30)\n  at net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:13)\n  at net.minecraft.commands.execution.UnboundEntryAction.lambda$bind$0(UnboundEntryAction.java:8)\n  at net.minecraft.commands.execution.CommandQueueEntry.execute(CommandQueueEntry.java:5)\n  at net.minecraft.commands.execution.ExecutionContext.runCommandQueue(ExecutionContext.java:104)\n  at net.minecraft.commands.Commands.executeCommandInContext(Commands.java:469)\n  at net.minecraft.commands.Commands.performCommand(Commands.java:374)\n  at net.minecraft.commands.Commands.performCommand(Commands.java:362)\n  at net.minecraft.server.network.ServerGamePacketListenerImpl.performUnsignedChatCommand(ServerGamePacketListenerImpl.java:2375)\n  ... (13 more frames)"
+    },
+    {
+      "culprit_plugin": "FancyAnimations",
+      "culprit_frame": "com.thundermc.fancyanimations.engine.AnimationEngine.BUKKIT_CUSTOM_METHOD_org_bukkit_craftbukkit_legacy_FieldRename_valueOf_Sound",
+      "hits": 1,
+      "max_ms": 105,
+      "avg_ms": 105.0,
+      "sample_stacktrace": "  at java.base/java.lang.Class.getDeclaredFields0(Native Method)\n  at java.base/java.lang.Class.privateGetDeclaredFields(Class.java:3475)\n  at java.base/java.lang.Class.getField0(Class.java:3660)\n  at java.base/java.lang.Class.getField(Class.java:2284)\n  at org.bukkit.Sound.valueOf(Sound.java:3730)\n  at org.bukkit.craftbukkit.legacy.FieldRename.valueOf_Sound(FieldRename.java:484)\n  at FancyAnimations-1.0.0.jar//com.thundermc.fancyanimations.engine.AnimationEngine.BUKKIT_CUSTOM_METHOD_org_bukkit_craftbukkit_legacy_FieldRename_valueOf_Sound(AnimationEngine.java)\n  at FancyAnimations-1.0.0.jar//com.thundermc.fancyanimations.engine.AnimationEngine.playAmbientSound(AnimationEngine.java:305)\n  at FancyAnimations-1.0.0.jar//com.thundermc.fancyanimations.engine.AnimationEngine.processNpc(AnimationEngine.java:268)\n  at FancyAnimations-1.0.0.jar//com.thundermc.fancyanimations.engine.AnimationEngine.tick(AnimationEngine.java:68)\n  at FancyAnimations-1.0.0.jar//com.thundermc.fancyanimations.FancyAnimationsPlugin.lambda$onEnable$0(FancyAnimationsPlugin.java:68)\n  at org.bukkit.craftbukkit.scheduler.CraftTask.run(CraftTask.java:78)\n  at org.bukkit.craftbukkit.scheduler.CraftScheduler.mainThreadHeartbeat(CraftScheduler.java:474)\n  at net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1756)\n  at net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:1611)\n  at net.minecraft.server.dedicated.DedicatedServer.tickServer(DedicatedServer.java:427)\n  at net.minecraft.server.MinecraftServer.processPacketsAndTick(MinecraftServer.java:1667)\n  at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1335)\n  at net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:388)\n  at java.base/java.lang.Thread.run(Thread.java:1583)\n"
+    },
+    {
+      "culprit_plugin": "Paper/NMS",
+      "culprit_frame": "io.papermc.paper.plugin.manager.PaperEventManager.callEvent:54",
+      "hits": 1,
+      "max_ms": 103,
+      "avg_ms": 103.0,
+      "sample_stacktrace": "  at java.base/java.lang.Class.isInstance(Native Method)\n  at co.aikar.timings.TimedEventExecutor.execute(TimedEventExecutor.java:80)\n  at org.bukkit.plugin.RegisteredListener.callEvent(RegisteredListener.java:71)\n  at io.papermc.paper.plugin.manager.PaperEventManager.callEvent(PaperEventManager.java:54)\n  at io.papermc.paper.plugin.manager.PaperPluginManagerImpl.callEvent(PaperPluginManagerImpl.java:131)\n  at org.bukkit.plugin.SimplePluginManager.callEvent(SimplePluginManager.java:628)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.bev.b(SourceFile:82)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.d.a(SourceFile:1084)\n  at org.bukkit.craftbukkit.scheduler.CraftTask.run(CraftTask.java:78)\n  at org.bukkit.craftbukkit.scheduler.CraftScheduler.mainThreadHeartbeat(CraftScheduler.java:474)\n  at net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1756)\n  at net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:1611)\n  at net.minecraft.server.dedicated.DedicatedServer.tickServer(DedicatedServer.java:427)\n  at net.minecraft.server.MinecraftServer.processPacketsAndTick(MinecraftServer.java:1667)\n  at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1335)\n  at net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:388)\n  at java.base/java.lang.Thread.run(Thread.java:1583)\n"
+    },
+    {
+      "culprit_plugin": "Paper/NMS",
+      "culprit_frame": "io.papermc.paper.event.executor.EventExecutorFactory.create:45",
+      "hits": 1,
+      "max_ms": 103,
+      "avg_ms": 103.0,
+      "sample_stacktrace": "  at java.base/java.lang.ClassLoader.defineClass0(Native Method)\n  at java.base/java.lang.System$2.defineClass(System.java:2395)\n  at java.base/java.lang.invoke.MethodHandles$Lookup$ClassDefiner.defineClass(MethodHandles.java:2505)\n  at java.base/java.lang.invoke.MethodHandles$Lookup$ClassDefiner.defineClassAsLookup(MethodHandles.java:2532)\n  at java.base/java.lang.invoke.MethodHandles$Lookup.defineHiddenClassWithClassData(MethodHandles.java:2238)\n  at io.papermc.paper.event.executor.EventExecutorFactory.create(EventExecutorFactory.java:45)\n  at org.bukkit.plugin.EventExecutor.create(EventExecutor.java:38)\n  at io.papermc.paper.plugin.manager.PaperEventManager.createRegisteredListeners(PaperEventManager.java:185)\n  at io.papermc.paper.plugin.manager.PaperEventManager.registerEvents(PaperEventManager.java:83)\n  at io.papermc.paper.plugin.manager.PaperPluginManagerImpl.registerEvents(PaperPluginManagerImpl.java:136)\n  at org.bukkit.plugin.SimplePluginManager.registerEvents(SimplePluginManager.java:683)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.bev.a(SourceFile:38)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.na.<init>(SourceFile:82)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.d.o(SourceFile:699)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.d.a(SourceFile:647)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.yp.b(SourceFile:158)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.yy.a(SourceFile:136)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.yy.onCommand(SourceFile:43)\n  at org.bukkit.command.PluginCommand.execute(PluginCommand.java:45)\n  at io.papermc.paper.command.brigadier.bukkit.BukkitCommandNode$BukkitBrigCommand.run(BukkitCommandNode.java:83)\n  at com.mojang.brigadier.context.ContextChain.runExecutable(ContextChain.java:73)\n  at net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:30)\n  at net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:13)\n  at net.minecraft.commands.execution.UnboundEntryAction.lambda$bind$0(UnboundEntryAction.java:8)\n  at net.minecraft.commands.execution.CommandQueueEntry.execute(CommandQueueEntry.java:5)\n  at net.minecraft.commands.execution.ExecutionContext.runCommandQueue(ExecutionContext.java:104)\n  at net.minecraft.commands.Commands.executeCommandInContext(Commands.java:469)\n  at net.minecraft.commands.Commands.performCommand(Commands.java:374)\n  ... (11 more frames)"
+    }
+  ],
+  "exceptions": [
+    {
+      "level": "ERROR",
+      "logger_name": "Minecraft",
+      "culprit_plugin": "Paper/NMS",
+      "exception_class": "LogError",
+      "message": "\u001b[38;2;185;103;255m\u001b[21mI\u001b[38;2;174;115;255m\u001b[21mt\u001b[38;2;163;128;255m\u001b[21me\u001b[38;2;152;140;255m\u001b[21mm\u001b[38;2;141;152;255m\u001b[21ms\u001b[38;2;129;165;255m\u001b[21mA\u001b[38;2;118;177;255m\u001b[21md\u001b[38;2;107;189;255m\u001b[21md\u001b[38;2;96;202;255m\u001b[21me\u001b[38;2;85;214;255m\u001b[21mr\u001b[0;37;1m \u001b[0;30;1m»\u001b[0;37;1m \u001b[m\u001b[0;31;1m[Items] 1 item could not be loaded because 1 manually assigned custom_model_data value is already used by othe",
+      "occurrences": 2024,
+      "stacktrace": ""
+    },
+    {
+      "level": "ERROR",
+      "logger_name": "Minecraft",
+      "culprit_plugin": "ProtocolLib",
+      "exception_class": "java.util.NoSuchElementException",
+      "message": "Could not pass event PlayerJoinEvent to ProtocolLib v5.5.0-SNAPSHOT-974db12",
+      "occurrences": 9,
+      "stacktrace": "java.util.NoSuchElementException: encoder\n  at io.netty.channel.DefaultChannelPipeline.getContextOrDie(DefaultChannelPipeline.java:1094)\n  at io.netty.channel.DefaultChannelPipeline.internalAdd(DefaultChannelPipeline.java:182)\n  at io.netty.channel.DefaultChannelPipeline.addAfter(DefaultChannelPipeline.java:272)\n  at io.netty.channel.DefaultChannelPipeline.addAfter(DefaultChannelPipeline.java:266)\n  at ProtocolLib.jar//com.comphenix.protocol.injector.netty.channel.NettyChannelInjector.inject(NettyChannelInjector.java:224)\n  at ProtocolLib.jar//com.comphenix.protocol.injector.PacketFilterManager$2.handleJoin(PacketFilterManager.java:447)\n  at co.aikar.timings.TimedEventExecutor.execute(TimedEventExecutor.java:80)\n  at org.bukkit.plugin.RegisteredListener.callEvent(RegisteredListener.java:71)\n  at io.papermc.paper.plugin.manager.PaperEventManager.callEvent(PaperEventManager.java:54)\n  at io.papermc.paper.plugin.manager.PaperPluginManagerImpl.callEvent(PaperPluginManagerImpl.java:131)\n  at org.bukkit.plugin.SimplePluginManager.callEvent(SimplePluginManager.java:628)\n  at net.minecraft.server.players.PlayerList.placeNewPlayer(PlayerList.java:241)\n  at ThunderProbe-1.0.0.jar//com.thunderstudios.probe.bot.nms.Paper12111BotAdapter.spawnBot(Paper12111BotAdapter.java:81)\n  at ThunderProbe-1.0.0.jar//com.thunderstudios.probe.bot.BotManager.spawnBots(BotManager.java:158)\n  at ThunderProbe-1.0.0.jar//com.thunderstudios.probe.bot.BotManager.lambda$scheduleRampUp$1(BotManager.java:238)\n  at org.bukkit.craftbukkit.scheduler.CraftTask.run(CraftTask.java:80)\n  at org.bukkit.craftbukkit.scheduler.CraftScheduler.mainThreadHeartbeat(CraftScheduler.java:474)\n  at net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1756)\n  at net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:1611)\n  at net.minecraft.server.dedicated.DedicatedServer.tickServer(DedicatedServer.java:427)\n  at net.minecraft.server.MinecraftServer.processPacketsAndTick(MinecraftServer.java:1667)\n  at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1335)\n  at net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:388)\n  at java.base/java.lang.Thread.run(Thread.java:1583)\n\n"
+    },
+    {
+      "level": "ERROR",
+      "logger_name": "ThunderProbe",
+      "culprit_plugin": "ThunderProbe",
+      "exception_class": "LogError",
+      "message": "[ThunderProbe] CIRCUIT BREAKER DISPARADO: HEAP_CRITICAL (88.0% >= 88%) — desconectando todos los bots inmediatamente.",
+      "occurrences": 1,
+      "stacktrace": ""
+    }
+  ],
+  "eventConflicts": [
+    {
+      "event_class": "AsyncChatEvent",
+      "severity": "HIGH",
+      "plugin_a": "nightcore",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ZelChat",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "BlockBreakEvent",
+      "severity": "HIGH",
+      "plugin_a": "Essentials",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ItemsAdder",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "BlockBreakEvent",
+      "severity": "HIGH",
+      "plugin_a": "Essentials",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ThunderJobs",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "BlockBreakEvent",
+      "severity": "HIGH",
+      "plugin_a": "Essentials",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ConditionalEvents",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "BlockBreakEvent",
+      "severity": "HIGH",
+      "plugin_a": "ItemsAdder",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ThunderJobs",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "BlockBreakEvent",
+      "severity": "HIGH",
+      "plugin_a": "ItemsAdder",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ConditionalEvents",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "BlockBreakEvent",
+      "severity": "HIGH",
+      "plugin_a": "ThunderJobs",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ConditionalEvents",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "BlockPlaceEvent",
+      "severity": "HIGH",
+      "plugin_a": "ItemsAdder",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ConditionalEvents",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "BlockPlaceEvent",
+      "severity": "HIGH",
+      "plugin_a": "ItemsAdder",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ShopGUIPlus",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "BlockPlaceEvent",
+      "severity": "HIGH",
+      "plugin_a": "ConditionalEvents",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ShopGUIPlus",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "EntityDamageByEntityEvent",
+      "severity": "HIGH",
+      "plugin_a": "MythicMobs, SCore, CrateEffects, Unison",
+      "priority_a": "TOTAL=63",
+      "plugin_b": "16 plugins",
+      "priority_b": "HOT_PATH",
+      "detail": "Saturacion de listeners en evento de alta frecuencia (63 listeners activos)."
+    },
+    {
+      "event_class": "EntityDamageByEntityEvent",
+      "severity": "HIGH",
+      "plugin_a": "MythicMobs",
+      "priority_a": "HIGHEST",
+      "plugin_b": "SCore",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "EntityDamageByEntityEvent",
+      "severity": "HIGH",
+      "plugin_a": "MythicMobs",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ItemsAdder",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "EntityDamageByEntityEvent",
+      "severity": "HIGH",
+      "plugin_a": "MythicMobs",
+      "priority_a": "HIGHEST",
+      "plugin_b": "PvPManager",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "EntityDamageByEntityEvent",
+      "severity": "HIGH",
+      "plugin_a": "SCore",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ItemsAdder",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "EntityDamageByEntityEvent",
+      "severity": "HIGH",
+      "plugin_a": "SCore",
+      "priority_a": "HIGHEST",
+      "plugin_b": "PvPManager",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "EntityDamageByEntityEvent",
+      "severity": "HIGH",
+      "plugin_a": "ItemsAdder",
+      "priority_a": "HIGHEST",
+      "plugin_b": "PvPManager",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "InventoryClickEvent",
+      "severity": "HIGH",
+      "plugin_a": "Essentials, ItemsAdder, HeadDatabase, MythicLib",
+      "priority_a": "TOTAL=74",
+      "plugin_b": "32 plugins",
+      "priority_b": "HOT_PATH",
+      "detail": "Saturacion de listeners en evento de alta frecuencia (74 listeners activos)."
+    },
+    {
+      "event_class": "InventoryClickEvent",
+      "severity": "HIGH",
+      "plugin_a": "ItemsAdder",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ShopGUIPlus",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "InventoryClickEvent",
+      "severity": "HIGH",
+      "plugin_a": "ItemsAdder",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ThunderHomes",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "InventoryClickEvent",
+      "severity": "HIGH",
+      "plugin_a": "ItemsAdder",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ItemEdit",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "InventoryClickEvent",
+      "severity": "HIGH",
+      "plugin_a": "ShopGUIPlus",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ThunderHomes",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "InventoryClickEvent",
+      "severity": "HIGH",
+      "plugin_a": "ShopGUIPlus",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ItemEdit",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "InventoryClickEvent",
+      "severity": "HIGH",
+      "plugin_a": "ThunderHomes",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ItemEdit",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "InventoryDragEvent",
+      "severity": "HIGH",
+      "plugin_a": "ItemsAdder",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ThunderHomes",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "InventoryDragEvent",
+      "severity": "HIGH",
+      "plugin_a": "ItemsAdder",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ItemEdit",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "InventoryDragEvent",
+      "severity": "HIGH",
+      "plugin_a": "ItemsAdder",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ThunderMenu",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "InventoryDragEvent",
+      "severity": "HIGH",
+      "plugin_a": "ThunderHomes",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ItemEdit",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "InventoryDragEvent",
+      "severity": "HIGH",
+      "plugin_a": "ThunderHomes",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ThunderMenu",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "InventoryDragEvent",
+      "severity": "HIGH",
+      "plugin_a": "ItemEdit",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ThunderMenu",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "PlayerCommandPreprocessEvent",
+      "severity": "HIGH",
+      "plugin_a": "FancyAnimations",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ConditionalEvents",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "PlayerInteractEvent",
+      "severity": "HIGH",
+      "plugin_a": "FastAsyncWorldEdit, ItemsAdder, Unison, Essentials",
+      "priority_a": "TOTAL=49",
+      "plugin_b": "20 plugins",
+      "priority_b": "HOT_PATH",
+      "detail": "Saturacion de listeners en evento de alta frecuencia (49 listeners activos)."
+    },
+    {
+      "event_class": "PlayerInteractEvent",
+      "severity": "HIGH",
+      "plugin_a": "ExecutableItems",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ItemsAdder",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "PlayerInteractEvent",
+      "severity": "HIGH",
+      "plugin_a": "ExecutableItems",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ExcellentCrates",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "PlayerInteractEvent",
+      "severity": "HIGH",
+      "plugin_a": "ExecutableItems",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ThunderDrops",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "PlayerInteractEvent",
+      "severity": "HIGH",
+      "plugin_a": "ItemsAdder",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ExcellentCrates",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "PlayerInteractEvent",
+      "severity": "HIGH",
+      "plugin_a": "ItemsAdder",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ThunderDrops",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "PlayerInteractEvent",
+      "severity": "HIGH",
+      "plugin_a": "ExcellentCrates",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ThunderDrops",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "PlayerJoinEvent",
+      "severity": "HIGH",
+      "plugin_a": "Essentials",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ItemsAdder",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "PlayerJoinEvent",
+      "severity": "HIGH",
+      "plugin_a": "Essentials",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ThunderCosmetics",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "PlayerJoinEvent",
+      "severity": "HIGH",
+      "plugin_a": "Essentials",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ZelChat",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "PlayerJoinEvent",
+      "severity": "HIGH",
+      "plugin_a": "ItemsAdder",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ThunderCosmetics",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "PlayerJoinEvent",
+      "severity": "HIGH",
+      "plugin_a": "ItemsAdder",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ZelChat",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "PlayerJoinEvent",
+      "severity": "HIGH",
+      "plugin_a": "ThunderCosmetics",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ZelChat",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "PlayerTeleportEvent",
+      "severity": "HIGH",
+      "plugin_a": "Multiverse-Core",
+      "priority_a": "HIGHEST",
+      "plugin_b": "MythicMobs",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "PlayerTeleportEvent",
+      "severity": "HIGH",
+      "plugin_a": "Multiverse-Core",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ConditionalEvents",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "PlayerTeleportEvent",
+      "severity": "HIGH",
+      "plugin_a": "MythicMobs",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ConditionalEvents",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "AsyncChatEvent",
+      "severity": "WARN",
+      "plugin_a": "nightcore",
+      "priority_a": "MONITOR",
+      "plugin_b": "-",
+      "priority_b": "-",
+      "detail": "Listener en MONITOR con ignoreCancelled=false en evento critico (riesgo de leer/mutar estado cancelado)."
+    },
+    {
+      "event_class": "BlockBreakEvent",
+      "severity": "WARN",
+      "plugin_a": "ItemsAdder",
+      "priority_a": "MONITOR",
+      "plugin_b": "-",
+      "priority_b": "-",
+      "detail": "Listener en MONITOR con ignoreCancelled=false en evento critico (riesgo de leer/mutar estado cancelado)."
+    },
+    {
+      "event_class": "BlockBreakEvent",
+      "severity": "WARN",
+      "plugin_a": "ItemsAdder",
+      "priority_a": "MONITOR",
+      "plugin_b": "ThunderLevels",
+      "priority_b": "MONITOR",
+      "detail": "Colision de prioridad MONITOR en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "BlockPlaceEvent",
+      "severity": "WARN",
+      "plugin_a": "ItemsAdder",
+      "priority_a": "MONITOR",
+      "plugin_b": "-",
+      "priority_b": "-",
+      "detail": "Listener en MONITOR con ignoreCancelled=false en evento critico (riesgo de leer/mutar estado cancelado)."
+    },
+    {
+      "event_class": "BlockPlaceEvent",
+      "severity": "WARN",
+      "plugin_a": "ItemsAdder",
+      "priority_a": "MONITOR",
+      "plugin_b": "ThunderLevels",
+      "priority_b": "MONITOR",
+      "detail": "Colision de prioridad MONITOR en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "BlockPlaceEvent",
+      "severity": "WARN",
+      "plugin_a": "ItemsAdder",
+      "priority_a": "MONITOR",
+      "plugin_b": "ThunderJobs",
+      "priority_b": "MONITOR",
+      "detail": "Colision de prioridad MONITOR en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "BlockPlaceEvent",
+      "severity": "WARN",
+      "plugin_a": "ThunderLevels",
+      "priority_a": "MONITOR",
+      "plugin_b": "ThunderJobs",
+      "priority_b": "MONITOR",
+      "detail": "Colision de prioridad MONITOR en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "EntityDamageByEntityEvent",
+      "severity": "WARN",
+      "plugin_a": "ModelEngine",
+      "priority_a": "MONITOR",
+      "plugin_b": "-",
+      "priority_b": "-",
+      "detail": "Listener en MONITOR con ignoreCancelled=false en evento critico (riesgo de leer/mutar estado cancelado)."
+    },
+    {
+      "event_class": "EntityDamageByEntityEvent",
+      "severity": "WARN",
+      "plugin_a": "SCore",
+      "priority_a": "MONITOR",
+      "plugin_b": "-",
+      "priority_b": "-",
+      "detail": "Listener en MONITOR con ignoreCancelled=false en evento critico (riesgo de leer/mutar estado cancelado)."
+    },
+    {
+      "event_class": "EntityDamageByEntityEvent",
+      "severity": "WARN",
+      "plugin_a": "MythicLib",
+      "priority_a": "MONITOR",
+      "plugin_b": "-",
+      "priority_b": "-",
+      "detail": "Listener en MONITOR con ignoreCancelled=false en evento critico (riesgo de leer/mutar estado cancelado)."
+    },
+    {
+      "event_class": "EntityDamageByEntityEvent",
+      "severity": "WARN",
+      "plugin_a": "ModelEngine",
+      "priority_a": "MONITOR",
+      "plugin_b": "SCore",
+      "priority_b": "MONITOR",
+      "detail": "Colision de prioridad MONITOR en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "EntityDamageByEntityEvent",
+      "severity": "WARN",
+      "plugin_a": "ModelEngine",
+      "priority_a": "MONITOR",
+      "plugin_b": "ItemsAdder",
+      "priority_b": "MONITOR",
+      "detail": "Colision de prioridad MONITOR en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "EntityDamageByEntityEvent",
+      "severity": "WARN",
+      "plugin_a": "ModelEngine",
+      "priority_a": "MONITOR",
+      "plugin_b": "ThunderAtlas",
+      "priority_b": "MONITOR",
+      "detail": "Colision de prioridad MONITOR en evento critico: orden de ejecucion no determinista entre plugins."
+    }
+  ],
+  "findings": [
+    {
+      "ts_ms": 1797784499950,
+      "category": "CIRCUIT_BREAKER",
+      "severity": "CRITICAL",
+      "culprit_plugin": "ThunderProbe",
+      "title": "Circuit Breaker aborto el estres para evitar crash/OOM: HEAP_CRITICAL (88.0% >= 88%)",
+      "details_json": "{\"reason\":\"HEAP_CRITICAL (88.0% >= 88%)\",\"bots_despawned\":0}"
+    },
+    {
+      "ts_ms": 1797784500504,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "PlaceholderAPI",
+      "title": "Comando sensible sin nodo de permiso declarado: /placeholderapi",
+      "details_json": "{\"command\":\"/placeholderapi\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500504,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "WorldGuard",
+      "title": "Comando sensible sin nodo de permiso declarado: /region",
+      "details_json": "{\"command\":\"/region\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500507,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "MythicMobs",
+      "title": "Comando sensible sin nodo de permiso declarado: /mythicmobs",
+      "details_json": "{\"command\":\"/mythicmobs\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500507,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "MythicMobs",
+      "title": "Comando sensible sin nodo de permiso declarado: /mythicmobsmenu",
+      "details_json": "{\"command\":\"/mythicmobsmenu\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500507,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "MythicMobs",
+      "title": "Comando sensible sin nodo de permiso declarado: /pins",
+      "details_json": "{\"command\":\"/pins\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500507,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "SCore",
+      "title": "Comando sensible sin nodo de permiso declarado: /score",
+      "details_json": "{\"command\":\"/score\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500507,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "ExecutableItems",
+      "title": "Comando sensible sin nodo de permiso declarado: /ei",
+      "details_json": "{\"command\":\"/ei\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500507,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /antioch",
+      "details_json": "{\"command\":\"/antioch\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500507,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /anvil",
+      "details_json": "{\"command\":\"/anvil\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500507,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /back",
+      "details_json": "{\"command\":\"/back\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500507,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /balancetop",
+      "details_json": "{\"command\":\"/balancetop\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500507,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /ban",
+      "details_json": "{\"command\":\"/ban\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500507,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /banip",
+      "details_json": "{\"command\":\"/banip\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500507,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /beezooka",
+      "details_json": "{\"command\":\"/beezooka\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500507,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /book",
+      "details_json": "{\"command\":\"/book\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500507,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /bottom",
+      "details_json": "{\"command\":\"/bottom\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500507,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /burn",
+      "details_json": "{\"command\":\"/burn\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500507,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /cartographytable",
+      "details_json": "{\"command\":\"/cartographytable\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500507,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /customtext",
+      "details_json": "{\"command\":\"/customtext\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500507,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /delhome",
+      "details_json": "{\"command\":\"/delhome\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500507,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /deljail",
+      "details_json": "{\"command\":\"/deljail\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500507,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /delkit",
+      "details_json": "{\"command\":\"/delkit\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500507,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /delwarp",
+      "details_json": "{\"command\":\"/delwarp\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500507,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /disposal",
+      "details_json": "{\"command\":\"/disposal\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500507,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /eco",
+      "details_json": "{\"command\":\"/eco\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500507,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /essentials",
+      "details_json": "{\"command\":\"/essentials\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500507,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /exp",
+      "details_json": "{\"command\":\"/exp\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500507,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /gamemode",
+      "details_json": "{\"command\":\"/gamemode\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500507,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /getpos",
+      "details_json": "{\"command\":\"/getpos\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500507,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /give",
+      "details_json": "{\"command\":\"/give\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500507,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /god",
+      "details_json": "{\"command\":\"/god\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500507,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /grindstone",
+      "details_json": "{\"command\":\"/grindstone\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500507,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /heal",
+      "details_json": "{\"command\":\"/heal\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500507,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /helpop",
+      "details_json": "{\"command\":\"/helpop\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500507,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /info",
+      "details_json": "{\"command\":\"/info\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500507,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /kick",
+      "details_json": "{\"command\":\"/kick\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500507,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /kickall",
+      "details_json": "{\"command\":\"/kickall\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500507,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /kitreset",
+      "details_json": "{\"command\":\"/kitreset\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500507,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /kittycannon",
+      "details_json": "{\"command\":\"/kittycannon\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500507,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /lightning",
+      "details_json": "{\"command\":\"/lightning\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500508,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /loom",
+      "details_json": "{\"command\":\"/loom\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500508,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /mute",
+      "details_json": "{\"command\":\"/mute\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500508,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /tpoffline",
+      "details_json": "{\"command\":\"/tpoffline\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500508,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /powertool",
+      "details_json": "{\"command\":\"/powertool\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500508,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /powertoollist",
+      "details_json": "{\"command\":\"/powertoollist\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500508,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /powertooltoggle",
+      "details_json": "{\"command\":\"/powertooltoggle\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500508,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /pweather",
+      "details_json": "{\"command\":\"/pweather\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500508,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /remove",
+      "details_json": "{\"command\":\"/remove\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500508,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /rest",
+      "details_json": "{\"command\":\"/rest\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500508,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /sethome",
+      "details_json": "{\"command\":\"/sethome\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500508,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /setjail",
+      "details_json": "{\"command\":\"/setjail\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500508,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /settpr",
+      "details_json": "{\"command\":\"/settpr\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500508,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /setwarp",
+      "details_json": "{\"command\":\"/setwarp\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500508,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /setworth",
+      "details_json": "{\"command\":\"/setworth\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500508,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /skull",
+      "details_json": "{\"command\":\"/skull\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500508,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /smithingtable",
+      "details_json": "{\"command\":\"/smithingtable\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500508,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /socialspy",
+      "details_json": "{\"command\":\"/socialspy\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500508,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /stonecutter",
+      "details_json": "{\"command\":\"/stonecutter\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500508,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /sudo",
+      "details_json": "{\"command\":\"/sudo\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500508,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /tempban",
+      "details_json": "{\"command\":\"/tempban\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500508,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /tempbanip",
+      "details_json": "{\"command\":\"/tempbanip\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500508,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /togglejail",
+      "details_json": "{\"command\":\"/togglejail\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500508,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /top",
+      "details_json": "{\"command\":\"/top\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500508,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /tp",
+      "details_json": "{\"command\":\"/tp\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500508,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /tpa",
+      "details_json": "{\"command\":\"/tpa\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500508,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /tpaall",
+      "details_json": "{\"command\":\"/tpaall\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500508,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /tpaccept",
+      "details_json": "{\"command\":\"/tpaccept\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500508,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /tpahere",
+      "details_json": "{\"command\":\"/tpahere\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500508,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /tpall",
+      "details_json": "{\"command\":\"/tpall\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500508,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /tpauto",
+      "details_json": "{\"command\":\"/tpauto\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500508,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /tpacancel",
+      "details_json": "{\"command\":\"/tpacancel\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500508,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /tpdeny",
+      "details_json": "{\"command\":\"/tpdeny\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500508,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /tphere",
+      "details_json": "{\"command\":\"/tphere\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500508,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /tpo",
+      "details_json": "{\"command\":\"/tpo\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500508,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /tpohere",
+      "details_json": "{\"command\":\"/tpohere\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500508,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /tppos",
+      "details_json": "{\"command\":\"/tppos\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500508,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /tpr",
+      "details_json": "{\"command\":\"/tpr\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500508,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /tptoggle",
+      "details_json": "{\"command\":\"/tptoggle\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500508,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /unban",
+      "details_json": "{\"command\":\"/unban\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500508,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /unbanip",
+      "details_json": "{\"command\":\"/unbanip\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500508,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /vanish",
+      "details_json": "{\"command\":\"/vanish\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500508,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /weather",
+      "details_json": "{\"command\":\"/weather\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500509,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /workbench",
+      "details_json": "{\"command\":\"/workbench\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500509,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Essentials",
+      "title": "Comando sensible sin nodo de permiso declarado: /world",
+      "details_json": "{\"command\":\"/world\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500509,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "floodgate",
+      "title": "Comando sensible sin nodo de permiso declarado: /floodgate",
+      "details_json": "{\"command\":\"/floodgate\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500509,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "HeadDatabase",
+      "title": "Comando sensible sin nodo de permiso declarado: /headdb",
+      "details_json": "{\"command\":\"/headdb\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500509,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "FancyNpcs",
+      "title": "Comando sensible sin nodo de permiso declarado: /fancynpcs",
+      "details_json": "{\"command\":\"/fancynpcs\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500509,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "FancyNpcs",
+      "title": "Comando sensible sin nodo de permiso declarado: /npcconvert",
+      "details_json": "{\"command\":\"/npcconvert\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500509,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "FancyNpcs",
+      "title": "Comando sensible sin nodo de permiso declarado: /npc",
+      "details_json": "{\"command\":\"/npc\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500509,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "TAB",
+      "title": "Comando sensible sin nodo de permiso declarado: /tab",
+      "details_json": "{\"command\":\"/tab\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500509,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "ShopGUIPlus",
+      "title": "Comando sensible sin nodo de permiso declarado: /shop",
+      "details_json": "{\"command\":\"/shop\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500509,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "DeluxeMenus",
+      "title": "Comando sensible sin nodo de permiso declarado: /deluxemenus",
+      "details_json": "{\"command\":\"/deluxemenus\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500509,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Bukkit/Paper",
+      "title": "Comando sensible sin nodo de permiso declarado: /rtpmenu",
+      "details_json": "{\"command\":\"/rtpmenu\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500509,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Bukkit/Paper",
+      "title": "Comando sensible sin nodo de permiso declarado: /economia",
+      "details_json": "{\"command\":\"/economia\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500509,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Bukkit/Paper",
+      "title": "Comando sensible sin nodo de permiso declarado: /shop xp",
+      "details_json": "{\"command\":\"/shop xp\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500509,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Bukkit/Paper",
+      "title": "Comando sensible sin nodo de permiso declarado: /shopvender",
+      "details_json": "{\"command\":\"/shopvender\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500509,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Bukkit/Paper",
+      "title": "Comando sensible sin nodo de permiso declarado: /compra_banners",
+      "details_json": "{\"command\":\"/compra_banners\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500509,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Bukkit/Paper",
+      "title": "Comando sensible sin nodo de permiso declarado: /compra_banners_2",
+      "details_json": "{\"command\":\"/compra_banners_2\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784500509,
+      "category": "PERMISSION_SURFACE",
+      "severity": "HIGH",
+      "culprit_plugin": "Bukkit/Paper",
+      "title": "Comando sensible sin nodo de permiso declarado: /compra_banners_3",
+      "details_json": "{\"command\":\"/compra_banners_3\",\"permission\":null,\"note\":\"Verificar si valida permiso internamente en onCommand\"}"
+    }
+  ],
+  "actionLatencies": [
+    {
+      "action_type": "BOT_SPAWN",
+      "target": "placeNewPlayer",
+      "invocations": 9,
+      "errors": 0,
+      "avg_ms": 32.69,
+      "p95_ms": 197.33,
+      "max_ms": 197.33
+    },
+    {
+      "action_type": "COMMAND",
+      "target": "/homes",
+      "invocations": 1,
+      "errors": 0,
+      "avg_ms": 28.92,
+      "p95_ms": 28.92,
+      "max_ms": 28.92
+    }
+  ]
+}

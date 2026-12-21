@@ -2,6 +2,8 @@ package com.thunderstudios.halloweencore.command;
 
 import com.thunderstudios.halloweencore.ThunderHalloweenCorePlugin;
 import com.thunderstudios.halloweencore.database.HalloweenDatabase;
+import com.thunderstudios.halloweencore.harvest.HarvestPlantType;
+import com.thunderstudios.halloweencore.harvest.HarvestZone;
 import com.thunderstudios.halloweencore.util.ColorUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -16,12 +18,17 @@ import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.UUID;
 
 public class HalloweenCommand implements CommandExecutor, TabCompleter {
 
     private final ThunderHalloweenCorePlugin plugin;
+    private final Map<UUID, Location> fieldPos1 = new HashMap<>();
+    private final Map<UUID, Location> fieldPos2 = new HashMap<>();
 
     public HalloweenCommand(ThunderHalloweenCorePlugin plugin) {
         this.plugin = plugin;
@@ -30,6 +37,15 @@ public class HalloweenCommand implements CommandExecutor, TabCompleter {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         String prefix = plugin.getConfig().getString("settings.prefix", "&#FF6A00🎃 &8┃ &r");
+
+        if (command.getName().equalsIgnoreCase("halloweenmarket")) {
+            if (!(sender instanceof Player player)) {
+                sender.sendMessage(ColorUtil.color(prefix + "&cEste comando solo puede usarlo un jugador."));
+                return true;
+            }
+            plugin.getGuiManager().openShopMenu(player);
+            return true;
+        }
 
         if (args.length == 0) {
             if (!(sender instanceof Player player)) {
@@ -78,9 +94,26 @@ public class HalloweenCommand implements CommandExecutor, TabCompleter {
                 }
                 return true;
             }
+            case "misiones", "missions" -> {
+                if (sender instanceof Player p) {
+                    plugin.getGuiManager().openMissionsCategoriesMenu(p);
+                }
+                return true;
+            }
             case "cinematic", "cinematica" -> {
                 if (sender instanceof Player p) {
                     plugin.getCinematicManager().startCinematic(p, true);
+                }
+                return true;
+            }
+            case "entregas", "deliveries" -> {
+                if (args.length >= 2 && sender.hasPermission("thunderhalloween.admin")) {
+                    Player target = Bukkit.getPlayerExact(args[1]);
+                    if (target != null) {
+                        plugin.getGuiManager().openDeliveriesMenu(target);
+                    }
+                } else if (sender instanceof Player p) {
+                    plugin.getGuiManager().openDeliveriesMenu(p);
                 }
                 return true;
             }
@@ -115,6 +148,118 @@ public class HalloweenCommand implements CommandExecutor, TabCompleter {
                 plugin.getDatabase().savePlayerAsync(st);
                 target.playSound(target.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1.0f, 1.3f);
                 sender.sendMessage(ColorUtil.color(prefix + "&aAnimación y diálogo inicial de &6Valeria &areseteados para &f" + target.getName() + "&a. Haz clic en Valeria para verla desde cero."));
+            }
+            case "resetdragon", "resetdragonintro" -> {
+                Player target = (args.length >= 2) ? Bukkit.getPlayerExact(args[1]) : (sender instanceof Player p ? p : null);
+                if (target == null) {
+                    sender.sendMessage(ColorUtil.color(prefix + "&cEspecifica un jugador válido."));
+                    return true;
+                }
+                HalloweenDatabase.PlayerStats st = plugin.getDatabase().getOrCreateStats(target.getUniqueId(), target.getName());
+                st.dragonIntroSeen = false;
+                plugin.getDatabase().savePlayerAsync(st);
+                target.playSound(target.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1.0f, 1.3f);
+                sender.sendMessage(ColorUtil.color(prefix + "&aDiálogo inicial de &6Dragonmil65 &areseteado para &f" + target.getName() + "&a."));
+            }
+            case "candywand" -> {
+                if (!(sender instanceof Player p)) {
+                    sender.sendMessage(ColorUtil.color(prefix + "&cSolo jugadores pueden recibir la varita."));
+                    return true;
+                }
+                p.getInventory().addItem(plugin.getCandyHuntManager().createWand());
+                sender.sendMessage(ColorUtil.color(prefix + "&aRecibiste la &6Varita de Caramelos&a. Click derecho para colocar (57607), Shift+Izq para quitar."));
+            }
+            case "candylist" -> {
+                var all = plugin.getDatabase().getAllCandies();
+                sender.sendMessage(ColorUtil.color(prefix + "&6Caramelos registrados: &e" + all.size()));
+                for (var n : all) {
+                    sender.sendMessage(ColorUtil.color(" &8- &e" + n.id + " &7(" + n.world + " " + n.x + "," + n.y + "," + n.z + ")"));
+                }
+            }
+            case "resetcandies" -> {
+                Player target = (args.length >= 2) ? Bukkit.getPlayerExact(args[1]) : (sender instanceof Player p ? p : null);
+                if (target == null) {
+                    sender.sendMessage(ColorUtil.color(prefix + "&cEspecifica un jugador válido."));
+                    return true;
+                }
+                plugin.getDatabase().resetPlayerCandies(target.getUniqueId(), target.getName());
+                sender.sendMessage(ColorUtil.color(prefix + "&aCaramelos reseteados para &f" + target.getName() + "&a."));
+            }
+            case "candyguide", "guiacaramelos" -> {
+                if (!(sender instanceof Player p)) {
+                    sender.sendMessage(ColorUtil.color(prefix + "&cSolo jugadores."));
+                    return true;
+                }
+                if (args.length >= 2 && args[1].equalsIgnoreCase("remove")) {
+                    if (plugin.getCandyHuntManager().removeGuideBlock()) {
+                        p.sendMessage(ColorUtil.color(prefix + "&aBloque guía de caramelos y su holograma eliminados."));
+                    } else {
+                        p.sendMessage(ColorUtil.color(prefix + "&cNo había ningún bloque guía configurado."));
+                    }
+                    return true;
+                }
+                org.bukkit.block.Block targetBlock = p.getTargetBlockExact(6);
+                if (targetBlock == null || targetBlock.getType().isAir()) {
+                    targetBlock = p.getLocation().getBlock().getRelative(0, -1, 0);
+                }
+                if (targetBlock.getType().isAir()) {
+                    p.sendMessage(ColorUtil.color(prefix + "&cMira un bloque sólido (o párate encima) para fijar la guía de caramelos."));
+                    return true;
+                }
+                plugin.getCandyHuntManager().setGuideBlock(targetBlock, p.getLocation().getYaw());
+                p.sendMessage(ColorUtil.color(prefix + "&a¡Bloque guía de caramelos fijado en &f"
+                        + targetBlock.getX() + ", " + targetBlock.getY() + ", " + targetBlock.getZ() + "&a con su holograma!"));
+            }
+            case "topholo", "tophologram" -> {
+                if (!(sender instanceof Player p)) {
+                    sender.sendMessage(ColorUtil.color(prefix + "&cSolo jugadores."));
+                    return true;
+                }
+                if (args.length < 2) {
+                    p.sendMessage(ColorUtil.color(prefix + "&eUso: /halloween topholo <set|remove>"));
+                    return true;
+                }
+                String action = args[1].toLowerCase(Locale.ROOT);
+                if (action.equals("set")) {
+                    org.bukkit.Location loc = p.getLocation().add(0, 1.5, 0);
+                    plugin.getTopHologramManager().setHologram(loc);
+                    p.sendMessage(ColorUtil.color(prefix + "&a¡Holograma estático del Top 10 de Puntos colocado en tu posición!"));
+                } else if (action.equals("remove")) {
+                    if (plugin.getTopHologramManager().removeHologram()) {
+                        p.sendMessage(ColorUtil.color(prefix + "&aHolograma de Top eliminado."));
+                    } else {
+                        p.sendMessage(ColorUtil.color(prefix + "&cNo había ningún holograma de Top colocado."));
+                    }
+                } else {
+                    p.sendMessage(ColorUtil.color(prefix + "&eUso: /halloween topholo <set|remove>"));
+                }
+            }
+            case "topnpc" -> {
+                if (args.length < 3) {
+                    sender.sendMessage(ColorUtil.color(prefix + "&eUso: /halloween topnpc <1|2|3> <nombre_npc|remove>"));
+                    return true;
+                }
+                int rank;
+                try {
+                    rank = Integer.parseInt(args[1]);
+                } catch (NumberFormatException ex) {
+                    sender.sendMessage(ColorUtil.color(prefix + "&cPuesto inválido. Usa 1, 2 o 3."));
+                    return true;
+                }
+                if (rank < 1 || rank > 3) {
+                    sender.sendMessage(ColorUtil.color(prefix + "&cPuesto inválido. Usa 1, 2 o 3."));
+                    return true;
+                }
+                if (args[2].equalsIgnoreCase("remove")) {
+                    if (plugin.getTopHologramManager().removeTopNpc(rank)) {
+                        sender.sendMessage(ColorUtil.color(prefix + "&aNPC del Top #" + rank + " desvinculado."));
+                    } else {
+                        sender.sendMessage(ColorUtil.color(prefix + "&cNo había NPC vinculado al Top #" + rank + "."));
+                    }
+                } else {
+                    plugin.getTopHologramManager().setTopNpc(rank, args[2]);
+                    sender.sendMessage(ColorUtil.color(prefix + "&aNPC &f" + args[2] + " &avinculado al &eTop #" + rank + " &a(skin y nombre dinámicos)."));
+                }
             }
             case "resettruco", "resettrick" -> {
                 Player target = (args.length >= 2) ? Bukkit.getPlayerExact(args[1]) : (sender instanceof Player p ? p : null);
@@ -235,6 +380,58 @@ public class HalloweenCommand implements CommandExecutor, TabCompleter {
                 plugin.getBridge().giveServerItem(target, itemId, amount);
                 sender.sendMessage(ColorUtil.color(prefix + "&aEntregado &e" + amount + "x " + itemId + " &aa &f" + target.getName() + "&a."));
             }
+            case "givebooster", "booster" -> {
+                if (args.length < 3) {
+                    sender.sendMessage(ColorUtil.color(prefix + "&eUso: /halloween givebooster <jugador> <personal_x2|personal_x3|global_x2|global_x3> [cantidad]"));
+                    return true;
+                }
+                Player target = Bukkit.getPlayerExact(args[1]);
+                if (target == null) {
+                    sender.sendMessage(ColorUtil.color(prefix + "&cJugador no conectado: " + args[1]));
+                    return true;
+                }
+                com.thunderstudios.halloweencore.manager.BoosterManager.BoosterType bType =
+                        com.thunderstudios.halloweencore.manager.BoosterManager.BoosterType.fromId(args[2]);
+                if (bType == null) {
+                    sender.sendMessage(ColorUtil.color(prefix + "&cTipo inválido. Usa: personal_x2, personal_x3, global_x2, global_x3."));
+                    return true;
+                }
+                int amount = 1;
+                if (args.length >= 4) {
+                    try { amount = Math.max(1, Integer.parseInt(args[3])); } catch (NumberFormatException ignored) {}
+                }
+                org.bukkit.inventory.ItemStack item = plugin.getBoosterManager().createBoosterItem(bType, amount);
+                var leftover = target.getInventory().addItem(item);
+                for (org.bukkit.inventory.ItemStack drop : leftover.values()) {
+                    target.getWorld().dropItemNaturally(target.getLocation(), drop);
+                }
+                sender.sendMessage(ColorUtil.color(prefix + "&aEntregado &e" + amount + "x " + bType.id + " &aa &f" + target.getName() + "&a."));
+            }
+            case "stopbooster", "cancelbooster" -> {
+                if (args.length < 2) {
+                    sender.sendMessage(ColorUtil.color(prefix + "&eUso: /halloween stopbooster <global|all|jugador>"));
+                    return true;
+                }
+                String targetArg = args[1];
+                if (targetArg.equalsIgnoreCase("global")) {
+                    if (plugin.getBoosterManager().stopGlobalBooster()) {
+                        sender.sendMessage(ColorUtil.color(prefix + "&aBooster global detenido."));
+                    } else {
+                        sender.sendMessage(ColorUtil.color(prefix + "&cNo hay ningún booster global activo."));
+                    }
+                } else if (targetArg.equalsIgnoreCase("all")) {
+                    int n = plugin.getBoosterManager().stopAllBoosters();
+                    sender.sendMessage(ColorUtil.color(prefix + "&aDetenidos &e" + n + " &abooster(s) activos."));
+                } else {
+                    Player target = Bukkit.getPlayerExact(targetArg);
+                    java.util.UUID uuid = target != null ? target.getUniqueId() : Bukkit.getOfflinePlayer(targetArg).getUniqueId();
+                    if (plugin.getBoosterManager().stopPersonalBooster(uuid)) {
+                        sender.sendMessage(ColorUtil.color(prefix + "&aBooster personal de &f" + targetArg + " &adetenido."));
+                    } else {
+                        sender.sendMessage(ColorUtil.color(prefix + "&c" + targetArg + " no tiene ningún booster personal activo."));
+                    }
+                }
+            }
             case "addpoints" -> {
                 if (args.length < 3) {
                     sender.sendMessage(ColorUtil.color(prefix + "&eUso: /halloween addpoints <jugador> <puntos>"));
@@ -334,9 +531,112 @@ public class HalloweenCommand implements CommandExecutor, TabCompleter {
                     p.sendMessage(ColorUtil.color(prefix + (ok ? "&aZona eliminada." : "&cZona no encontrada.")));
                 }
             }
+            case "campo", "field", "crops" -> handleFieldCommand(sender, prefix, args);
             default -> sendSetpointHelp(sender, prefix);
         }
         return true;
+    }
+
+    private void handleFieldCommand(CommandSender sender, String prefix, String[] args) {
+        if (args.length < 2) {
+            sender.sendMessage(ColorUtil.color(prefix + "&eUso: /halloween campo <pos1|pos2|create|setup|remove|list|spawnespantapajaros|giveplant>"));
+            return;
+        }
+        String action = args[1].toLowerCase(Locale.ROOT);
+        if (action.equals("list")) {
+            sender.sendMessage(ColorUtil.color("&#FF6A00🌿 &6&lCampos de Cosecha Activos:"));
+            for (HarvestZone z : plugin.getHarvestFieldManager().getZones()) {
+                sender.sendMessage(ColorUtil.color(" &8▪ &e" + z.getId() + " &7[" + z.getWorldName() + " ("
+                        + z.getMinX() + "," + z.getMinY() + "," + z.getMinZ() + " -> "
+                        + z.getMaxX() + "," + z.getMaxY() + "," + z.getMaxZ() + ")] &a"
+                        + z.getCropMaterial().name()));
+            }
+            return;
+        }
+        if (action.equals("giveplant")) {
+            if (args.length < 4) {
+                sender.sendMessage(ColorUtil.color(prefix + "&eUso: /halloween campo giveplant <jugador> <red_shrub|fire_coral|crimson_fungus> [cantidad]"));
+                return;
+            }
+            Player target = Bukkit.getPlayerExact(args[2]);
+            HarvestPlantType plant = HarvestPlantType.fromId(args[3]);
+            int amount = args.length >= 5 ? Math.max(1, Integer.parseInt(args[4])) : 1;
+            if (target == null || plant == null) {
+                sender.sendMessage(ColorUtil.color(prefix + "&cJugador o planta inválida."));
+                return;
+            }
+            target.getInventory().addItem(plant.buildItem(plugin, amount));
+            sender.sendMessage(ColorUtil.color(prefix + "&aEntregado &e" + amount + "x " + plant.getId() + " &aa &f" + target.getName()));
+            return;
+        }
+        if (action.equals("spawnespantapajaros") || action.equals("scarecrow")) {
+            if (args.length < 3) {
+                sender.sendMessage(ColorUtil.color(prefix + "&eUso: /halloween campo spawnespantapajaros <nombre_zona>"));
+                return;
+            }
+            HarvestZone z = plugin.getHarvestFieldManager().getZone(args[2]);
+            if (z == null) {
+                sender.sendMessage(ColorUtil.color(prefix + "&cCampo no encontrado."));
+                return;
+            }
+            boolean ok = plugin.getHarvestFieldManager().spawnScarecrowInZone(z);
+            sender.sendMessage(ColorUtil.color(prefix + (ok ? "&aEspantapájaros invocado en &e" + z.getId() : "&cNo se pudo invocar.")));
+            return;
+        }
+        if (!(sender instanceof Player p)) {
+            sender.sendMessage(ColorUtil.color(prefix + "&cEste subcomando requiere un jugador."));
+            return;
+        }
+        switch (action) {
+            case "pos1" -> {
+                Block target = p.getTargetBlockExact(5);
+                Location loc = (target != null) ? target.getLocation() : p.getLocation().getBlock().getLocation();
+                fieldPos1.put(p.getUniqueId(), loc);
+                p.sendMessage(ColorUtil.color(prefix + "&aPos1 marcada en &e" + loc.getBlockX() + ", " + loc.getBlockY() + ", " + loc.getBlockZ()));
+            }
+            case "pos2" -> {
+                Block target = p.getTargetBlockExact(5);
+                Location loc = (target != null) ? target.getLocation() : p.getLocation().getBlock().getLocation();
+                fieldPos2.put(p.getUniqueId(), loc);
+                p.sendMessage(ColorUtil.color(prefix + "&aPos2 marcada en &e" + loc.getBlockX() + ", " + loc.getBlockY() + ", " + loc.getBlockZ()));
+            }
+            case "create" -> {
+                if (args.length < 3) {
+                    p.sendMessage(ColorUtil.color(prefix + "&eUso: /halloween campo create <nombre>"));
+                    return;
+                }
+                Location p1 = fieldPos1.get(p.getUniqueId());
+                Location p2 = fieldPos2.get(p.getUniqueId());
+                if (p1 == null || p2 == null || !p1.getWorld().equals(p2.getWorld())) {
+                    p.sendMessage(ColorUtil.color(prefix + "&cMarca pos1 y pos2 primero en el mismo mundo."));
+                    return;
+                }
+                plugin.getHarvestFieldManager().saveZone(args[2], p1, p2);
+                p.sendMessage(ColorUtil.color(prefix + "&aCampo &e" + args[2] + " &acreado. Ejecuta &e/halloween campo setup " + args[2]));
+            }
+            case "setup" -> {
+                if (args.length < 3) {
+                    p.sendMessage(ColorUtil.color(prefix + "&eUso: /halloween campo setup <nombre>"));
+                    return;
+                }
+                HarvestZone z = plugin.getHarvestFieldManager().getZone(args[2]);
+                if (z == null) {
+                    p.sendMessage(ColorUtil.color(prefix + "&cCampo no encontrado."));
+                    return;
+                }
+                int count = plugin.getHarvestFieldManager().setupZone(z);
+                p.sendMessage(ColorUtil.color(prefix + "&aSetup completado: &e" + count + " &abloques de concreto naranja transformados en cultivos."));
+            }
+            case "remove", "delete" -> {
+                if (args.length < 3) {
+                    p.sendMessage(ColorUtil.color(prefix + "&eUso: /halloween campo remove <nombre>"));
+                    return;
+                }
+                boolean removed = plugin.getHarvestFieldManager().removeZone(args[2]);
+                p.sendMessage(ColorUtil.color(prefix + (removed ? "&aCampo eliminado." : "&cCampo no encontrado.")));
+            }
+            default -> sender.sendMessage(ColorUtil.color(prefix + "&eUso: /halloween campo <pos1|pos2|create|setup|remove|list|spawnespantapajaros|giveplant>"));
+        }
     }
 
     private String resolveItemAlias(String input) {
@@ -389,11 +689,12 @@ public class HalloweenCommand implements CommandExecutor, TabCompleter {
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
         if (args.length == 1) {
-            List<String> base = new ArrayList<>(Arrays.asList("menu", "tienda", "tops", "rescate", "cinematic"));
+            List<String> base = new ArrayList<>(Arrays.asList("menu", "tienda", "tops", "rescate", "entregas", "cinematic"));
             if (sender.hasPermission("thunderhalloween.admin")) {
                 base.addAll(Arrays.asList(
                         "reset", "resetintro", "resettruco", "setpoint", "setnpc", "setzonas", "setboss", "setcaja",
-                        "setretorno", "setbossspawn", "spawnboss", "finishboss", "chest", "zone",
+                        "setretorno", "setbossspawn", "spawnboss", "finishboss", "chest", "zone", "campo",
+                        "candywand", "candylist", "candyguide", "topholo", "topnpc",
                         "give", "giveitem", "addpoints", "addprogress", "reload"
                 ));
             }
@@ -420,12 +721,33 @@ public class HalloweenCommand implements CommandExecutor, TabCompleter {
                 case "give" -> {
                     return filter(Arrays.asList("fragmento", "esencia", "fragmentoboss", "esenciadeboss"), args[1]);
                 }
+                case "candyguide", "guiacaramelos" -> {
+                    return filter(Arrays.asList("set", "remove"), args[1]);
+                }
+                case "topholo", "tophologram" -> {
+                    return filter(Arrays.asList("set", "remove"), args[1]);
+                }
+                case "topnpc" -> {
+                    return filter(Arrays.asList("1", "2", "3"), args[1]);
+                }
+                case "campo", "field", "crops" -> {
+                    return filter(Arrays.asList("pos1", "pos2", "create", "setup", "remove", "list", "spawnespantapajaros", "giveplant"), args[1]);
+                }
             }
         }
         if (args.length == 3 && sender.hasPermission("thunderhalloween.admin")) {
             String sub = args[0].toLowerCase(Locale.ROOT);
+            if (sub.equals("topnpc")) {
+                return filter(Arrays.asList("remove"), args[2]);
+            }
             if (sub.equals("setpoint") || sub.equals("setcam") || sub.equals("setloc") || sub.equals("punto")) {
                 return filter(Arrays.asList("auto", "fijo", "start", "end"), args[2]);
+            }
+            if (sub.equals("campo") || sub.equals("field") || sub.equals("crops")) {
+                String a1 = args[1].toLowerCase(Locale.ROOT);
+                if (a1.equals("setup") || a1.equals("remove") || a1.equals("delete") || a1.equals("spawnespantapajaros")) {
+                    return filter(new ArrayList<>(plugin.getHarvestFieldManager().getZoneNames()), args[2]);
+                }
             }
         }
         return List.of();

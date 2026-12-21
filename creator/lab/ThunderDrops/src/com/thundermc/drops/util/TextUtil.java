@@ -6,6 +6,7 @@ import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
@@ -45,6 +46,9 @@ public final class TextUtil {
     private static volatile Method iaGetInstance;
     private static volatile Method iaGetItemStack;
     private static final Map<String, Optional<ItemStack>> IA_CACHE = new ConcurrentHashMap<>();
+
+    private static volatile boolean itemModelChecked = false;
+    private static volatile Method setItemModelMethod;
 
     private TextUtil() {}
 
@@ -215,6 +219,49 @@ public final class TextUtil {
             if (clamped > 1) meta.setMaxStackSize(99);
             item.setItemMeta(meta);
             item.setAmount(clamped);
+        }
+        return item;
+    }
+
+    public static void applyItemModel(ItemMeta meta, String itemModelKey) {
+        if (meta == null || itemModelKey == null || itemModelKey.isBlank()) return;
+        if (!itemModelChecked) {
+            itemModelChecked = true;
+            try {
+                setItemModelMethod = ItemMeta.class.getMethod("setItemModel", NamespacedKey.class);
+            } catch (Throwable ignored) {
+                setItemModelMethod = null;
+            }
+        }
+        if (setItemModelMethod == null) return;
+        try {
+            NamespacedKey key = NamespacedKey.fromString(itemModelKey.trim());
+            if (key != null) {
+                setItemModelMethod.invoke(meta, key);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    public static ItemStack makeItemModel(String itemModelKey, Material fallback, boolean bedrock,
+                                          String name, List<String> loreLines, boolean glow) {
+        ItemStack item = new ItemStack(bedrock ? (fallback != null ? fallback : Material.BOOK) : Material.PAPER);
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null) {
+            if (!bedrock) {
+                applyItemModel(meta, itemModelKey);
+            }
+            meta.displayName(legacyNoItalic(name));
+            if (loreLines != null && !loreLines.isEmpty()) {
+                List<Component> colored = new ArrayList<>(loreLines.size());
+                for (String line : loreLines) colored.add(legacyNoItalic(line));
+                meta.lore(colored);
+            }
+            meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ENCHANTS);
+            if (glow) {
+                meta.setEnchantmentGlintOverride(true);
+            }
+            item.setItemMeta(meta);
         }
         return item;
     }

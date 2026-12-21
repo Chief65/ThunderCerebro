@@ -61,12 +61,17 @@ public class PetCommand implements CommandExecutor, TabCompleter {
                 return true;
             }
 
-            if (sub.equals("off") || sub.equals("despawn")) {
+            if (sub.equals("off") || sub.equals("despawn") || sub.equals("remove")) {
                 Player target = (args.length >= 2 && sender.hasPermission("thunderpets.admin"))
                         ? Bukkit.getPlayerExact(args[1])
                         : (sender instanceof Player p ? p : null);
                 if (target != null && target.isOnline()) {
                     plugin.getPetManager().despawnPet(target);
+                    if (!target.equals(sender)) {
+                        sender.sendMessage(TextUtil.color(prefix + "&aMascota desactivada para &f" + target.getName() + "&a."));
+                    }
+                } else {
+                    sender.sendMessage(TextUtil.color(prefix + "&cJugador no encontrado."));
                 }
                 return true;
             }
@@ -111,7 +116,10 @@ public class PetCommand implements CommandExecutor, TabCompleter {
                 }
 
                 ItemStack egg = PetEgg.createEgg(quality, defKills, defMins, plugin);
-                target.getInventory().addItem(egg);
+                // Evitar perder silenciosamente recompensas si el inventario esta lleno.
+                for (ItemStack extra : target.getInventory().addItem(egg).values()) {
+                    target.getWorld().dropItemNaturally(target.getLocation(), extra);
+                }
                 sender.sendMessage(TextUtil.color(prefix + "&aHuevo de calidad " + quality.name() + " entregado a " + target.getName() + "."));
                 target.sendMessage(TextUtil.color(prefix + "&a¡Has recibido un " + quality.getNameColor() + "Huevo de Mascota &7[" + quality.name() + "]&a! Cuídalo para que eclosione."));
                 return true;
@@ -134,7 +142,9 @@ public class PetCommand implements CommandExecutor, TabCompleter {
                 }
 
                 ItemStack acc = plugin.getEggManager().createAccelerator();
-                target.getInventory().addItem(acc);
+                for (ItemStack extra : target.getInventory().addItem(acc).values()) {
+                    target.getWorld().dropItemNaturally(target.getLocation(), extra);
+                }
                 sender.sendMessage(TextUtil.color(prefix + "&aPoción de Incubación Rápida entregada a " + target.getName() + "."));
                 target.sendMessage(TextUtil.color(prefix + "&a¡Has recibido una &#FD9A00Poción de Incubación Rápida&a!"));
                 return true;

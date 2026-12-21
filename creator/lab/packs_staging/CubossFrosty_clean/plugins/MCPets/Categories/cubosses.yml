@@ -1,0 +1,60 @@
+# What should be the title of the category in the mcpets menu
+DisplayName: CUBOSSES Cubees
+# What should be the name of the icon of the category in the menu
+IconName: CUBOSSES Cubees
+# (Optional) if you set DefaultCategory to true, all the pets are gonna be added to that category by default
+DefaultCategory: false
+# (Optional) you can exclude all the pets that belong to some other categories by listing it here
+# Here you can set your icon. This is not the usual syntax.
+# If you want to format any item into that format directly in game,
+# take the said item in your hand and add it to MCPets through /mcpets item add <category_name>
+# Then fetch it directly into the "menuIcons.yml" folder within MCPets folder
+Icon:
+  ==: org.bukkit.inventory.ItemStack
+  v: 4189
+  type: GOLDEN_HORSE_ARMOR
+  meta:
+    ==: ItemMeta
+    meta-type: UNSPECIFIC
+    display-name: '{"text":"","extra":["CUBOSSES Cubees"]}'
+    lore:
+    - '{"text":"","extra":["- Slime Cubee"]}'
+    - '{"text":"","extra":["- Undead Cubee"]}'
+    - '{"text":"","extra":["- Conduit Cubee"]}'
+    - '{"text":"","extra":["- Undead Cubee"]}'
+    - '{"text":"","extra":["- Feral Cubee"]}'
+    - '{"text":"","extra":["- Rubiks Cubee"]}'
+    - '{"text":"","extra":["- Inferno Cubee"]}'
+    - '{"text":"","extra":["- Crystal Cubee"]}'
+    - '{"text":"","extra":["- Imperial Cubee"]}'
+    - '{"text":"","extra":["- Void Cubee"]}'
+    - '{"text":"","extra":["- Golem Cubee"]}'
+    - '{"text":"","extra":["- Runic Cubee"]}'
+    - '{"text":"","extra":["- Frosty Cubee"]}'
+    custom-model-data:
+      ==: CustomModelData
+      floats:
+      - 7191278.0
+      flags: []
+      strings: []
+      colors: []
+Pets:
+- cubee-slime
+- cubee-undead
+- cubee-conduit
+- cubee-undead
+- cubee-feral
+- cubee-rubiks
+- cubee-inferno
+- cubee-crystal
+- cubee-imperial
+- cubee-void
+- cubee-golem
+- cubee-runic
+- cubee-frosty
+Id: cubee-category-cubosses
+ExcludedCategories: []
+
+
+
+#5853e29e33ece58ec363fac394331be7

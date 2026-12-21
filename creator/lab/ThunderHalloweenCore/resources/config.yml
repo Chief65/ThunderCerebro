@@ -620,3 +620,188 @@ hourly-boss:
       fragments-max: 6
       money: 2000.0
       souls: 10
+
+# ==============================================================================
+# 6. HOLOGRAMAS CONFIGURABLES (Soportan etiquetas !scale:X, !fondo, !fondo:X, !sombra, !nosombra)
+# ==============================================================================
+holograms:
+  top-points:
+    y-offset: 0.0
+    scale: 1.0
+    shadow: true
+    background-alpha: 0
+    header:
+      - "&#FF6A00🏆 &6&lᴛᴏᴘ 10 ʜᴀʟʟᴏᴡᴇᴇɴ &8(&#FF8C00ᴘᴜɴᴛᴏꜱ&8)"
+      - "&8▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬"
+    entry-format: "%rank_color% &f%player% &8» &#FF8C00%points% pts"
+    footer:
+      - "&8▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬"
+      - "&#FEEB00ᴛᴜ ᴘᴏꜱɪᴄɪᴏɴ: &f%my_rank% &8(&#FF8C00%my_points% pts&8)"
+  top-npcs:
+    visibility-distance: 300
+    y-multiplier: 2.0
+    y-extra: 1.05
+    line-gap-multiplier: 0.38
+    scale-multiplier: 0.55
+    min-scale: 1.60
+    shadow: true
+    top-line-format: "%rank_color%Top %rank%"
+    top-line-background-alpha: 0
+    name-line-format: "&f%player%"
+    name-line-background-alpha: 160
+  candy-guide:
+    y-offset: 1.65
+    scale: 1.0
+    shadow: true
+    background-alpha: 0
+    lines:
+      - "&#FF6A00🍬 &6&lʙᴜꜱǫᴜᴇᴅᴀ ᴅᴇ ᴄᴀʀᴀᴍᴇʟᴏꜱ 🍬"
+      - "&8ʜᴀɴꜱᴇʟ ʏ ɢʀᴇᴛᴇʟ • ʜᴀʟʟᴏᴡᴇᴇɴ 2026"
+      - ""
+      - "&f¡Encuentra las &#FF8C00%total% cabezas ocultas &fpor el mapa!"
+      - "&7Cada caramelo te da &aLlaves &7y &#FF6A00Esencias de Boss&7."
+      - ""
+      - "&#FEEB00▶ &eᴄʟɪᴄ ᴅᴇʀᴇᴄʜᴏ ᴘᴀʀᴀ ᴠᴇʀ ᴘɪꜱᴛᴀꜱ"
+
+# ==============================================================================
+# 7. CAMPOS DE FARMEO INFINITOS Y ESPANTAPAJAROS
+# ==============================================================================
+harvest-fields:
+  soil-material: "FARMLAND"
+  crop-material: "CRIMSON_ROOTS"
+  target-blocks:
+    - "ORANGE_CONCRETE"
+  regen-delay-seconds: 3
+  give-to-inventory: true
+  actionbar-text: "&#FF6A00🌿 &fEntrega tus plantas en el NPC de &e&lEntregas"
+  drops:
+    base-min: 1
+    base-max: 3
+    fire-coral-chance: 0.12
+    crimson-fungus-chance: 0.03
+  scarecrow:
+    enabled: true
+    cooldown-seconds: 300
+    activation-radius: 48.0
+    mythicmob-id: "Espantapajaros"
+    spawn-message: "&#FF6A00🌾 &c¡Un &4&lEspantapájaros &cha aparecido en el campo de cosecha!"
+  crow:
+    enabled: true
+    cooldown-seconds: 60
+    chance: 0.65
+    mythicmob-id: "Cuervoasesino"
+  items:
+    red_shrub:
+      material: "CRIMSON_ROOTS"
+      name: "&#FF6A00🥀 &#FF6A00&lEspino Sangriento"
+      glow: false
+      lore:
+        - "&8ᴘʟᴀɴᴛᴀ • ʜᴀʟʟᴏᴡᴇᴇɴ 2026"
+        - ""
+        - " &7Arbusto carmesí maldito"
+        - " &7que brota en los campos"
+        - " &7de la cosecha otoñal."
+        - ""
+        - " &7Cámbialo en el &#FF6A00Espantapájaros"
+        - ""
+        - " &#4BFD00&lS&#47F504&lU&#44EC08&lP&#40E40C&lE&#3CDB10&lR &e⭐&7⭐⭐⭐⭐"
+    fire_coral:
+      material: "FIRE_CORAL"
+      name: "&#FF6A00🔥 &#FF6A00&lFlor de Ámbar Ígneo"
+      glow: true
+      lore:
+        - "&8ᴘʟᴀɴᴛᴀ • ʜᴀʟʟᴏᴡᴇᴇɴ 2026"
+        - ""
+        - " &7Brote incandescente que"
+        - " &7absorbe el fuego espectral"
+        - " &7de las calabazas."
+        - ""
+        - " &7Cámbialo en el &#FF6A00Espantapájaros"
+        - ""
+        - " &#008DFF&lR&#0AA1FF&lA&#13B4FF&lR&#1DC8FF&lA &e⭐⭐&7⭐⭐⭐"
+    crimson_fungus:
+      material: "CRIMSON_FUNGUS"
+      name: "&#FF6A00🍄 &#FF6A00&lHongo del Inframundo"
+      glow: true
+      lore:
+        - "&8ᴘʟᴀɴᴛᴀ • ʜᴀʟʟᴏᴡᴇᴇɴ 2026"
+        - ""
+        - " &7Hongo abisal muy escaso"
+        - " &7codiciado en los rituales"
+        - " &7oscuros de Valeria."
+        - ""
+        - " &7Cámbialo en el &#FF6A00Espantapájaros"
+        - ""
+        - " &#B01111&lM&#B61515&lI&#BD1919&lT&#C31E1E&lI&#CA2222&lC&#D02626&lA &e⭐⭐⭐⭐&7⭐"
+
+# ==============================================================================
+# 8. NPC Y MENU DE ENTREGAS (7 SLOTS ESCALONADOS CADA 5 MINUTOS)
+# ==============================================================================
+deliveries:
+  npc-name: "Entregas"
+  menu-title: "&8🎃 Entregas"
+  refresh-cycle-seconds: 300
+  special-chance: 0.03
+  tiers:
+    small:
+      req-red-shrub-min: 240
+      req-red-shrub-max: 400
+      req-fire-coral-min: 5
+      req-fire-coral-max: 15
+      reward-essences-min: 0
+      reward-essences-max: 0
+      reward-fragments-min: 4
+      reward-fragments-max: 8
+      reward-money-min: 3000.0
+      reward-money-max: 5000.0
+      reward-souls-min: 10
+      reward-souls-max: 20
+      reward-points: 15
+    medium:
+      req-red-shrub-min: 640
+      req-red-shrub-max: 960
+      req-fire-coral-min: 40
+      req-fire-coral-max: 80
+      req-crimson-fungus-min: 5
+      req-crimson-fungus-max: 15
+      reward-essences-min: 1
+      reward-essences-max: 2
+      reward-fragments-min: 8
+      reward-fragments-max: 14
+      reward-money-min: 8000.0
+      reward-money-max: 12000.0
+      reward-souls-min: 30
+      reward-souls-max: 50
+      reward-points: 40
+    large:
+      req-red-shrub-min: 1280
+      req-red-shrub-max: 1728
+      req-fire-coral-min: 120
+      req-fire-coral-max: 192
+      req-crimson-fungus-min: 40
+      req-crimson-fungus-max: 64
+      reward-essences-min: 3
+      reward-essences-max: 6
+      reward-fragments-min: 16
+      reward-fragments-max: 24
+      reward-money-min: 20000.0
+      reward-money-max: 30000.0
+      reward-souls-min: 75
+      reward-souls-max: 120
+      reward-points: 100
+    special:
+      req-red-shrub-min: 1408
+      req-red-shrub-max: 1856
+      req-fire-coral-min: 160
+      req-fire-coral-max: 256
+      req-crimson-fungus-min: 64
+      req-crimson-fungus-max: 128
+      reward-essences-min: 10
+      reward-essences-max: 16
+      reward-fragments-min: 24
+      reward-fragments-max: 36
+      reward-money-min: 40000.0
+      reward-money-max: 60000.0
+      reward-souls-min: 150
+      reward-souls-max: 250
+      reward-points: 200

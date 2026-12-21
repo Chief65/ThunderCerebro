@@ -1,0 +1,13 @@
+# ThunderSlowFallNerf - Configuracion
+# Cooldown en segundos antes de que un jugador pueda volver a recibir Caida Lenta en combate.
+cooldown-seconds: 60
+
+# Si es true, el cooldown solo se aplica estando en combate (PvPManager) o por impacto PvP.
+only-in-combat: true
+
+# Notificaciones en ActionBar (vacio para desactivar)
+notify-target: true
+target-message: "&c⏳ &fNo recibes Caida Lenta porque estas en cooldown (&e%seconds%s&f)"
+
+notify-attacker: true
+attacker-message: "&c⚠ &f%target% &7no recibe &bCaida Lenta &7porque esta en cooldown (&e%seconds%s&7)"

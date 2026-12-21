@@ -1,0 +1,25 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "thunder_drops:item/drop_boss_2"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        0,
+        0,
+        5
+      ],
+      "translation": [
+        0,
+        1.5,
+        0
+      ],
+      "scale": [
+        3.55,
+        3.55,
+        0.5
+      ]
+    }
+  }
+}

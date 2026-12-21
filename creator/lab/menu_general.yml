@@ -1,0 +1,403 @@
+# ==============================================================================
+# Menú General de ThunderMC (/menu)
+# Centro unificado de navegación: Exploración, Progresión, Economía y Estilo
+# ==============================================================================
+menu_title: '&0&l|&r &0ThunderMC ▶ &8Menú General'
+open_command:
+  - menu
+  - menugeneral
+  - inicio
+size: 54
+open_requirement:
+  requirements: {}
+register_command: true
+update: true
+
+items:
+  # ============================================================================
+  # CUADRANTE SUPERIOR IZQUIERDO: EXPLORACIÓN & VIAJES (Slots 10, 11, 12)
+  # ============================================================================
+  'Exp_Mapa':
+    material: FILLED_MAP
+    slot: 10
+    item_flags:
+      - HIDE_ATTRIBUTES
+      - HIDE_ENCHANTS
+      - HIDE_ADDITIONAL_TOOLTIP
+    enchantments:
+      - UNBREAKING;1
+    display_name: '&#FEEB00Mapa Interactivo'
+    lore:
+      - '&8ᴇxᴘʟᴏʀᴀᴄɪᴏɴ · ᴀᴛʟᴀꜱ 2ᴅ'
+      - ''
+      - ' &fVisualiza el mapa completo'
+      - ' &fdel Spawn y viaja rápido'
+      - ' &fa cualquier zona clave.'
+      - ''
+      - ' &8| &fComando: &e/mapa'
+      - ''
+      - '&7▶ Click para abrir'
+    left_click_commands:
+      - '[close]'
+      - '[player] mapa'
+      - '[sound] UI_BUTTON_CLICK'
+
+  'Exp_Warps':
+    material: COMPASS
+    slot: 11
+    item_flags:
+      - HIDE_ATTRIBUTES
+    display_name: '&#34B0F3Ubicaciones & Warps'
+    lore:
+      - '&8ᴇxᴘʟᴏʀᴀᴄɪᴏɴ · ᴠɪᴀᴊᴇꜱ'
+      - ''
+      - ' &fAccede a Minas, Dungeons,'
+      - ' &fRTP, Taberna, Zona AFK'
+      - ' &fy puntos del servidor.'
+      - ''
+      - ' &8| &fComando: &e/warps'
+      - ''
+      - '&7▶ Click para abrir'
+    left_click_commands:
+      - '[openguimenu] warps'
+      - '[sound] UI_BUTTON_CLICK'
+
+  'Exp_Hogares':
+    material: RED_BED
+    slot: 12
+    item_flags:
+      - HIDE_ATTRIBUTES
+    display_name: '&#FF6B6BTus Hogares'
+    lore:
+      - '&8ᴇxᴘʟᴏʀᴀᴄɪᴏɴ · ᴄᴀꜱᴀꜱ'
+      - ''
+      - ' &fAdministra tus puntos de'
+      - ' &fretorno personales y'
+      - ' &fteletranspórtate al instante.'
+      - ''
+      - ' &8| &fComando: &e/homes'
+      - ''
+      - '&7▶ Click para abrir'
+    left_click_commands:
+      - '[close]'
+      - '[player] homes'
+      - '[sound] UI_BUTTON_CLICK'
+
+  # ============================================================================
+  # CUADRANTE SUPERIOR DERECHO: PROGRESIÓN & RECOMPENSAS (Slots 14, 15, 16)
+  # ============================================================================
+  'Prog_Niveles':
+    material: NETHER_STAR
+    slot: 14
+    item_flags:
+      - HIDE_ATTRIBUTES
+      - HIDE_ENCHANTS
+    enchantments:
+      - UNBREAKING;1
+    display_name: '&#FFD700Camino de Niveles'
+    lore:
+      - '&8ᴘʀᴏɢʀᴇꜱɪᴏɴ · 100 ɴɪᴠᴇʟᴇꜱ'
+      - ''
+      - ' &fSube de nivel a través de'
+      - ' &f5 franjas y desbloquea'
+      - ' &frecompensas permanentes.'
+      - ''
+      - ' &8| &fNivel: &e%thunderlevels_level%&8/&7%thunderlevels_max_level% &8(%thunderlevels_xp_percent%)'
+      - ' &8| &fFranja: %thunderlevels_tier_colored%'
+      - ''
+      - '&7▶ Click para abrir'
+    left_click_commands:
+      - '[close]'
+      - '[player] nivel'
+      - '[sound] UI_BUTTON_CLICK'
+
+  'Prog_Trabajos':
+    material: NETHERITE_PICKAXE
+    slot: 15
+    item_flags:
+      - HIDE_ATTRIBUTES
+    display_name: '&#FFAA00Trabajos'
+    lore:
+      - '&8ᴘʀᴏɢʀᴇꜱɪᴏɴ · ᴏꜰɪᴄɪᴏꜱ'
+      - ''
+      - ' &fElige tu trabajo diario,'
+      - ' &fmantén tu racha activa y'
+      - ' &fgenera ingresos constantes.'
+      - ''
+      - ' &8| &fComando: &e/trabajos'
+      - ''
+      - '&7▶ Click para abrir'
+    left_click_commands:
+      - '[close]'
+      - '[player] trabajos'
+      - '[sound] UI_BUTTON_CLICK'
+
+  'Prog_ThunderDrops':
+    material: AMETHYST_CLUSTER
+    slot: 16
+    item_flags:
+      - HIDE_ATTRIBUTES
+      - HIDE_ENCHANTS
+    enchantments:
+      - UNBREAKING;1
+    display_name: '&#3CDB10ThunderDrops'
+    lore:
+      - '&8ʀᴇᴄᴏᴍᴘᴇɴꜱᴀꜱ · 4 ᴛᴏǫᴜᴇꜱ'
+      - ''
+      - ' &fAbre tus orbes interactivos'
+      - ' &fcon posibilidad de mejorar'
+      - ' &fhasta calidad &#EFFF00Divina&f.'
+      - ''
+      - ' &8| &fDisponibles: &#3CDB10%thunderdrops_count%'
+      - ' &8| &fAbiertos: &f%thunderdrops_opened%'
+      - ''
+      - '&7▶ Click para abrir'
+    left_click_commands:
+      - '[close]'
+      - '[player] drops'
+      - '[sound] UI_BUTTON_CLICK'
+
+  # ============================================================================
+  # CUADRANTE INFERIOR IZQUIERDO: ECONOMÍA & COMERCIO (Slots 28, 29, 30)
+  # ============================================================================
+  'Eco_Mercado':
+    material: EMERALD
+    slot: 28
+    item_flags:
+      - HIDE_ATTRIBUTES
+      - HIDE_ENCHANTS
+    enchantments:
+      - UNBREAKING;1
+    display_name: '&#59E91FMercado Principal'
+    lore:
+      - '&8ᴇᴄᴏɴᴏᴍɪᴀ · 4 ᴅɪᴠɪꜱᴀꜱ'
+      - ''
+      - ' &fCompra bloques, equipo,'
+      - ' &fspawners, llaves, trims'
+      - ' &fy artículos exclusivos.'
+      - ''
+      - ' &8| &fTiendas: &#59E91F$&7 · &#34B0F3🔥&7 · &#1E6BFF💎&7 · &#D48BFF⭐'
+      - ''
+      - '&7▶ Click para abrir'
+    left_click_commands:
+      - '[openguimenu] tienda_principal'
+      - '[sound] UI_BUTTON_CLICK'
+
+  'Eco_Lonja':
+    material: GOLD_INGOT
+    slot: 29
+    item_flags:
+      - HIDE_ATTRIBUTES
+    display_name: '&#FFF275Lonja Diaria'
+    lore:
+      - '&8ᴇᴄᴏɴᴏᴍɪᴀ · ᴠᴇɴᴛᴀ ʙᴜʀꜱᴀᴛɪʟ'
+      - ''
+      - ' &fVende tus recursos en los'
+      - ' &f5 cupos rotativos diarios'
+      - ' &fcon precios dinámicos.'
+      - ''
+      - ' &8| &fMoneda: &#59E91FDinero ($)'
+      - ''
+      - '&7▶ Click para abrir'
+    left_click_commands:
+      - '[openguimenu] lonja_venta'
+      - '[sound] UI_BUTTON_CLICK'
+
+  'Eco_Subastas':
+    material: BELL
+    slot: 30
+    item_flags:
+      - HIDE_ATTRIBUTES
+    display_name: '&#FFD700Subastas'
+    lore:
+      - '&8ᴇᴄᴏɴᴏᴍɪᴀ · ᴊᴜɢᴀᴅᴏʀᴇꜱ'
+      - ''
+      - ' &fCompra y vende objetos'
+      - ' &fdirectamente con el resto'
+      - ' &fde la comunidad.'
+      - ''
+      - ' &8| &fComando: &e/ah'
+      - ''
+      - '&7▶ Click para abrir'
+    left_click_commands:
+      - '[close]'
+      - '[player] ah'
+      - '[sound] UI_BUTTON_CLICK'
+
+  # ============================================================================
+  # CUADRANTE INFERIOR DERECHO: ESTILO & ACTIVIDADES (Slots 32, 33, 34)
+  # ============================================================================
+  'Ext_Cosmeticos':
+    material: NETHERITE_CHESTPLATE
+    slot: 32
+    trim_material: AMETHYST
+    trim_pattern: EYE
+    item_flags:
+      - HIDE_ATTRIBUTES
+      - HIDE_ENCHANTS
+    enchantments:
+      - UNBREAKING;1
+    display_name: '&#A84EDEArmario de Cosméticos'
+    lore:
+      - '&8ᴇꜱᴛɪʟᴏ · ᴘᴇʀꜱᴏɴᴀʟɪᴢᴀᴄɪᴏɴ'
+      - ''
+      - ' &fEquipa etiquetas, colores'
+      - ' &fde chat/nick, auras, glows,'
+      - ' &fminiaturas y estelas.'
+      - ''
+      - ' &8| &fComando: &e/cosmeticos'
+      - ''
+      - '&7▶ Click para abrir'
+    left_click_commands:
+      - '[close]'
+      - '[player] cosmeticos'
+      - '[sound] UI_BUTTON_CLICK'
+
+  'Ext_Monturas':
+    material: SADDLE
+    slot: 33
+    item_flags:
+      - HIDE_ATTRIBUTES
+      - HIDE_ENCHANTS
+    enchantments:
+      - UNBREAKING;1
+    display_name: '&#1DC8FFEstablo de Monturas'
+    lore:
+      - '&8ᴇꜱᴛɪʟᴏ · ᴍᴏɴᴛᴜʀᴀꜱ 3ᴅ'
+      - ''
+      - ' &fSube tu corcel del nivel'
+      - ' &f1 al 30, desbloquea 23'
+      - ' &fskins y visita el Showroom.'
+      - ''
+      - ' &8| &fComando: &e/mount'
+      - ''
+      - '&7▶ Click para abrir'
+    left_click_commands:
+      - '[close]'
+      - '[player] mount'
+      - '[sound] UI_BUTTON_CLICK'
+
+  'Ext_Cajas_AFK':
+    material: VAULT
+    slot: 34
+    item_flags:
+      - HIDE_ATTRIBUTES
+    display_name: '&#CF27F5Tienda AFK & Cajas'
+    lore:
+      - '&8ᴀᴄᴛɪᴠɪᴅᴀᴅᴇꜱ · ʀᴇᴄᴏᴍᴘᴇɴꜱᴀꜱ'
+      - ''
+      - ' &fCanjea puntos de Zona AFK'
+      - ' &fo viaja directamente a la'
+      - ' &fZona de Cajas y Llaves.'
+      - ''
+      - ' &7▶ Click Izq: &#CF27F5Abrir Tienda AFK'
+      - ' &7▶ Click Der: &#FFD700Ir a Zona de Cajas'
+    left_click_commands:
+      - '[openguimenu] tienda_afk'
+      - '[sound] UI_BUTTON_CLICK'
+    right_click_commands:
+      - '[close]'
+      - '[player] warp crates'
+      - '[sound] ENTITY_ENDERMAN_TELEPORT'
+
+  # ============================================================================
+  # BARRA DE NAVEGACIÓN INFERIOR (Fila 6: Slots 45 a 53)
+  # ============================================================================
+  'Nav_Guia':
+    material: BOOK
+    slot: 45
+    item_flags:
+      - HIDE_ATTRIBUTES
+      - HIDE_ENCHANTS
+    enchantments:
+      - UNBREAKING;1
+    display_name: '&#FEEB00Guía del Servidor'
+    lore:
+      - '&8ᴀʏᴜᴅᴀ ɪɴᴛᴇʀᴀᴄᴛɪᴠᴀ'
+      - ''
+      - ' &fConsulta comandos, reglas,'
+      - ' &fsistemas y tutoriales'
+      - ' &fen la guía oficial.'
+      - ''
+      - '&7▶ Click para abrir'
+    left_click_commands:
+      - '[close]'
+      - '[player] guia'
+      - '[sound] UI_BUTTON_CLICK'
+
+  'Nav_Discord':
+    material: RECOVERY_COMPASS
+    slot: 46
+    item_flags:
+      - HIDE_ATTRIBUTES
+    display_name: '&#5865F2Vincular Discord'
+    lore:
+      - '&8ᴄᴏᴍᴜɴɪᴅᴀᴅ · ᴛʜᴜɴᴅᴇʀʟɪɴᴋ'
+      - ''
+      - ' &fVincula tu cuenta de'
+      - ' &fMinecraft con Discord y'
+      - ' &fprotege tu progreso.'
+      - ''
+      - '&7▶ Click para vincular'
+    left_click_commands:
+      - '[close]'
+      - '[player] vincular'
+      - '[sound] UI_BUTTON_CLICK'
+
+  'Filtro_Navbar':
+    material: GRAY_STAINED_GLASS_PANE
+    display_name: ' '
+    slots:
+      - 47
+      - 48
+      - 50
+      - 51
+
+  'Boton_Cerrar':
+    material: DARK_OAK_DOOR
+    slot: 49
+    item_flags:
+      - HIDE_ATTRIBUTES
+    display_name: '&cCerrar Menú'
+    lore:
+      - '&7Salir del menú general'
+    left_click_commands:
+      - '[close]'
+      - '[sound] BLOCK_NOTE_BLOCK_BASS'
+
+  'Nav_Spawn':
+    material: DARK_OAK_SAPLING
+    slot: 52
+    item_flags:
+      - HIDE_ATTRIBUTES
+    display_name: '&#FEEB00Volver al Spawn'
+    lore:
+      - '&8ᴛᴇʟᴇᴛʀᴀɴꜱᴘᴏʀᴛᴇ ʀᴀᴘɪᴅᴏ'
+      - ''
+      - ' &fRegresa al centro del'
+      - ' &fSpawn principal.'
+      - ''
+      - '&7▶ Click para ir'
+    left_click_commands:
+      - '[close]'
+      - '[player] spawn'
+      - '[sound] ENTITY_ENDERMAN_TELEPORT'
+
+  'Info_Balance':
+    material: head-%player_name%
+    slot: 53
+    item_flags:
+      - HIDE_ATTRIBUTES
+    display_name: '&#FFF275Tu Economía'
+    lore:
+      - '&8ᴛᴜ ᴇᴄᴏɴᴏᴍɪᴀ'
+      - ''
+      - ' &8| &fDinero: &#59E91F&l$&r&#59E91F%vault_eco_balance_formatted%'
+      - ' &8| &fAlmas: &#34B0F3%thundercurrencys_almas% 🔥'
+      - ' &8| &fZafiros: &#1E6BFF%thundercurrencys_zafiros% 💎'
+      - ' &8| &fXP: &#D48BFF%player_level% LVL'
+      - ''
+      - '&7▶ Click para más información'
+    left_click_commands:
+      - '[openguimenu] info_economia'
+      - '[sound] UI_BUTTON_CLICK'

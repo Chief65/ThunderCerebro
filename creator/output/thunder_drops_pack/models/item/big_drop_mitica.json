@@ -1,0 +1,15 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "thunder_drops:item/drop_mitica"
+  },
+  "display": {
+    "gui": {
+      "scale": [
+        3.0,
+        3.0,
+        0.5
+      ]
+    }
+  }
+}

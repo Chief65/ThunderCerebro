@@ -1,0 +1,369 @@
+info:
+  namespace: naviverde
+equipments:
+  bosque:
+    type: armor
+    layer_1: armor/bosque/layer_1
+    layer_2: armor/bosque/layer_2
+  acebo:
+    type: armor
+    layer_1: armor/acebo/layer_1
+    layer_2: armor/acebo/layer_2
+  duende:
+    type: armor
+    layer_1: armor/duende/layer_1
+    layer_2: armor/duende/layer_2
+  guardian_pinos:
+    type: armor
+    layer_1: armor/guardian_pinos/layer_1
+    layer_2: armor/guardian_pinos/layer_2
+  aurora_navidena:
+    type: armor
+    layer_1: armor/aurora_navidena/layer_1
+    layer_2: armor/aurora_navidena/layer_2
+items:
+  verdecasco1:
+    name: "&2&lCasco Navideño Bosque"
+    permission: bosque
+    material: IRON_HELMET
+    graphics:
+      model: item/bosque/helmet
+    durability:
+      max_durability: 275
+    equipment:
+      slot_attribute_modifiers:
+        armor: 9
+        armor_toughness: 1.0
+  verdepechera1:
+    display_name: "&2&lPechera Navideña Bosque"
+    permission: bosque
+    resource:
+      material: IRON_CHESTPLATE
+      generate: true
+      textures:
+      - item/bosque/chestplate
+    durability:
+      max_custom_durability: 398
+    equipment:
+      id: naviverde:bosque
+    specific_properties:
+      armor:
+        slot: chest
+    attribute_modifiers:
+      chest:
+        armor: 7
+        armorToughness: 1.0
+  verdepantalones1:
+    display_name: "&2&lPantalones Navideños Bosque"
+    permission: bosque
+    resource:
+      material: IRON_LEGGINGS
+      generate: true
+      textures:
+      - item/bosque/leggings
+    durability:
+      max_custom_durability: 371
+    equipment:
+      id: naviverde:bosque
+    specific_properties:
+      armor:
+        slot: legs
+    attribute_modifiers:
+      legs:
+        armor: 5
+        armorToughness: 1.0
+  verdebotas1:
+    display_name: "&2&lBotas Navideñas Bosque"
+    permission: bosque
+    resource:
+      material: IRON_BOOTS
+      generate: true
+      textures:
+      - item/bosque/boots
+    durability:
+      max_custom_durability: 324
+    equipment:
+      id: naviverde:bosque
+    specific_properties:
+      armor:
+        slot: FEET
+    attribute_modifiers:
+      feet:
+        armor: 3
+        armorToughness: 1.0
+  verdecasco2:
+    name: "&a&lCasco Navideño Acebo"
+    permission: acebo
+    material: IRON_HELMET
+    graphics:
+      model: item/acebo/helmet
+    durability:
+      max_durability: 340
+    equipment:
+      slot_attribute_modifiers:
+        armor: 10
+        armor_toughness: 1.5
+  verdepechera2:
+    display_name: "&a&lPechera Navideña Acebo"
+    permission: acebo
+    resource:
+      material: IRON_CHESTPLATE
+      generate: true
+      textures:
+      - item/acebo/chestplate
+    durability:
+      max_custom_durability: 493
+    equipment:
+      id: naviverde:acebo
+    specific_properties:
+      armor:
+        slot: chest
+    attribute_modifiers:
+      chest:
+        armor: 8
+        armorToughness: 1.5
+  verdepantalones2:
+    display_name: "&a&lPantalones Navideños Acebo"
+    permission: acebo
+    resource:
+      material: IRON_LEGGINGS
+      generate: true
+      textures:
+      - item/acebo/leggings
+    durability:
+      max_custom_durability: 459
+    equipment:
+      id: naviverde:acebo
+    specific_properties:
+      armor:
+        slot: legs
+    attribute_modifiers:
+      legs:
+        armor: 6
+        armorToughness: 1.5
+  verdebotas2:
+    display_name: "&a&lBotas Navideñas Acebo"
+    permission: acebo
+    resource:
+      material: IRON_BOOTS
+      generate: true
+      textures:
+      - item/acebo/boots
+    durability:
+      max_custom_durability: 401
+    equipment:
+      id: naviverde:acebo
+    specific_properties:
+      armor:
+        slot: FEET
+    attribute_modifiers:
+      feet:
+        armor: 3
+        armorToughness: 1.5
+  verdecasco3:
+    name: "&e&lCasco Navideño Duende"
+    permission: duende
+    material: IRON_HELMET
+    graphics:
+      model: item/duende/helmet
+    durability:
+      max_durability: 415
+    equipment:
+      slot_attribute_modifiers:
+        armor: 11
+        armor_toughness: 2.0
+  verdepechera3:
+    display_name: "&e&lPechera Navideña Duende"
+    permission: duende
+    resource:
+      material: IRON_CHESTPLATE
+      generate: true
+      textures:
+      - item/duende/chestplate
+    durability:
+      max_custom_durability: 602
+    equipment:
+      id: naviverde:duende
+    specific_properties:
+      armor:
+        slot: chest
+    attribute_modifiers:
+      chest:
+        armor: 9
+        armorToughness: 2.0
+  verdepantalones3:
+    display_name: "&e&lPantalones Navideños Duende"
+    permission: duende
+    resource:
+      material: IRON_LEGGINGS
+      generate: true
+      textures:
+      - item/duende/leggings
+    durability:
+      max_custom_durability: 560
+    equipment:
+      id: naviverde:duende
+    specific_properties:
+      armor:
+        slot: legs
+    attribute_modifiers:
+      legs:
+        armor: 7
+        armorToughness: 2.0
+  verdebotas3:
+    display_name: "&e&lBotas Navideñas Duende"
+    permission: duende
+    resource:
+      material: IRON_BOOTS
+      generate: true
+      textures:
+      - item/duende/boots
+    durability:
+      max_custom_durability: 490
+    equipment:
+      id: naviverde:duende
+    specific_properties:
+      armor:
+        slot: FEET
+    attribute_modifiers:
+      feet:
+        armor: 4
+        armorToughness: 2.0
+  verdecasco4:
+    name: "&6&lCasco Navideño Guardián Pinos"
+    permission: guardian_pinos
+    material: IRON_HELMET
+    graphics:
+      model: item/guardian_pinos/helmet
+    durability:
+      max_durability: 500
+    equipment:
+      slot_attribute_modifiers:
+        armor: 12
+        armor_toughness: 2.5
+  verdepechera4:
+    display_name: "&6&lPechera Navideña Guardián Pinos"
+    permission: guardian_pinos
+    resource:
+      material: IRON_CHESTPLATE
+      generate: true
+      textures:
+      - item/guardian_pinos/chestplate
+    durability:
+      max_custom_durability: 726
+    equipment:
+      id: naviverde:guardian_pinos
+    specific_properties:
+      armor:
+        slot: chest
+    attribute_modifiers:
+      chest:
+        armor: 10
+        armorToughness: 2.5
+  verdepantalones4:
+    display_name: "&6&lPantalones Navideños Guardián Pinos"
+    permission: guardian_pinos
+    resource:
+      material: IRON_LEGGINGS
+      generate: true
+      textures:
+      - item/guardian_pinos/leggings
+    durability:
+      max_custom_durability: 675
+    equipment:
+      id: naviverde:guardian_pinos
+    specific_properties:
+      armor:
+        slot: legs
+    attribute_modifiers:
+      legs:
+        armor: 8
+        armorToughness: 2.5
+  verdebotas4:
+    display_name: "&6&lBotas Navideñas Guardián Pinos"
+    permission: guardian_pinos
+    resource:
+      material: IRON_BOOTS
+      generate: true
+      textures:
+      - item/guardian_pinos/boots
+    durability:
+      max_custom_durability: 591
+    equipment:
+      id: naviverde:guardian_pinos
+    specific_properties:
+      armor:
+        slot: FEET
+    attribute_modifiers:
+      feet:
+        armor: 4
+        armorToughness: 2.5
+  verdecasco5:
+    name: "&b&lCasco Navideño Aurora Navideña"
+    permission: aurora_navidena
+    material: IRON_HELMET
+    graphics:
+      model: item/aurora_navidena/helmet
+    durability:
+      max_durability: 600
+    equipment:
+      slot_attribute_modifiers:
+        armor: 13
+        armor_toughness: 3.0
+  verdepechera5:
+    display_name: "&b&lPechera Navideña Aurora Navideña"
+    permission: aurora_navidena
+    resource:
+      material: IRON_CHESTPLATE
+      generate: true
+      textures:
+      - item/aurora_navidena/chestplate
+    durability:
+      max_custom_durability: 871
+    equipment:
+      id: naviverde:aurora_navidena
+    specific_properties:
+      armor:
+        slot: chest
+    attribute_modifiers:
+      chest:
+        armor: 11
+        armorToughness: 3.0
+  verdepantalones5:
+    display_name: "&b&lPantalones Navideños Aurora Navideña"
+    permission: aurora_navidena
+    resource:
+      material: IRON_LEGGINGS
+      generate: true
+      textures:
+      - item/aurora_navidena/leggings
+    durability:
+      max_custom_durability: 810
+    equipment:
+      id: naviverde:aurora_navidena
+    specific_properties:
+      armor:
+        slot: legs
+    attribute_modifiers:
+      legs:
+        armor: 9
+        armorToughness: 3.0
+  verdebotas5:
+    display_name: "&b&lBotas Navideñas Aurora Navideña"
+    permission: aurora_navidena
+    resource:
+      material: IRON_BOOTS
+      generate: true
+      textures:
+      - item/aurora_navidena/boots
+    durability:
+      max_custom_durability: 709
+    equipment:
+      id: naviverde:aurora_navidena
+    specific_properties:
+      armor:
+        slot: FEET
+    attribute_modifiers:
+      feet:
+        armor: 5
+        armorToughness: 3.0

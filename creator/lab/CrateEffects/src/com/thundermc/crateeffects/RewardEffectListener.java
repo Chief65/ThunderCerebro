@@ -29,9 +29,9 @@ public class RewardEffectListener implements Listener {
             }
 
             Crate crate = event.getCrate();
-            // Si la crate usa la animación custom 'shulker_box', la celebración ya se reproduce
-            // exclusivamente en el clímax de ShulkerOpening (displayWinner). Evitar duplicar el efecto al entregar el premio.
-            if (crate != null && "shulker_box".equalsIgnoreCase(crate.getOpeningId())) {
+            // Si la crate usa animación custom con celebración integrada, evitar duplicar el efecto al entregar el premio.
+            if (crate != null && ("shulker_box".equalsIgnoreCase(crate.getOpeningId())
+                    || "floating_head".equalsIgnoreCase(crate.getOpeningId()))) {
                 return;
             }
 

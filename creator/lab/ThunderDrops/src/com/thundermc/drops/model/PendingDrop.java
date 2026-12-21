@@ -5,8 +5,10 @@ import java.util.UUID;
 public record PendingDrop(
         long dbId,
         UUID uuid,
+        DropTier sourceTier,
         DropRarity minRarity,
-        DropRarity[] tapSteps, // 5 states: [0]=start, [1..4]=after tap 1..4
+        int totalTaps,
+        DropRarity[] tapSteps, // [0]=start, [1..totalTaps]=after tap 1..totalTaps
         DropRarity finalRarity,
         DropReward reward
 ) {}

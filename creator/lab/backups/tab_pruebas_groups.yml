@@ -1,0 +1,78 @@
+Player:
+  tabprefix: '&0&l[&7&lPlayer&0&l] &3'
+  tagprefix: '&2&lPlayer &3'
+admin:
+  tabprefix: '&c&l| &c🛡 &c&lADMIN &c'
+  tagprefix: '%luckperms_prefix% &c%fancyglow_color%'
+  tagsuffix: '&f %alonsotags_tag_chat%%luckperms_suffix%'
+  tabsuffix: '&f %luckperms_suffix%'
+  customtagname: '%essentials_nickname%'
+moderadorexperto:
+  tabprefix: '&8&l| &9🛡 &9&lSTAFF+ &9'
+  tagprefix: '%luckperms_prefix% &9%fancyglow_color%'
+  tagsuffix: '&f %alonsotags_tag_chat%%luckperms_suffix%'
+  tabsuffix: '&f %luckperms_suffix%'
+  customtagname: '%essentials_nickname%'
+moderador:
+  tabprefix: '&8&l| &9🛡 &9&lSTAFF &9'
+  tagprefix: '%luckperms_prefix% &9%fancyglow_color%'
+  tagsuffix: '&f %alonsotags_tag_chat%%luckperms_suffix%'
+  tabsuffix: '&f %luckperms_suffix%'
+  customtagname: '%essentials_nickname%'
+ayudante:
+  tabprefix: '&8&l| &e🛡 &e&lSTAFF &e'
+  tagprefix: '%luckperms_prefix% &e%fancyglow_color%'
+  tagsuffix: '&f %alonsotags_tag_chat%%luckperms_suffix%'
+  tabsuffix: '&f %luckperms_suffix%'
+  customtagname: '%essentials_nickname%'
+media:
+  tabprefix: '&8&l| &d📹 &d&lMEDIA &d'
+  tagprefix: '%luckperms_prefix% &d%fancyglow_color%'
+  tagsuffix: '&f %alonsotags_tag_chat%%luckperms_suffix%'
+  tabsuffix: '&f %luckperms_suffix%'
+  customtagname: '%essentials_nickname%'
+titan:
+  tabprefix: '&8&l| %luckperms_prefix% '
+  tagprefix: '%luckperms_prefix% &f%fancyglow_color%'
+  tagsuffix: '&f %alonsotags_tag_chat%%luckperms_suffix%'
+  tabsuffix: '&f %luckperms_suffix%'
+  customtagname: '%essentials_nickname%'
+mythic:
+  tabprefix: '&8&l| %luckperms_prefix% '
+  tagprefix: '%luckperms_prefix% &f%fancyglow_color%'
+  tagsuffix: '&f %alonsotags_tag_chat%%luckperms_suffix%'
+  tabsuffix: '&f %luckperms_suffix%'
+  customtagname: '%essentials_nickname%'
+legend:
+  tabprefix: '&8&l| %luckperms_prefix% '
+  tagprefix: '%luckperms_prefix% &f%fancyglow_color%'
+  tagsuffix: '&f %alonsotags_tag_chat%%luckperms_suffix%'
+  tabsuffix: '&f %luckperms_suffix%'
+  customtagname: '%essentials_nickname%'
+heroe:
+  tabprefix: '&8&l| %luckperms_prefix% '
+  tagprefix: '%luckperms_prefix% &f%fancyglow_color%'
+  tagsuffix: '&f %alonsotags_tag_chat%%luckperms_suffix%'
+  tabsuffix: '&f %luckperms_suffix%'
+  customtagname: '%essentials_nickname%'
+knight:
+  tabprefix: '&8&l| %luckperms_prefix% '
+  tagprefix: '%luckperms_prefix% &f%fancyglow_color%'
+  tagsuffix: '&f %alonsotags_tag_chat%%luckperms_suffix%'
+  tabsuffix: '&f %luckperms_suffix%'
+  customtagname: '%essentials_nickname%'
+_DEFAULT_:
+  tabprefix: '&8&l| %luckperms_prefix% &7'
+  tagprefix: '%fancyglow_color%'
+  tagsuffix: '&f %alonsotags_tag_chat%%luckperms_suffix%'
+  tabsuffix: '&f%luckperms_suffix%'
+  customtabname: '%condition:nick%'
+  customtagname: '%condition:nick%'
+per-world:
+  world1:
+    Owner:
+      tabprefix: '&0&l[&a&lOwner&0&l] &a'
+      tagprefix: '&2&lOwner &a'
+builder:
+  tabprefix: '&8[&6&lBUILDER&8] &e'
+  tagprefix: '&8[&6&lBUILDER&8] &e'

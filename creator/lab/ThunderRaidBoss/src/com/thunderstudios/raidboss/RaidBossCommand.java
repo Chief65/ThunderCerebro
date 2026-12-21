@@ -59,6 +59,11 @@ public class RaidBossCommand implements CommandExecutor, TabCompleter {
             return true;
         }
 
+        if (sub.equals("start") || sub.equals("spawn")) {
+            manager.startEncounter(sender);
+            return true;
+        }
+
         if (!(sender instanceof Player player)) {
             sender.sendMessage("Solo jugadores pueden ejecutar este subcomando.");
             return true;

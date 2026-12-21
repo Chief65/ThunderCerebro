@@ -1,0 +1,168 @@
+christmasaxe:
+  Pack:
+    generate_model: false
+    model: christmasset/christmasaxe
+    custom_model_data: 9800
+  customname: christmas Axe
+  material: DIAMOND_AXE
+  permission: christmasset.christmasaxe
+pickaxe:
+  Pack:
+    generate_model: false
+    model: christmasset/pickaxe
+    custom_model_data: 9801
+  customname: christmas Pickaxe
+  material: DIAMOND_PICKAXE
+  permission: christmasset.pickaxe
+christmasstaff:
+  Pack:
+    generate_model: false
+    model: christmasset/christmasstaff
+    custom_model_data: 9802
+  customname: christmas Staff
+  material: DIAMOND_AXE
+  permission: christmasset.christmasstaff
+christmassword:
+  Pack:
+    generate_model: false
+    model: christmasset/christmassword
+    custom_model_data: 9803
+  customname: christmas Sword
+  material: DIAMOND_SWORD
+  permission: christmasset.christmassword
+christmastrident:
+  Pack:
+    generate_model: false
+    model: christmasset/christmastrident
+    custom_model_data: 9804
+  customname: christmas Trident
+  material: DIAMOND_SWORD
+  permission: christmasset.christmastrident
+christmasfishingrod:
+  Pack:
+    generate_model: false
+    model: christmasset/fishing_rod_cast
+    cast_model: christmasset/fishing_rod
+    custom_model_data: 9805
+  customname: christmas Fishing Rod
+  material: FISHING_ROD
+  permission: christmasset.fishing_rod
+christmashammer:
+  Pack:
+    generate_model: false
+    model: christmasset/christmashammer
+    custom_model_data: 9806
+  customname: christmas Hammer
+  material: DIAMOND_AXE
+  permission: christmasset.christmashammer
+christmashoe:
+  Pack:
+    generate_model: false
+    model: christmasset/christmashoe
+    custom_model_data: 9807
+  customname: christmas Hoe
+  material: DIAMOND_HOE
+  permission: christmasset.christmashoe
+christmaskey:
+  Pack:
+    generate_model: false
+    model: christmasset/christmaskey
+    custom_model_data: 9808
+  customname: christmas Key
+  material: STICK
+  permission: christmasset.christmaskey
+christmasshield:
+  Pack:
+    generate_model: false
+    model: christmasset/shield
+    blocking_model: christmasset/shield_blocking
+    custom_model_data: 9809
+  customname: christmas Shield
+  material: SHIELD
+  permission: christmasset.shield
+christmasshovel:
+  Pack:
+    generate_model: false
+    model: christmasset/christmasshovel
+    custom_model_data: 9810
+  customname: christmas Shovel
+  material: DIAMOND_SHOVEL
+  permission: christmasset.christmasshovel
+christmasspear:
+  Pack:
+    generate_model: false
+    model: christmasset/christmasspear
+    custom_model_data: 9811
+  customname: christmas Spear
+  material: DIAMOND_SWORD
+  permission: christmasset.christmasspear
+christmasbow:
+  Pack:
+    generate_model: false
+    model: christmasset/bow
+    pulling_models:
+      - christmasset/bow_pulling_0
+      - christmasset/bow_pulling_1
+      - christmasset/bow_pulling_2
+    custom_model_data: 9812
+  customname: christmas Bow
+  material: BOW
+  permission: christmasset.bow
+christmascrossbow:
+  Pack:
+    generate_model: false
+    model: christmasset/crossbow
+    pulling_models:
+      - christmasset/crossbow_pulling_0
+      - christmasset/crossbow_pulling_1
+      - christmasset/crossbow_pulling_2
+    charged_model: christmasset/crossbow_pulling_2
+    custom_model_data: 9813
+  customname: christmas Bow
+  material: CROSSBOW
+  permission: christmasset.crossbow
+crate:
+  material: CHEST
+  Pack:
+    generate_model: false
+    model: christmasset/crate
+    custom_model_data: 9814
+  Mechanics:
+    furniture:
+      rotatable: false
+      limited_placing:
+        roof: false
+        floor: true
+        wall: false
+      restricted_rotation: VERY_STRICT
+      block_sounds:
+        place_sound: block.wood.place
+        break_sound: block.wood.break
+      hitbox:
+        barriers:
+        - 0,0,0
+      drop:
+        silktouch: false
+        loots:
+        - nexo_item: crate
+          probability: 1.0
+      properties:
+        display_transform: FIXED
+  itemname: christmas Crate
+candycane:
+  Pack:
+    generate_model: false
+    model: christmasset/candycane
+    custom_model_data: 9815
+  customname: Candy Cane
+  material: STICK
+  permission: christmasset.candycane
+christmasmace:
+  Pack:
+    generate_model: false
+    model: christmasset/christmasmace
+    custom_model_data: 9816
+  customname: Christmas Mace
+  material: MACE
+  permission: christmasset.christmasmace
+#3682086e2e7e3b77001e68d606dcf426

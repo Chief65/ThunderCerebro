@@ -1,0 +1,1150 @@
+{
+  "runId": 4,
+  "startedAtMs": 1797784676944,
+  "endedAtMs": 1797784825612,
+  "mode": "ACTIVE_SANDBOX",
+  "scenario": "FULL_RPG",
+  "targetBots": 6,
+  "peakBots": 3,
+  "realPlayersPeak": 1,
+  "serverVersion": "1.21.11-126-3f5728e (MC: 1.21.11)",
+  "maxHeapMb": 1640,
+  "pluginCount": 58,
+  "status": "CLOSED_SHUTDOWN",
+  "healthScore": 0,
+  "sampleCount": 72,
+  "tpsMin": 12.084527407745885,
+  "tpsAvg": 18.841947388769388,
+  "msptAvg": 5.693855616857554,
+  "msptP95Peak": 1816.663769,
+  "msptMax": 2085.113429,
+  "heapMinMb": 1038,
+  "heapPeakMb": 1466,
+  "gcTotalCount": 36,
+  "gcTotalMs": 4143,
+  "chunksPeak": 780,
+  "entitiesPeak": 104,
+  "packetsSuppressed": 9141,
+  "totalSpikeHits": 23,
+  "totalExceptionOccurrences": 3,
+  "lagSpikes": [
+    {
+      "culprit_plugin": "Paper/NMS",
+      "culprit_frame": "net.minecraft.server.MinecraftServer.recordTaskExecutionTimeWhileWaiting:1235",
+      "hits": 3,
+      "max_ms": 131,
+      "avg_ms": 126.67,
+      "sample_stacktrace": "  at java.base/jdk.internal.misc.Unsafe.park(Native Method)\n  at java.base/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:269)\n  at net.minecraft.server.MinecraftServer.recordTaskExecutionTimeWhileWaiting(MinecraftServer.java:1235)\n  at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1341)\n  at net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:388)\n  at java.base/java.lang.Thread.run(Thread.java:1583)\n"
+    },
+    {
+      "culprit_plugin": "Paper/NMS",
+      "culprit_frame": "net.minecraft.util.profiling.Profiler.stopUsing:37",
+      "hits": 2,
+      "max_ms": 1499,
+      "avg_ms": 833.5,
+      "sample_stacktrace": "  at java.base/java.lang.ref.Reference.clear0(Native Method)\n  at java.base/java.lang.ref.Reference.clear(Reference.java:405)\n  at java.base/java.lang.ThreadLocal$ThreadLocalMap.remove(ThreadLocal.java:580)\n  at java.base/java.lang.ThreadLocal.remove(ThreadLocal.java:294)\n  at java.base/java.lang.ThreadLocal.remove(ThreadLocal.java:283)\n  at net.minecraft.util.profiling.Profiler.stopUsing(Profiler.java:37)\n  at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1349)\n  at net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:388)\n  at java.base/java.lang.Thread.run(Thread.java:1583)\n"
+    },
+    {
+      "culprit_plugin": "TouchEdit",
+      "culprit_frame": "es.touchedit.GlobalUpdater.activate:190",
+      "hits": 2,
+      "max_ms": 135,
+      "avg_ms": 121.5,
+      "sample_stacktrace": "  at java.base/jdk.internal.misc.Unsafe.park(Native Method)\n  at java.base/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:269)\n  at net.minecraft.util.thread.BlockableEventLoop.waitForTasks(BlockableEventLoop.java:172)\n  at net.minecraft.util.thread.BlockableEventLoop.managedBlock(BlockableEventLoop.java:162)\n  at net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.managedBlock(ServerChunkCache.java:795)\n  at org.bukkit.craftbukkit.CraftWorld.isChunkGenerated(CraftWorld.java:416)\n  at org.bukkit.craftbukkit.CraftWorld.loadChunk(CraftWorld.java:530)\n  at TouchEdit-2.3.2-thundermc.jar//es.touchedit.GlobalUpdater.activate(GlobalUpdater.java:190)\n  at TouchEdit-2.3.2-thundermc.jar//es.touchedit.GlobalUpdater.tick(GlobalUpdater.java:166)\n  at org.bukkit.craftbukkit.scheduler.CraftTask.run(CraftTask.java:78)\n  at org.bukkit.craftbukkit.scheduler.CraftScheduler.mainThreadHeartbeat(CraftScheduler.java:474)\n  at net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1756)\n  at net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:1611)\n  at net.minecraft.server.dedicated.DedicatedServer.tickServer(DedicatedServer.java:427)\n  at net.minecraft.server.MinecraftServer.processPacketsAndTick(MinecraftServer.java:1667)\n  at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1335)\n  at net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:388)\n  at java.base/java.lang.Thread.run(Thread.java:1583)\n"
+    },
+    {
+      "culprit_plugin": "Paper/NMS",
+      "culprit_frame": "net.minecraft.nbt.NbtIo.createDecompressorStream:44",
+      "hits": 1,
+      "max_ms": 1779,
+      "avg_ms": 1779.0,
+      "sample_stacktrace": "  at java.base/java.io.FileInputStream.read0(Native Method)\n  at java.base/java.io.FileInputStream.read(FileInputStream.java:231)\n  at java.base/java.util.zip.CheckedInputStream.read(CheckedInputStream.java:59)\n  at java.base/java.util.zip.GZIPInputStream.readUByte(GZIPInputStream.java:292)\n  at java.base/java.util.zip.GZIPInputStream.readUShort(GZIPInputStream.java:284)\n  at java.base/java.util.zip.GZIPInputStream.readHeader(GZIPInputStream.java:196)\n  at java.base/java.util.zip.GZIPInputStream.<init>(GZIPInputStream.java:81)\n  at java.base/java.util.zip.GZIPInputStream.<init>(GZIPInputStream.java:112)\n  at net.minecraft.nbt.NbtIo.createDecompressorStream(NbtIo.java:44)\n  at net.minecraft.nbt.NbtIo.readCompressed(NbtIo.java:53)\n  at beer.devs.fastnbt.nms.nbt.impl.NbtIo_v1_21_11.read(NbtIo_v1_21_11.java:21)\n  at beer.devs.fastnbt.nms.nbt.impl.NbtIo_v1_21_11.read(NbtIo_v1_21_11.java:13)\n  at beer.devs.fastnbt.nms.nbt.NFile.<init>(NFile.java:26)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.aa.u(SourceFile:43)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.jd.b(SourceFile:325)\n  at co.aikar.timings.TimedEventExecutor.execute(TimedEventExecutor.java:80)\n  at org.bukkit.plugin.RegisteredListener.callEvent(RegisteredListener.java:71)\n  at io.papermc.paper.plugin.manager.PaperEventManager.callEvent(PaperEventManager.java:54)\n  at io.papermc.paper.plugin.manager.PaperPluginManagerImpl.callEvent(PaperPluginManagerImpl.java:131)\n  at org.bukkit.plugin.SimplePluginManager.callEvent(SimplePluginManager.java:628)\n  at net.minecraft.server.players.PlayerList.placeNewPlayer(PlayerList.java:241)\n  at ThunderProbe-1.0.0.jar//com.thunderstudios.probe.bot.nms.Paper12111BotAdapter.spawnBot(Paper12111BotAdapter.java:81)\n  at ThunderProbe-1.0.0.jar//com.thunderstudios.probe.bot.BotManager.spawnBots(BotManager.java:160)\n  at ThunderProbe-1.0.0.jar//com.thunderstudios.probe.bot.BotManager.lambda$scheduleRampUp$1(BotManager.java:244)\n  at org.bukkit.craftbukkit.scheduler.CraftTask.run(CraftTask.java:80)\n  at org.bukkit.craftbukkit.scheduler.CraftScheduler.mainThreadHeartbeat(CraftScheduler.java:474)\n  at net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1756)\n  at net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:1611)\n  ... (5 more frames)"
+    },
+    {
+      "culprit_plugin": "ViaVersion",
+      "culprit_frame": "com.viaversion.viaversion.bukkit.listeners.JoinListener.onJoin:123",
+      "hits": 1,
+      "max_ms": 1526,
+      "avg_ms": 1526.0,
+      "sample_stacktrace": "  at ViaVersion-5.12.2.jar//com.viaversion.viaversion.bukkit.listeners.JoinListener.onJoin(JoinListener.java:123)\n  at co.aikar.timings.TimedEventExecutor.execute(TimedEventExecutor.java:80)\n  at org.bukkit.plugin.RegisteredListener.callEvent(RegisteredListener.java:71)\n  at io.papermc.paper.plugin.manager.PaperEventManager.callEvent(PaperEventManager.java:54)\n  at io.papermc.paper.plugin.manager.PaperPluginManagerImpl.callEvent(PaperPluginManagerImpl.java:131)\n  at org.bukkit.plugin.SimplePluginManager.callEvent(SimplePluginManager.java:628)\n  at net.minecraft.server.players.PlayerList.placeNewPlayer(PlayerList.java:241)\n  at ThunderProbe-1.0.0.jar//com.thunderstudios.probe.bot.nms.Paper12111BotAdapter.spawnBot(Paper12111BotAdapter.java:81)\n  at ThunderProbe-1.0.0.jar//com.thunderstudios.probe.bot.BotManager.spawnBots(BotManager.java:160)\n  at ThunderProbe-1.0.0.jar//com.thunderstudios.probe.bot.BotManager.lambda$scheduleRampUp$1(BotManager.java:244)\n  at org.bukkit.craftbukkit.scheduler.CraftTask.run(CraftTask.java:80)\n  at org.bukkit.craftbukkit.scheduler.CraftScheduler.mainThreadHeartbeat(CraftScheduler.java:474)\n  at net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1756)\n  at net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:1611)\n  at net.minecraft.server.dedicated.DedicatedServer.tickServer(DedicatedServer.java:427)\n  at net.minecraft.server.MinecraftServer.processPacketsAndTick(MinecraftServer.java:1667)\n  at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1335)\n  at net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:388)\n  at java.base/java.lang.Thread.run(Thread.java:1583)\n"
+    },
+    {
+      "culprit_plugin": "Paper/NMS",
+      "culprit_frame": "net.minecraft.util.debug.ServerDebugSubscribers.getSubscribersFor:23",
+      "hits": 1,
+      "max_ms": 287,
+      "avg_ms": 287.0,
+      "sample_stacktrace": "  at net.minecraft.util.debug.ServerDebugSubscribers.getSubscribersFor(ServerDebugSubscribers.java:23)\n  at net.minecraft.util.debug.ServerDebugSubscribers.hasAnySubscriberFor(ServerDebugSubscribers.java:49)\n  at net.minecraft.server.dedicated.DedicatedServer.endMetricsRecordingTick(DedicatedServer.java:981)\n  at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1350)\n  at net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:388)\n  at java.base/java.lang.Thread.run(Thread.java:1583)\n"
+    },
+    {
+      "culprit_plugin": "ProtocolLib",
+      "culprit_frame": "com.comphenix.protocol.wrappers.BukkitConverters.getEntityTypeConverter:867",
+      "hits": 1,
+      "max_ms": 236,
+      "avg_ms": 236.0,
+      "sample_stacktrace": "  at ProtocolLib.jar//com.comphenix.protocol.wrappers.BukkitConverters.getEntityTypeConverter(BukkitConverters.java:867)\n  at ProtocolLib.jar//com.comphenix.protocol.events.AbstractStructure.getEntityTypeModifier(AbstractStructure.java:342)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.px.onPacketSending(SourceFile:110)\n  at ProtocolLib.jar//com.comphenix.protocol.injector.collection.OutboundPacketListenerSet.invokeListener(OutboundPacketListenerSet.java:86)\n  at ProtocolLib.jar//com.comphenix.protocol.injector.collection.PacketListenerSet.invoke(PacketListenerSet.java:192)\n  at ProtocolLib.jar//com.comphenix.protocol.injector.collection.OutboundPacketListenerSet.invoke(OutboundPacketListenerSet.java:31)\n  at ProtocolLib.jar//com.comphenix.protocol.injector.collection.PacketListenerSet.invoke(PacketListenerSet.java:167)\n  at ProtocolLib.jar//com.comphenix.protocol.injector.PacketFilterManager.postPacketToListeners(PacketFilterManager.java:580)\n  at ProtocolLib.jar//com.comphenix.protocol.injector.PacketFilterManager.invokeOutboundPacketListeners(PacketFilterManager.java:530)\n  at ProtocolLib.jar//com.comphenix.protocol.injector.netty.channel.NettyChannelInjector.processOutbound(NettyChannelInjector.java:603)\n  at ProtocolLib.jar//com.comphenix.protocol.injector.netty.channel.NettyEventLoopProxy.proxyRunnable(NettyEventLoopProxy.java:47)\n  at ProtocolLib.jar//com.comphenix.protocol.injector.netty.channel.NettyEventLoopProxy.execute(NettyEventLoopProxy.java:236)\n  at net.minecraft.network.Connection.sendPacket(Connection.java:451)\n  at net.minecraft.network.Connection$PacketSendAction.lambda$new$0(Connection.java:944)\n  at net.minecraft.network.Connection$WrappedConsumer.accept(Connection.java:928)\n  at net.minecraft.network.Connection.processQueue(Connection.java:547)\n  at net.minecraft.network.Connection.flushQueue(Connection.java:508)\n  at net.minecraft.network.Connection.send(Connection.java:432)\n  at net.minecraft.server.network.ServerCommonPacketListenerImpl.send(ServerCommonPacketListenerImpl.java:329)\n  at net.minecraft.server.network.ServerCommonPacketListenerImpl.send(ServerCommonPacketListenerImpl.java:311)\n  at ca.spottedleaf.moonrise.patches.chunk_system.player.RegionizedPlayerChunkLoader$PlayerChunkLoaderData.add(RegionizedPlayerChunkLoader.java:876)\n  at ca.spottedleaf.moonrise.patches.chunk_system.player.RegionizedPlayerChunkLoader.addPlayer(RegionizedPlayerChunkLoader.java:200)\n  at ca.spottedleaf.moonrise.paper.util.BaseChunkSystemHooks.addPlayerToDistanceMaps(BaseChunkSystemHooks.java:158)\n  at net.minecraft.server.level.ChunkMap.updatePlayerStatus(ChunkMap.java:915)\n  at net.minecraft.server.level.ChunkMap.addEntity(ChunkMap.java:1014)\n  at net.minecraft.server.players.PlayerList.placeNewPlayer(PlayerList.java:287)\n  at net.minecraft.server.network.config.PrepareSpawnTask$Ready.spawn(PrepareSpawnTask.java:310)\n  at net.minecraft.server.network.config.PrepareSpawnTask.spawnPlayer(PrepareSpawnTask.java:138)\n  ... (10 more frames)"
+    },
+    {
+      "culprit_plugin": "Paper/NMS",
+      "culprit_frame": "net.minecraft.server.MinecraftServer.runAllTasksAtTickStart:1191",
+      "hits": 1,
+      "max_ms": 121,
+      "avg_ms": 121.0,
+      "sample_stacktrace": "  at net.minecraft.server.MinecraftServer.runAllTasksAtTickStart(MinecraftServer.java:1191)\n  at net.minecraft.server.MinecraftServer.processPacketsAndTick(MinecraftServer.java:1666)\n  at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1335)\n  at net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:388)\n  at java.base/java.lang.Thread.run(Thread.java:1583)\n"
+    },
+    {
+      "culprit_plugin": "CMILib",
+      "culprit_frame": "net.Zrips.CMILib.NBT.CMINBT.<init>:39",
+      "hits": 1,
+      "max_ms": 107,
+      "avg_ms": 107.0,
+      "sample_stacktrace": "  at io.papermc.asm.rules.builder.matcher.MethodMatcher$Builder$MatchBuilder.lambda$desc$1(MethodMatcher.java:43)\n  at java.base/java.util.stream.MatchOps$1MatchSink.accept(MatchOps.java:90)\n  at java.base/java.util.Spliterators$ArraySpliterator.tryAdvance(Spliterators.java:1034)\n  at java.base/java.util.stream.ReferencePipeline.forEachWithCancel(ReferencePipeline.java:129)\n  at java.base/java.util.stream.AbstractPipeline.copyIntoWithCancel(AbstractPipeline.java:527)\n  at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:513)\n  at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)\n  at java.base/java.util.stream.MatchOps$MatchOp.evaluateSequential(MatchOps.java:230)\n  at java.base/java.util.stream.MatchOps$MatchOp.evaluateSequential(MatchOps.java:196)\n  at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)\n  at java.base/java.util.stream.ReferencePipeline.anyMatch(ReferencePipeline.java:632)\n  at io.papermc.asm.rules.builder.matcher.MethodMatcher$Builder$MatchBuilder.lambda$desc$2(MethodMatcher.java:43)\n  at io.papermc.asm.rules.builder.matcher.MethodMatcher$Builder$MatchBuilder.lambda$build$3(MethodMatcher.java:52)\n  at io.papermc.asm.rules.NameAndDescPredicate.lambda$or$1(NameAndDescPredicate.java:13)\n  at io.papermc.asm.rules.NameAndDescPredicate.lambda$or$1(NameAndDescPredicate.java:13)\n  at io.papermc.asm.rules.NameAndDescPredicate.lambda$or$1(NameAndDescPredicate.java:13)\n  at io.papermc.asm.rules.builder.matcher.MethodMatcherImpl.matches(MethodMatcherImpl.java:23)\n  at io.papermc.asm.rules.method.OwnableMethodRewriteRule$Filtered.shouldProcess(OwnableMethodRewriteRule.java:27)\n  at io.papermc.asm.rules.method.MethodRewriteRule$1$1.visitMethodInsn(MethodRewriteRule.java:58)\n  at org.objectweb.asm.tree.MethodInsnNode.accept(MethodInsnNode.java:115)\n  at org.objectweb.asm.tree.InsnList.accept(InsnList.java:144)\n  at org.objectweb.asm.tree.MethodNode.accept(MethodNode.java:749)\n  at io.papermc.asm.rules.method.MethodRewriteRule$1$1.visitEnd(MethodRewriteRule.java:95)\n  at org.objectweb.asm.tree.MethodNode.accept(MethodNode.java:770)\n  at io.papermc.asm.rules.method.MethodRewriteRule$1$1.visitEnd(MethodRewriteRule.java:95)\n  at org.objectweb.asm.tree.MethodNode.accept(MethodNode.java:770)\n  at io.papermc.asm.rules.method.MethodRewriteRule$1$1.visitEnd(MethodRewriteRule.java:95)\n  at org.objectweb.asm.tree.MethodNode.accept(MethodNode.java:770)\n  ... (56 more frames)"
+    },
+    {
+      "culprit_plugin": "FancyNpcs",
+      "culprit_frame": "de.oliver.fancynpcs.v1_21_11.Npc_1_21_11.create:75",
+      "hits": 1,
+      "max_ms": 105,
+      "avg_ms": 105.0,
+      "sample_stacktrace": "  at java.base/java.util.ImmutableCollections$AbstractImmutableList.iterator(ImmutableCollections.java:284)\n  at net.minecraft.advancements.AdvancementRequirements.test(AdvancementRequirements.java:44)\n  at net.minecraft.advancements.AdvancementProgress.isDone(AdvancementProgress.java:67)\n  at net.minecraft.server.PlayerAdvancements.registerListeners(PlayerAdvancements.java:236)\n  at net.minecraft.server.PlayerAdvancements.registerListeners(PlayerAdvancements.java:98)\n  at net.minecraft.server.PlayerAdvancements.load(PlayerAdvancements.java:126)\n  at net.minecraft.server.PlayerAdvancements.<init>(PlayerAdvancements.java:71)\n  at net.minecraft.server.players.PlayerList.getPlayerAdvancements(PlayerList.java:1203)\n  at net.minecraft.server.level.ServerPlayer.<init>(ServerPlayer.java:475)\n  at FancyNpcs-2.9.2.349.jar//de.oliver.fancynpcs.v1_21_11.Npc_1_21_11.create(Npc_1_21_11.java:75)\n  at FancyNpcs-2.9.2.349.jar//de.oliver.fancynpcs.NpcManagerImpl.loadNpcs(NpcManagerImpl.java:451)\n  at FancyNpcs-2.9.2.349.jar//de.oliver.fancynpcs.FancyNpcs.lambda$onEnable$2(FancyNpcs.java:291)\n  at org.bukkit.craftbukkit.scheduler.CraftTask.run(CraftTask.java:78)\n  at org.bukkit.craftbukkit.scheduler.CraftScheduler.mainThreadHeartbeat(CraftScheduler.java:474)\n  at net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1756)\n  at net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:1611)\n  at net.minecraft.server.dedicated.DedicatedServer.tickServer(DedicatedServer.java:427)\n  at net.minecraft.server.MinecraftServer.processPacketsAndTick(MinecraftServer.java:1667)\n  at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1335)\n  at net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:388)\n  at java.base/java.lang.Thread.run(Thread.java:1583)\n"
+    },
+    {
+      "culprit_plugin": "FancyHolograms",
+      "culprit_frame": "de.oliver.fancyholograms.libs.chatcolorhandler.parsers.Resolver.combineResolvers:29",
+      "hits": 1,
+      "max_ms": 105,
+      "avg_ms": 105.0,
+      "sample_stacktrace": "  at java.base/java.util.HashMap.putMapEntries(HashMap.java:503)\n  at java.base/java.util.HashMap.putAll(HashMap.java:791)\n  at net.kyori.adventure.text.minimessage.tag.resolver.MapTagResolver.contributeToMap(MapTagResolver.java:51)\n  at net.kyori.adventure.text.minimessage.tag.resolver.TagResolverBuilderImpl.consumePotentialMappable(TagResolverBuilderImpl.java:122)\n  at net.kyori.adventure.text.minimessage.tag.resolver.TagResolverBuilderImpl.single(TagResolverBuilderImpl.java:103)\n  at net.kyori.adventure.text.minimessage.tag.resolver.TagResolverBuilderImpl.resolvers(TagResolverBuilderImpl.java:85)\n  at net.kyori.adventure.text.minimessage.tag.resolver.TagResolverBuilderImpl.resolver(TagResolverBuilderImpl.java:63)\n  at FancyHolograms-2.9.1.jar//de.oliver.fancyholograms.libs.chatcolorhandler.parsers.Resolver.combineResolvers(Resolver.java:29)\n  at FancyHolograms-2.9.1.jar//de.oliver.fancyholograms.libs.chatcolorhandler.ModernChatColorHandler.translate(ModernChatColorHandler.java:65)\n  at FancyHolograms-2.9.1.jar//de.oliver.fancyholograms.libs.chatcolorhandler.ModernChatColorHandler.translate(ModernChatColorHandler.java:46)\n  at FancyHolograms-2.9.1.jar//de.oliver.fancyholograms.api.hologram.Hologram.getShownText(Hologram.java:363)\n  at FancyHolograms-2.9.1.jar//de.oliver.fancyholograms.hologram.version.HologramImpl.refresh(HologramImpl.java:207)\n  at FancyHolograms-2.9.1.jar//de.oliver.fancyholograms.api.hologram.Hologram.refreshHologram(Hologram.java:229)\n  at java.base/java.lang.Iterable.forEach(Iterable.java:75)\n  at FancyHolograms-2.9.1.jar//de.oliver.fancyholograms.api.hologram.Hologram.refreshHologram(Hologram.java:238)\n  at FancyHolograms-2.9.1.jar//de.oliver.fancyholograms.api.hologram.Hologram.refreshForViewers(Hologram.java:206)\n  at CrateEffects-1.0.0.jar//com.thundermc.crateeffects.hologram.CrateHologramManager.tickShimmerLine(CrateHologramManager.java:466)\n  at CrateEffects-1.0.0.jar//com.thundermc.crateeffects.hologram.CrateHologramManager.tickAnimations(CrateHologramManager.java:387)\n  at CrateEffects-1.0.0.jar//com.thundermc.crateeffects.hologram.CrateHologramManager$2.run(CrateHologramManager.java:348)\n  at org.bukkit.craftbukkit.scheduler.CraftTask.run(CraftTask.java:78)\n  at org.bukkit.craftbukkit.scheduler.CraftScheduler.mainThreadHeartbeat(CraftScheduler.java:474)\n  at net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1756)\n  at net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:1611)\n  at net.minecraft.server.dedicated.DedicatedServer.tickServer(DedicatedServer.java:427)\n  at net.minecraft.server.MinecraftServer.processPacketsAndTick(MinecraftServer.java:1667)\n  at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1335)\n  at net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:388)\n  at java.base/java.lang.Thread.run(Thread.java:1583)\n"
+    },
+    {
+      "culprit_plugin": "Paper/NMS",
+      "culprit_frame": "net.minecraft.server.advancements.AdvancementVisibilityEvaluator.evaluateVisibility:51",
+      "hits": 1,
+      "max_ms": 104,
+      "avg_ms": 104.0,
+      "sample_stacktrace": "  at it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet$SetIterator.<init>(ReferenceOpenHashSet.java:481)\n  at it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet.iterator(ReferenceOpenHashSet.java:601)\n  at it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet.iterator(ReferenceOpenHashSet.java:49)\n  at net.minecraft.server.advancements.AdvancementVisibilityEvaluator.evaluateVisibility(AdvancementVisibilityEvaluator.java:51)\n  at net.minecraft.server.advancements.AdvancementVisibilityEvaluator.evaluateVisibility(AdvancementVisibilityEvaluator.java:52)\n  at net.minecraft.server.advancements.AdvancementVisibilityEvaluator.evaluateVisibility(AdvancementVisibilityEvaluator.java:69)\n  at net.minecraft.server.PlayerAdvancements.updateTreeVisibility(PlayerAdvancements.java:321)\n  at net.minecraft.server.PlayerAdvancements.flushDirty(PlayerAdvancements.java:272)\n  at net.minecraft.server.level.ServerPlayer.tick(ServerPlayer.java:765)\n  at net.minecraft.server.level.ServerLevel.tickNonPassenger(ServerLevel.java:1354)\n  at net.minecraft.world.level.Level.guardEntityTick(Level.java:1428)\n  at net.minecraft.server.level.ServerLevel.lambda$tick$4(ServerLevel.java:854)\n  at net.minecraft.world.level.entity.EntityTickList.forEach(EntityTickList.java:39)\n  at net.minecraft.server.level.ServerLevel.tick(ServerLevel.java:836)\n  at net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1819)\n  at net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:1611)\n  at net.minecraft.server.dedicated.DedicatedServer.tickServer(DedicatedServer.java:427)\n  at net.minecraft.server.MinecraftServer.processPacketsAndTick(MinecraftServer.java:1667)\n  at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1335)\n  at net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:388)\n  at java.base/java.lang.Thread.run(Thread.java:1583)\n"
+    },
+    {
+      "culprit_plugin": "MythicLib",
+      "culprit_frame": "io.lumine.mythic.lib.glow.provided.MythicGlowModule.disable:52",
+      "hits": 1,
+      "max_ms": 103,
+      "avg_ms": 103.0,
+      "sample_stacktrace": "  at java.base/java.lang.ClassLoader.defineClass0(Native Method)\n  at java.base/java.lang.System$2.defineClass(System.java:2395)\n  at java.base/java.lang.invoke.MethodHandles$Lookup$ClassDefiner.defineClass(MethodHandles.java:2505)\n  at java.base/java.lang.invoke.InnerClassLambdaMetafactory.generateInnerClass(InnerClassLambdaMetafactory.java:361)\n  at java.base/java.lang.invoke.InnerClassLambdaMetafactory.spinInnerClass(InnerClassLambdaMetafactory.java:286)\n  at java.base/java.lang.invoke.InnerClassLambdaMetafactory.buildCallSite(InnerClassLambdaMetafactory.java:221)\n  at java.base/java.lang.invoke.LambdaMetafactory.metafactory(LambdaMetafactory.java:341)\n  at java.base/java.lang.invoke.BootstrapMethodInvoker.invoke(BootstrapMethodInvoker.java:134)\n  at java.base/java.lang.invoke.CallSite.makeSite(CallSite.java:310)\n  at java.base/java.lang.invoke.MethodHandleNatives.linkCallSiteImpl(MethodHandleNatives.java:249)\n  at java.base/java.lang.invoke.MethodHandleNatives.linkCallSite(MethodHandleNatives.java:239)\n  at MythicLib-dist-1.7.1-20260312.111127-87.jar//io.lumine.mythic.lib.glow.provided.MythicGlowModule.disable(MythicGlowModule.java:52)\n  at MythicLib-dist-1.7.1-20260312.111127-87.jar//io.lumine.mythic.lib.MythicLib.onDisable(MythicLib.java:292)\n  at org.bukkit.plugin.java.JavaPlugin.setEnabled(JavaPlugin.java:285)\n  at io.papermc.paper.plugin.manager.PaperPluginInstanceManager.disablePlugin(PaperPluginInstanceManager.java:242)\n  at io.papermc.paper.plugin.manager.PaperPluginInstanceManager.disablePlugins(PaperPluginInstanceManager.java:166)\n  at io.papermc.paper.plugin.manager.PaperPluginManagerImpl.disablePlugins(PaperPluginManagerImpl.java:97)\n  at org.bukkit.plugin.SimplePluginManager.disablePlugins(SimplePluginManager.java:541)\n  at org.bukkit.craftbukkit.CraftServer.disablePlugins(CraftServer.java:612)\n  at net.minecraft.server.MinecraftServer.stopServer(MinecraftServer.java:1020)\n  at net.minecraft.server.dedicated.DedicatedServer.stopServer(DedicatedServer.java:908)\n  at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1371)\n  at net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:388)\n  at java.base/java.lang.Thread.run(Thread.java:1583)\n"
+    },
+    {
+      "culprit_plugin": "Unison",
+      "culprit_frame": "net.loadingstudios.unison.Unison.import",
+      "hits": 1,
+      "max_ms": 102,
+      "avg_ms": 102.0,
+      "sample_stacktrace": "  at java.base/java.lang.String.intern(Native Method)\n  at Unison-0.17.43-release.jar//u.void._aac6f4902b25f4143b61a(Unknown Source)\n  at java.base/java.lang.invoke.BootstrapMethodInvoker.invoke(BootstrapMethodInvoker.java:154)\n  at java.base/java.lang.invoke.ConstantBootstraps.makeConstant(ConstantBootstraps.java:72)\n  at java.base/java.lang.invoke.MethodHandleNatives.linkDynamicConstantImpl(MethodHandleNatives.java:324)\n  at java.base/java.lang.invoke.MethodHandleNatives.linkDynamicConstant(MethodHandleNatives.java:316)\n  at Unison-0.17.43-release.jar//u.void.abstract(Unknown Source)\n  at Unison-0.17.43-release.jar//u.throws.abstract(Unknown Source)\n  at Unison-0.17.43-release.jar//net.loadingstudios.unison.Unison.import(Unknown Source)\n  at Unison-0.17.43-release.jar//net.loadingstudios.unison.Unison.abstract(Unknown Source)\n  at io.papermc.paper.threadedregions.scheduler.FoliaGlobalRegionScheduler$GlobalScheduledTask.run(FoliaGlobalRegionScheduler.java:178)\n  at io.papermc.paper.threadedregions.scheduler.FoliaGlobalRegionScheduler.tick(FoliaGlobalRegionScheduler.java:36)\n  at net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1758)\n  at net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:1611)\n  at net.minecraft.server.dedicated.DedicatedServer.tickServer(DedicatedServer.java:427)\n  at net.minecraft.server.MinecraftServer.processPacketsAndTick(MinecraftServer.java:1667)\n  at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1335)\n  at net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:388)\n  at java.base/java.lang.Thread.run(Thread.java:1583)\n"
+    },
+    {
+      "culprit_plugin": "Paper/NMS",
+      "culprit_frame": "io.papermc.paper.plugin.manager.PaperEventManager.callEvent:54",
+      "hits": 1,
+      "max_ms": 101,
+      "avg_ms": 101.0,
+      "sample_stacktrace": "  at beer.devs.fastnbt.nms.nbt.impl.CompoundTag_v1_21_11.remove(CompoundTag_v1_21_11.java:253)\n  at beer.devs.fastnbt.nms.nbt.impl.CompoundTag_v1_21_11.remove(CompoundTag_v1_21_11.java:16)\n  at beer.devs.fastnbt.nms.nbt.NCompound.remove(NCompound.java:256)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.ph.o(SourceFile:192)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.ph.d(SourceFile:166)\n  at ItemsAdder_4.0.18.jar//itemsadder.m.ph.a(SourceFile:51)\n  at co.aikar.timings.TimedEventExecutor.execute(TimedEventExecutor.java:80)\n  at org.bukkit.plugin.RegisteredListener.callEvent(RegisteredListener.java:71)\n  at io.papermc.paper.plugin.manager.PaperEventManager.callEvent(PaperEventManager.java:54)\n  at io.papermc.paper.plugin.manager.PaperPluginManagerImpl.callEvent(PaperPluginManagerImpl.java:131)\n  at org.bukkit.plugin.SimplePluginManager.callEvent(SimplePluginManager.java:628)\n  at net.minecraft.server.players.PlayerList.placeNewPlayer(PlayerList.java:241)\n  at net.minecraft.server.network.config.PrepareSpawnTask$Ready.spawn(PrepareSpawnTask.java:310)\n  at net.minecraft.server.network.config.PrepareSpawnTask.spawnPlayer(PrepareSpawnTask.java:138)\n  at net.minecraft.server.network.ServerConfigurationPacketListenerImpl.handleConfigurationFinished(ServerConfigurationPacketListenerImpl.java:207)\n  at net.minecraft.network.protocol.configuration.ServerboundFinishConfigurationPacket.handle(ServerboundFinishConfigurationPacket.java:22)\n  at net.minecraft.network.protocol.configuration.ServerboundFinishConfigurationPacket.handle(ServerboundFinishConfigurationPacket.java:8)\n  at net.minecraft.network.PacketProcessor$ListenerAndPacket.handle(PacketProcessor.java:99)\n  at net.minecraft.network.PacketProcessor.executeSinglePacket(PacketProcessor.java:33)\n  at net.minecraft.server.MinecraftServer.pollTask(MinecraftServer.java:1499)\n  at net.minecraft.server.MinecraftServer.recordTaskExecutionTimeWhileWaiting(MinecraftServer.java:1225)\n  at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1341)\n  at net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:388)\n  at java.base/java.lang.Thread.run(Thread.java:1583)\n"
+    },
+    {
+      "culprit_plugin": "ThunderHomes",
+      "culprit_frame": "com.thundermc.homes.listener.GuiListener.onClick:91",
+      "hits": 1,
+      "max_ms": 100,
+      "avg_ms": 100.0,
+      "sample_stacktrace": "  at java.base/java.io.RandomAccessFile.readBytes0(Native Method)\n  at java.base/java.io.RandomAccessFile.readBytes(RandomAccessFile.java:400)\n  at java.base/java.io.RandomAccessFile.read(RandomAccessFile.java:434)\n  at java.base/java.util.zip.ZipFile$Source.readAt(ZipFile.java:1541)\n  at java.base/java.util.zip.ZipFile$ZipFileInputStream.read(ZipFile.java:956)\n  at java.base/java.util.zip.ZipFile$ZipFileInflaterInputStream.fill(ZipFile.java:463)\n  at java.base/java.util.zip.InflaterInputStream.read(InflaterInputStream.java:175)\n  at com.google.common.io.ByteStreams.toByteArrayInternal(ByteStreams.java:193)\n  at com.google.common.io.ByteStreams.toByteArray(ByteStreams.java:242)\n  at org.bukkit.plugin.java.PluginClassLoader.findClass(PluginClassLoader.java:235)\n  at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:593)\n  at org.bukkit.plugin.java.PluginClassLoader.loadClass0(PluginClassLoader.java:180)\n  at org.bukkit.plugin.java.PluginClassLoader.loadClass(PluginClassLoader.java:175)\n  at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526)\n  at ThunderHomes-1.0.0.jar//com.thundermc.homes.listener.GuiListener.onClick(GuiListener.java:91)\n  at co.aikar.timings.TimedEventExecutor.execute(TimedEventExecutor.java:80)\n  at org.bukkit.plugin.RegisteredListener.callEvent(RegisteredListener.java:71)\n  at io.papermc.paper.plugin.manager.PaperEventManager.callEvent(PaperEventManager.java:54)\n  at io.papermc.paper.plugin.manager.PaperPluginManagerImpl.callEvent(PaperPluginManagerImpl.java:131)\n  at org.bukkit.plugin.SimplePluginManager.callEvent(SimplePluginManager.java:628)\n  at net.minecraft.server.network.ServerGamePacketListenerImpl.handleContainerClick(ServerGamePacketListenerImpl.java:3297)\n  at net.minecraft.network.protocol.game.ServerboundContainerClickPacket.handle(ServerboundContainerClickPacket.java:59)\n  at net.minecraft.network.protocol.game.ServerboundContainerClickPacket.handle(ServerboundContainerClickPacket.java:14)\n  at net.minecraft.network.PacketProcessor$ListenerAndPacket.handle(PacketProcessor.java:99)\n  at net.minecraft.network.PacketProcessor.executeSinglePacket(PacketProcessor.java:33)\n  at net.minecraft.server.MinecraftServer.pollTask(MinecraftServer.java:1499)\n  at net.minecraft.server.MinecraftServer.recordTaskExecutionTimeWhileWaiting(MinecraftServer.java:1225)\n  at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1341)\n  ... (2 more frames)"
+    },
+    {
+      "culprit_plugin": "ProtocolLib",
+      "culprit_frame": "com.comphenix.protocol.wrappers.BukkitConverters.getNbtConverter:802",
+      "hits": 1,
+      "max_ms": 100,
+      "avg_ms": 100.0,
+      "sample_stacktrace": "  at java.base/java.lang.String.intern(Native Method)\n  at java.base/java.lang.NamedPackage.<init>(NamedPackage.java:51)\n  at java.base/java.lang.Package.<init>(Package.java:550)\n  at java.base/java.lang.ClassLoader.definePackage(ClassLoader.java:2234)\n  at java.base/java.net.URLClassLoader.definePackage(URLClassLoader.java:589)\n  at io.papermc.paper.plugin.entrypoint.classloader.PaperSimplePluginClassLoader.findClass(PaperSimplePluginClassLoader.java:92)\n  at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:593)\n  at io.papermc.paper.plugin.entrypoint.classloader.PaperPluginClassLoader.loadClass(PaperPluginClassLoader.java:118)\n  at io.papermc.paper.plugin.entrypoint.classloader.PaperPluginClassLoader.loadClass(PaperPluginClassLoader.java:107)\n  at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526)\n  at ProtocolLib.jar//com.comphenix.protocol.wrappers.BukkitConverters.getNbtConverter(BukkitConverters.java:802)\n  at ProtocolLib.jar//com.comphenix.protocol.wrappers.BukkitConverters.addConverter(BukkitConverters.java:1333)\n  at ProtocolLib.jar//com.comphenix.protocol.wrappers.BukkitConverters.getConvertersForGeneric(BukkitConverters.java:1305)\n  at ProtocolLib.jar//com.comphenix.protocol.wrappers.BukkitConverters.getUnwrappers(BukkitConverters.java:1351)\n  at ProtocolLib.jar//com.comphenix.protocol.injector.PacketConstructor.<init>(PacketConstructor.java:61)\n  at ProtocolLib.jar//com.comphenix.protocol.injector.PacketConstructor.<clinit>(PacketConstructor.java:46)\n  at ProtocolLib.jar//com.comphenix.protocol.injector.BukkitUnwrapper.unwrapItem(BukkitUnwrapper.java:107)\n  at ProtocolLib.jar//com.comphenix.protocol.utility.MinecraftFields.getNetworkManager(MinecraftFields.java:32)\n  at ProtocolLib.jar//com.comphenix.protocol.injector.netty.channel.InjectionFactory.fromPlayer(InjectionFactory.java:99)\n  at ProtocolLib.jar//com.comphenix.protocol.injector.netty.manager.NetworkManagerInjector.getInjector(NetworkManagerInjector.java:64)\n  at ProtocolLib.jar//com.comphenix.protocol.injector.PacketFilterManager$2.handleJoin(PacketFilterManager.java:447)\n  at co.aikar.timings.TimedEventExecutor.execute(TimedEventExecutor.java:80)\n  at org.bukkit.plugin.RegisteredListener.callEvent(RegisteredListener.java:71)\n  at io.papermc.paper.plugin.manager.PaperEventManager.callEvent(PaperEventManager.java:54)\n  at io.papermc.paper.plugin.manager.PaperPluginManagerImpl.callEvent(PaperPluginManagerImpl.java:131)\n  at org.bukkit.plugin.SimplePluginManager.callEvent(SimplePluginManager.java:628)\n  at net.minecraft.server.players.PlayerList.placeNewPlayer(PlayerList.java:241)\n  at ThunderProbe-1.0.0.jar//com.thunderstudios.probe.bot.nms.Paper12111BotAdapter.spawnBot(Paper12111BotAdapter.java:81)\n  ... (11 more frames)"
+    },
+    {
+      "culprit_plugin": "Paper/NMS",
+      "culprit_frame": "net.minecraft.util.SignatureValidator.from:43",
+      "hits": 1,
+      "max_ms": 100,
+      "avg_ms": 100.0,
+      "sample_stacktrace": "  at java.base/java.util.zip.Inflater.inflateBytesBytes(Native Method)\n  at java.base/java.util.zip.Inflater.inflate(Inflater.java:376)\n  at java.base/java.util.zip.InflaterInputStream.read(InflaterInputStream.java:177)\n  at java.base/jdk.internal.loader.Resource.getBytes(Resource.java:126)\n  at java.base/jdk.internal.loader.URLClassPath$JarLoader$2.getBytes(URLClassPath.java:862)\n  at java.base/java.net.URLClassLoader.defineClass(URLClassLoader.java:519)\n  at java.base/java.net.URLClassLoader$1.run(URLClassLoader.java:427)\n  at java.base/java.net.URLClassLoader$1.run(URLClassLoader.java:421)\n  at java.base/java.security.AccessController.doPrivileged(AccessController.java:714)\n  at java.base/java.net.URLClassLoader.findClass(URLClassLoader.java:420)\n  at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:593)\n  at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526)\n  at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$fetch$2(YggdrasilServicesKeyInfo.java:127)\n  at com.mojang.authlib.yggdrasil.ServicesKeySet.lambda$lazy$1(ServicesKeySet.java:11)\n  at net.minecraft.util.SignatureValidator.from(SignatureValidator.java:43)\n  at net.minecraft.server.Services.profileKeySignatureValidator(Services.java:59)\n  at net.minecraft.server.network.ServerGamePacketListenerImpl.handleChatSessionUpdate(ServerGamePacketListenerImpl.java:3614)\n  at net.minecraft.network.protocol.game.ServerboundChatSessionUpdatePacket.handle(ServerboundChatSessionUpdatePacket.java:29)\n  at net.minecraft.network.protocol.game.ServerboundChatSessionUpdatePacket.handle(ServerboundChatSessionUpdatePacket.java:9)\n  at net.minecraft.network.PacketProcessor$ListenerAndPacket.handle(PacketProcessor.java:99)\n  at net.minecraft.network.PacketProcessor.executeSinglePacket(PacketProcessor.java:33)\n  at net.minecraft.server.MinecraftServer.runAllTasksAtTickStart(MinecraftServer.java:1180)\n  at net.minecraft.server.MinecraftServer.processPacketsAndTick(MinecraftServer.java:1666)\n  at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1335)\n  at net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:388)\n  at java.base/java.lang.Thread.run(Thread.java:1583)\n"
+    },
+    {
+      "culprit_plugin": "FancyAnimations",
+      "culprit_frame": "com.thundermc.fancyanimations.network.PacketUtil.teleportTextDisplay:192",
+      "hits": 1,
+      "max_ms": 100,
+      "avg_ms": 100.0,
+      "sample_stacktrace": "  at packetevents-spigot-2.13.0.jar//com.github.retrooper.packetevents.util.Vector3d.<init>(Vector3d.java:73)\n  at FancyAnimations-1.0.0.jar//com.thundermc.fancyanimations.network.PacketUtil.teleportTextDisplay(PacketUtil.java:192)\n  at FancyAnimations-1.0.0.jar//com.thundermc.fancyanimations.display.DisplayNameManager.tickNpc(DisplayNameManager.java:350)\n  at FancyAnimations-1.0.0.jar//com.thundermc.fancyanimations.engine.AnimationEngine.processNpc(AnimationEngine.java:276)\n  at FancyAnimations-1.0.0.jar//com.thundermc.fancyanimations.engine.AnimationEngine.tick(AnimationEngine.java:68)\n  at FancyAnimations-1.0.0.jar//com.thundermc.fancyanimations.FancyAnimationsPlugin.lambda$onEnable$0(FancyAnimationsPlugin.java:68)\n  at org.bukkit.craftbukkit.scheduler.CraftTask.run(CraftTask.java:78)\n  at org.bukkit.craftbukkit.scheduler.CraftScheduler.mainThreadHeartbeat(CraftScheduler.java:474)\n  at net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1756)\n  at net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:1611)\n  at net.minecraft.server.dedicated.DedicatedServer.tickServer(DedicatedServer.java:427)\n  at net.minecraft.server.MinecraftServer.processPacketsAndTick(MinecraftServer.java:1667)\n  at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1335)\n  at net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:388)\n  at java.base/java.lang.Thread.run(Thread.java:1583)\n"
+    }
+  ],
+  "exceptions": [
+    {
+      "level": "ERROR",
+      "logger_name": "Minecraft",
+      "culprit_plugin": "LuckPerms",
+      "exception_class": "me.lucko.luckperms.bukkit.vault.ServerThreadLookupException",
+      "message": "Could not pass event ProcessPlayerEvent to WorldGuard v7.0.15+2347-5fafea6",
+      "occurrences": 3,
+      "stacktrace": "com.google.common.util.concurrent.UncheckedExecutionException: me.lucko.luckperms.bukkit.vault.ServerThreadLookupException: A Vault API request has been made on the main server thread that LuckPerms cannot safely respond to.\nThis is NOT a bug - please do not report it to LuckPerms.\nInstead, please carefully read the information given below.\n\nLuckPerms cannot respond to the request because to do so:\n- it needs to lookup user data for '7387e11e-45ab-394b-9afc-91029921bd05' (an offline player) from the database\n\nPerforming this lookup on the main server thread would cause your server to lag.\nThere are two solutions to this problem:\n  a) Ask the author of the plugin making the request to perform Vault calls for\n     offline players \"asynchronously\" (using the scheduler). Additionally, prefer\n     using the methods that accept 'Player' or 'OfflinePlayer' instead of usernames.\n     You should be able to identify the plugin making the request in the trace below.\n  b) As a server admin, you can disable this exception by setting 'vault-unsafe-lookups'\n     to true in the LuckPerms configuration file. However, please use this only as\n     a last resort.\n  at com.google.common.cache.LocalCache$Segment.get(LocalCache.java:2077)\n  at com.google.common.cache.LocalCache.get(LocalCache.java:3985)\n  at com.google.common.cache.LocalCache.getOrLoad(LocalCache.java:4006)\n  at com.google.common.cache.LocalCache$LocalLoadingCache.get(LocalCache.java:4946)\n  at com.google.common.cache.LocalCache$LocalLoadingCache.getUnchecked(LocalCache.java:4953)\n  at worldguard-bukkit-7.0.15.jar//com.sk89q.worldguard.session.AbstractSessionManager.hasBypass(AbstractSessionManager.java:149)\n  at worldguard-bukkit-7.0.15.jar//com.sk89q.worldguard.bukkit.session.BukkitSessionManager.hasBypass(BukkitSessionManager.java:86)\n  at worldguard-bukkit-7.0.15.jar//com.sk89q.worldguard.session.handler.GameModeFlag.updateGameMode(GameModeFlag.java:60)\n  at worldguard-bukkit-7.0.15.jar//com.sk89q.worldguard.session.handler.GameModeFlag.onInitialValue(GameModeFlag.java:78)\n  at worldguard-bukkit-7.0.15.jar//com.sk89q.worldguard.session.handler.GameModeFlag.onInitialValue(GameModeFlag.java:34)\n  at worldguard-bukkit-7.0.15.jar//com.sk89q.worldguard.session.handler.FlagValueChangeHandler.initialize(FlagValueChangeHandler.java:45)\n  at worldguard-bukkit-7.0.15.jar//com.sk89q.worldguard.session.Session.initialize(Session.java:121)\n  at worldguard-bukkit-7.0.15.jar//com.sk89q.worldguard.session.AbstractSessionManager.initializeSession(AbstractSessionManager.java:192)\n  at worldguard-bukkit-7.0.15.jar//com.sk89q.worldguard.session.Session.ensureInitialized(Session.java:130)\n  at worldguard-bukkit-7.0.15.jar//com.sk89q.worldguard.session.AbstractSessionManager.get(AbstractSessionManager.java:179)\n  at worldguard-bukkit-7.0.15.jar//com.sk89q.worldguard.bukkit.session.BukkitSessionManager.onPlayerProcess(BukkitSessionManager.java:64)\n  at co.aikar.timings.TimedEventExecutor.execute(TimedEventExecutor.java:80)\n  at org.bukkit.plugin.RegisteredListener.callEvent(RegisteredListener.java:71)\n  at io.papermc.paper.plugin.manager.PaperEventManager.callEvent(PaperEventManager.java:54)\n  at io.papermc.paper.plugin.manager.PaperPluginManagerImpl.callEvent(PaperPluginManagerImpl.java:131)\n  at org.bukkit.plugin.SimplePluginManager.callEvent(SimplePluginManager.java:628)\n  at worldguard-bukkit-7.0.15.jar//com.sk89q.worldguard.bukkit.util.Events.fire(Events.java:49)\n  at worldguard-bukkit-7.0.15.jar//com.sk89q.worldguard.bukkit.listener.WorldGuardPlayerListener.onPlayerJoin(WorldGuardPlayerListener.java:134)\n  at co.aikar.timings.TimedEventExecutor.execute(TimedEventExecutor.java:80)\n  at org.bukkit.plugin.RegisteredListener.callEvent(RegisteredListener.java:71)\n  at io.papermc.paper.plugin.manager.PaperEventManager.callEvent(PaperEventManager.java:54)\n  ... (15 more frames)\nCaused by: me.lucko.luckperms.bukkit.vault.ServerThreadLookupException: A Vault API request has been made on the main server thread that LuckPerms cannot safely respond to.\nThis is NOT a bug - please do not report it to LuckPerms.\nInstead, please carefully read the information given below.\n\nLuckPerms cannot respond to the request because to do so:\n- it needs to lookup user data for '7387e11e-45ab-394b-9afc-91029921bd05' (an offline player) from the database\n\nPerforming this lookup on the main server thread would cause your server to lag.\nThere are two solutions to this problem:\n  a) Ask the author of the plugin making the request to perform Vault calls for\n     offline players \"asynchronously\" (using the scheduler). Additionally, prefer\n     using the methods that accept 'Player' or 'OfflinePlayer' instead of usernames.\n     You should be able to identify the plugin making the request in the trace below.\n  b) As a server admin, you can disable this exception by setting 'vault-unsafe-lookups'\n     to true in the LuckPerms configuration file. However, please use this only as\n     a last resort.\n  at me.lucko.luckperms.bukkit.vault.LuckPermsVaultPermission.lookupUser(LuckPermsVaultPermission.java:153)\n  at me.lucko.luckperms.bukkit.vault.LuckPermsVaultPermission.userHasPermission(LuckPermsVaultPermission.java:172)\n  at me.lucko.luckperms.bukkit.vault.AbstractVaultPermission.playerHas(AbstractVaultPermission.java:150)\n  at FastAsyncWorldEdit-Paper-2.15.0.jar//com.sk89q.wepif.VaultResolver.hasPermission(VaultResolver.java:102)\n  at FastAsyncWorldEdit-Paper-2.15.0.jar//com.sk89q.wepif.PermissionsResolverManager.hasPermission(PermissionsResolverManager.java:171)\n  at worldguard-bukkit-7.0.15.jar//com.sk89q.worldguard.bukkit.WorldGuardPlugin.hasPermission(WorldGuardPlugin.java:360)\n  at worldguard-bukkit-7.0.15.jar//com.sk89q.worldguard.bukkit.BukkitPlayer.hasPermission(BukkitPlayer.java:219)\n  at worldguard-bukkit-7.0.15.jar//com.sk89q.worldguard.session.AbstractSessionManager.lambda$static$0(AbstractSessionManager.java:63)\n  at worldguard-bukkit-7.0.15.jar//com.sk89q.worldguard.session.AbstractSessionManager.lambda$new$1(AbstractSessionManager.java:69)\n  at com.google.common.cache.CacheLoader$FunctionToCacheLoader.load(CacheLoader.java:169)\n  at com.google.common.cache.LocalCache$LoadingValueReference.loadFuture(LocalCache.java:3556)\n  at com.google.common.cache.LocalCache$Segment.loadSync(LocalCache.java:2307)\n  at com.google.common.cache.LocalCache$Segment.lockedGetOrLoad(LocalCache.java:2180)\n  ... (41 more frames)\n"
+    }
+  ],
+  "eventConflicts": [
+    {
+      "event_class": "AsyncChatEvent",
+      "severity": "HIGH",
+      "plugin_a": "nightcore",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ZelChat",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "BlockBreakEvent",
+      "severity": "HIGH",
+      "plugin_a": "Essentials",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ItemsAdder",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "BlockBreakEvent",
+      "severity": "HIGH",
+      "plugin_a": "Essentials",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ThunderJobs",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "BlockBreakEvent",
+      "severity": "HIGH",
+      "plugin_a": "Essentials",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ConditionalEvents",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "BlockBreakEvent",
+      "severity": "HIGH",
+      "plugin_a": "ItemsAdder",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ThunderJobs",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "BlockBreakEvent",
+      "severity": "HIGH",
+      "plugin_a": "ItemsAdder",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ConditionalEvents",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "BlockBreakEvent",
+      "severity": "HIGH",
+      "plugin_a": "ThunderJobs",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ConditionalEvents",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "BlockPlaceEvent",
+      "severity": "HIGH",
+      "plugin_a": "ItemsAdder",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ConditionalEvents",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "BlockPlaceEvent",
+      "severity": "HIGH",
+      "plugin_a": "ItemsAdder",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ShopGUIPlus",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "BlockPlaceEvent",
+      "severity": "HIGH",
+      "plugin_a": "ConditionalEvents",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ShopGUIPlus",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "EntityDamageByEntityEvent",
+      "severity": "HIGH",
+      "plugin_a": "MythicMobs, SCore, CrateEffects, Unison",
+      "priority_a": "TOTAL=63",
+      "plugin_b": "16 plugins",
+      "priority_b": "HOT_PATH",
+      "detail": "Saturacion de listeners en evento de alta frecuencia (63 listeners activos)."
+    },
+    {
+      "event_class": "EntityDamageByEntityEvent",
+      "severity": "HIGH",
+      "plugin_a": "MythicMobs",
+      "priority_a": "HIGHEST",
+      "plugin_b": "SCore",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "EntityDamageByEntityEvent",
+      "severity": "HIGH",
+      "plugin_a": "MythicMobs",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ItemsAdder",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "EntityDamageByEntityEvent",
+      "severity": "HIGH",
+      "plugin_a": "MythicMobs",
+      "priority_a": "HIGHEST",
+      "plugin_b": "PvPManager",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "EntityDamageByEntityEvent",
+      "severity": "HIGH",
+      "plugin_a": "SCore",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ItemsAdder",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "EntityDamageByEntityEvent",
+      "severity": "HIGH",
+      "plugin_a": "SCore",
+      "priority_a": "HIGHEST",
+      "plugin_b": "PvPManager",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "EntityDamageByEntityEvent",
+      "severity": "HIGH",
+      "plugin_a": "ItemsAdder",
+      "priority_a": "HIGHEST",
+      "plugin_b": "PvPManager",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "InventoryClickEvent",
+      "severity": "HIGH",
+      "plugin_a": "Essentials, ItemsAdder, HeadDatabase, MythicLib",
+      "priority_a": "TOTAL=74",
+      "plugin_b": "32 plugins",
+      "priority_b": "HOT_PATH",
+      "detail": "Saturacion de listeners en evento de alta frecuencia (74 listeners activos)."
+    },
+    {
+      "event_class": "InventoryClickEvent",
+      "severity": "HIGH",
+      "plugin_a": "ItemsAdder",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ShopGUIPlus",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "InventoryClickEvent",
+      "severity": "HIGH",
+      "plugin_a": "ItemsAdder",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ThunderHomes",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "InventoryClickEvent",
+      "severity": "HIGH",
+      "plugin_a": "ItemsAdder",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ItemEdit",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "InventoryClickEvent",
+      "severity": "HIGH",
+      "plugin_a": "ShopGUIPlus",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ThunderHomes",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "InventoryClickEvent",
+      "severity": "HIGH",
+      "plugin_a": "ShopGUIPlus",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ItemEdit",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "InventoryClickEvent",
+      "severity": "HIGH",
+      "plugin_a": "ThunderHomes",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ItemEdit",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "InventoryDragEvent",
+      "severity": "HIGH",
+      "plugin_a": "ItemsAdder",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ThunderHomes",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "InventoryDragEvent",
+      "severity": "HIGH",
+      "plugin_a": "ItemsAdder",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ItemEdit",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "InventoryDragEvent",
+      "severity": "HIGH",
+      "plugin_a": "ItemsAdder",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ThunderMenu",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "InventoryDragEvent",
+      "severity": "HIGH",
+      "plugin_a": "ThunderHomes",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ItemEdit",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "InventoryDragEvent",
+      "severity": "HIGH",
+      "plugin_a": "ThunderHomes",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ThunderMenu",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "InventoryDragEvent",
+      "severity": "HIGH",
+      "plugin_a": "ItemEdit",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ThunderMenu",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "PlayerCommandPreprocessEvent",
+      "severity": "HIGH",
+      "plugin_a": "FancyAnimations",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ConditionalEvents",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "PlayerInteractEvent",
+      "severity": "HIGH",
+      "plugin_a": "FastAsyncWorldEdit, ItemsAdder, Unison, Essentials",
+      "priority_a": "TOTAL=49",
+      "plugin_b": "20 plugins",
+      "priority_b": "HOT_PATH",
+      "detail": "Saturacion de listeners en evento de alta frecuencia (49 listeners activos)."
+    },
+    {
+      "event_class": "PlayerInteractEvent",
+      "severity": "HIGH",
+      "plugin_a": "ExecutableItems",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ItemsAdder",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "PlayerInteractEvent",
+      "severity": "HIGH",
+      "plugin_a": "ExecutableItems",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ExcellentCrates",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "PlayerInteractEvent",
+      "severity": "HIGH",
+      "plugin_a": "ExecutableItems",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ThunderDrops",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "PlayerInteractEvent",
+      "severity": "HIGH",
+      "plugin_a": "ItemsAdder",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ExcellentCrates",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "PlayerInteractEvent",
+      "severity": "HIGH",
+      "plugin_a": "ItemsAdder",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ThunderDrops",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "PlayerInteractEvent",
+      "severity": "HIGH",
+      "plugin_a": "ExcellentCrates",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ThunderDrops",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "PlayerJoinEvent",
+      "severity": "HIGH",
+      "plugin_a": "Essentials",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ItemsAdder",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "PlayerJoinEvent",
+      "severity": "HIGH",
+      "plugin_a": "Essentials",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ThunderCosmetics",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "PlayerJoinEvent",
+      "severity": "HIGH",
+      "plugin_a": "Essentials",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ZelChat",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "PlayerJoinEvent",
+      "severity": "HIGH",
+      "plugin_a": "ItemsAdder",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ThunderCosmetics",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "PlayerJoinEvent",
+      "severity": "HIGH",
+      "plugin_a": "ItemsAdder",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ZelChat",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "PlayerJoinEvent",
+      "severity": "HIGH",
+      "plugin_a": "ThunderCosmetics",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ZelChat",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "PlayerTeleportEvent",
+      "severity": "HIGH",
+      "plugin_a": "Multiverse-Core",
+      "priority_a": "HIGHEST",
+      "plugin_b": "MythicMobs",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "PlayerTeleportEvent",
+      "severity": "HIGH",
+      "plugin_a": "Multiverse-Core",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ConditionalEvents",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "PlayerTeleportEvent",
+      "severity": "HIGH",
+      "plugin_a": "MythicMobs",
+      "priority_a": "HIGHEST",
+      "plugin_b": "ConditionalEvents",
+      "priority_b": "HIGHEST",
+      "detail": "Colision de prioridad HIGHEST en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "AsyncChatEvent",
+      "severity": "WARN",
+      "plugin_a": "nightcore",
+      "priority_a": "MONITOR",
+      "plugin_b": "-",
+      "priority_b": "-",
+      "detail": "Listener en MONITOR con ignoreCancelled=false en evento critico (riesgo de leer/mutar estado cancelado)."
+    },
+    {
+      "event_class": "BlockBreakEvent",
+      "severity": "WARN",
+      "plugin_a": "ItemsAdder",
+      "priority_a": "MONITOR",
+      "plugin_b": "-",
+      "priority_b": "-",
+      "detail": "Listener en MONITOR con ignoreCancelled=false en evento critico (riesgo de leer/mutar estado cancelado)."
+    },
+    {
+      "event_class": "BlockBreakEvent",
+      "severity": "WARN",
+      "plugin_a": "ItemsAdder",
+      "priority_a": "MONITOR",
+      "plugin_b": "ThunderLevels",
+      "priority_b": "MONITOR",
+      "detail": "Colision de prioridad MONITOR en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "BlockPlaceEvent",
+      "severity": "WARN",
+      "plugin_a": "ItemsAdder",
+      "priority_a": "MONITOR",
+      "plugin_b": "-",
+      "priority_b": "-",
+      "detail": "Listener en MONITOR con ignoreCancelled=false en evento critico (riesgo de leer/mutar estado cancelado)."
+    },
+    {
+      "event_class": "BlockPlaceEvent",
+      "severity": "WARN",
+      "plugin_a": "ItemsAdder",
+      "priority_a": "MONITOR",
+      "plugin_b": "ThunderLevels",
+      "priority_b": "MONITOR",
+      "detail": "Colision de prioridad MONITOR en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "BlockPlaceEvent",
+      "severity": "WARN",
+      "plugin_a": "ItemsAdder",
+      "priority_a": "MONITOR",
+      "plugin_b": "ThunderJobs",
+      "priority_b": "MONITOR",
+      "detail": "Colision de prioridad MONITOR en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "BlockPlaceEvent",
+      "severity": "WARN",
+      "plugin_a": "ThunderLevels",
+      "priority_a": "MONITOR",
+      "plugin_b": "ThunderJobs",
+      "priority_b": "MONITOR",
+      "detail": "Colision de prioridad MONITOR en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "EntityDamageByEntityEvent",
+      "severity": "WARN",
+      "plugin_a": "ModelEngine",
+      "priority_a": "MONITOR",
+      "plugin_b": "-",
+      "priority_b": "-",
+      "detail": "Listener en MONITOR con ignoreCancelled=false en evento critico (riesgo de leer/mutar estado cancelado)."
+    },
+    {
+      "event_class": "EntityDamageByEntityEvent",
+      "severity": "WARN",
+      "plugin_a": "SCore",
+      "priority_a": "MONITOR",
+      "plugin_b": "-",
+      "priority_b": "-",
+      "detail": "Listener en MONITOR con ignoreCancelled=false en evento critico (riesgo de leer/mutar estado cancelado)."
+    },
+    {
+      "event_class": "EntityDamageByEntityEvent",
+      "severity": "WARN",
+      "plugin_a": "MythicLib",
+      "priority_a": "MONITOR",
+      "plugin_b": "-",
+      "priority_b": "-",
+      "detail": "Listener en MONITOR con ignoreCancelled=false en evento critico (riesgo de leer/mutar estado cancelado)."
+    },
+    {
+      "event_class": "EntityDamageByEntityEvent",
+      "severity": "WARN",
+      "plugin_a": "ModelEngine",
+      "priority_a": "MONITOR",
+      "plugin_b": "SCore",
+      "priority_b": "MONITOR",
+      "detail": "Colision de prioridad MONITOR en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "EntityDamageByEntityEvent",
+      "severity": "WARN",
+      "plugin_a": "ModelEngine",
+      "priority_a": "MONITOR",
+      "plugin_b": "ItemsAdder",
+      "priority_b": "MONITOR",
+      "detail": "Colision de prioridad MONITOR en evento critico: orden de ejecucion no determinista entre plugins."
+    },
+    {
+      "event_class": "EntityDamageByEntityEvent",
+      "severity": "WARN",
+      "plugin_a": "ModelEngine",
+      "priority_a": "MONITOR",
+      "plugin_b": "ThunderAtlas",
+      "priority_b": "MONITOR",
+      "detail": "Colision de prioridad MONITOR en evento critico: orden de ejecucion no determinista entre plugins."
+    }
+  ],
+  "findings": [
+    {
+      "ts_ms": 1797784705076,
+      "category": "MEMORY_LEAK",
+      "severity": "CRITICAL",
+      "culprit_plugin": "JVM/Plugins",
+      "title": "Crecimiento residual de Heap tras desconectar bots (+198 MB)",
+      "details_json": "{\"baseline_mb\":1010,\"peak_mb\":1171,\"post_mb\":1208,\"delta_mb\":198}"
+    },
+    {
+      "ts_ms": 1797784705076,
+      "category": "CHUNK_LEAK",
+      "severity": "HIGH",
+      "culprit_plugin": "World/Plugins",
+      "title": "Chunks sin descargar tras finalizar prueba (+362 chunks)",
+      "details_json": "{\"baseline\":0,\"post\":362,\"delta\":362}"
+    },
+    {
+      "ts_ms": 1797784680849,
+      "category": "PERMISSION_SURFACE",
+      "severity": "WARN",
+      "culprit_plugin": "Bukkit/Paper",
+      "title": "Comando sensible en plugin custom/local sin permiso en plugin.yml: /rtpmenu",
+      "details_json": "{\"command\":\"/rtpmenu\",\"owner\":\"Bukkit/Paper\",\"note\":\"Verificar chequeo hasPermission() interno en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784680849,
+      "category": "PERMISSION_SURFACE",
+      "severity": "WARN",
+      "culprit_plugin": "Bukkit/Paper",
+      "title": "Comando sensible en plugin custom/local sin permiso en plugin.yml: /economia",
+      "details_json": "{\"command\":\"/economia\",\"owner\":\"Bukkit/Paper\",\"note\":\"Verificar chequeo hasPermission() interno en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784680849,
+      "category": "PERMISSION_SURFACE",
+      "severity": "WARN",
+      "culprit_plugin": "Bukkit/Paper",
+      "title": "Comando sensible en plugin custom/local sin permiso en plugin.yml: /shop xp",
+      "details_json": "{\"command\":\"/shop xp\",\"owner\":\"Bukkit/Paper\",\"note\":\"Verificar chequeo hasPermission() interno en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784680849,
+      "category": "PERMISSION_SURFACE",
+      "severity": "WARN",
+      "culprit_plugin": "Bukkit/Paper",
+      "title": "Comando sensible en plugin custom/local sin permiso en plugin.yml: /shopvender",
+      "details_json": "{\"command\":\"/shopvender\",\"owner\":\"Bukkit/Paper\",\"note\":\"Verificar chequeo hasPermission() interno en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784680849,
+      "category": "PERMISSION_SURFACE",
+      "severity": "WARN",
+      "culprit_plugin": "Bukkit/Paper",
+      "title": "Comando sensible en plugin custom/local sin permiso en plugin.yml: /compra_banners",
+      "details_json": "{\"command\":\"/compra_banners\",\"owner\":\"Bukkit/Paper\",\"note\":\"Verificar chequeo hasPermission() interno en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784680849,
+      "category": "PERMISSION_SURFACE",
+      "severity": "WARN",
+      "culprit_plugin": "Bukkit/Paper",
+      "title": "Comando sensible en plugin custom/local sin permiso en plugin.yml: /compra_banners_2",
+      "details_json": "{\"command\":\"/compra_banners_2\",\"owner\":\"Bukkit/Paper\",\"note\":\"Verificar chequeo hasPermission() interno en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784680850,
+      "category": "PERMISSION_SURFACE",
+      "severity": "WARN",
+      "culprit_plugin": "Bukkit/Paper",
+      "title": "Comando sensible en plugin custom/local sin permiso en plugin.yml: /compra_banners_3",
+      "details_json": "{\"command\":\"/compra_banners_3\",\"owner\":\"Bukkit/Paper\",\"note\":\"Verificar chequeo hasPermission() interno en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784680850,
+      "category": "PERMISSION_SURFACE",
+      "severity": "WARN",
+      "culprit_plugin": "Bukkit/Paper",
+      "title": "Comando sensible en plugin custom/local sin permiso en plugin.yml: /compra_banners_4",
+      "details_json": "{\"command\":\"/compra_banners_4\",\"owner\":\"Bukkit/Paper\",\"note\":\"Verificar chequeo hasPermission() interno en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784680850,
+      "category": "PERMISSION_SURFACE",
+      "severity": "WARN",
+      "culprit_plugin": "Bukkit/Paper",
+      "title": "Comando sensible en plugin custom/local sin permiso en plugin.yml: /nightmarketpremios",
+      "details_json": "{\"command\":\"/nightmarketpremios\",\"owner\":\"Bukkit/Paper\",\"note\":\"Verificar chequeo hasPermission() interno en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784680850,
+      "category": "PERMISSION_SURFACE",
+      "severity": "WARN",
+      "culprit_plugin": "Bukkit/Paper",
+      "title": "Comando sensible en plugin custom/local sin permiso en plugin.yml: /lootpools",
+      "details_json": "{\"command\":\"/lootpools\",\"owner\":\"Bukkit/Paper\",\"note\":\"Verificar chequeo hasPermission() interno en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784680850,
+      "category": "PERMISSION_SURFACE",
+      "severity": "WARN",
+      "culprit_plugin": "Bukkit/Paper",
+      "title": "Comando sensible en plugin custom/local sin permiso en plugin.yml: /lootpool1",
+      "details_json": "{\"command\":\"/lootpool1\",\"owner\":\"Bukkit/Paper\",\"note\":\"Verificar chequeo hasPermission() interno en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784680850,
+      "category": "PERMISSION_SURFACE",
+      "severity": "WARN",
+      "culprit_plugin": "Bukkit/Paper",
+      "title": "Comando sensible en plugin custom/local sin permiso en plugin.yml: /lootpool2",
+      "details_json": "{\"command\":\"/lootpool2\",\"owner\":\"Bukkit/Paper\",\"note\":\"Verificar chequeo hasPermission() interno en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784680850,
+      "category": "PERMISSION_SURFACE",
+      "severity": "WARN",
+      "culprit_plugin": "Bukkit/Paper",
+      "title": "Comando sensible en plugin custom/local sin permiso en plugin.yml: /lootpool3",
+      "details_json": "{\"command\":\"/lootpool3\",\"owner\":\"Bukkit/Paper\",\"note\":\"Verificar chequeo hasPermission() interno en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784680850,
+      "category": "PERMISSION_SURFACE",
+      "severity": "WARN",
+      "culprit_plugin": "ItemEdit",
+      "title": "Comando sensible en plugin custom/local sin permiso en plugin.yml: /itemeditreload",
+      "details_json": "{\"command\":\"/itemeditreload\",\"owner\":\"ItemEdit\",\"note\":\"Verificar chequeo hasPermission() interno en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784680850,
+      "category": "PERMISSION_SURFACE",
+      "severity": "WARN",
+      "culprit_plugin": "ItemEdit",
+      "title": "Comando sensible en plugin custom/local sin permiso en plugin.yml: /serveritem",
+      "details_json": "{\"command\":\"/serveritem\",\"owner\":\"ItemEdit\",\"note\":\"Verificar chequeo hasPermission() interno en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784680850,
+      "category": "PERMISSION_SURFACE",
+      "severity": "WARN",
+      "culprit_plugin": "CMILib",
+      "title": "Comando sensible en plugin custom/local sin permiso en plugin.yml: /cmil",
+      "details_json": "{\"command\":\"/cmil\",\"owner\":\"CMILib\",\"note\":\"Verificar chequeo hasPermission() interno en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784680850,
+      "category": "PERMISSION_SURFACE",
+      "severity": "WARN",
+      "culprit_plugin": "Bukkit/Paper",
+      "title": "Comando sensible en plugin custom/local sin permiso en plugin.yml: /superworkbench",
+      "details_json": "{\"command\":\"/superworkbench\",\"owner\":\"Bukkit/Paper\",\"note\":\"Verificar chequeo hasPermission() interno en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784680850,
+      "category": "PERMISSION_SURFACE",
+      "severity": "WARN",
+      "culprit_plugin": "Bukkit/Paper",
+      "title": "Comando sensible en plugin custom/local sin permiso en plugin.yml: /megaworkbench",
+      "details_json": "{\"command\":\"/megaworkbench\",\"owner\":\"Bukkit/Paper\",\"note\":\"Verificar chequeo hasPermission() interno en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784680850,
+      "category": "PERMISSION_SURFACE",
+      "severity": "WARN",
+      "culprit_plugin": "Bukkit/Paper",
+      "title": "Comando sensible en plugin custom/local sin permiso en plugin.yml: /healthscale",
+      "details_json": "{\"command\":\"/healthscale\",\"owner\":\"Bukkit/Paper\",\"note\":\"Verificar chequeo hasPermission() interno en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784680850,
+      "category": "PERMISSION_SURFACE",
+      "severity": "WARN",
+      "culprit_plugin": "Bukkit/Paper",
+      "title": "Comando sensible en plugin custom/local sin permiso en plugin.yml: /mmotempstat",
+      "details_json": "{\"command\":\"/mmotempstat\",\"owner\":\"Bukkit/Paper\",\"note\":\"Verificar chequeo hasPermission() interno en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784680850,
+      "category": "PERMISSION_SURFACE",
+      "severity": "WARN",
+      "culprit_plugin": "CommandPanels",
+      "title": "Comando sensible en plugin custom/local sin permiso en plugin.yml: /commandpanels:panels",
+      "details_json": "{\"command\":\"/commandpanels:panels\",\"owner\":\"CommandPanels\",\"note\":\"Verificar chequeo hasPermission() interno en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784680850,
+      "category": "PERMISSION_SURFACE",
+      "severity": "WARN",
+      "culprit_plugin": "CommandPanels",
+      "title": "Comando sensible en plugin custom/local sin permiso en plugin.yml: /commandpanels:pa",
+      "details_json": "{\"command\":\"/commandpanels:pa\",\"owner\":\"CommandPanels\",\"note\":\"Verificar chequeo hasPermission() interno en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784682005,
+      "category": "PERMISSION_SURFACE",
+      "severity": "WARN",
+      "culprit_plugin": "Bukkit/Paper",
+      "title": "Comando sensible en plugin custom/local sin permiso en plugin.yml: /rtpmenu",
+      "details_json": "{\"command\":\"/rtpmenu\",\"owner\":\"Bukkit/Paper\",\"note\":\"Verificar chequeo hasPermission() interno en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784682005,
+      "category": "PERMISSION_SURFACE",
+      "severity": "WARN",
+      "culprit_plugin": "Bukkit/Paper",
+      "title": "Comando sensible en plugin custom/local sin permiso en plugin.yml: /economia",
+      "details_json": "{\"command\":\"/economia\",\"owner\":\"Bukkit/Paper\",\"note\":\"Verificar chequeo hasPermission() interno en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784682005,
+      "category": "PERMISSION_SURFACE",
+      "severity": "WARN",
+      "culprit_plugin": "Bukkit/Paper",
+      "title": "Comando sensible en plugin custom/local sin permiso en plugin.yml: /shop xp",
+      "details_json": "{\"command\":\"/shop xp\",\"owner\":\"Bukkit/Paper\",\"note\":\"Verificar chequeo hasPermission() interno en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784682005,
+      "category": "PERMISSION_SURFACE",
+      "severity": "WARN",
+      "culprit_plugin": "Bukkit/Paper",
+      "title": "Comando sensible en plugin custom/local sin permiso en plugin.yml: /shopvender",
+      "details_json": "{\"command\":\"/shopvender\",\"owner\":\"Bukkit/Paper\",\"note\":\"Verificar chequeo hasPermission() interno en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784682005,
+      "category": "PERMISSION_SURFACE",
+      "severity": "WARN",
+      "culprit_plugin": "Bukkit/Paper",
+      "title": "Comando sensible en plugin custom/local sin permiso en plugin.yml: /compra_banners",
+      "details_json": "{\"command\":\"/compra_banners\",\"owner\":\"Bukkit/Paper\",\"note\":\"Verificar chequeo hasPermission() interno en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784682006,
+      "category": "PERMISSION_SURFACE",
+      "severity": "WARN",
+      "culprit_plugin": "Bukkit/Paper",
+      "title": "Comando sensible en plugin custom/local sin permiso en plugin.yml: /compra_banners_2",
+      "details_json": "{\"command\":\"/compra_banners_2\",\"owner\":\"Bukkit/Paper\",\"note\":\"Verificar chequeo hasPermission() interno en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784682006,
+      "category": "PERMISSION_SURFACE",
+      "severity": "WARN",
+      "culprit_plugin": "Bukkit/Paper",
+      "title": "Comando sensible en plugin custom/local sin permiso en plugin.yml: /compra_banners_3",
+      "details_json": "{\"command\":\"/compra_banners_3\",\"owner\":\"Bukkit/Paper\",\"note\":\"Verificar chequeo hasPermission() interno en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784682006,
+      "category": "PERMISSION_SURFACE",
+      "severity": "WARN",
+      "culprit_plugin": "Bukkit/Paper",
+      "title": "Comando sensible en plugin custom/local sin permiso en plugin.yml: /compra_banners_4",
+      "details_json": "{\"command\":\"/compra_banners_4\",\"owner\":\"Bukkit/Paper\",\"note\":\"Verificar chequeo hasPermission() interno en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784682006,
+      "category": "PERMISSION_SURFACE",
+      "severity": "WARN",
+      "culprit_plugin": "Bukkit/Paper",
+      "title": "Comando sensible en plugin custom/local sin permiso en plugin.yml: /nightmarketpremios",
+      "details_json": "{\"command\":\"/nightmarketpremios\",\"owner\":\"Bukkit/Paper\",\"note\":\"Verificar chequeo hasPermission() interno en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784682006,
+      "category": "PERMISSION_SURFACE",
+      "severity": "WARN",
+      "culprit_plugin": "Bukkit/Paper",
+      "title": "Comando sensible en plugin custom/local sin permiso en plugin.yml: /lootpools",
+      "details_json": "{\"command\":\"/lootpools\",\"owner\":\"Bukkit/Paper\",\"note\":\"Verificar chequeo hasPermission() interno en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784682006,
+      "category": "PERMISSION_SURFACE",
+      "severity": "WARN",
+      "culprit_plugin": "Bukkit/Paper",
+      "title": "Comando sensible en plugin custom/local sin permiso en plugin.yml: /lootpool1",
+      "details_json": "{\"command\":\"/lootpool1\",\"owner\":\"Bukkit/Paper\",\"note\":\"Verificar chequeo hasPermission() interno en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784682006,
+      "category": "PERMISSION_SURFACE",
+      "severity": "WARN",
+      "culprit_plugin": "Bukkit/Paper",
+      "title": "Comando sensible en plugin custom/local sin permiso en plugin.yml: /lootpool2",
+      "details_json": "{\"command\":\"/lootpool2\",\"owner\":\"Bukkit/Paper\",\"note\":\"Verificar chequeo hasPermission() interno en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784682006,
+      "category": "PERMISSION_SURFACE",
+      "severity": "WARN",
+      "culprit_plugin": "Bukkit/Paper",
+      "title": "Comando sensible en plugin custom/local sin permiso en plugin.yml: /lootpool3",
+      "details_json": "{\"command\":\"/lootpool3\",\"owner\":\"Bukkit/Paper\",\"note\":\"Verificar chequeo hasPermission() interno en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784682006,
+      "category": "PERMISSION_SURFACE",
+      "severity": "WARN",
+      "culprit_plugin": "ItemEdit",
+      "title": "Comando sensible en plugin custom/local sin permiso en plugin.yml: /itemeditreload",
+      "details_json": "{\"command\":\"/itemeditreload\",\"owner\":\"ItemEdit\",\"note\":\"Verificar chequeo hasPermission() interno en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784682006,
+      "category": "PERMISSION_SURFACE",
+      "severity": "WARN",
+      "culprit_plugin": "ItemEdit",
+      "title": "Comando sensible en plugin custom/local sin permiso en plugin.yml: /serveritem",
+      "details_json": "{\"command\":\"/serveritem\",\"owner\":\"ItemEdit\",\"note\":\"Verificar chequeo hasPermission() interno en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784682006,
+      "category": "PERMISSION_SURFACE",
+      "severity": "WARN",
+      "culprit_plugin": "CMILib",
+      "title": "Comando sensible en plugin custom/local sin permiso en plugin.yml: /cmil",
+      "details_json": "{\"command\":\"/cmil\",\"owner\":\"CMILib\",\"note\":\"Verificar chequeo hasPermission() interno en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784682006,
+      "category": "PERMISSION_SURFACE",
+      "severity": "WARN",
+      "culprit_plugin": "Bukkit/Paper",
+      "title": "Comando sensible en plugin custom/local sin permiso en plugin.yml: /superworkbench",
+      "details_json": "{\"command\":\"/superworkbench\",\"owner\":\"Bukkit/Paper\",\"note\":\"Verificar chequeo hasPermission() interno en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784682006,
+      "category": "PERMISSION_SURFACE",
+      "severity": "WARN",
+      "culprit_plugin": "Bukkit/Paper",
+      "title": "Comando sensible en plugin custom/local sin permiso en plugin.yml: /megaworkbench",
+      "details_json": "{\"command\":\"/megaworkbench\",\"owner\":\"Bukkit/Paper\",\"note\":\"Verificar chequeo hasPermission() interno en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784682006,
+      "category": "PERMISSION_SURFACE",
+      "severity": "WARN",
+      "culprit_plugin": "Bukkit/Paper",
+      "title": "Comando sensible en plugin custom/local sin permiso en plugin.yml: /healthscale",
+      "details_json": "{\"command\":\"/healthscale\",\"owner\":\"Bukkit/Paper\",\"note\":\"Verificar chequeo hasPermission() interno en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784682006,
+      "category": "PERMISSION_SURFACE",
+      "severity": "WARN",
+      "culprit_plugin": "Bukkit/Paper",
+      "title": "Comando sensible en plugin custom/local sin permiso en plugin.yml: /mmotempstat",
+      "details_json": "{\"command\":\"/mmotempstat\",\"owner\":\"Bukkit/Paper\",\"note\":\"Verificar chequeo hasPermission() interno en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784682006,
+      "category": "PERMISSION_SURFACE",
+      "severity": "WARN",
+      "culprit_plugin": "CommandPanels",
+      "title": "Comando sensible en plugin custom/local sin permiso en plugin.yml: /commandpanels:panels",
+      "details_json": "{\"command\":\"/commandpanels:panels\",\"owner\":\"CommandPanels\",\"note\":\"Verificar chequeo hasPermission() interno en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784682006,
+      "category": "PERMISSION_SURFACE",
+      "severity": "WARN",
+      "culprit_plugin": "CommandPanels",
+      "title": "Comando sensible en plugin custom/local sin permiso en plugin.yml: /commandpanels:pa",
+      "details_json": "{\"command\":\"/commandpanels:pa\",\"owner\":\"CommandPanels\",\"note\":\"Verificar chequeo hasPermission() interno en onCommand\"}"
+    },
+    {
+      "ts_ms": 1797784687576,
+      "category": "CIRCUIT_BREAKER",
+      "severity": "WARN",
+      "culprit_plugin": "ThunderProbe",
+      "title": "Throttle automatico activado por presion de Heap (90.2%)",
+      "details_json": "{\"heap_pct\":90.2,\"active_bots\":0}"
+    },
+    {
+      "ts_ms": 1797784705076,
+      "category": "ENTITY_LEAK",
+      "severity": "WARN",
+      "culprit_plugin": "World/Plugins",
+      "title": "Entidades residuales tras desconexion (+101 totales, +3 Display/Marker)",
+      "details_json": "{\"baseline_entities\":0,\"post_entities\":101,\"display_delta\":3}"
+    },
+    {
+      "ts_ms": 1797784680850,
+      "category": "PERMISSION_SURFACE",
+      "severity": "INFO",
+      "culprit_plugin": "Ecosystem",
+      "title": "102 comandos de frameworks estandar validan permisos internamente (omitidos de alertas HIGH)",
+      "details_json": "{\"internal_check_commands\":102}"
+    },
+    {
+      "ts_ms": 1797784682006,
+      "category": "PERMISSION_SURFACE",
+      "severity": "INFO",
+      "culprit_plugin": "Ecosystem",
+      "title": "102 comandos de frameworks estandar validan permisos internamente (omitidos de alertas HIGH)",
+      "details_json": "{\"internal_check_commands\":102}"
+    }
+  ],
+  "actionLatencies": [
+    {
+      "action_type": "BOT_SPAWN",
+      "target": "placeNewPlayer",
+      "invocations": 45,
+      "errors": 0,
+      "avg_ms": 54.44,
+      "p95_ms": 34.83,
+      "max_ms": 1741.69
+    }
+  ]
+}

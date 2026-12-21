@@ -1,0 +1,116 @@
+colors:
+  fx_vip:
+    name: "&#FEFE05Destello Dorado"
+    code: "&#FEFE05"
+    wool: "GOLD_INGOT"
+    quality: "EPICO"
+    permission: "thundercosmetics.nickcolor.fx_vip"
+    description:
+      - "&7Degradado dorado metalico"
+      - "&7con destello animado."
+  fx_vip_plus:
+    name: "&#FEFE01Estrella Dorada"
+    code: "&#FEFE01"
+    wool: "NETHER_STAR"
+    quality: "MITICO"
+    permission: "thundercosmetics.nickcolor.fx_vip_plus"
+    description:
+      - "&7Destello dorado animado"
+      - "&7con estrellas ascendentes."
+  fx_mvp:
+    name: "&#FEFE0ADiamante Platino"
+    code: "&#FEFE0A"
+    wool: "DIAMOND"
+    quality: "DIVINO"
+    permission: "thundercosmetics.nickcolor.fx_mvp"
+    description:
+      - "&7Corte diamante platino"
+      - "&7con reflejos y estrellas."
+  rojo:
+    name: "&cRojo"
+    code: "&c"
+    wool: "RED_DYE"
+    quality: "SUPER"
+    permission: "thundercosmetics.nickcolor.rojo"
+    description:
+      - "&7Color rojo clasico para tu nombre."
+  dorado:
+    name: "&6Dorado"
+    code: "&6"
+    wool: "ORANGE_DYE"
+    quality: "SUPER"
+    permission: "thundercosmetics.nickcolor.dorado"
+    description:
+      - "&7Color dorado calido para tu nombre."
+  amarillo:
+    name: "&eAmarillo"
+    code: "&e"
+    wool: "YELLOW_DYE"
+    quality: "SUPER"
+    permission: "thundercosmetics.nickcolor.amarillo"
+    description:
+      - "&7Color amarillo brillante para tu nombre."
+  verde:
+    name: "&aVerde"
+    code: "&a"
+    wool: "LIME_DYE"
+    quality: "SUPER"
+    permission: "thundercosmetics.nickcolor.verde"
+    description:
+      - "&7Color verde lima para tu nombre."
+  aqua:
+    name: "&bAqua"
+    code: "&b"
+    wool: "LIGHT_BLUE_DYE"
+    quality: "SUPER"
+    permission: "thundercosmetics.nickcolor.aqua"
+    description:
+      - "&7Color aqua cristalino para tu nombre."
+  cyan:
+    name: "&3Cyan"
+    code: "&3"
+    wool: "CYAN_DYE"
+    quality: "RARO"
+    permission: "thundercosmetics.nickcolor.cyan"
+    description:
+      - "&7Tono cyan profundo para tu nombre."
+  rosa:
+    name: "&dRosa"
+    code: "&d"
+    wool: "PINK_DYE"
+    quality: "RARO"
+    permission: "thundercosmetics.nickcolor.rosa"
+    description:
+      - "&7Color rosa vibrante para tu nombre."
+  morado:
+    name: "&5Morado"
+    code: "&5"
+    wool: "PURPLE_DYE"
+    quality: "RARO"
+    permission: "thundercosmetics.nickcolor.morado"
+    description:
+      - "&7Tono purpura elegante para tu nombre."
+  fuego:
+    name: "<gradient:#FF4500:#FFD700>Fuego</gradient>"
+    code: "<gradient:#FF4500:#FFD700>"
+    wool: "BLAZE_POWDER"
+    quality: "EPICO"
+    permission: "thundercosmetics.nickcolor.fuego"
+    description:
+      - "&7Degradado ardiente de naranja a oro."
+  oceano:
+    name: "<gradient:#00B4DB:#0083B0>Oceano</gradient>"
+    code: "<gradient:#00B4DB:#0083B0>"
+    wool: "HEART_OF_THE_SEA"
+    quality: "EPICO"
+    permission: "thundercosmetics.nickcolor.oceano"
+    description:
+      - "&7Degradado marino azul cristalino."
+  aurora:
+    name: "<gradient:#00FFA3:#DC1FFF>Aurora</gradient>"
+    code: "<gradient:#00FFA3:#DC1FFF>"
+    wool: "AMETHYST_SHARD"
+    quality: "MITICO"
+    permission: "thundercosmetics.nickcolor.aurora"
+    description:
+      - "&7Degradado boreal verde esmeralda a violeta."

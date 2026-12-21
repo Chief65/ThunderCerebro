@@ -6,7 +6,7 @@ lore:
 - ' &7obtenida en combate.'
 - ''
 - ' &7ᴛʀᴀᴅᴇᴀʟᴏ'
-- ' &e/halloween2026'
+- ' &e/halloweenmarket'
 - ''
 - ' &#A84EDE&lE&#9B45DF&lP&#8E3CE0&lI&#8033E1&lC&#732AE2&lA &e⭐⭐⭐&7⭐⭐'
 material: ORANGE_DYE
@@ -78,7 +78,7 @@ activators:
     - 40
     playerCommands:
     - 'execute at %player% run playsound minecraft:block.note_block.pling master %player% ~ ~ ~ 0.9 1.6'
-    - 'title %player% actionbar {"text":"","extra":[{"text":"🎃 ","color":"gold"},{"text":"Usa este objeto en ","color":"gold"},{"text":"/halloween2026","color":"yellow","bold":true}]}'
+    - 'title %player% actionbar {"text":"","extra":[{"text":"🎃 ","color":"gold"},{"text":"Usa este objeto en ","color":"gold"},{"text":"/halloweenmarket","color":"yellow","bold":true}]}'
 displayConditions:
   playerConditions: {}
   worldConditions: {}

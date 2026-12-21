@@ -21,8 +21,12 @@ commands:
     aliases:
       - halloweenevent
       - eventohalloween
+      - halloween2026
       - valeria
     usage: /halloween [menu|tops|rescate|cinematic|npcclick|spawnboss|chest|zone|giveitem|resetintro|reload]
+  halloweenmarket:
+    description: Abre directamente el NightMarket de Halloween
+    usage: /halloweenmarket
 
 permissions:
   thunderhalloween.admin:

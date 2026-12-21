@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "thunder_drops:item/drop_burst"
+  },
+  "display": {
+    "gui": {
+      "scale": [3.3, 3.3, 3.0]
+    }
+  }
+}

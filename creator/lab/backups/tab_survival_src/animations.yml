@@ -1,0 +1,525 @@
+MyAnimation1:
+  change-interval: 100
+  texts:
+    - '&d-&3--------------'
+    - '&3-&d-&3-------------'
+    - '&3--&d-&3------------'
+    - '&3---&d-&3-----------'
+    - '&3----&d-&3----------'
+    - '&3-----&d-&3---------'
+    - '&3------&d-&3--------'
+    - '&3-------&d-&3-------'
+    - '&3--------&d-&3------'
+    - '&3---------&d-&3-----'
+    - '&3----------&d-&3----'
+    - '&3-----------&d-&3---'
+    - '&3------------&d-&3--'
+    - '&3-------------&d-&3-'
+    - '&3--------------&d-'
+    - '&3-------------&d-&3-'
+    - '&3------------&d-&3--'
+    - '&3-----------&d-&3---'
+    - '&3----------&d-&3----'
+    - '&3---------&d-&3-----'
+    - '&3--------&d-&3------'
+    - '&3-------&d-&3-------'
+    - '&3------&d-&3--------'
+    - '&3-----&d-&3---------'
+    - '&3----&d-&3----------'
+    - '&3---&d-&3-----------'
+    - '&3--&d-&3------------'
+    - '&3-&d-&3-------------'
+    - '&d-&3--------------'
+ServerName:
+  change-interval: 300
+  texts:
+  - '&c&lServerName'
+  - '&c&n&lServerName'
+  - '&b&lServerName'
+  - '&b&l&nServerName'
+  - '&e&lServerName'
+  - '&e&n&lServerName'
+web:
+  change-interval: 200
+  texts:
+  - '&ewww.domain.com'
+  - '&ewww.domain.com'
+  - '&ewww.domain.com'
+  - '&ewww.domain.com'
+  - '&ewww.domain.com'
+  - '&ewww.domain.com'
+  - '&6w&eww.domain.com'
+  - '&ew&6w&ew.domain.com'
+  - '&eww&6w&e.domain.com'
+  - '&ewww&6.&edomain.com'
+  - '&ewww.&6d&eomain.com'
+  - '&ewww.d&6o&emain.com'
+  - '&ewww.do&6m&eain.com'
+  - '&ewww.dom&6a&ein.com'
+  - '&ewww.doma&6i&en.com'
+  - '&ewww.domai&6n&e.com'
+  - '&ewww.domain&6.&ecom'
+  - '&ewww.domain.&6c&eom'
+  - '&ewww.domain.c&6o&em'
+  - '&ewww.domain.co&6m'
+  - '&ewww.domain.com'
+  - '&ewww.domain.com'
+  - '&ewww.domain.com'
+  - '&ewww.domain.com'
+  - '&ewww.domain.com'
+  - '&ewww.domain.com'
+vote:
+  change-interval: 1000
+  texts:
+  - '&avote.domain.com'
+  - '&a&nVOTAR.domain.com'
+  - '&5vote.domain.com'
+  - '&5&nVOTAR.domain.com'
+Welcome:
+  change-interval: 400
+  texts:
+  - '&7&lW_'
+  - '&7&lW_'
+  - '&7&lWe_'
+  - '&7&lWel_'
+  - '&7&lWelc_'
+  - '&7&lWelco_'
+  - '&7&lWelcom_'
+  - '&7&lWelcome_'
+  - '&7&lWelcome_'
+  - '&7&lWelcome_'
+  - '&7&lWelcome_'
+  - '&7&lWelcom_'
+  - '&7&lWelco_'
+  - '&7&lWelc_'
+  - '&7&lWel_'
+  - '&7&lWe_'
+  - '&7&lW_'
+  - '&7&lW_'
+time:
+  change-interval: 3000
+  texts:
+    - '&7Time &b%time%'
+    - '&7Date &b%date%'
+barcolors:
+  change-interval: 1000
+  texts:
+    - RED
+    - BLUE
+    - GREEN
+    - YELLOW
+    
+infochange:
+  change-interval: 1200
+  texts:
+  - '&f&l_&7&l__'
+  - '&f&l_&7&l__'
+  - '&f&l_&7&l__'
+  - '&f&l_&7&l__'
+  - '&f&l_&7&l__'
+  - '&f&l_&7&l__'
+  - '&f&l_&7&l__'
+  - '&f&l_&7&l__'
+  - '&f&l_&7&l__'
+  - '&f&l_&7&l__'
+  - '&f&l_&7&l__'
+  - '&7&l_&f&l_&7&l_'
+  - '&7&l_&f&l_&7&l_'
+  - '&7&l_&f&l_&7&l_'
+  - '&7&l_&f&l_&7&l_'
+  - '&7&l_&f&l_&7&l_'
+  - '&7&l_&f&l_&7&l_'
+  - '&7&l_&f&l_&7&l_'
+  - '&7&l_&f&l_&7&l_'
+  - '&7&l_&f&l_&7&l_'
+  - '&7&l_&f&l_&7&l_'
+  - '&7&l_&f&l_&7&l_'
+  - '&7&l__&f&l_'
+  - '&7&l__&f&l_'
+  - '&7&l__&f&l_'
+  - '&7&l__&f&l_'
+  - '&7&l__&f&l_'
+  - '&7&l__&f&l_'
+  - '&7&l__&f&l_'
+  - '&7&l__&f&l_'
+  - '&7&l__&f&l_'
+  - '&7&l__&f&l_'
+  - '&7&l__&f&l_'
+  
+infochange1:
+  change-interval: 1200
+  texts:
+  - '#00A2FF💻 &#00A2FF&lDISCORD&r #00A2FF💻'
+  - '#00A2FF💻 &#00A2FF&lDISCORD&r #00A2FF💻'
+  - '#00A2FF💻 &#00A2FF&lDISCORD&r #00A2FF💻'
+  - '#00A2FF💻 &#00A2FF&lDISCORD&r #00A2FF💻'
+  - '#00A2FF💻 &#00A2FF&lDISCORD&r #00A2FF💻'
+  - '#00A2FF💻 &#00A2FF&lDISCORD&r #00A2FF💻'
+  - '#00A2FF💻 &#00A2FF&lDISCORD&r #00A2FF💻'
+  - '#00A2FF💻 &#00A2FF&lDISCORD&r #00A2FF💻'
+  - '#00A2FF💻 &#00A2FF&lDISCORD&r #00A2FF💻'
+  - '#00A2FF💻 &#00A2FF&lDISCORD&r #00A2FF💻'
+  - '#00A2FF💻 &#00A2FF&lDISCORD&r #00A2FF💻'
+  - '#FFEE00⛁ &#FFEE00&lTIENDA&r #FFEE00⛁' #CAMBIO 11
+  - '#FFEE00⛁ &#FFEE00&lTIENDA&r #FFEE00⛁'
+  - '#FFEE00⛁ &#FFEE00&lTIENDA&r #FFEE00⛁'
+  - '#FFEE00⛁ &#FFEE00&lTIENDA&r #FFEE00⛁'
+  - '#FFEE00⛁ &#FFEE00&lTIENDA&r #FFEE00⛁'
+  - '#FFEE00⛁ &#FFEE00&lTIENDA&r #FFEE00⛁'
+  - '#FFEE00⛁ &#FFEE00&lTIENDA&r #FFEE00⛁'
+  - '#FFEE00⛁ &#FFEE00&lTIENDA&r #FFEE00⛁'
+  - '#FFEE00⛁ &#FFEE00&lTIENDA&r #FFEE00⛁'
+  - '#FFEE00⛁ &#FFEE00&lTIENDA&r #FFEE00⛁'
+  - '#FFEE00⛁ &#FFEE00&lTIENDA&r #FFEE00⛁'
+  - '#E95DD8★ &#E95DD8&lREDES&r #E95DD8★' #CAMBIO 11
+  - '#E95DD8★ &#E95DD8&lREDES&r #E95DD8★'
+  - '#E95DD8★ &#E95DD8&lREDES&r #E95DD8★'
+  - '#E95DD8★ &#E95DD8&lREDES&r #E95DD8★'
+  - '#E95DD8★ &#E95DD8&lREDES&r #E95DD8★'
+  - '#E95DD8★ &#E95DD8&lREDES&r #E95DD8★'
+  - '#E95DD8★ &#E95DD8&lREDES&r #E95DD8★'
+  - '#E95DD8★ &#E95DD8&lREDES&r #E95DD8★'
+  - '#E95DD8★ &#E95DD8&lREDES&r #E95DD8★'
+  - '#E95DD8★ &#E95DD8&lREDES&r #E95DD8★'
+  - '#E95DD8★ &#E95DD8&lREDES&r #E95DD8★'
+  
+links:
+  change-interval: 1200
+  texts:
+  - '&#7ED0FFdiscord.thundermc.es'
+  - '&#7ED0FFdiscord.thundermc.es'
+  - '&#7ED0FFdiscord.thundermc.es'
+  - '&#7ED0FFdiscord.thundermc.es'
+  - '&#7ED0FFdiscord.thundermc.es'
+  - '&#7ED0FFdiscord.thundermc.es'
+  - '&#7ED0FFdiscord.thundermc.es'
+  - '&#7ED0FFdiscord.thundermc.es'
+  - '&#7ED0FFdiscord.thundermc.es'
+  - '&#7ED0FFdiscord.thundermc.es'
+  - '&#7ED0FFdiscord.thundermc.es'
+  - '&#F8EF69tienda.thundermc.es'  #CAMBIO 11
+  - '&#F8EF69tienda.thundermc.es'
+  - '&#F8EF69tienda.thundermc.es'
+  - '&#F8EF69tienda.thundermc.es'
+  - '&#F8EF69tienda.thundermc.es'
+  - '&#F8EF69tienda.thundermc.es'
+  - '&#F8EF69tienda.thundermc.es'
+  - '&#F8EF69tienda.thundermc.es'
+  - '&#F8EF69tienda.thundermc.es'
+  - '&#F8EF69tienda.thundermc.es'
+  - '&#F8EF69tienda.thundermc.es'
+  - '&#F899ECUsa comando /redes'  #CAMBIO 11
+  - '&#F899ECUsa comando /redes'
+  - '&#F899ECUsa comando /redes'
+  - '&#F899ECUsa comando /redes'
+  - '&#F899ECUsa comando /redes'
+  - '&#F899ECUsa comando /redes'
+  - '&#F899ECUsa comando /redes'
+  - '&#F899ECUsa comando /redes'
+  - '&#F899ECUsa comando /redes'
+  - '&#F899ECUsa comando /redes'
+  - '&#F899ECUsa comando /redes'
+  
+linksinfo:
+  change-interval: 1200
+  texts:
+  - 'Únete a la pandilla'
+  - 'Únete a la pandilla'
+  - 'Únete a la pandilla'
+  - 'Únete a la pandilla'
+  - 'Únete a la pandilla'
+  - 'Únete a la pandilla'
+  - 'Únete a la pandilla'
+  - 'Únete a la pandilla'
+  - 'Únete a la pandilla'
+  - 'Únete a la pandilla'
+  - 'Únete a la pandilla'
+  - '&fRango por solo 4.99$'  #CAMBIO 11
+  - '&fRango por solo 4.99$'
+  - '&fRango por solo 4.99$'
+  - '&fRango por solo 4.99$'
+  - '&fRango por solo 4.99$'
+  - '&fRango por solo 4.99$'
+  - '&fRango por solo 4.99$'
+  - '&fRango por solo 4.99$'
+  - '&fRango por solo 4.99$'
+  - '&fRango por solo 4.99$'
+  - '&fRango por solo 4.99$'
+  - '&f¡Muy Interesante!'  #CAMBIO 11
+  - '&f¡Muy Interesante!'
+  - '&f¡Muy Interesante!'
+  - '&f¡Muy Interesante!'
+  - '&f¡Muy Interesante!'
+  - '&f¡Muy Interesante!'
+  - '&f¡Muy Interesante!'
+  - '&f¡Muy Interesante!'
+  - '&f¡Muy Interesante!'
+  - '&f¡Muy Interesante!'
+  - '&f¡Muy Interesante!'
+  
+slogan:
+  change-interval: 50
+  texts:
+  - "&#FFFFFFO&#FFFFFBl&#FFFEF8d &#FFFEF4r&#FFFDF0o&#FFFDECo&#FEFCE9t&#FEFCE5s&#FEFBE1, &#FEFBDDn&#FEFADAe&#FEFAD6w &#FEF9D2h&#FEF9CFe&#FEF8CBi&#FEF8C7g&#FEF7C3h&#FDF7C0t&#FDF6BCs&#FDF6B8."
+  - "&#FFFFFBO&#FFFFFFl&#FFFFFBd &#FFFEF8r&#FFFEF4o&#FFFDF0o&#FFFDECt&#FEFCE9s&#FEFCE5, &#FEFBE1n&#FEFBDDe&#FEFADAw &#FEFAD6h&#FEF9D2e&#FEF9CFi&#FEF8CBg&#FEF8C7h&#FEF7C3t&#FDF7C0s&#FDF6BC."
+  - "&#FFFEF8O&#FFFFFBl&#FFFFFFd &#FFFFFBr&#FFFEF8o&#FFFEF4o&#FFFDF0t&#FFFDECs&#FEFCE9, &#FEFCE5n&#FEFBE1e&#FEFBDDw &#FEFADAh&#FEFAD6e&#FEF9D2i&#FEF9CFg&#FEF8CBh&#FEF8C7t&#FEF7C3s&#FDF7C0."
+  - "&#FFFEF4O&#FFFEF8l&#FFFFFBd &#FFFFFFr&#FFFFFBo&#FFFEF8o&#FFFEF4t&#FFFDF0s&#FFFDEC, &#FEFCE9n&#FEFCE5e&#FEFBE1w &#FEFBDDh&#FEFADAe&#FEFAD6i&#FEF9D2g&#FEF9CFh&#FEF8CBt&#FEF8C7s&#FEF7C3."
+  - "&#FFFDF0O&#FFFEF4l&#FFFEF8d &#FFFFFBr&#FFFFFFo&#FFFFFBo&#FFFEF8t&#FFFEF4s&#FFFDF0, &#FFFDECn&#FEFCE9e&#FEFCE5w &#FEFBE1h&#FEFBDDe&#FEFADAi&#FEFAD6g&#FEF9D2h&#FEF9CFt&#FEF8CBs&#FEF8C7."
+  - "&#FFFDECO&#FFFDF0l&#FFFEF4d &#FFFEF8r&#FFFFFBo&#FFFFFFo&#FFFFFBt&#FFFEF8s&#FFFEF4, &#FFFDF0n&#FFFDECe&#FEFCE9w &#FEFCE5h&#FEFBE1e&#FEFBDDi&#FEFADAg&#FEFAD6h&#FEF9D2t&#FEF9CFs&#FEF8CB."
+  - "&#FEFCE9O&#FFFDECl&#FFFDF0d &#FFFEF4r&#FFFEF8o&#FFFFFBo&#FFFFFFt&#FFFFFBs&#FFFEF8, &#FFFEF4n&#FFFDF0e&#FFFDECw &#FEFCE9h&#FEFCE5e&#FEFBE1i&#FEFBDDg&#FEFADAh&#FEFAD6t&#FEF9D2s&#FEF9CF."
+  - "&#FEFCE5O&#FEFCE9l&#FFFDECd &#FFFDF0r&#FFFEF4o&#FFFEF8o&#FFFFFBt&#FFFFFFs&#FFFFFB, &#FFFEF8n&#FFFEF4e&#FFFDF0w &#FFFDECh&#FEFCE9e&#FEFCE5i&#FEFBE1g&#FEFBDDh&#FEFADAt&#FEFAD6s&#FEF9D2."
+  - "&#FEFBE1O&#FEFCE5l&#FEFCE9d &#FFFDECr&#FFFDF0o&#FFFEF4o&#FFFEF8t&#FFFFFBs&#FFFFFF, &#FFFFFBn&#FFFEF8e&#FFFEF4w &#FFFDF0h&#FFFDECe&#FEFCE9i&#FEFCE5g&#FEFBE1h&#FEFBDDt&#FEFADAs&#FEFAD6."
+  - "&#FEFBDDO&#FEFBE1l&#FEFCE5d &#FEFCE9r&#FFFDECo&#FFFDF0o&#FFFEF4t&#FFFEF8s&#FFFFFB, &#FFFFFFn&#FFFFFBe&#FFFEF8w &#FFFEF4h&#FFFDF0e&#FFFDECi&#FEFCE9g&#FEFCE5h&#FEFBE1t&#FEFBDDs&#FEFADA."
+  - "&#FEFADAO&#FEFBDDl&#FEFBE1d &#FEFCE5r&#FEFCE9o&#FFFDECo&#FFFDF0t&#FFFEF4s&#FFFEF8, &#FFFFFBn&#FFFFFFe&#FFFFFBw &#FFFEF8h&#FFFEF4e&#FFFDF0i&#FFFDECg&#FEFCE9h&#FEFCE5t&#FEFBE1s&#FEFBDD."
+  - "&#FEFAD6O&#FEFADAl&#FEFBDDd &#FEFBE1r&#FEFCE5o&#FEFCE9o&#FFFDECt&#FFFDF0s&#FFFEF4, &#FFFEF8n&#FFFFFBe&#FFFFFFw &#FFFFFBh&#FFFEF8e&#FFFEF4i&#FFFDF0g&#FFFDECh&#FEFCE9t&#FEFCE5s&#FEFBE1."
+  - "&#FEF9D2O&#FEFAD6l&#FEFADAd &#FEFBDDr&#FEFBE1o&#FEFCE5o&#FEFCE9t&#FFFDECs&#FFFDF0, &#FFFEF4n&#FFFEF8e&#FFFFFBw &#FFFFFFh&#FFFFFBe&#FFFEF8i&#FFFEF4g&#FFFDF0h&#FFFDECt&#FEFCE9s&#FEFCE5."
+  - "&#FEF9CFO&#FEF9D2l&#FEFAD6d &#FEFADAr&#FEFBDDo&#FEFBE1o&#FEFCE5t&#FEFCE9s&#FFFDEC, &#FFFDF0n&#FFFEF4e&#FFFEF8w &#FFFFFBh&#FFFFFFe&#FFFFFBi&#FFFEF8g&#FFFEF4h&#FFFDF0t&#FFFDECs&#FEFCE9."
+  - "&#FEF8CBO&#FEF9CFl&#FEF9D2d &#FEFAD6r&#FEFADAo&#FEFBDDo&#FEFBE1t&#FEFCE5s&#FEFCE9, &#FFFDECn&#FFFDF0e&#FFFEF4w &#FFFEF8h&#FFFFFBe&#FFFFFFi&#FFFFFBg&#FFFEF8h&#FFFEF4t&#FFFDF0s&#FFFDEC."
+  - "&#FEF8C7O&#FEF8CBl&#FEF9CFd &#FEF9D2r&#FEFAD6o&#FEFADAo&#FEFBDDt&#FEFBE1s&#FEFCE5, &#FEFCE9n&#FFFDECe&#FFFDF0w &#FFFEF4h&#FFFEF8e&#FFFFFBi&#FFFFFFg&#FFFFFBh&#FFFEF8t&#FFFEF4s&#FFFDF0."
+  - "&#FEF7C3O&#FEF8C7l&#FEF8CBd &#FEF9CFr&#FEF9D2o&#FEFAD6o&#FEFADAt&#FEFBDDs&#FEFBE1, &#FEFCE5n&#FEFCE9e&#FFFDECw &#FFFDF0h&#FFFEF4e&#FFFEF8i&#FFFFFBg&#FFFFFFh&#FFFFFBt&#FFFEF8s&#FFFEF4."
+  - "&#FDF7C0O&#FEF7C3l&#FEF8C7d &#FEF8CBr&#FEF9CFo&#FEF9D2o&#FEFAD6t&#FEFADAs&#FEFBDD, &#FEFBE1n&#FEFCE5e&#FEFCE9w &#FFFDECh&#FFFDF0e&#FFFEF4i&#FFFEF8g&#FFFFFBh&#FFFFFFt&#FFFFFBs&#FFFEF8."
+  - "&#FDF6BCO&#FDF7C0l&#FEF7C3d &#FEF8C7r&#FEF8CBo&#FEF9CFo&#FEF9D2t&#FEFAD6s&#FEFADA, &#FEFBDDn&#FEFBE1e&#FEFCE5w &#FEFCE9h&#FFFDECe&#FFFDF0i&#FFFEF4g&#FFFEF8h&#FFFFFBt&#FFFFFFs&#FFFFFB."
+  - "&#FDF6B8O&#FDF6BCl&#FDF7C0d &#FEF7C3r&#FEF8C7o&#FEF8CBo&#FEF9CFt&#FEF9D2s&#FEFAD6, &#FEFADAn&#FEFBDDe&#FEFBE1w &#FEFCE5h&#FEFCE9e&#FFFDECi&#FFFDF0g&#FFFEF4h&#FFFEF8t&#FFFFFBs&#FFFFFF."
+  - "&#FDF5B4O&#FDF6B8l&#FDF6BCd &#FDF7C0r&#FEF7C3o&#FEF8C7o&#FEF8CBt&#FEF9CFs&#FEF9D2, &#FEFAD6n&#FEFADAe&#FEFBDDw &#FEFBE1h&#FEFCE5e&#FEFCE9i&#FFFDECg&#FFFDF0h&#FFFEF4t&#FFFEF8s&#FFFFFB."
+  - "&#FDF5B1O&#FDF5B4l&#FDF6B8d &#FDF6BCr&#FDF7C0o&#FEF7C3o&#FEF8C7t&#FEF8CBs&#FEF9CF, &#FEF9D2n&#FEFAD6e&#FEFADAw &#FEFBDDh&#FEFBE1e&#FEFCE5i&#FEFCE9g&#FFFDECh&#FFFDF0t&#FFFEF4s&#FFFEF8."
+  - "&#FDF4ADO&#FDF5B1l&#FDF5B4d &#FDF6B8r&#FDF6BCo&#FDF7C0o&#FEF7C3t&#FEF8C7s&#FEF8CB, &#FEF9CFn&#FEF9D2e&#FEFAD6w &#FEFADAh&#FEFBDDe&#FEFBE1i&#FEFCE5g&#FEFCE9h&#FFFDECt&#FFFDF0s&#FFFEF4."
+  - "&#FDF5B1O&#FDF4ADl&#FDF5B1d &#FDF5B4r&#FDF6B8o&#FDF6BCo&#FDF7C0t&#FEF7C3s&#FEF8C7, &#FEF8CBn&#FEF9CFe&#FEF9D2w &#FEFAD6h&#FEFADAe&#FEFBDDi&#FEFBE1g&#FEFCE5h&#FEFCE9t&#FFFDECs&#FFFDF0."
+  - "&#FDF5B4O&#FDF5B1l&#FDF4ADd &#FDF5B1r&#FDF5B4o&#FDF6B8o&#FDF6BCt&#FDF7C0s&#FEF7C3, &#FEF8C7n&#FEF8CBe&#FEF9CFw &#FEF9D2h&#FEFAD6e&#FEFADAi&#FEFBDDg&#FEFBE1h&#FEFCE5t&#FEFCE9s&#FFFDEC."
+  - "&#FDF6B8O&#FDF5B4l&#FDF5B1d &#FDF4ADr&#FDF5B1o&#FDF5B4o&#FDF6B8t&#FDF6BCs&#FDF7C0, &#FEF7C3n&#FEF8C7e&#FEF8CBw &#FEF9CFh&#FEF9D2e&#FEFAD6i&#FEFADAg&#FEFBDDh&#FEFBE1t&#FEFCE5s&#FEFCE9."
+  - "&#FDF6BCO&#FDF6B8l&#FDF5B4d &#FDF5B1r&#FDF4ADo&#FDF5B1o&#FDF5B4t&#FDF6B8s&#FDF6BC, &#FDF7C0n&#FEF7C3e&#FEF8C7w &#FEF8CBh&#FEF9CFe&#FEF9D2i&#FEFAD6g&#FEFADAh&#FEFBDDt&#FEFBE1s&#FEFCE5."
+  - "&#FDF7C0O&#FDF6BCl&#FDF6B8d &#FDF5B4r&#FDF5B1o&#FDF4ADo&#FDF5B1t&#FDF5B4s&#FDF6B8, &#FDF6BCn&#FDF7C0e&#FEF7C3w &#FEF8C7h&#FEF8CBe&#FEF9CFi&#FEF9D2g&#FEFAD6h&#FEFADAt&#FEFBDDs&#FEFBE1."
+  - "&#FEF7C3O&#FDF7C0l&#FDF6BCd &#FDF6B8r&#FDF5B4o&#FDF5B1o&#FDF4ADt&#FDF5B1s&#FDF5B4, &#FDF6B8n&#FDF6BCe&#FDF7C0w &#FEF7C3h&#FEF8C7e&#FEF8CBi&#FEF9CFg&#FEF9D2h&#FEFAD6t&#FEFADAs&#FEFBDD."
+  - "&#FEF8C7O&#FEF7C3l&#FDF7C0d &#FDF6BCr&#FDF6B8o&#FDF5B4o&#FDF5B1t&#FDF4ADs&#FDF5B1, &#FDF5B4n&#FDF6B8e&#FDF6BCw &#FDF7C0h&#FEF7C3e&#FEF8C7i&#FEF8CBg&#FEF9CFh&#FEF9D2t&#FEFAD6s&#FEFADA."
+  - "&#FEF8CBO&#FEF8C7l&#FEF7C3d &#FDF7C0r&#FDF6BCo&#FDF6B8o&#FDF5B4t&#FDF5B1s&#FDF4AD, &#FDF5B1n&#FDF5B4e&#FDF6B8w &#FDF6BCh&#FDF7C0e&#FEF7C3i&#FEF8C7g&#FEF8CBh&#FEF9CFt&#FEF9D2s&#FEFAD6."
+  - "&#FEF9CFO&#FEF8CBl&#FEF8C7d &#FEF7C3r&#FDF7C0o&#FDF6BCo&#FDF6B8t&#FDF5B4s&#FDF5B1, &#FDF4ADn&#FDF5B1e&#FDF5B4w &#FDF6B8h&#FDF6BCe&#FDF7C0i&#FEF7C3g&#FEF8C7h&#FEF8CBt&#FEF9CFs&#FEF9D2."
+  - "&#FEF9D2O&#FEF9CFl&#FEF8CBd &#FEF8C7r&#FEF7C3o&#FDF7C0o&#FDF6BCt&#FDF6B8s&#FDF5B4, &#FDF5B1n&#FDF4ADe&#FDF5B1w &#FDF5B4h&#FDF6B8e&#FDF6BCi&#FDF7C0g&#FEF7C3h&#FEF8C7t&#FEF8CBs&#FEF9CF."
+  - "&#FEFAD6O&#FEF9D2l&#FEF9CFd &#FEF8CBr&#FEF8C7o&#FEF7C3o&#FDF7C0t&#FDF6BCs&#FDF6B8, &#FDF5B4n&#FDF5B1e&#FDF4ADw &#FDF5B1h&#FDF5B4e&#FDF6B8i&#FDF6BCg&#FDF7C0h&#FEF7C3t&#FEF8C7s&#FEF8CB."
+  - "&#FEFADAO&#FEFAD6l&#FEF9D2d &#FEF9CFr&#FEF8CBo&#FEF8C7o&#FEF7C3t&#FDF7C0s&#FDF6BC, &#FDF6B8n&#FDF5B4e&#FDF5B1w &#FDF4ADh&#FDF5B1e&#FDF5B4i&#FDF6B8g&#FDF6BCh&#FDF7C0t&#FEF7C3s&#FEF8C7."
+  - "&#FEFBDDO&#FEFADAl&#FEFAD6d &#FEF9D2r&#FEF9CFo&#FEF8CBo&#FEF8C7t&#FEF7C3s&#FDF7C0, &#FDF6BCn&#FDF6B8e&#FDF5B4w &#FDF5B1h&#FDF4ADe&#FDF5B1i&#FDF5B4g&#FDF6B8h&#FDF6BCt&#FDF7C0s&#FEF7C3."
+  - "&#FEFBE1O&#FEFBDDl&#FEFADAd &#FEFAD6r&#FEF9D2o&#FEF9CFo&#FEF8CBt&#FEF8C7s&#FEF7C3, &#FDF7C0n&#FDF6BCe&#FDF6B8w &#FDF5B4h&#FDF5B1e&#FDF4ADi&#FDF5B1g&#FDF5B4h&#FDF6B8t&#FDF6BCs&#FDF7C0."
+  - "&#FEFCE5O&#FEFBE1l&#FEFBDDd &#FEFADAr&#FEFAD6o&#FEF9D2o&#FEF9CFt&#FEF8CBs&#FEF8C7, &#FEF7C3n&#FDF7C0e&#FDF6BCw &#FDF6B8h&#FDF5B4e&#FDF5B1i&#FDF4ADg&#FDF5B1h&#FDF5B4t&#FDF6B8s&#FDF6BC."
+  - "&#FEFCE9O&#FEFCE5l&#FEFBE1d &#FEFBDDr&#FEFADAo&#FEFAD6o&#FEF9D2t&#FEF9CFs&#FEF8CB, &#FEF8C7n&#FEF7C3e&#FDF7C0w &#FDF6BCh&#FDF6B8e&#FDF5B4i&#FDF5B1g&#FDF4ADh&#FDF5B1t&#FDF5B4s&#FDF6B8."
+  - "&#FFFDECO&#FEFCE9l&#FEFCE5d &#FEFBE1r&#FEFBDDo&#FEFADAo&#FEFAD6t&#FEF9D2s&#FEF9CF, &#FEF8CBn&#FEF8C7e&#FEF7C3w &#FDF7C0h&#FDF6BCe&#FDF6B8i&#FDF5B4g&#FDF5B1h&#FDF4ADt&#FDF5B1s&#FDF5B4."
+  - "&#FFFDF0O&#FFFDECl&#FEFCE9d &#FEFCE5r&#FEFBE1o&#FEFBDDo&#FEFADAt&#FEFAD6s&#FEF9D2, &#FEF9CFn&#FEF8CBe&#FEF8C7w &#FEF7C3h&#FDF7C0e&#FDF6BCi&#FDF6B8g&#FDF5B4h&#FDF5B1t&#FDF4ADs&#FDF5B1."
+  - "&#FFFEF4O&#FFFDF0l&#FFFDECd &#FEFCE9r&#FEFCE5o&#FEFBE1o&#FEFBDDt&#FEFADAs&#FEFAD6, &#FEF9D2n&#FEF9CFe&#FEF8CBw &#FEF8C7h&#FEF7C3e&#FDF7C0i&#FDF6BCg&#FDF6B8h&#FDF5B4t&#FDF5B1s&#FDF4AD."
+  - "&#FFFEF8O&#FFFEF4l&#FFFDF0d &#FFFDECr&#FEFCE9o&#FEFCE5o&#FEFBE1t&#FEFBDDs&#FEFADA, &#FEFAD6n&#FEF9D2e&#FEF9CFw &#FEF8CBh&#FEF8C7e&#FEF7C3i&#FDF7C0g&#FDF6BCh&#FDF6B8t&#FDF5B4s&#FDF5B1."
+  - "&#FFFFFBO&#FFFEF8l&#FFFEF4d &#FFFDF0r&#FFFDECo&#FEFCE9o&#FEFCE5t&#FEFBE1s&#FEFBDD, &#FEFADAn&#FEFAD6e&#FEF9D2w &#FEF9CFh&#FEF8CBe&#FEF8C7i&#FEF7C3g&#FDF7C0h&#FDF6BCt&#FDF6B8s&#FDF5B4."
+  
+
+
+solcalor:
+  change-interval: 1200
+  texts:
+  - '#FFD700☀ &lVainilla #FFD700☀'
+  - '#FFD700☀ &lVainilla #FFD700☀'
+  - '#FF6F01☀ &lVainilla #FF6F01☀'
+  - '#FFD700☀ &lVainilla #FFD700☀'
+  - '#FF6F01☀ &lVainilla #FF6F01☀'
+  - '#FFD700☀ &lVainilla #FFD700☀'
+  - '#FFD700☀ &lVainilla #FFD700☀'
+  - '#FF6F01☀ &lVainilla #FF6F01☀'
+  - '#FFD700☀ &lVainilla #FFD700☀'
+  - '#FFD700☀ &lVainilla #FFD700☀'
+  - '#FFD700☀ &lVainilla #FFD700☀'  
+  
+thundermc:
+  change-interval: 100
+  texts:
+  - "&#FCFF00&lTHUNDERMC"
+  - "&#FDF500&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEE100&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEE100&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC" ### COLOR RICO
+  - "&#FDF500&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"  
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"  
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"  
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"  
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"  
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"
+  - "&#FEEB00&lTHUNDERMC"  
+
+name:
+  change-interval: 100
+  texts:
+  - "&#FCFF00%player_name%"
+  - "&#FDF500%player_name%"
+  - "&#FEEB00%player_name%"
+  - "&#FEE100%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FEE100%player_name%"
+  - "&#FEEB00%player_name%"
+  - "&#FDF500%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"  
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"  
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"  
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"  
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"  
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%"
+  - "&#FFD700%player_name%" 
+  
+racha:
+  change-interval: 200
+  texts:
+  - "&#B301FF🔥"
+  - "&#BE01FF🔥"
+  - "&#C801FF🔥"
+  - "&#E401F2🔥"
+  - "&#FF01E4🔥"
+  - "&#E401F2🔥"
+  - "&#C801FF🔥"
+  - "&#BE01FF🔥"
+  - "&#B301FF🔥"
+  - "&#A901FF🔥"
+
+
+ipthunder:
+  change-interval: 500
+  texts:
+  - "&fthundermc.es"
+  - "&et&fhundermc.es"
+  - "&ft&eh&fundermc.es"
+  - "&fth&eu&fndermc.es"
+  - "&fthu&en&fdermc.es"
+  - "&fthun&ed&fermc.es"
+  - "&fthund&ee&frmc.es"
+  - "&fthunde&er&fmc.es"
+  - "&fthunder&em&fc.es"
+  - "&fthunderm&ec&f.es"
+  - "&fthundermc&e.&fes"
+  - "&fthundermc.&ee&fs"
+  - "&fthundermc.e&es"
+  - "&fthundermc.es"
+  - "&fthundermc.es"
+  - "&fthundermc.es"
+  - "&f¡Juega ahora!"
+  - "&f¡Juega ahora!"
+  - "&f¡Juega ahora!"
+  - "&f¡Juega ahora!"
+  - "&f¡Juega ahora!"
+  - "&f¡Juega ahora!"
+  - "&f¡Juega ahora!"
+  - "&f¡Juega ahora!"
+  - "&f¡Juega ahora!"
+  - "&f¡Juega ahora!"
+  - "&f¡Juega ahora!"

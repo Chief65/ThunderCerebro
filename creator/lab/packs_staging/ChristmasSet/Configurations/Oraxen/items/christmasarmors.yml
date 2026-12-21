@@ -1,0 +1,120 @@
+christmas_helmet:
+  itemname: <gradient:#89E59D:#37C6BA>christmas Helmet
+  material: PAPER
+  Components:
+    max_stack_size: 1
+    durability:
+      value: 437
+      damage_entity_hit: true
+    equippable:
+      slot: HEAD
+      model: oraxen:christmas
+  AttributeModifiers:
+  - attribute: MAX_HEALTH
+    amount: 2
+    operation: 0
+    slot: HEAD
+  - attribute: ARMOR
+    amount: 3
+    operation: 0
+    slot: HEAD
+  - attribute: ARMOR_TOUGHNESS
+    amount: 2
+    operation: 0
+    slot: HEAD
+  Pack:
+    generate_model: true
+    parent_model: item/generated
+    textures:
+    - christmasarmors/armors/christmas_helmet
+
+christmas_chestplate:
+  itemname: <gradient:#89E59D:#37C6BA>christmas Chestplate
+  material: PAPER
+  Components:
+    max_stack_size: 1
+    durability:
+      value: 635
+      damage_entity_hit: true
+    equippable:
+      slot: CHEST
+      model: oraxen:christmas
+  AttributeModifiers:
+  - attribute: MAX_HEALTH
+    amount: 3
+    operation: 0
+    slot: CHEST
+  - attribute: ARMOR
+    amount: 8
+    operation: 0
+    slot: CHEST
+  - attribute: ARMOR_TOUGHNESS
+    amount: 2
+    operation: 0
+    slot: CHEST
+  Pack:
+    generate_model: true
+    parent_model: item/generated
+    textures:
+    - christmasarmors/armors/christmas_chestplate
+
+christmas_leggings:
+  itemname: <gradient:#89E59D:#37C6BA>christmas Leggings
+  material: PAPER
+  Components:
+    max_stack_size: 1
+    durability:
+      value: 595
+      damage_entity_hit: true
+    equippable:
+      slot: LEGS
+      model: oraxen:christmas
+  AttributeModifiers:
+  - attribute: MAX_HEALTH
+    amount: 3
+    operation: 0
+    slot: LEGS
+  - attribute: ARMOR
+    amount: 6
+    operation: 0
+    slot: LEGS
+  - attribute: ARMOR_TOUGHNESS
+    amount: 2
+    operation: 0
+    slot: LEGS
+  Pack:
+    generate_model: true
+    parent_model: item/generated
+    textures:
+    - christmasarmors/armors/christmas_leggings
+
+christmas_boots:
+  itemname: <gradient:#89E59D:#37C6BA>christmas Boots
+  material: PAPER
+  Components:
+    max_stack_size: 1
+    durability:
+      value: 516
+      damage_entity_hit: true
+    equippable:
+      slot: FEET
+      model: oraxen:christmas
+  AttributeModifiers:
+  - attribute: MAX_HEALTH
+    amount: 2
+    operation: 0
+    slot: FEET
+  - attribute: ARMOR
+    amount: 3
+    operation: 0
+    slot: FEET
+  - attribute: ARMOR_TOUGHNESS
+    amount: 2
+    operation: 0
+    slot: FEET
+  Pack:
+    generate_model: true
+    parent_model: item/generated
+    textures:
+    - christmasarmors/armors/christmas_boots
+#3682086e2e7e3b77001e68d606dcf426

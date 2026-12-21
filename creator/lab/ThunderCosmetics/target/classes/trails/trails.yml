@@ -1,0 +1,114 @@
+# ==============================================================
+#                 THUNDERCOSMETICS - TRAILS (PARTICULAS DUST)
+#             ThunderStudios Network (MC 1.21.11)
+# ==============================================================
+
+trails:
+  blanco:
+    name: "Estela Blanca"
+    color: "#FFFFFF"
+    size: 0.85
+    quality: "SUPER"
+    permission: "thundercosmetics.trail.blanco"
+    description:
+      - "&7Particulas sutiles de polvo blanco"
+      - "&7al caminar, correr o planear."
+  amarillo:
+    name: "Estela Amarilla"
+    color: "#FFFF55"
+    size: 0.85
+    quality: "SUPER"
+    permission: "thundercosmetics.trail.amarillo"
+    description:
+      - "&7Chispas suaves de color amarillo"
+      - "&7que siguen tus pasos."
+  dorado:
+    name: "Estela Dorada"
+    color: "#FFAA00"
+    size: 0.90
+    quality: "RARA"
+    permission: "thundercosmetics.trail.dorado"
+    description:
+      - "&7Polvo dorado elegante que brota"
+      - "&7tras tu silueta al moverte."
+  rojo:
+    name: "Estela Roja"
+    color: "#FF5555"
+    size: 0.85
+    quality: "RARA"
+    permission: "thundercosmetics.trail.rojo"
+    description:
+      - "&7Pequeños destellos carmesi"
+      - "&7detras de cada zancada."
+  azul:
+    name: "Estela Azul"
+    color: "#5555FF"
+    size: 0.85
+    quality: "SUPER"
+    permission: "thundercosmetics.trail.azul"
+    description:
+      - "&7Trazo sutil en azul electrico"
+      - "&7al desplazarte por el mundo."
+  celeste:
+    name: "Estela Celeste"
+    color: "#55FFFF"
+    size: 0.85
+    quality: "RARA"
+    permission: "thundercosmetics.trail.celeste"
+    description:
+      - "&7Bruma ligera de tono diamante"
+      - "&7en tierra o en pleno vuelo."
+  cian:
+    name: "Estela Cian"
+    color: "#00AAAA"
+    size: 0.85
+    quality: "RARA"
+    permission: "thundercosmetics.trail.cian"
+    description:
+      - "&7Particulas turquesa discretas"
+      - "&7que acompañan tu movimiento."
+  verde:
+    name: "Estela Verde"
+    color: "#55FF55"
+    size: 0.85
+    quality: "SUPER"
+    permission: "thundercosmetics.trail.verde"
+    description:
+      - "&7Estela lima fresca y ligera"
+      - "&7visible al correr o volar."
+  verde_oscuro:
+    name: "Estela Bosque"
+    color: "#00AA00"
+    size: 0.85
+    quality: "SUPER"
+    permission: "thundercosmetics.trail.verde_oscuro"
+    description:
+      - "&7Polvo esmeralda sobrio que"
+      - "&7se disipa suavemente."
+  morado:
+    name: "Estela Morada"
+    color: "#AA00AA"
+    size: 0.90
+    quality: "EPICA"
+    permission: "thundercosmetics.trail.morado"
+    description:
+      - "&7Destellos amatista misticos"
+      - "&7al caminar o usar elytras."
+  rosa:
+    name: "Estela Rosa"
+    color: "#FF55FF"
+    size: 0.85
+    quality: "RARA"
+    permission: "thundercosmetics.trail.rosa"
+    description:
+      - "&7Particulas magenta suaves"
+      - "&7tras cada paso o salto."
+  gris_oscuro:
+    name: "Estela Ceniza"
+    color: "#555555"
+    size: 0.85
+    quality: "SUPER"
+    permission: "thundercosmetics.trail.gris_oscuro"
+    description:
+      - "&7Rastro discreto de ceniza"
+      - "&7grafito al desplazarte."

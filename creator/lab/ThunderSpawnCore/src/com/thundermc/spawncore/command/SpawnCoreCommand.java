@@ -209,7 +209,7 @@ public class SpawnCoreCommand implements CommandExecutor, TabCompleter {
             }
             case "escalaall", "scaleall" -> {
                 if (args.length < 2) {
-                    sender.sendMessage(SmallCapsUtil.legacy("&eUso: /tsc escalaall <0.5 - 15.0>"));
+                    sender.sendMessage(SmallCapsUtil.legacy("&eUso: /tsc escalaall <0.5 - 35.0>"));
                     return true;
                 }
                 float scale;
@@ -221,6 +221,21 @@ public class SpawnCoreCommand implements CommandExecutor, TabCompleter {
                 }
                 int n = mod.rescaleAll(scale);
                 sender.sendMessage(SmallCapsUtil.legacy(prefix + "&a✔ Escala de &e" + n + " &apuntos (y default) fijada en &f" + scale));
+            }
+            case "separacion", "gap", "lineaoffset" -> {
+                if (args.length < 2) {
+                    sender.sendMessage(SmallCapsUtil.legacy("&eUso: /tsc separacion <-0.50 a 0.0> &8(Actual: &f" + mod.getUnderlineYOffset() + "&8)"));
+                    return true;
+                }
+                float offset;
+                try {
+                    offset = Float.parseFloat(args[1]);
+                } catch (NumberFormatException e) {
+                    sender.sendMessage(SmallCapsUtil.legacy("&cValor inválido: &f" + args[1]));
+                    return true;
+                }
+                float applied = mod.setUnderlineYOffset(offset);
+                sender.sendMessage(SmallCapsUtil.legacy(prefix + "&a✔ Separación de la línea de color fijada en &f" + applied + " &aen todos los hologramas."));
             }
             case "estilo", "style" -> {
                 if (args.length < 2) {
@@ -314,8 +329,9 @@ public class SpawnCoreCommand implements CommandExecutor, TabCompleter {
         sender.sendMessage(SmallCapsUtil.legacy(" &e/tsc altura <id> <+/-n> &8- &fSube o baja el holograma"));
         sender.sendMessage(SmallCapsUtil.legacy(" &e/tsc renombrar <id> <nombre> &8- &fCambia el nombre en Small Caps"));
         sender.sendMessage(SmallCapsUtil.legacy(" &e/tsc color <id> [random|#HEX] &8- &fCambia el color del subrayado"));
-        sender.sendMessage(SmallCapsUtil.legacy(" &e/tsc escala <id> <valor> &8/ &eescalaall <valor> &8- &fAjusta tamaño (default 5.5)"));
-        sender.sendMessage(SmallCapsUtil.legacy(" &e/tsc altura <id> <+/-n> &8/ &ealturaall <+/-n> &8- &fSube o baja hologramas (default +12)"));
+        sender.sendMessage(SmallCapsUtil.legacy(" &e/tsc escala <id> <valor> &8/ &eescalaall <valor> &8- &fAjusta tamaño (default 24.0)"));
+        sender.sendMessage(SmallCapsUtil.legacy(" &e/tsc altura <id> <+/-n> &8/ &ealturaall <+/-n> &8- &fSube o baja hologramas (creación +3)"));
+        sender.sendMessage(SmallCapsUtil.legacy(" &e/tsc separacion <-0.50..0.0> &8- &fAcerca/aleja la línea de color respecto al texto"));
         sender.sendMessage(SmallCapsUtil.legacy(" &e/tsc estilo <fino|grueso|alto|pin> &8- &fCambia el grosor/pin de la línea"));
         sender.sendMessage(SmallCapsUtil.legacy(" &e/tsc ocultar|mostrar <id> &8/ &eocultarall|mostrarall &8- &fAlterna visibilidad"));
         sender.sendMessage(SmallCapsUtil.legacy(" &e/tsc borrar <id> &8/ &eborrarall confirmar &8- &fElimina punto y holograma"));
@@ -331,7 +347,7 @@ public class SpawnCoreCommand implements CommandExecutor, TabCompleter {
         if (args.length == 1) {
             String pref = args[0].toLowerCase(Locale.ROOT);
             for (String s : List.of("crear", "lista", "tp", "mover", "altura", "alturaall", "renombrar", "color",
-                    "escala", "escalaall", "estilo", "ocultar", "mostrar", "ocultarall", "mostrarall",
+                    "escala", "escalaall", "separacion", "estilo", "ocultar", "mostrar", "ocultarall", "mostrarall",
                     "borrar", "borrarall", "importar", "sync", "reload")) {
                 if (s.startsWith(pref)) out.add(s);
             }
@@ -343,7 +359,11 @@ public class SpawnCoreCommand implements CommandExecutor, TabCompleter {
                     if (s.startsWith(pref)) out.add(s);
                 }
             } else if (sub.equals("escalaall") || sub.equals("scaleall")) {
-                for (String s : List.of("3.5", "5.5", "7.0", "9.0")) {
+                for (String s : List.of("20.0", "24.0", "28.0", "32.0")) {
+                    if (s.startsWith(pref)) out.add(s);
+                }
+            } else if (sub.equals("separacion") || sub.equals("gap") || sub.equals("lineaoffset")) {
+                for (String s : List.of("-0.12", "-0.14", "-0.16", "-0.20")) {
                     if (s.startsWith(pref)) out.add(s);
                 }
             } else if (sub.equals("alturaall") || sub.equals("yall")) {

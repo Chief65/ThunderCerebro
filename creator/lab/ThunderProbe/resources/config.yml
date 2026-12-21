@@ -1,0 +1,129 @@
+# ==============================================================================
+# ThunderProbe v1.0.0 — Internal QA Stress-Testing & Telemetry Suite (Paper 1.21.11)
+# ==============================================================================
+# MODOS DE OPERACION:
+#   PASSIVE        -> Solo telemetria pasiva (Watchdog MSPT, Log4j Exceptions,
+#                     Event Conflicts, Permisos, SQLite + Reportes). Cero bots.
+#                     Seguro para auditoria pasiva en Survival previa autorizacion.
+#   ACTIVE_SANDBOX -> Habilita bots NMS ServerPlayer y escenarios de estres.
+#                     REQUIERE ademas el archivo fisico:
+#                     plugins/ThunderProbe/SANDBOX_UNLOCK.flag
+# ==============================================================================
+mode: PASSIVE
+
+# Seguridad y proteccion para entornos de baja RAM (ej. Pruebas 1.0 GB RAM)
+safety:
+  # Maximo de bots simultaneos permitidos
+  max-bots: 16
+  # Distancia de vision enviada por el cliente sintetico (2 chunks = minimo consumo RAM)
+  bot-view-distance: 2
+  # Radio maximo en bloques alrededor del ancla (mantiene todos los bots en chunks compartidos)
+  arena-radius-blocks: 20
+  # Si el Heap usado supera este %, se pausa el spawn y se reduce al 50% el ritmo de acciones
+  throttle-heap-percent: 88
+  # Si el Heap usado supera este % de forma sostenida (3 muestras), se desconectan todos los bots (Circuit Breaker)
+  critical-heap-percent: 94
+  # Si el MSPT promedio supera este umbral durante N muestras seguidas, se dispara el Circuit Breaker
+  max-mspt-abort: 145.0
+  max-mspt-consecutive-breaches: 5
+  # Eliminar archivos <uuid>.dat de bots al desconectar para no contaminar world/playerdata
+  cleanup-playerdata-on-despawn: true
+  # Prefijo de nombre para identificar y aislar bots en todos los plugins
+  bot-name-prefix: "TProbe_"
+
+# Watchdog del hilo principal (detecta freezes exactos y plugin culpable)
+watchdog:
+  enabled: true
+  # Capturar stacktrace del hilo principal si un tick tarda mas de X milisegundos
+  freeze-threshold-ms: 50
+  # Intervalo de muestreo del hilo daemon watchdog (ms)
+  poll-interval-ms: 10
+  # Cooldown minimo entre capturas del mismo freeze (ms)
+  capture-cooldown-ms: 250
+  # Intervalo de escritura de metricas tick_samples en SQLite (segundos)
+  sample-interval-seconds: 2
+
+# Interceptacion de consola (Log4j2)
+log-capture:
+  enabled: true
+  # Capturar tambien WARN que incluyan Throwable/Exception
+  capture-warn-exceptions: true
+
+# Deteccion de fugas (Baseline vs Peak vs Post-Cleanup)
+leak-detection:
+  # Segundos tras desconectar bots antes de medir la muestra POST_CLEANUP
+  post-cleanup-delay-seconds: 8
+  # Invocar System.gc() en modo ACTIVE_SANDBOX antes de medir POST_CLEANUP
+  hint-gc-in-sandbox: true
+  # Tolerancias para reportar alertas
+  max-heap-growth-mb: 48
+  max-chunk-growth: 12
+  max-entity-growth: 15
+  max-task-growth: 5
+
+# Auditoria de economia (Vault) e invariantes
+economy-audit:
+  enabled: true
+  # Balance maximo de salto inesperado en un bot sin transaccion esperada
+  suspicious-delta-threshold: 100000.0
+
+# Configuracion de escenarios de estres para bots
+scenarios:
+  # Frecuencia base de tick de IA de bots (en ticks de servidor; 4 = 5 veces/seg)
+  ai-tick-interval: 4
+  # Comandos seguros para escenario command_burst / full_rpg (sin barra inicial)
+  test-commands:
+    - "spawn"
+    - "bal"
+    - "balance"
+    - "homes"
+    - "cosmetics"
+    - "help"
+  # Comandos que abren inventarios/GUIs para probar DeluxeMenus / plugins custom y fugas de items
+  gui-commands:
+    - "homes"
+    - "cosmetics"
+    - "menu"
+  # Comandos a ejecutar en rafagas concurrentes (multiples bots en el mismo tick)
+  concurrency-commands:
+    - "bal"
+    - "homes"
+    - "cosmetics"
+  # Permitir que los bots envien mensajes de chat en escenarios RPG
+  enable-chat-stress: false
+  chat-messages:
+    - "[TProbe] Ping de prueba de chat y formato"
+    - "[TProbe] Test de placeholders y filtros"
+  # Permitir dano/combate contra mobs cercanos en arena (no ataca jugadores reales salvo que pvp sea true)
+  enable-pve-combat: true
+  enable-pvp-real-players: false
+  # Lista de palabras clave para detectar comandos potencialmente administrativos en auditoria de permisos
+  sensitive-command-keywords:
+    - "admin"
+    - "reload"
+    - "give"
+    - "eco"
+    - "economy"
+    - "set"
+    - "delete"
+    - "remove"
+    - "ban"
+    - "kick"
+    - "mute"
+    - "op"
+    - "debug"
+    - "crate"
+    - "npc"
+    - "holo"
+    - "mythic"
+    - "mm"
+    - "vanish"
+    - "gamemode"
+    - "gm"
+    - "tp"
+    - "tphere"
+    - "worldguard"
+    - "wg"
+    - "fawe"
+    - "we"
+    - "tprobe"

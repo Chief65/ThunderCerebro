@@ -1,0 +1,13 @@
+_NEZNAMY_:
+  tabprefix: '&6&lTAB&r &a'
+  tagprefix: '&6&lTAB&r &a'
+237d8b55-3f97-4749-aa60-e9fe97b45062:
+  tabsuffix: ' &b&lVerified'
+ELIANPROXD:
+  tabprefix: '&4&lDeveloper &r'
+Clap_ds3:
+  tabprefix: '&8[&4&lDEVELOPER&8] &r'
+  customtabname: '&4&lC&c&ll&f&la&c&lp&4&l_&c&ld&f&ls&c&l3'
+BlessedBullet:
+  tabprefix: '&8[&2&lMODERADOR&8] &a'
+  tagprefix: '&8[&2&lMODERADOR&8] &r'

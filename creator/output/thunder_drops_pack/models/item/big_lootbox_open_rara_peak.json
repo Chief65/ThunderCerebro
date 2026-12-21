@@ -1,0 +1,25 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "thunder_drops:item/lootbox_open_rara"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        0,
+        0,
+        3
+      ],
+      "translation": [
+        0,
+        2.0,
+        0
+      ],
+      "scale": [
+        3.7,
+        3.7,
+        0.5
+      ]
+    }
+  }
+}

@@ -20,6 +20,7 @@ public class PlayerDataManager {
     private final File file;
     private final Map<UUID, Set<String>> discovered = new ConcurrentHashMap<>();
     private final Set<UUID> introSeen = ConcurrentHashMap.newKeySet();
+    private final Set<UUID> tpUnlocked = ConcurrentHashMap.newKeySet();
     private final Map<UUID, PendingRestore> pendingRestores = new ConcurrentHashMap<>();
 
     public record PendingRestore(String worldName, double x, double y, double z, float yaw, float pitch, GameMode gameMode) {}
@@ -33,6 +34,7 @@ public class PlayerDataManager {
     public void load() {
         discovered.clear();
         introSeen.clear();
+        tpUnlocked.clear();
         pendingRestores.clear();
         if (!file.exists()) return;
 
@@ -52,6 +54,9 @@ public class PlayerDataManager {
 
                 if (pSec.getBoolean("intro-seen", false)) {
                     introSeen.add(uuid);
+                }
+                if (pSec.getBoolean("tp-unlocked", false)) {
+                    tpUnlocked.add(uuid);
                 }
 
                 ConfigurationSection rSec = pSec.getConfigurationSection("crash-restore");
@@ -79,6 +84,7 @@ public class PlayerDataManager {
         Set<UUID> all = new HashSet<>();
         all.addAll(discovered.keySet());
         all.addAll(introSeen);
+        all.addAll(tpUnlocked);
         all.addAll(pendingRestores.keySet());
 
         for (UUID uuid : all) {
@@ -89,6 +95,9 @@ public class PlayerDataManager {
             }
             if (introSeen.contains(uuid)) {
                 yml.set(base + "intro-seen", true);
+            }
+            if (tpUnlocked.contains(uuid)) {
+                yml.set(base + "tp-unlocked", true);
             }
             PendingRestore pr = pendingRestores.get(uuid);
             if (pr != null) {
@@ -130,6 +139,16 @@ public class PlayerDataManager {
 
     public void markIntroSeen(UUID uuid) {
         introSeen.add(uuid);
+    }
+
+    public boolean hasPurchasedTeleport(UUID uuid) {
+        return tpUnlocked.contains(uuid);
+    }
+
+    public void markPurchasedTeleport(UUID uuid) {
+        if (tpUnlocked.add(uuid)) {
+            Bukkit.getScheduler().runTaskAsynchronously(plugin, this::save);
+        }
     }
 
     public void setCrashRestore(Player p) {

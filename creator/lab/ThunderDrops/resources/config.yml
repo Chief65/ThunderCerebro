@@ -1,29 +1,40 @@
 # ==============================================================================
-# ThunderDrops v1.0.0 - Sistema Interactivo de Orbes (4 Toques + Pity + 3D)
+# ThunderDrops (Lootbox) v1.1.0 - Sistema Interactivo de Lootboxes (4 Toques + Pity)
 # ==============================================================================
 
 settings:
-  prefix: "&8[&#FEEB00&lDrops&8] &r"
+  prefix: "&8[&#FEEB00&lLootbox&8] &r"
+  notifications:
+    totem-on-receive: true
+    totem-on-mythic-divine-reveal: true
+    totem-cooldown-ms: 4000
+    batch-delay-ticks: 10
   # Pity garantizado (anti-frustración)
   pity:
     epic-threshold: 12     # Garantiza mínimo ÉPICA tras 12 aperturas sin Épica+
     mythic-threshold: 45   # Garantiza mínimo MÍTICA tras 45 aperturas sin Mítica+
-  # Probabilidades base del ThunderDrop Estándar (suman 100.0)
+  # Probabilidades base de la Lootbox Estándar (suman 100.0)
   rarity-chances:
     SUPER: 50.0
     RARA: 28.0
     EPICA: 15.0
     MITICA: 5.5
     DIVINA: 1.5
+  # Probabilidades de los 3 niveles de mejora de la Lootbox de Jefes (suman 100.0)
+  boss-tier-chances:
+    BOSS_1: 60.0
+    BOSS_2: 30.0
+    BOSS_3: 10.0
   # Comando externo para Zafiros (si PlayerPoints no está activo). Usa %player% y %amount%
   zafiros-command: "points give %player% %amount%"
   # Fallback en dinero por cada Zafiro si no existe plugin de puntos
   zafiro-money-fallback-rate: 150.0
   # Si ThunderLevels está activo, usar '/tl addxp %player% %amount%' para recompensas XP
   use-thunderlevels-xp: true
-  # Anuncio global cuando un jugador saca MÍTICA o DIVINA
+  # Anuncio global cuando un jugador saca MÍTICA, DIVINA o JEFES NIVEL III
   broadcast-mythic: true
   broadcast-divine: true
+  broadcast-boss-max: true
 
 # ==============================================================================
 # POOLS DE RECOMPENSAS POR CALIDAD CANÓNICA THUNDERMC
@@ -249,3 +260,143 @@ rewards:
       broadcast: true
       lore:
         - "&6✦ Salto colosal en el Camino de Niveles."
+
+  # ============================================================================
+  # POOLS DE LOOTBOX DE JEFES (3 NIVELES DE MEJORA)
+  # ============================================================================
+  BOSS_1:
+    boss1_money:
+      weight: 30
+      type: MONEY
+      name: "&#FF6A1ABotín del Guardián &8(&a+$12,000&8)"
+      icon: GOLD_BLOCK
+      money: 12000
+      lore:
+        - "&7Recompensa de Jefe · Nivel I."
+    boss1_zafiros:
+      weight: 26
+      type: ZAFIROS
+      name: "&#FF6A1AZafiros de Mazmorra &8(&b+35 Zafiros&8)"
+      icon: AMETHYST_CLUSTER
+      zafiros: 35
+      lore:
+        - "&7Cristales arrancados a un Guardián."
+    boss1_xp:
+      weight: 22
+      type: XP
+      name: "&#FF6A1AEco de Batalla &8(&b+1,500 XP&8)"
+      icon: EXPERIENCE_BOTTLE
+      xp: 1500
+      lore:
+        - "&7Experiencia de combate de jefes."
+    boss1_apples:
+      weight: 12
+      type: ITEM
+      name: "&#FF6A1AManzanas Doradas &8(x12)"
+      icon: GOLDEN_APPLE
+      item-material: GOLDEN_APPLE
+      item-amount: 12
+      lore:
+        - "&7Suministros de asalto contra jefes."
+    boss1_netherite:
+      weight: 10
+      type: ITEM
+      name: "&#FF6A1ALingote de Netherita &8(x1)"
+      icon: NETHERITE_INGOT
+      item-material: NETHERITE_INGOT
+      item-amount: 1
+      lore:
+        - "&7Metal forjado en arenas de jefes."
+
+  BOSS_2:
+    boss2_money:
+      weight: 28
+      type: MONEY
+      name: "&#E61C5DTesoro del Señor de Guerra &8(&a+$35,000&8)"
+      icon: EMERALD_BLOCK
+      money: 35000
+      lore:
+        - "&7Recompensa de Jefe · Nivel II."
+    boss2_zafiros:
+      weight: 28
+      type: ZAFIROS
+      name: "&#E61C5DAlijo Carmesí de Zafiros &8(&b+90 Zafiros&8)"
+      icon: AMETHYST_CLUSTER
+      zafiros: 90
+      lore:
+        - "&7Reserva de moneda premium de Jefe."
+    boss2_xp:
+      weight: 20
+      type: XP
+      name: "&#E61C5DEsencia del Coloso &8(&b+4,000 XP&8)"
+      icon: NETHER_STAR
+      xp: 4000
+      lore:
+        - "&7Impulso masivo en tu progresión."
+    boss2_egap:
+      weight: 14
+      type: ITEM
+      name: "&#E61C5DManzanas Doradas Encantadas &8(x2)"
+      icon: ENCHANTED_GOLDEN_APPLE
+      item-material: ENCHANTED_GOLDEN_APPLE
+      item-amount: 2
+      lore:
+        - "&7Artefacto de supervivencia de élite."
+    boss2_netherite:
+      weight: 10
+      type: ITEM
+      name: "&#E61C5DPack de Netherita &8(x3)"
+      icon: NETHERITE_INGOT
+      item-material: NETHERITE_INGOT
+      item-amount: 3
+      lore:
+        - "&7Lingotes refinados de Señor de Guerra."
+
+  BOSS_3:
+    boss3_zafiros:
+      weight: 34
+      type: ZAFIROS
+      name: "&#FFB800Corona de Zafiros del Soberano &8(&b+260 Zafiros&8)"
+      icon: NETHER_STAR
+      zafiros: 260
+      broadcast: true
+      lore:
+        - "&6✦ Premio Mayor de Lootbox de Jefes (Nivel III)."
+    boss3_money:
+      weight: 28
+      type: MONEY
+      name: "&#FFB800Tesoro del Soberano &8(&a+$120,000&8)"
+      icon: DIAMOND_BLOCK
+      money: 120000
+      broadcast: true
+      lore:
+        - "&6✦ Fortuna legendaria de la cámara de Jefes."
+    boss3_beacon:
+      weight: 18
+      type: ITEM
+      name: "&#FFB800Faro del Soberano &8(Beacon x1)"
+      icon: BEACON
+      item-material: BEACON
+      item-amount: 1
+      broadcast: true
+      lore:
+        - "&6✦ Reliquia suprema de victoria sobre Jefes."
+    boss3_egap:
+      weight: 10
+      type: ITEM
+      name: "&#FFB800Manzanas del Rey &8(Encantadas x4)"
+      icon: ENCHANTED_GOLDEN_APPLE
+      item-material: ENCHANTED_GOLDEN_APPLE
+      item-amount: 4
+      broadcast: true
+      lore:
+        - "&6✦ Reserva mítica de combate."
+    boss3_xp:
+      weight: 10
+      type: XP
+      name: "&#FFB800Alma del Soberano &8(&b+12,000 XP&8)"
+      icon: DRAGON_EGG
+      xp: 12000
+      broadcast: true
+      lore:
+        - "&6✦ Ascensión inmediata de poder."

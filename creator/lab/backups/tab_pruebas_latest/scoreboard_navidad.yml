@@ -1,0 +1,138 @@
+info:
+  namespace: thundermc_sb
+font_images:
+  sb_top_1:
+    path: font/sb_top_1
+    scale_ratio: 10
+    y_position: 8
+    symbol: "\uE951"
+  sb_bot_1:
+    path: font/sb_bot_1
+    scale_ratio: 10
+    y_position: 8
+    symbol: "\uE953"
+  ico_rank:
+    path: font/ico_rank
+    scale_ratio: 9
+    y_position: 8
+    symbol: "\uE955"
+  ico_zafiros:
+    path: font/ico_zafiros
+    scale_ratio: 9
+    y_position: 8
+    symbol: "\uE956"
+  ico_dinero:
+    path: font/ico_dinero
+    scale_ratio: 9
+    y_position: 8
+    symbol: "\uE957"
+  ico_almas:
+    path: font/ico_almas
+    scale_ratio: 9
+    y_position: 8
+    symbol: "\uE958"
+  ico_jugado:
+    path: font/ico_jugado
+    scale_ratio: 9
+    y_position: 8
+    symbol: "\uE959"
+  ico_kills:
+    path: font/ico_kills
+    scale_ratio: 9
+    y_position: 8
+    symbol: "\uE95A"
+  ico_muertes:
+    path: font/ico_muertes
+    scale_ratio: 9
+    y_position: 8
+    symbol: "\uE95B"
+  ico_team:
+    path: font/ico_team
+    scale_ratio: 9
+    y_position: 8
+    symbol: "\uE95C"
+  logo_thunder:
+    path: font/logo_thunder
+    scale_ratio: 15
+    y_position: 10
+    symbol: "\uE95D"
+  ico_ping:
+    path: font/ico_ping
+    scale_ratio: 9
+    y_position: 7
+    symbol: "\uE95E"
+  ico_online:
+    path: font/ico_online
+    scale_ratio: 9
+    y_position: 7
+    symbol: "\uE95F"
+  ico_ip:
+    path: font/ico_ip
+    scale_ratio: 9
+    y_position: 7
+    symbol: "\uE960"
+  ico_lvl_bronce:
+    path: font/ico_lvl_bronce
+    scale_ratio: 9
+    y_position: 8
+    symbol: "\uE961"
+  ico_lvl_plata:
+    path: font/ico_lvl_plata
+    scale_ratio: 9
+    y_position: 8
+    symbol: "\uE962"
+  ico_lvl_oro:
+    path: font/ico_lvl_oro
+    scale_ratio: 9
+    y_position: 8
+    symbol: "\uE963"
+  ico_lvl_diamante:
+    path: font/ico_lvl_diamante
+    scale_ratio: 9
+    y_position: 8
+    symbol: "\uE964"
+  ico_lvl_netherite:
+    path: font/ico_lvl_netherite
+    scale_ratio: 9
+    y_position: 8
+    symbol: "\uE965"
+  goldstar_1:
+    path: font/goldstar_1
+    scale_ratio: 24
+    y_position: 18
+    symbol: "\uE970"
+  goldstar_2:
+    path: font/goldstar_2
+    scale_ratio: 24
+    y_position: 18
+    symbol: "\uE971"
+  goldstar_3:
+    path: font/goldstar_3
+    scale_ratio: 24
+    y_position: 18
+    symbol: "\uE972"
+  goldstar_4:
+    path: font/goldstar_4
+    scale_ratio: 24
+    y_position: 18
+    symbol: "\uE973"
+  goldstar_5:
+    path: font/goldstar_5
+    scale_ratio: 24
+    y_position: 18
+    symbol: "\uE974"
+  goldstar_6:
+    path: font/goldstar_6
+    scale_ratio: 24
+    y_position: 18
+    symbol: "\uE975"
+  goldstar_7:
+    path: font/goldstar_7
+    scale_ratio: 24
+    y_position: 18
+    symbol: "\uE976"
+  goldstar_8:
+    path: font/goldstar_8
+    scale_ratio: 24
+    y_position: 18
+    symbol: "\uE977"

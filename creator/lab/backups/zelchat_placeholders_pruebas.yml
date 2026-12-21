@@ -1,0 +1,36 @@
+# ################################ #
+# #                              # #
+# #        Placeholders          # #
+# #       you can only use       # #
+# #         minimessage          # #
+# #                              # #
+# ################################ #
+#
+# Placeholders are strings replaced in chat
+# with their respective value
+# You can also use emojis or PAPI Placeholders
+#
+# Useful Links to customize like a pro
+# https://tehbrian.xyz/legacy-to-minimessage/
+# https://docs.advntr.dev/minimessage/format.html
+# https://fsymbols.com/generators/smallcaps/
+# https://utf8-icons.com/
+
+Enabled: true
+Placeholders:
+  <3: <red>❤</red>
+  '*star*': <yellow>★</yellow>
+  '[discord]': <#25c8fa><click:open_url:'https://discord.com/'><hover:show_text:'<red>https://discord.yourserver.com/'>https://discord.yourserver.com/</click></#25c8fa>
+  '*yep*': <green>✌</green>
+  :): <green>☺</green>
+  :(: <red>☹</red>
+  '*clock*': <blue>⌚</blue>
+Placeholders-with-permission:
+  balance:
+    prefix: '[bal]'
+    parser: <yellow>%player_name%'s Money %vault_eco_balance_formatted%</yellow>
+    permission: zelchat.placeholder.balance
+
+
+# Do no touch
+config-version: 1

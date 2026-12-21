@@ -1,0 +1,11 @@
+info:
+  namespace: cubees
+font_images:
+  cuboss_frosty-boss_bar:
+    permission: cubees
+    show_in_gui: true
+    path: "boss_bar/cuboss-frosty.png"
+    scale_ratio: 225
+    y_position: 15
+
+#5853e29e33ece58ec363fac394331be7

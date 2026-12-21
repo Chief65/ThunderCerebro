@@ -43,11 +43,14 @@ public class NightMarketManager {
         public final double weight;
         public final boolean exclusive;
         public final boolean megaExclusive;
+        public final String requiredServerItemId;
+        public final String requiredServerItemLabel;
 
         public MarketOffer(String id, String displayName, Material iconMaterial,
                            String serverItemId, String command, int giveAmount,
                            int priceEssences, double priceMoney, int priceSouls, int priceXp,
-                           int maxStock, double weight, boolean exclusive, boolean megaExclusive) {
+                           int maxStock, double weight, boolean exclusive, boolean megaExclusive,
+                           String requiredServerItemId, String requiredServerItemLabel) {
             this.id = id;
             this.displayName = displayName;
             this.iconMaterial = iconMaterial;
@@ -62,6 +65,8 @@ public class NightMarketManager {
             this.weight = Math.max(0.1, weight);
             this.exclusive = exclusive;
             this.megaExclusive = megaExclusive;
+            this.requiredServerItemId = requiredServerItemId != null ? requiredServerItemId : "";
+            this.requiredServerItemLabel = requiredServerItemLabel != null ? requiredServerItemLabel : "";
         }
     }
 
@@ -107,20 +112,25 @@ public class NightMarketManager {
 
             String serverItem = s.getString("serveritem-id", "");
             String command = s.getString("command", "");
-            int amount = s.getInt("amount", 1);
-            int priceEss = s.getInt("price-essences", 50);
-            double priceMoney = s.getDouble("price-money", 0.0);
-            int priceSouls = s.getInt("price-souls", 0);
-            int priceXp = s.getInt("price-xp", 0);
-            int stock = s.getInt("stock", 1);
-            double weight = s.getDouble("weight", 10.0);
+            int amount = Math.max(1, s.getInt("amount", 1));
+            int priceEss = Math.max(0, s.getInt("price-essences", 50));
+            double configuredMoney = s.getDouble("price-money", 0.0);
+            double priceMoney = Double.isFinite(configuredMoney) ? Math.max(0.0, configuredMoney) : 0.0;
+            int priceSouls = Math.max(0, s.getInt("price-souls", 0));
+            int priceXp = Math.max(0, s.getInt("price-xp", 0));
+            int stock = Math.max(1, s.getInt("stock", 1));
+            double configuredWeight = s.getDouble("weight", 10.0);
+            double weight = Double.isFinite(configuredWeight) ? Math.max(0.0, configuredWeight) : 0.0;
             boolean exclusive = s.getBoolean("exclusive", false);
             boolean megaExclusive = s.getBoolean("mega-exclusive", false);
+            String reqItem = s.getString("required-serveritem-id", "");
+            String reqItemLabel = s.getString("required-serveritem-name", reqItem);
 
             MarketOffer offer = new MarketOffer(
                     id, name, mat, serverItem, command, amount,
                     priceEss, priceMoney, priceSouls, priceXp,
-                    stock, weight, exclusive, megaExclusive
+                    stock, weight, exclusive, megaExclusive,
+                    reqItem, reqItemLabel
             );
             catalog.put(id, offer);
             catalogOrder.add(id);
@@ -136,7 +146,14 @@ public class NightMarketManager {
                 plugin.getLogger().warning("[NightMarket] No se pudo crear nightmarket.yml: " + e.getMessage());
             }
         }
-        stateYaml = YamlConfiguration.loadConfiguration(stateFile);
+        // No sustituir silenciosamente compras/rotacion si el YAML se corrompe.
+        YamlConfiguration loaded = new YamlConfiguration();
+        try {
+            loaded.load(stateFile);
+        } catch (IOException | org.bukkit.configuration.InvalidConfigurationException ex) {
+            throw new IllegalStateException("nightmarket.yml invalido: no se sobrescribiran los datos", ex);
+        }
+        stateYaml = loaded;
         cycleId = stateYaml.getLong("cycle-id", 1L);
         nextRotationMillis = stateYaml.getLong("next-rotation-millis", 0L);
         activeOfferIds.clear();
@@ -149,7 +166,19 @@ public class NightMarketManager {
         stateYaml.set("next-rotation-millis", nextRotationMillis);
         stateYaml.set("active-offers", activeOfferIds);
         try {
-            stateYaml.save(stateFile);
+            java.nio.file.Path target = stateFile.toPath();
+            java.nio.file.Path tmp = java.nio.file.Files.createTempFile(target.getParent(), ".nightmarket-", ".tmp");
+            try {
+                java.nio.file.Files.writeString(tmp, stateYaml.saveToString(), java.nio.charset.StandardCharsets.UTF_8);
+                try {
+                    java.nio.file.Files.move(tmp, target, java.nio.file.StandardCopyOption.REPLACE_EXISTING,
+                            java.nio.file.StandardCopyOption.ATOMIC_MOVE);
+                } catch (java.nio.file.AtomicMoveNotSupportedException ex) {
+                    java.nio.file.Files.move(tmp, target, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                }
+            } finally {
+                java.nio.file.Files.deleteIfExists(tmp);
+            }
         } catch (IOException e) {
             plugin.getLogger().warning("[NightMarket] Error guardando nightmarket.yml: " + e.getMessage());
         }
@@ -205,13 +234,73 @@ public class NightMarketManager {
 
         stateYaml.set("purchases", null);
         stateYaml.set("revealed", null);
+        stateYaml.set("player_offers", null);
+        stateYaml.set("rerolls", null);
+        saveState();
+    }
+
+    public int getPlayerRerollsUsed(UUID playerUuid) {
+        ensureValidCycle();
+        if (stateYaml == null) return 0;
+        return stateYaml.getInt("rerolls." + playerUuid, 0);
+    }
+
+    public double getNextRerollCost(UUID playerUuid) {
+        int used = Math.max(0, getPlayerRerollsUsed(playerUuid));
+        int shift = Math.min(used, 40);
+        return 10000.0 * (1L << shift);
+    }
+
+    public void rerollForPlayer(UUID playerUuid) {
+        ensureValidCycle();
+        List<MarketOffer> pool = new ArrayList<>();
+        for (String id : catalogOrder) {
+            pool.add(catalog.get(id));
+        }
+
+        ThreadLocalRandom rng = ThreadLocalRandom.current();
+        int targetCount = Math.min(5, pool.size());
+        List<String> chosenIds = new ArrayList<>(targetCount);
+
+        for (int i = 0; i < targetCount; i++) {
+            double totalWeight = 0.0;
+            for (MarketOffer o : pool) totalWeight += o.weight;
+            double pick = rng.nextDouble(0.0, Math.max(0.0001, totalWeight));
+            double acc = 0.0;
+            MarketOffer chosen = pool.get(0);
+            for (MarketOffer o : pool) {
+                acc += o.weight;
+                if (acc >= pick) {
+                    chosen = o;
+                    break;
+                }
+            }
+            chosenIds.add(chosen.id);
+            pool.remove(chosen);
+        }
+
+        stateYaml.set("player_offers." + playerUuid, chosenIds);
+        stateYaml.set("revealed." + playerUuid, null);
+        int used = stateYaml.getInt("rerolls." + playerUuid, 0);
+        stateYaml.set("rerolls." + playerUuid, used + 1);
         saveState();
     }
 
     public List<MarketOffer> getActiveOffers() {
+        return getActiveOffers(null);
+    }
+
+    public List<MarketOffer> getActiveOffers(UUID playerUuid) {
         ensureValidCycle();
+        List<String> ids = activeOfferIds;
+        if (playerUuid != null && stateYaml != null) {
+            List<String> custom = stateYaml.getStringList("player_offers." + playerUuid);
+            if (custom != null && !custom.isEmpty()) {
+                ids = custom;
+            }
+        }
         List<MarketOffer> out = new ArrayList<>();
-        for (String id : activeOfferIds) {
+        for (String id : ids) {
             MarketOffer o = catalog.get(id);
             if (o != null) out.add(o);
         }
@@ -284,6 +373,11 @@ public class NightMarketManager {
         int cur = getPurchasedCount(playerUuid, offerId);
         stateYaml.set("purchases." + playerUuid + "." + offerId, cur + 1);
         saveState();
+
+        Player p = Bukkit.getPlayer(playerUuid);
+        var st = plugin.getDatabase().getOrCreateStats(playerUuid, p != null ? p.getName() : null);
+        st.nightMarketBuys += 1;
+        plugin.getDatabase().savePlayerAsync(st);
     }
 
     public String getFormattedRemainingTime() {
@@ -388,7 +482,10 @@ public class NightMarketManager {
             return makePane(Material.GRAY_STAINED_GLASS_PANE, "&7🔒 Carta sin revelar");
         }
         int remainingStock = Math.max(0, offer.maxStock - getPurchasedCount(player.getUniqueId(), offer.id));
-        boolean canAfford = playerEssences >= getEffectiveEssences(offer, index)
+        boolean hasReqItem = offer.requiredServerItemId.isEmpty()
+                || plugin.getBridge().countServerItem(player, offer.requiredServerItemId) >= 1;
+        boolean canAfford = hasReqItem
+                && playerEssences >= getEffectiveEssences(offer, index)
                 && playerMoney >= getEffectiveMoney(offer, index)
                 && playerSouls >= getEffectiveSouls(offer, index)
                 && playerXp >= getEffectiveXp(offer, index);
@@ -426,7 +523,11 @@ public class NightMarketManager {
         boolean hasMoney = playerMoney >= effMoney;
         boolean hasSouls = playerSouls >= effSouls;
         boolean hasXp = playerXp >= effXp;
-        boolean canAfford = hasEss && hasMoney && hasSouls && hasXp;
+        int haveReqItem = offer.requiredServerItemId.isEmpty()
+                ? 1
+                : plugin.getBridge().countServerItem(player, offer.requiredServerItemId);
+        boolean hasReqItem = haveReqItem >= 1;
+        boolean canAfford = hasReqItem && hasEss && hasMoney && hasSouls && hasXp;
 
         ItemStack base = resolveBaseIcon(offer);
         ItemMeta meta = base.getItemMeta();
@@ -449,6 +550,10 @@ public class NightMarketManager {
             }
 
             lore.add(" &7ᴄᴏꜱᴛᴇ ᴅᴇ ᴄᴏᴍᴘʀᴀ");
+            if (!offer.requiredServerItemId.isEmpty()) {
+                lore.add("  " + (hasReqItem ? "&a✔" : "&c✘") + " &#FF6A00" + offer.requiredServerItemLabel
+                        + ": &f" + Math.min(1, haveReqItem) + "&7/&#FF6A001");
+            }
             lore.add("  " + (hasEss ? "&a✔" : "&c✘") + " &#FF6A00Esencias: &f" + playerEssences + "&7/&#FF6A00" + effEss);
             if (effMoney > 0) {
                 lore.add("  " + (hasMoney ? "&a✔" : "&c✘") + " &aDinero: &f$" + ColorUtil.formatMoney(playerMoney) + "&7/&a$" + ColorUtil.formatMoney(effMoney));

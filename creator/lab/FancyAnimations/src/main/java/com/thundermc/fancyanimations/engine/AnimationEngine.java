@@ -7,7 +7,6 @@ import com.thundermc.fancyanimations.model.NpcAnimationState;
 import com.thundermc.fancyanimations.network.PacketUtil;
 import de.oliver.fancynpcs.api.FancyNpcsPlugin;
 import de.oliver.fancynpcs.api.Npc;
-import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Sound;
@@ -149,30 +148,44 @@ public class AnimationEngine {
             return;
         }
 
-        // Obtener o registrar estado cinemático
+        // Obtener o registrar estado cinemático y sincronizar si el NPC fue movido/rotado en FancyNpcs
         NpcAnimationState state = states.computeIfAbsent(stateKey, k -> new NpcAnimationState(baseLocation));
+        Location cachedBase = state.getBaseLocation();
+        if (cachedBase == null
+                || !Objects.equals(cachedBase.getWorld(), baseLocation.getWorld())
+                || cachedBase.distanceSquared(baseLocation) > 0.0001
+                || Math.abs(cachedBase.getYaw() - baseLocation.getYaw()) > 0.05f
+                || Math.abs(cachedBase.getPitch() - baseLocation.getPitch()) > 0.05f) {
+            state.setBaseLocation(baseLocation);
+        }
         state.incrementTick();
 
         Location animLoc = state.getBaseLocation().clone();
         long t = state.getTick();
+        boolean isPrisoner = npcName != null && (npcName.equalsIgnoreCase("Dragonmil65")
+                || npcName.equalsIgnoreCase("dragon_prisionero"));
+        double ampMult = isPrisoner ? 2.4 : 1.0;
 
         // 1. Respiración (Breathing): Micro-oscilación vertical senoidal suave
         double dy = 0.0;
         if (profile.isBreathing()) {
-            dy = Math.sin(t * configManager.getBreathingSpeed()) * configManager.getBreathingAmplitude();
+            dy = Math.sin(t * configManager.getBreathingSpeed() * (isPrisoner ? 1.5 : 1.0))
+                    * configManager.getBreathingAmplitude() * (isPrisoner ? 1.8 : 1.0);
             animLoc.add(0, dy, 0);
         }
 
         // 2. Balanceo de Torso / Hombros (Swaying): Leve rotación horizontal de peso
         float dYaw = 0.0f;
         if (profile.isSwaying()) {
-            dYaw = (float) (Math.sin(t * configManager.getSwayingSpeed()) * configManager.getSwayingAmplitude());
+            dYaw = (float) (Math.sin(t * configManager.getSwayingSpeed() * (isPrisoner ? 1.6 : 1.0))
+                    * configManager.getSwayingAmplitude() * ampMult);
         }
 
         // 3. Ladeo de Cabeza (Head Tilt): Inclinación angular suave en eje de mirada
         float dPitch = 0.0f;
         if (profile.isHeadTilt()) {
-            float tilt = (float) (Math.cos(t * configManager.getHeadTiltSpeed() + state.getTiltPhase()) * configManager.getHeadTiltAmplitude());
+            float tilt = (float) (Math.cos(t * configManager.getHeadTiltSpeed() * (isPrisoner ? 1.5 : 1.0) + state.getTiltPhase())
+                    * configManager.getHeadTiltAmplitude() * ampMult);
             dPitch += tilt;
         }
 
@@ -182,11 +195,11 @@ public class AnimationEngine {
                 int progress = state.getNodProgress();
                 if (progress <= 20) {
                     double factor = Math.sin((progress / 20.0) * Math.PI);
-                    dPitch += (float) (factor * configManager.getNodAmplitude());
+                    dPitch += (float) (factor * configManager.getNodAmplitude() * ampMult);
                     state.incrementNodProgress();
                 } else {
                     state.setNodding(false);
-                    state.setNextNodTick(t + 80 + RANDOM.nextInt(150));
+                    state.setNextNodTick(t + (isPrisoner ? 35 + RANDOM.nextInt(55) : 80 + RANDOM.nextInt(150)));
                 }
             } else if (t >= state.getNextNodTick()) {
                 state.triggerNodNow();
@@ -196,13 +209,13 @@ public class AnimationEngine {
         // 5. Micro-rotación (Mirar a su entorno de forma independiente cuando nadie interactúa)
         if (profile.isMicroRotation()) {
             if (t >= state.getNextMicroRotationTick()) {
-                float maxAngle = (float) configManager.getMicroRotationMaxAngle();
+                float maxAngle = (float) (configManager.getMicroRotationMaxAngle() * (isPrisoner ? 1.8 : 1.0));
                 state.setTargetYawOffset((RANDOM.nextFloat() * 2.0f - 1.0f) * maxAngle);
-                state.setNextMicroRotationTick(t + 100 + RANDOM.nextInt(160));
+                state.setNextMicroRotationTick(t + (isPrisoner ? 40 + RANDOM.nextInt(60) : 100 + RANDOM.nextInt(160)));
             }
             float cur = state.getCurrentYawOffset();
             float tgt = state.getTargetYawOffset();
-            state.setCurrentYawOffset(cur + (tgt - cur) * 0.04f);
+            state.setCurrentYawOffset(cur + (tgt - cur) * (isPrisoner ? 0.09f : 0.04f));
         }
 
         // 6. Seguimiento de Mirada Custom (Turn-To-Player Desacoplado y Suave)
@@ -242,15 +255,20 @@ public class AnimationEngine {
         // 7. Gestos aleatorios (Random Arm Swings)
         if (profile.isRandomGestures() && t >= state.getNextGestureTick()) {
             PacketUtil.playArmSwing(npc, 0);
-            state.setNextGestureTick(t + 160 + RANDOM.nextInt(250));
+            state.setNextGestureTick(t + (isPrisoner ? 60 + RANDOM.nextInt(90) : 160 + RANDOM.nextInt(250)));
         }
 
-        // 8. Sonidos ambientales periódicos (Villager Ambient)
+        // 8. Sonidos ambientales periódicos (Villager Ambient o quejidos para prisionero)
         if (configManager.isAmbientSoundEnabled() && t >= state.getNextAmbientSoundTick()) {
-            playAmbientSound(animLoc);
-            int minInt = configManager.getAmbientSoundMinInterval();
-            int maxInt = Math.max(minInt + 1, configManager.getAmbientSoundMaxInterval());
-            state.setNextAmbientSoundTick(t + minInt + RANDOM.nextInt(maxInt - minInt));
+            if (isPrisoner) {
+                playPrisonerGroanSound(animLoc);
+                state.setNextAmbientSoundTick(t + 70 + RANDOM.nextInt(80));
+            } else {
+                playAmbientSound(animLoc);
+                int minInt = configManager.getAmbientSoundMinInterval();
+                int maxInt = Math.max(minInt + 1, configManager.getAmbientSoundMaxInterval());
+                state.setNextAmbientSoundTick(t + minInt + RANDOM.nextInt(maxInt - minInt));
+            }
         }
 
         // 9. Cinemática de Display Names Dinámicos (Dual TextDisplays virtuales sincronizados)
@@ -270,6 +288,17 @@ public class AnimationEngine {
         npc.getData().setDirty(wasDirty);
     }
 
+    private void playPrisonerGroanSound(Location loc) {
+        try {
+            if (loc.getWorld() == null) return;
+            Sound[] groans = {Sound.ENTITY_VILLAGER_HURT, Sound.ENTITY_VILLAGER_NO, Sound.ENTITY_WANDERING_TRADER_NO};
+            Sound sound = groans[RANDOM.nextInt(groans.length)];
+            float pitch = (float) (0.72 + RANDOM.nextDouble() * 0.18);
+            loc.getWorld().playSound(loc, sound, SoundCategory.VOICE, 0.65f, pitch);
+        } catch (Exception ignored) {
+        }
+    }
+
     private void playAmbientSound(Location loc) {
         try {
             Sound sound = Sound.valueOf(configManager.getAmbientSoundName());
@@ -287,6 +316,14 @@ public class AnimationEngine {
      * o a sus display names superiores.
      */
     private boolean checkCursorHover(Player player, Npc npc, String npcKey, NpcAnimationProfile profile) {
+        if (configManager.isHideDisplayName(npcKey)
+                || (npc.getData().getName() != null && configManager.isHideDisplayName(npc.getData().getName()))) {
+            clearPlayerGlow(player, npc, npcKey);
+            if (!DisplayNameManager.isBedrockPlayer(player)) {
+                PacketUtil.sendGlow(player, npc, false);
+            }
+            return false;
+        }
         Location eye = player.getEyeLocation();
         Location baseLoc = npc.getData().getLocation();
         double maxGlowDist = configManager.getCursorGlowDistance();
@@ -294,8 +331,9 @@ public class AnimationEngine {
         // Hitbox AABB del NPC escalada según su tamaño (scale), incluyendo pies, torso, cabeza y los hologramas superiores
         float npcScale = npc.getData().getScale();
         if (npcScale <= 0) npcScale = 1.0f;
+        double poseAdjust = DisplayNameManager.resolvePoseHeightAdjustment(npc) * npcScale;
         double halfWidth = 0.55 * npcScale;
-        double maxHeight = 2.65 * npcScale;
+        double maxHeight = Math.max(0.9, (2.65 * npcScale) + poseAdjust);
         BoundingBox box = new BoundingBox(
                 baseLoc.getX() - halfWidth,
                 baseLoc.getY() - 0.1,
@@ -322,7 +360,6 @@ public class AnimationEngine {
                 PacketUtil.sendGlow(player, npc, true);
             }
             displayNameManager.updateHover(player, npc, npcKey, true);
-            sendHoverActionBar(player, npcKey, npc);
         } else if (!isAiming && wasAiming) {
             activeGlows.remove(npcKey);
             boolean isBedrock = DisplayNameManager.isBedrockPlayer(player);
@@ -330,43 +367,9 @@ public class AnimationEngine {
                 PacketUtil.sendGlow(player, npc, false);
             }
             displayNameManager.updateHover(player, npc, npcKey, false);
-            clearHoverActionBar(player);
-        } else if (isAiming && wasAiming) {
-            // Refresco periódico del action bar mientras se mantiene la mira fija (cada 10 ticks = 2 veces por segundo)
-            if (Bukkit.getCurrentTick() % 10 == 0) {
-                sendHoverActionBar(player, npcKey, npc);
-            }
         }
 
         return isAiming;
-    }
-
-    private void sendHoverActionBar(Player player, String npcKey, Npc npc) {
-        if (!configManager.isHoverActionBarEnabled()) return;
-        try {
-            String desc = configManager.getNpcDescription(npcKey);
-            if (desc == null && npc != null && npc.getData() != null) {
-                if (npc.getData().getName() != null) {
-                    desc = configManager.getNpcDescription(npc.getData().getName());
-                }
-                if (desc == null && npc.getData().getId() != null) {
-                    desc = configManager.getNpcDescription(npc.getData().getId());
-                }
-            }
-            if (desc == null || desc.trim().isEmpty()) {
-                desc = configManager.getDefaultDescription();
-            }
-
-            Component msg = DisplayNameManager.parseText(desc);
-            player.sendActionBar(msg);
-        } catch (Exception e) {
-            player.sendActionBar(Component.text("Npc clickeable"));
-        }
-    }
-
-    private void clearHoverActionBar(Player player) {
-        if (!configManager.isHoverActionBarEnabled()) return;
-        player.sendActionBar(Component.empty());
     }
 
     private void clearPlayerGlow(Player player, Npc npc, String npcKey) {
@@ -376,7 +379,6 @@ public class AnimationEngine {
                 PacketUtil.sendGlow(player, npc, false);
             }
             displayNameManager.updateHover(player, npc, npcKey, false);
-            clearHoverActionBar(player);
         }
     }
 
@@ -409,10 +411,13 @@ public class AnimationEngine {
     }
 
     public void removeState(String key) {
-        states.remove(key.toLowerCase());
+        if (key == null || key.isBlank()) return;
+        // stateKey se almacena con el ID original de FancyNpcs, que puede
+        // tener mayusculas; antes se intentaba eliminar solo en minusculas.
+        states.keySet().removeIf(id -> id.equalsIgnoreCase(key));
         displayNameManager.removeNpc(key);
         for (Set<String> set : playerHoveredNpcs.values()) {
-            set.remove(key.toLowerCase());
+            set.removeIf(id -> id.equalsIgnoreCase(key));
         }
     }
 

@@ -61,6 +61,9 @@ public class PreviewAnimationManager {
         if (!plugin.getEffectConfig().isPreviewAnimationEnabled()) {
             return;
         }
+        if (isBedrockPlayer(player)) {
+            return;
+        }
 
         InventoryView view = player.getOpenInventory();
         if (view == null) return;
@@ -197,5 +200,18 @@ public class PreviewAnimationManager {
         animatingPlayers.clear();
         activeTasks.clear();
         activeAnimations.clear();
+    }
+
+    private boolean isBedrockPlayer(Player player) {
+        if (player.getUniqueId().getMostSignificantBits() == 0L || player.getName().startsWith(".")) {
+            return true;
+        }
+        try {
+            String brand = player.getClientBrandName();
+            if (brand != null && brand.toLowerCase(Locale.ROOT).contains("geyser")) {
+                return true;
+            }
+        } catch (Throwable ignored) {}
+        return false;
     }
 }

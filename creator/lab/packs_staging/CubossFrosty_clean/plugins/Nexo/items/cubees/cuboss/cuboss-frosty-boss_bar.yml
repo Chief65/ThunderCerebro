@@ -1,0 +1,8 @@
+
+cuboss_frosty-boss_bar:
+  permission: cubees.cuboss-frosty
+  texture: cubees:boss_bar/cuboss-frosty
+  ascent: 225
+  heights: 15
+
+#5853e29e33ece58ec363fac394331be7
