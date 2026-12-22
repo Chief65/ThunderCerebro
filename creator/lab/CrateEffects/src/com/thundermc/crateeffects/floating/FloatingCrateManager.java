@@ -393,8 +393,8 @@ public class FloatingCrateManager implements Listener {
             inst.display.setInterpolationDuration(4);
             inst.display.setTransformation(buildTransform(inst.spec, inst.currentYaw + yawSway, bobY, rollDeg, pitchDeg));
 
-            // 2. Partículas ambientales elegantes alrededor de la cabeza flotante
-            if (inst.spec.particle != null && inst.spec.particleCount > 0 && tickCounter % 8 == 0) {
+            // 2. Partículas ambientales: aura circular flotante bajo la caja (y efectos especiales en Mítica/Divina)
+            if (inst.spec.particle != null && inst.spec.particleCount > 0 && tickCounter % 4 == 0) {
                 spawnAmbientParticle(inst, bobY);
             }
         }
@@ -491,22 +491,89 @@ public class FloatingCrateManager implements Listener {
     }
 
     private void spawnAmbientParticle(FloatingInstance inst, float bobY) {
-        Location center = inst.getDisplayCenter().add(0.0, bobY, 0.0);
-        World world = center.getWorld();
+        String id = inst.crateId == null ? "" : inst.crateId.toLowerCase(Locale.ROOT);
+        // Super (vote) y Rara (rara): sin partículas pasivas
+        if (id.equals("vote") || id.equals("super") || id.equals("rara")) {
+            return;
+        }
+
+        Location bLoc = inst.blockLocation;
+        World world = bLoc.getWorld();
         if (world == null) return;
 
-        double angle = (tickCounter * 0.25) % (Math.PI * 2.0);
-        double radius = Math.max(0.45, inst.spec.scale * 0.34);
-        double px = center.getX() + Math.cos(angle) * radius;
-        double pz = center.getZ() + Math.sin(angle) * radius;
-        double py = center.getY() - 0.15 + ((tickCounter % 32) / 32.0) * 0.35;
+        double cx = bLoc.getX() + 0.5;
+        double cz = bLoc.getZ() + 0.5;
+        double baseY = bLoc.getY() + 0.14 + (bobY * 0.35);
+        double radius = Math.max(0.62, inst.spec.scale * 0.42);
 
         try {
-            if (inst.spec.particle == Particle.DUST) {
-                Particle.DustOptions dust = new Particle.DustOptions(inst.spec.particleColor, 1.0f);
-                world.spawnParticle(Particle.DUST, px, py, pz, inst.spec.particleCount, 0.06, 0.06, 0.06, 0.0, dust);
+            if (id.equals("limitada") || id.equals("divina")) {
+                // DIVINA: Aura estilo Caldero Trial (Trial Spawner Detection + Vault Connection + anillo dorado)
+                double outerR = Math.max(0.85, inst.spec.scale * 0.45);
+                double a1 = (tickCounter * 0.07) % (Math.PI * 2.0);
+                Particle.DustOptions goldDust = new Particle.DustOptions(Color.fromRGB(254, 235, 0), 1.05f);
+
+                // Anillo base de energía dorada + llamas Trial Spawner flotando alrededor de la base
+                for (int i = 0; i < 6; i++) {
+                    double th = a1 + (i * Math.PI * 2.0 / 6.0);
+                    double px = cx + Math.cos(th) * outerR;
+                    double pz = cz + Math.sin(th) * outerR;
+                    world.spawnParticle(Particle.DUST, px, baseY, pz, 1, 0.0, 0.0, 0.0, 0.0, goldDust);
+                    if (i % 2 == 0 && tickCounter % 8 == 0) {
+                        world.spawnParticle(Particle.TRIAL_SPAWNER_DETECTION, px, baseY + 0.05, pz,
+                                1, 0.03, 0.04, 0.03, 0.008);
+                    }
+                }
+                // Flujo vertical tipo Caldero Trial / Vault subiendo hacia el cofre celestial
+                if (tickCounter % 8 == 0) {
+                    double ta = (-tickCounter * 0.14) % (Math.PI * 2.0);
+                    double tx = cx + Math.cos(ta) * (outerR * 0.65);
+                    double tz = cz + Math.sin(ta) * (outerR * 0.65);
+                    world.spawnParticle(Particle.VAULT_CONNECTION, tx, baseY + 0.35, tz, 1, 0.08, 0.15, 0.08, 0.01);
+                    world.spawnParticle(Particle.TRIAL_SPAWNER_DETECTION, cx, baseY + 0.12, cz, 2, 0.22, 0.08, 0.22, 0.01);
+                }
+            } else if (id.equals("mitica")) {
+                // MÍTICA: Doble anillo demoníaco contrarrotatorio (carmesí + brasa) + llamas ascendentes
+                double outerR = Math.max(0.72, inst.spec.scale * 0.45);
+                double innerR = outerR * 0.62;
+                double a1 = (tickCounter * 0.08) % (Math.PI * 2.0);
+                double a2 = (-tickCounter * 0.11) % (Math.PI * 2.0);
+                Particle.DustOptions crimson = new Particle.DustOptions(Color.fromRGB(208, 38, 38), 1.05f);
+                Particle.DustOptions ember = new Particle.DustOptions(Color.fromRGB(255, 102, 16), 0.85f);
+
+                for (int i = 0; i < 6; i++) {
+                    double th = a1 + (i * Math.PI * 2.0 / 6.0);
+                    world.spawnParticle(Particle.DUST, cx + Math.cos(th) * outerR, baseY, cz + Math.sin(th) * outerR,
+                            1, 0.0, 0.0, 0.0, 0.0, crimson);
+                }
+                for (int i = 0; i < 4; i++) {
+                    double th = a2 + (i * Math.PI * 2.0 / 4.0);
+                    world.spawnParticle(Particle.DUST, cx + Math.cos(th) * innerR, baseY + 0.12, cz + Math.sin(th) * innerR,
+                            1, 0.0, 0.0, 0.0, 0.0, ember);
+                }
+                if (tickCounter % 8 == 0) {
+                    double fa = (tickCounter * 0.19) % (Math.PI * 2.0);
+                    world.spawnParticle(Particle.FLAME,
+                            cx + Math.cos(fa) * (outerR * 0.82), baseY + 0.05, cz + Math.sin(fa) * (outerR * 0.82),
+                            0, 0.0, 0.025, 0.0, 1.0);
+                }
             } else {
-                world.spawnParticle(inst.spec.particle, px, py, pz, inst.spec.particleCount, 0.08, 0.08, 0.08, 0.01);
+                // ESTÁNDAR (Super, Rara, Épica...): Aura circular flotante limpia por debajo de la caja
+                double baseAngle = (tickCounter * 0.07) % (Math.PI * 2.0);
+                Particle.DustOptions dust = new Particle.DustOptions(inst.spec.particleColor, 0.90f);
+                for (int i = 0; i < 6; i++) {
+                    double th = baseAngle + (i * Math.PI * 2.0 / 6.0);
+                    double px = cx + Math.cos(th) * radius;
+                    double pz = cz + Math.sin(th) * radius;
+                    world.spawnParticle(Particle.DUST, px, baseY, pz, 1, 0.0, 0.0, 0.0, 0.0, dust);
+                }
+                // Destello sutil de la partícula temática (ej. SNOWFLAKE en Rara) cada 12 ticks
+                if (inst.spec.particle != Particle.DUST && tickCounter % 12 == 0) {
+                    double th = (tickCounter * 0.21) % (Math.PI * 2.0);
+                    world.spawnParticle(inst.spec.particle,
+                            cx + Math.cos(th) * (radius * 0.78), baseY + 0.06, cz + Math.sin(th) * (radius * 0.78),
+                            1, 0.0, 0.02, 0.0, 0.005);
+                }
             }
         } catch (Throwable ignored) {}
     }

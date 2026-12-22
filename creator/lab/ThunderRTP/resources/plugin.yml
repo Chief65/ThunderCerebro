@@ -1,0 +1,23 @@
+name: ThunderRTP
+version: 1.0.0
+main: com.thundermc.rtp.ThunderRTPPlugin
+api-version: '1.21'
+authors: [ThunderMC]
+softdepend: [ItemsAdder, WorldGuard]
+commands:
+  rtp:
+    description: Teletransporte aleatorio seguro en el mundo Survival
+    aliases: [wild, randomtp]
+    usage: /rtp
+  rtpworld:
+    description: Gestionar la cabeza flotante de exploracion y el menu RTP
+    aliases: [thunderrtp]
+    permission: thunderrtp.admin
+    usage: /rtpworld <set|remove|menu|reload>
+permissions:
+  thunderrtp.use:
+    default: true
+  thunderrtp.admin:
+    default: op
+  thunderrtp.bypass.cooldown:
+    default: op

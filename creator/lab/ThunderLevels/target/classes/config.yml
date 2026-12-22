@@ -1,9 +1,9 @@
 # =========================================================================
-# ThunderLevels - Progresión 1-100 en 5 Franjas (20 niveles por franja)
+# ThunderLevels - Sistema de Honor (1-25 en 5 Rangos x 5 Subniveles)
 # =========================================================================
 
 settings:
-  max-level: 100
+  max-level: 25
   bossbar-duration-seconds: 5
   playtime-interval-seconds: 60
   playtime-xp: 25
@@ -13,76 +13,138 @@ settings:
   # xpRequired(N) = base + (N * linear) + (N * N * quadratic)
   xp-curve:
     base: 100
-    linear: 60
-    quadratic: 12
+    linear: 120
+    quadratic: 45
 
-# 5 Franjas de 20 niveles cada una
+# 5 Rangos de Honor (5 subniveles I-V por rango con colores y emblemas oficiales)
 tiers:
-  bronce:
-    name: "Bronce"
+  recluta:
+    name: "Recluta"
     min-level: 1
-    max-level: 20
-    color-start: "#CD7F32"
-    color-end: "#E8A864"
-    symbol: "\uE961"
+    max-level: 5
+    color-start: "#3CDB10"
+    color-end: "#8CFF66"
+    symbol: "\uEC36"
+    symbols:
+      - "\uEC32"
+      - "\uEC33"
+      - "\uEC34"
+      - "\uEC35"
+      - "\uEC36"
     ascension-cost: 0.0
-    icon: "COPPER_INGOT"
-  plata:
-    name: "Plata"
+    icon: "IRON_SWORD"
+  caballero:
+    name: "Caballero"
+    min-level: 6
+    max-level: 10
+    color-start: "#1DC8FF"
+    color-end: "#7EE4FF"
+    symbol: "\uEC76"
+    symbols:
+      - "\uEC72"
+      - "\uEC73"
+      - "\uEC74"
+      - "\uEC75"
+      - "\uEC76"
+    ascension-cost: 0.0
+    icon: "SHIELD"
+  paladin:
+    name: "Paladín"
+    min-level: 11
+    max-level: 15
+    color-start: "#9B5DE5"
+    color-end: "#D59BFF"
+    symbol: "\uEC56"
+    symbols:
+      - "\uEC52"
+      - "\uEC53"
+      - "\uEC54"
+      - "\uEC55"
+      - "\uEC56"
+    ascension-cost: 0.0
+    icon: "GOLDEN_SWORD"
+  campeon:
+    name: "Campeón"
+    min-level: 16
+    max-level: 20
+    color-start: "#FF3B3B"
+    color-end: "#FF8A8A"
+    symbol: "\uEC66"
+    symbols:
+      - "\uEC62"
+      - "\uEC63"
+      - "\uEC64"
+      - "\uEC65"
+      - "\uEC66"
+    ascension-cost: 0.0
+    icon: "NETHERITE_SWORD"
+  supremo:
+    name: "Supremo"
     min-level: 21
-    max-level: 40
-    color-start: "#B8C4D4"
-    color-end: "#FFFFFF"
-    symbol: "\uE962"
-    ascension-cost: 25000.0
-    icon: "IRON_INGOT"
-  oro:
-    name: "Oro"
-    min-level: 41
-    max-level: 60
+    max-level: 25
     color-start: "#FEEB00"
-    color-end: "#FF9E00"
-    symbol: "\uE963"
-    ascension-cost: 100000.0
-    icon: "GOLD_INGOT"
-  diamante:
-    name: "Diamante"
-    min-level: 61
-    max-level: 80
-    color-start: "#34B0F3"
-    color-end: "#A8F4FF"
-    symbol: "\uE964"
-    ascension-cost: 350000.0
-    icon: "DIAMOND"
-  netherite:
-    name: "Netherite"
-    min-level: 81
-    max-level: 100
-    color-start: "#8A568C"
-    color-end: "#E088FF"
-    symbol: "\uE965"
-    ascension-cost: 1000000.0
-    icon: "NETHERITE_INGOT"
+    color-end: "#FFF89E"
+    symbol: "\uEC26"
+    symbols:
+      - "\uEC22"
+      - "\uEC23"
+      - "\uEC24"
+      - "\uEC25"
+      - "\uEC26"
+    ascension-cost: 0.0
+    icon: "NETHER_STAR"
 
-# Recompensas al alcanzar niveles específicos (opcional, ampliable)
+# Recompensas al alcanzar cada nivel de Honor (configurables por nivel 1..25)
 level-rewards:
-  5:
+  1:
+    - "eco give %player% 250"
+  2:
     - "eco give %player% 500"
-  10:
+  3:
+    - "eco give %player% 750"
+  4:
     - "eco give %player% 1000"
-  15:
+  5:
     - "eco give %player% 1500"
-  20:
+  6:
+    - "eco give %player% 2000"
+  7:
     - "eco give %player% 2500"
-  21:
+  8:
     - "eco give %player% 3000"
-  41:
+  9:
+    - "eco give %player% 3500"
+  10:
+    - "eco give %player% 5000"
+  11:
+    - "eco give %player% 6500"
+  12:
+    - "eco give %player% 8000"
+  13:
     - "eco give %player% 10000"
-  61:
+  14:
+    - "eco give %player% 12500"
+  15:
+    - "eco give %player% 15000"
+  16:
+    - "eco give %player% 20000"
+  17:
     - "eco give %player% 25000"
-  81:
+  18:
+    - "eco give %player% 30000"
+  19:
+    - "eco give %player% 40000"
+  20:
     - "eco give %player% 50000"
-  100:
+  21:
+    - "eco give %player% 65000"
+  22:
+    - "eco give %player% 80000"
+  23:
+    - "eco give %player% 100000"
+  24:
+    - "eco give %player% 150000"
+  25:
     - "eco give %player% 250000"
 
 xp-sources:
@@ -120,10 +182,10 @@ xp-sources:
     ENDER_DRAGON: 1000
 
 messages:
-  prefix: "&8[&#FEEB00&lNivel&8] &r"
-  level-up: "&a¡Subiste al nivel &f%level% &7(%tier%&7)&a!"
-  ascension-ready: "&6&l¡ASCENSIÓN DISPONIBLE! &eHas llegado al tope de &f%tier%&e. Usa &a/nivel &epara ascender a &f%next_tier% &7(&a$%cost%&7)&e."
-  ascension-success: "&6❖ &f%player% &aha ascendido a la franja &f%tier% &7(Nivel %level%)&a! &6❖"
+  prefix: "&8[&#FEEB00&lHonor&8] &r"
+  level-up: "&a¡Subiste a &f%tier% &7(Honor %level%)&a!"
+  ascension-ready: "&6&l¡ASCENSO DISPONIBLE! &eHas llegado al tope de &f%tier%&e. Usa &a/nivel &epara ascender a &f%next_tier%&e."
+  ascension-success: "&6❖ &f%player% &aha ascendido al rango &f%tier% &7(Honor %level%)&a! &6❖"
   not-enough-money: "&cNecesitas &e$%cost% &cpara ascender a &f%next_tier%&c."
-  not-ready: "&cAún necesitas completar la XP del nivel %level% para ascender."
-  max-level: "&d&l¡Has alcanzado el Nivel Máximo 100 (Netherite)!"
+  not-ready: "&cAún necesitas completar la EXP del nivel %level% para ascender."
+  max-level: "&e&l¡Has alcanzado el Honor Máximo 25 (Supremo V)!"

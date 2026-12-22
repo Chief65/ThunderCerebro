@@ -1,0 +1,34 @@
+info:
+  namespace: thunder_rtp
+font_images:
+  rtp_menu_bg:
+    path: gui/rtp_menu_bg
+    scale_ratio: 176
+    y_position: -4
+    symbol: "\uEF60"
+items:
+  transparent_slot:
+    display_name: " "
+    resource:
+      material: PAPER
+      generate: true
+      textures:
+        - item/transparent_slot.png
+  iconic_overworld_big:
+    display_name: "&b✦ Teletransporte Aleatorio (RTP)"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/iconic_overworld_big
+  iconic_compass_big:
+    display_name: "&e✦ Warps del Servidor"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/iconic_compass_big
+  iconic_pinpoint_big:
+    display_name: "&a✦ Tus Protecciones"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/iconic_pinpoint_big

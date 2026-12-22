@@ -32,29 +32,31 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public class NivelGui implements Listener {
 
-    private static final int LEVELS_PER_PAGE = 20;
+    private static final int LEVELS_PER_PAGE = 5;
 
-    // 20-node serpentine road across Rows 0..4 matching levels_path_*.png 1-to-1:
-    // Row 0 L->R: (0,1)..(0,6) -> Right Bend (1,7) -> Row 2 R->L: (2,6)..(2,2)
-    // -> Left Bend (3,1) -> Row 4 L->R: (4,2)..(4,8)
-    private static final int[] PATH_SLOTS = {
-            1, 2, 3, 4, 5, 6,
-            16,
-            24, 23, 22, 21, 20,
-            28,
-            38, 39, 40, 41, 42, 43, 44
+    // 5 hitos separados en Fila 3 (cols 0, 2, 4, 6, 8 -> slots 27, 29, 31, 33, 35)
+    // unidos por 4 conectores de línea de progresión en cols 1, 3, 5, 7 (slots 28, 30, 32, 34)
+    private static final int[] EMBLEM_SLOTS = { 27, 29, 31, 33, 35 };
+    private static final int[] CONNECTOR_SLOTS = { 28, 30, 32, 34 };
+    private static final String[] ROMAN = { "I", "II", "III", "IV", "V" };
+    private static final String[] MEDAL_TIER_KEYS = {
+            "esmeralda", // Recluta (Verde)
+            "zafiro",    // Caballero (Azul)
+            "amatista",  // Paladín (Morado)
+            "rubi",      // Campeón (Rojo)
+            "oro"        // Supremo (Dorado Brillante)
     };
 
     private static final String[] TIER_PATH_GLYPHS = {
-            "\uEF09", // Bronce (1-20)
-            "\uEF0A", // Plata (21-40)
-            "\uEF0B", // Oro (41-60)
-            "\uEF0C", // Diamante (61-80)
-            "\uEF0D"  // Netherite (81-100)
+            "\uEF09", // Recluta (1-5)
+            "\uEF0A", // Caballero (6-10)
+            "\uEF0B", // Paladín (11-15)
+            "\uEF0C", // Campeón (16-20)
+            "\uEF0D"  // Supremo (21-25)
     };
 
     private static final String[] FALLBACK_TIER_NAMES = {
-            "Bronce", "Plata", "Oro", "Diamante", "Netherite"
+            "Recluta", "Caballero", "Paladín", "Campeón", "Supremo"
     };
 
     private final ThunderLevelsPlugin plugin;
@@ -80,7 +82,7 @@ public class NivelGui implements Listener {
         int maxLevel = lm.getMaxLevel();
         int maxPage = Math.max(0, (maxLevel - 1) / LEVELS_PER_PAGE);
 
-        int playerLvl = data.getLevel();
+        int playerLvl = Math.max(1, Math.min(maxLevel, data.getLevel()));
         int playerPage = Math.max(0, Math.min(maxPage, (playerLvl - 1) / LEVELS_PER_PAGE));
         if (page < 0 || page > maxPage) {
             page = playerPage;
@@ -90,7 +92,7 @@ public class NivelGui implements Listener {
         Tier pageTier = page < tiers.size() ? tiers.get(page) : null;
         String tierName = pageTier != null ? pageTier.name()
                 : FALLBACK_TIER_NAMES[Math.min(page, FALLBACK_TIER_NAMES.length - 1)];
-        String titleLabel = "Niveles · " + tierName + " (" + (page + 1) + "/" + (maxPage + 1) + ")";
+        String titleLabel = "Honor · " + tierName + " (" + (page + 1) + "/" + (maxPage + 1) + ")";
 
         Component title;
         if (TextUtil.isBedrockPlayer(player)) {
@@ -105,33 +107,34 @@ public class NivelGui implements Listener {
         holder.setInventory(inv);
 
         int startLvl = page * LEVELS_PER_PAGE + 1;
-        for (int idx = 0; idx < PATH_SLOTS.length; idx++) {
+        String medalKey = MEDAL_TIER_KEYS[Math.min(page, MEDAL_TIER_KEYS.length - 1)];
+        String tierHex = pageTier != null ? pageTier.flatHex() : "#FFFFFF";
+
+        // Fila 3 (slots 29..33): 5 Emblemas centrados juntos (stack = 1..5 para I..V; Iconic Lock si bloqueado)
+        // Filas 0..2 quedan despejadas para el arte pixel-art de 3 líneas (castillo + personaje)
+        for (int idx = 0; idx < EMBLEM_SLOTS.length; idx++) {
             int lvl = startLvl + idx;
             if (lvl > maxLevel) break;
 
-            int slot = PATH_SLOTS[idx];
+            int slot = EMBLEM_SLOTS[idx];
             long req = lm.getXpRequired(lvl);
             boolean isUnlocked = lvl < playerLvl || (lvl == maxLevel && playerLvl >= maxLevel);
             boolean isCurrent = !isUnlocked && (lvl == playerLvl);
+            boolean isLocked = !isUnlocked && !isCurrent;
+
             List<String> rewards = lm.getLevelRewards(lvl);
             boolean hasReward = !rewards.isEmpty();
-            boolean isMilestoneSlot = (idx == 4 || idx == 9 || idx == 14 || idx == 19);
-            boolean isLevel100 = (lvl == 100);
+            String subRankTitle = tierName + " " + ROMAN[idx];
 
-            String stateKey = isUnlocked ? "unlocked" : (isCurrent ? "current" : "locked");
             String status;
-            String titleColor;
             if (isUnlocked) {
                 status = "&a✔ Desbloqueado";
-                titleColor = "&a";
             } else if (isCurrent) {
                 double pct = req <= 0 ? 100.0 : Math.min(100.0, (data.getXp() * 100.0) / req);
                 status = "&e▶ En curso &8(" + TextUtil.formatCompact(data.getXp()) + "/" + TextUtil.formatCompact(req)
                         + " EXP · " + String.format(Locale.US, "%.1f%%", pct) + ")";
-                titleColor = "&e";
             } else {
                 status = "&7✖ Bloqueado &8(" + TextUtil.formatCompact(req) + " EXP)";
-                titleColor = "&7";
             }
 
             List<String> lore = new ArrayList<>();
@@ -142,39 +145,78 @@ public class NivelGui implements Listener {
             }
             if (hasReward) {
                 lore.add("");
-                lore.add("&6✦ Recompensa de Hito:");
+                lore.add("&6✦ Recompensa automática:");
                 for (String cmd : rewards) {
                     lore.add("  &e• &f" + formatRewardCommand(cmd));
                 }
-            } else if (idx == 19) {
+            }
+            if (idx == 4) {
                 lore.add("");
-                lore.add("&6★ Cima de la franja " + tierName);
+                lore.add("&6★ Cima del rango " + tierName);
             }
 
-            String iaId;
-            Material fallback;
-            if (isLevel100) {
-                iaId = "thunder_levels:level_" + stateKey + "_100";
-                fallback = isUnlocked ? Material.NETHER_STAR : (isCurrent ? Material.GOLD_BLOCK : Material.NETHERITE_INGOT);
-            } else if (hasReward || isMilestoneSlot) {
-                iaId = "thunder_levels:milestone_" + stateKey;
-                fallback = isUnlocked ? Material.LIME_SHULKER_BOX : (isCurrent ? Material.GOLD_INGOT : Material.CHEST);
-            } else {
-                iaId = "thunder_levels:level_" + stateKey;
-                fallback = isUnlocked ? Material.LIME_STAINED_GLASS_PANE : (isCurrent ? Material.YELLOW_STAINED_GLASS_PANE : Material.GRAY_STAINED_GLASS_PANE);
-            }
+            // Si está bloqueado -> Iconic Lock; si está desbloqueado o en curso -> emblema oficial de thunder_ranks
+            String itemId = isLocked
+                    ? "thunder_levels:iconic_lock"
+                    : String.format("thunder_ranks:medal_%s_%02d", medalKey, idx + 2);
+            Material fallback = isLocked ? Material.IRON_BARS
+                    : (isUnlocked ? Material.LIME_STAINED_GLASS_PANE : Material.YELLOW_STAINED_GLASS_PANE);
+            String sym = pageTier != null ? pageTier.symbolForLevel(lvl) : "";
+            String symPrefix = (!isLocked && sym != null && !sym.isEmpty()) ? "&f" + sym + " " : "";
+            String titleName = isLocked
+                    ? "&7✖ &7&l" + subRankTitle + " &8(Nivel " + lvl + ")"
+                    : symPrefix + "&" + tierHex + "&l" + subRankTitle + " &8(Nivel " + lvl + ")";
 
-            String prefixIcon = isLevel100 ? "&d👑 " : ((hasReward || isMilestoneSlot) ? "&6✦ " : "&7⭐ ");
-            int stackAmt = isLevel100 ? 1 : lvl;
-            ItemStack nodeItem = createIaStackItem(
-                    iaId,
+            ItemStack emblemItem = createIaStackItem(
+                    itemId,
                     fallback,
-                    prefixIcon + titleColor + "&lNivel " + lvl,
+                    titleName,
                     lore,
-                    stackAmt,
-                    isCurrent || (isLevel100 && isUnlocked)
+                    idx + 1,
+                    isCurrent || (lvl == maxLevel && isUnlocked)
             );
-            inv.setItem(slot, nodeItem);
+            inv.setItem(slot, emblemItem);
+
+            // Conector de línea de progresión entre este hito (idx) y el siguiente (idx + 1)
+            if (idx < CONNECTOR_SLOTS.length && lvl < maxLevel) {
+                int connSlot = CONNECTOR_SLOTS[idx];
+                String segState;
+                String connStatus;
+                double connPct;
+                if (isUnlocked) {
+                    segState = "full";
+                    connPct = 100.0;
+                    connStatus = "&a✔ Tramo completado";
+                } else if (isCurrent) {
+                    double ratio = req <= 0 ? 1.0 : Math.max(0.0, Math.min(1.0, (double) data.getXp() / req));
+                    connPct = ratio * 100.0;
+                    if (ratio >= 0.75) {
+                        segState = "cur_full";
+                    } else if (ratio >= 0.10) {
+                        segState = "cur_half";
+                    } else {
+                        segState = "empty";
+                    }
+                    connStatus = "&e▶ En curso &8(" + TextUtil.formatCompact(data.getXp()) + "/"
+                            + TextUtil.formatCompact(req) + " EXP · " + String.format(Locale.US, "%.1f%%", connPct) + ")";
+                } else {
+                    segState = "empty";
+                    connPct = 0.0;
+                    connStatus = "&7✖ Bloqueado";
+                }
+                Material connFallback = segState.equals("empty")
+                        ? Material.GRAY_STAINED_GLASS_PANE : Material.ORANGE_STAINED_GLASS_PANE;
+                String nextRoman = ROMAN[idx + 1];
+                inv.setItem(connSlot, createIaStackItem(
+                        "thunder_jobs:bar_mid_" + segState,
+                        connFallback,
+                        "&" + tierHex + tierName + " " + ROMAN[idx] + " &7→ &" + tierHex + nextRoman
+                                + " &8(" + String.format(Locale.US, "%.0f%%", connPct) + ")",
+                        List.of(connStatus),
+                        1,
+                        false
+                ));
+            }
         }
 
         // Navbar inferior (Fila 5: slots 45, 49, 53)
@@ -185,7 +227,7 @@ public class NivelGui implements Listener {
                     "thunder_levels:arrow_back",
                     Material.ARROW,
                     "&e← " + prevTierName + " (" + page + "/" + (maxPage + 1) + ")",
-                    List.of("&7Retroceder en el camino de niveles"),
+                    List.of("&7Ver rango anterior de Honor"),
                     1,
                     false
             ));
@@ -195,18 +237,19 @@ public class NivelGui implements Listener {
         long curReq = lm.getXpRequired(playerLvl);
         double pct = curReq <= 0 ? 100.0 : Math.min(100.0, (data.getXp() * 100.0) / curReq);
         List<String> infoLore = new ArrayList<>();
-        infoLore.add("&7Nivel actual: &e⭐ &f" + playerLvl + "&8/" + maxLevel);
+        infoLore.add("&7Honor actual: &e⭐ &f" + playerLvl + "&8/" + maxLevel);
         if (playerTier != null) {
-            infoLore.add("&7Franja: " + playerTier.formatLegacy(playerTier.name()));
+            int subIdx = Math.max(0, Math.min(4, (playerLvl - 1) % LEVELS_PER_PAGE));
+            infoLore.add("&7Rango: " + playerTier.formatLegacy(playerTier.name() + " " + ROMAN[subIdx]));
         }
         infoLore.add("&7EXP: &f" + TextUtil.formatCompact(data.getXp()) + "&8/" + TextUtil.formatCompact(curReq)
                 + " &8(" + String.format(Locale.US, "%.1f%%", pct) + ")");
         infoLore.add("&7Progreso: " + TextUtil.progressBar(pct / 100.0, 14));
         if (page != playerPage) {
             infoLore.add("");
-            infoLore.add("&e▶ Click para volver a tu nivel actual");
+            infoLore.add("&e▶ Click para volver a tu rango actual");
         }
-        inv.setItem(49, makeItem(Material.EXPERIENCE_BOTTLE, "&e⭐ &fTu Camino de Niveles", infoLore));
+        inv.setItem(49, makeItem(Material.EXPERIENCE_BOTTLE, "&e⭐ &fTu Honor Imperial", infoLore));
 
         if (page < maxPage) {
             String nextTierName = (page + 1) < tiers.size() ? tiers.get(page + 1).name()
@@ -215,7 +258,7 @@ public class NivelGui implements Listener {
                     "thunder_levels:arrow_next",
                     Material.ARROW,
                     "&e" + nextTierName + " (" + (page + 2) + "/" + (maxPage + 1) + ") →",
-                    List.of("&7Avanzar en el camino de niveles"),
+                    List.of("&7Ver siguiente rango de Honor"),
                     1,
                     false
             ));

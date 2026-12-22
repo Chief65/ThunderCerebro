@@ -119,3 +119,21 @@ items:
       generate: true
       textures:
         - item/milestone_locked.png
+  iconic_chest:
+    display_name: "&6✦ Recompensas de Honor"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/iconic_chest
+  iconic_chest_open:
+    display_name: "&6✦ Recompensas de Honor"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/iconic_chest_open
+  iconic_lock:
+    display_name: "&7✖ Nivel Bloqueado"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/iconic_lock

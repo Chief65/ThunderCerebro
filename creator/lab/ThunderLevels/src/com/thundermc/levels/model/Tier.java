@@ -44,6 +44,11 @@ public record Tier(
     public String flatHex() {
         String k = id == null ? "" : id.toLowerCase();
         return switch (k) {
+            case "recluta" -> "#3CDB10";
+            case "caballero" -> "#1DC8FF";
+            case "paladin" -> "#9B5DE5";
+            case "campeon" -> "#FF3B3B";
+            case "supremo" -> "#FEEB00";
             case "bronce", "bronze" -> "#DE8D42";
             case "plata", "silver" -> "#BECADA";
             case "oro", "gold" -> "#FED814";
