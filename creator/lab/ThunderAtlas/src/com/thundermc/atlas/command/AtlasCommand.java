@@ -32,6 +32,15 @@ public class AtlasCommand implements CommandExecutor, TabCompleter {
         String cmd = command.getName().toLowerCase(Locale.ROOT);
 
         if (cmd.equals("warps")) {
+            if (args.length >= 1) {
+                String wSub = args[0].toLowerCase(Locale.ROOT);
+                if (wSub.equals("guia") || wSub.equals("ruta") || wSub.equals("gps")) {
+                    return handleGuiaCommand(sender, args, 1);
+                }
+                if (wSub.equals("guiastop") || wSub.equals("stopguia") || wSub.equals("cancelarguia")) {
+                    return handleGuiaStopCommand(sender, args, 1);
+                }
+            }
             if (!(sender instanceof Player player)) {
                 sender.sendMessage("Solo jugadores pueden usar /warps.");
                 return true;
@@ -45,7 +54,7 @@ public class AtlasCommand implements CommandExecutor, TabCompleter {
                 plugin.getTeleportEffectManager().teleportToZone(player, z);
                 return true;
             }
-            plugin.getGuiManager().openWarpsMenu(player);
+            plugin.getGuiManager().openWarpsHubMenu(player);
             return true;
         }
 
@@ -55,7 +64,7 @@ public class AtlasCommand implements CommandExecutor, TabCompleter {
                 sender.sendMessage("Usa: /mapa reload");
                 return true;
             }
-            plugin.getGuiManager().openInteractiveMap(player);
+            plugin.getGuiManager().openWarpsHubMenu(player);
             return true;
         }
 
@@ -72,13 +81,20 @@ public class AtlasCommand implements CommandExecutor, TabCompleter {
             return true;
         }
 
+        if (sub.equals("guia") || sub.equals("ruta") || sub.equals("gps")) {
+            return handleGuiaCommand(sender, args, 1);
+        }
+        if (sub.equals("guiastop") || sub.equals("stopguia") || sub.equals("cancelarguia")) {
+            return handleGuiaStopCommand(sender, args, 1);
+        }
+
         if (!(sender instanceof Player player)) {
             sender.sendMessage("Este subcomando solo puede usarse dentro del juego.");
             return true;
         }
 
         switch (sub) {
-            case "warps", "lista" -> plugin.getGuiManager().openWarpsMenu(player);
+            case "warps", "lista" -> plugin.getGuiManager().openWarpsHubMenu(player);
             case "item", "hand", "fisico" -> plugin.getHandMapManager().giveHandMap(player);
             case "intro" -> plugin.getCinematicTourManager().startFullIntroTour(player, false);
             case "skip", "salir", "stop" -> {
@@ -330,6 +346,76 @@ public class AtlasCommand implements CommandExecutor, TabCompleter {
                     sendHelp(player);
                 }
             }
+        }
+        return true;
+    }
+
+    private boolean handleGuiaCommand(CommandSender sender, String[] args, int zoneArgIdx) {
+        if (args.length <= zoneArgIdx) {
+            if (sender instanceof Player player) {
+                if (plugin.getNavigationManager().isNavigating(player.getUniqueId())) {
+                    plugin.getNavigationManager().stopRoute(player, true);
+                } else {
+                    plugin.getGuiManager().openWarpsHubMenu(player);
+                }
+            } else {
+                sender.sendMessage("Uso: /mapa guia <zona> <jugador>");
+            }
+            return true;
+        }
+
+        AtlasZone z = plugin.getZoneManager().getZone(args[zoneArgIdx]);
+        if (z == null) {
+            sender.sendMessage(TextUtil.color("&c✖ Zona no encontrada: &f" + args[zoneArgIdx]));
+            return true;
+        }
+
+        int playerArgIdx = zoneArgIdx + 1;
+        if (args.length > playerArgIdx) {
+            if (!sender.hasPermission("thunderatlas.admin")) {
+                sender.sendMessage(TextUtil.color("&c✖ Sin permisos para activar guía a otros jugadores."));
+                return true;
+            }
+            Player target = org.bukkit.Bukkit.getPlayerExact(args[playerArgIdx]);
+            if (target == null) {
+                sender.sendMessage(TextUtil.color("&c✖ Jugador no conectado: &f" + args[playerArgIdx]));
+                return true;
+            }
+            plugin.getNavigationManager().startRoute(target, z);
+            sender.sendMessage(TextUtil.color("&a✔ Guía hacia &f" + z.getName() + " &aactivada para &e" + target.getName() + "&a."));
+            return true;
+        }
+
+        if (!(sender instanceof Player player)) {
+            sender.sendMessage("Uso desde consola: /mapa guia <zona> <jugador>");
+            return true;
+        }
+        plugin.getNavigationManager().toggleRoute(player, z);
+        return true;
+    }
+
+    private boolean handleGuiaStopCommand(CommandSender sender, String[] args, int playerArgIdx) {
+        if (args.length > playerArgIdx) {
+            if (!sender.hasPermission("thunderatlas.admin")) {
+                sender.sendMessage(TextUtil.color("&c✖ Sin permisos."));
+                return true;
+            }
+            Player target = org.bukkit.Bukkit.getPlayerExact(args[playerArgIdx]);
+            if (target == null) {
+                sender.sendMessage(TextUtil.color("&c✖ Jugador no conectado: &f" + args[playerArgIdx]));
+                return true;
+            }
+            plugin.getNavigationManager().stopRoute(target, true);
+            return true;
+        }
+        if (!(sender instanceof Player player)) {
+            sender.sendMessage("Uso desde consola: /mapa guiastop <jugador>");
+            return true;
+        }
+        if (plugin.getNavigationManager().isNavigating(player.getUniqueId())) {
+            plugin.getNavigationManager().stopRoute(player, true);
+        } else {
+            player.sendMessage(TextUtil.color("&7No tienes ninguna guía de ruta activa."));
         }
         return true;
     }

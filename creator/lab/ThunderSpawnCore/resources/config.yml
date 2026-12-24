@@ -9,13 +9,13 @@ holograms:
   # Altura sobre los pies del jugador al crear/mover un punto
   height-offset: 3.0
   # Escala por defecto
-  default-scale: 24.0
+  default-scale: 9.0
   # Separación vertical de la línea de color respecto al texto (en unidades sin escalar; -0.25 = salto estándar, -0.14 = pegada al texto)
   underline-y-offset: -0.14
   # Distancia de visibilidad en bloques (400 = visible en todo SpawnBrutal)
   visibility-distance: 400
-  # Billboard: CENTER (visible desde cualquier ángulo/vuelo) o VERTICAL
-  billboard: "CENTER"
+  # Billboard: FIXED (estático mirando en la dirección de creación), CENTER o VERTICAL
+  billboard: "FIXED"
   text-shadow: true
   see-through: false
   # Estilo de línea por defecto: FINO (&m espacios tachados con color hex aleatorio, autoajustado al ancho exacto del texto)

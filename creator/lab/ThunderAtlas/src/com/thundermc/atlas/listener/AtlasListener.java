@@ -33,6 +33,40 @@ public class AtlasListener implements Listener {
         int invSize = e.getInventory().getSize();
         if (slot < 0 || slot >= invSize) return;
 
+        if (holder.getViewType() == AtlasGuiManager.ViewType.WARPS_HUB) {
+            if (slot < 45) {
+                int col = slot % 9;
+                int row = slot / 9;
+                if (row >= 1 && row <= 4) {
+                    if (col >= 1 && col <= 3) {
+                        plugin.getGuiManager().openWarpsMenu(player, 0);
+                    } else if (col >= 5 && col <= 7) {
+                        player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 0.7f, 1.2f);
+                        player.closeInventory();
+                        Bukkit.getScheduler().runTask(plugin, () -> {
+                            if (player.isOnline()) player.performCommand("pwarp");
+                        });
+                    }
+                }
+                return;
+            }
+            switch (slot) {
+                case 49 -> {
+                    player.playSound(player.getLocation(), Sound.BLOCK_WOODEN_DOOR_CLOSE, 0.65f, 1.1f);
+                    player.closeInventory();
+                }
+                case 53 -> {
+                    player.playSound(player.getLocation(), Sound.ITEM_BOOK_PAGE_TURN, 0.85f, 1.05f);
+                    player.closeInventory();
+                    Bukkit.getScheduler().runTask(plugin, () -> {
+                        if (player.isOnline()) player.performCommand("menu");
+                    });
+                }
+                default -> {}
+            }
+            return;
+        }
+
         if (holder.getViewType() == AtlasGuiManager.ViewType.MAP_2D) {
             if (slot < 45) {
                 AtlasZone zone = plugin.getZoneManager().getZoneByMapSlot(slot);
@@ -103,7 +137,13 @@ public class AtlasListener implements Listener {
                     player.playSound(player.getLocation(), Sound.BLOCK_WOODEN_DOOR_CLOSE, 0.65f, 1.1f);
                     player.closeInventory();
                 }
-                case 53 -> plugin.getGuiManager().openInteractiveMap(player);
+                case 53 -> {
+                    player.playSound(player.getLocation(), Sound.ITEM_BOOK_PAGE_TURN, 0.85f, 1.05f);
+                    player.closeInventory();
+                    Bukkit.getScheduler().runTask(plugin, () -> {
+                        if (player.isOnline()) player.performCommand("menu");
+                    });
+                }
                 default -> {}
             }
         } else {
@@ -118,7 +158,10 @@ public class AtlasListener implements Listener {
             }
             int totalPages = Math.max(1, (int) Math.ceil(plugin.getZoneManager().getZones().size() / 3.0));
             switch (slot) {
-                case 45 -> plugin.getGuiManager().openInteractiveMap(player);
+                case 45 -> {
+                    player.playSound(player.getLocation(), Sound.ITEM_BOOK_PAGE_TURN, 0.85f, 1.0f);
+                    plugin.getGuiManager().openWarpsHubMenu(player);
+                }
                 case 48 -> {
                     if (holder.getPage() > 0) {
                         player.playSound(player.getLocation(), Sound.ITEM_BOOK_PAGE_TURN, 0.85f, 1.0f);
@@ -152,7 +195,10 @@ public class AtlasListener implements Listener {
 
         if (slot >= 45) {
             switch (slot) {
-                case 45 -> plugin.getGuiManager().openInteractiveMap(player);
+                case 45 -> {
+                    player.playSound(player.getLocation(), Sound.ITEM_BOOK_PAGE_TURN, 0.85f, 1.0f);
+                    plugin.getGuiManager().openWarpsHubMenu(player);
+                }
                 case 47 -> {
                     if (selectedId != null) {
                         player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 0.7f, 0.8f);

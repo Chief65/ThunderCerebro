@@ -35,10 +35,10 @@ public class PointsHologramModule implements SpawnModule {
     private final Map<String, SpawnPoint> points = new LinkedHashMap<>();
 
     private double heightOffset = 3.0;
-    private float defaultScale = 24.0f;
+    private float defaultScale = 9.0f;
     private float underlineYOffset = -0.14f;
     private int visibilityDistance = 400;
-    private Display.Billboard billboard = Display.Billboard.CENTER;
+    private Display.Billboard billboard = Display.Billboard.FIXED;
     private boolean textShadow = true;
     private boolean seeThrough = false;
     private String underlineStyle = "FINO";
@@ -80,14 +80,14 @@ public class PointsHologramModule implements SpawnModule {
 
     private void loadConfigSettings() {
         heightOffset = plugin.getConfig().getDouble("holograms.height-offset", 3.0);
-        defaultScale = clampScale((float) plugin.getConfig().getDouble("holograms.default-scale", 24.0));
+        defaultScale = clampScale((float) plugin.getConfig().getDouble("holograms.default-scale", 9.0));
         underlineYOffset = clampUnderlineOffset((float) plugin.getConfig().getDouble("holograms.underline-y-offset", -0.14));
         visibilityDistance = Math.max(16, plugin.getConfig().getInt("holograms.visibility-distance", 400));
-        String bb = plugin.getConfig().getString("holograms.billboard", "CENTER").trim().toUpperCase(Locale.ROOT);
+        String bb = plugin.getConfig().getString("holograms.billboard", "FIXED").trim().toUpperCase(Locale.ROOT);
         try {
             billboard = Display.Billboard.valueOf(bb);
         } catch (IllegalArgumentException e) {
-            billboard = Display.Billboard.CENTER;
+            billboard = Display.Billboard.FIXED;
         }
         textShadow = plugin.getConfig().getBoolean("holograms.text-shadow", true);
         seeThrough = plugin.getConfig().getBoolean("holograms.see-through", false);
@@ -119,21 +119,33 @@ public class PointsHologramModule implements SpawnModule {
 
     public List<String> buildUnderlineLines(SpawnPoint pt) {
         String hex = pt.getHexColor();
+        String grad = pt.getGradientSpec();
         int textPx = SmallCapsUtil.measureSmallCapsVisualWidthPx(pt.getDisplayName());
 
         return switch (underlineStyle) {
             case "FINO", "THIN" -> {
-                int spaces = Math.max(1, Math.round((textPx - 1.0f) / 4.0f));
-                yield List.of("&#" + hex + "&m" + " ".repeat(spaces));
+                int spaces = grad != null ? 24 : Math.max(1, Math.round((textPx - 1.0f) / 4.0f));
+                String raw = " ".repeat(spaces);
+                if (grad != null) {
+                    yield List.of(SmallCapsUtil.toMiniMessageGradient(raw, "st", grad));
+                }
+                yield List.of("&#" + hex + "&m" + raw);
             }
             case "ALTO", "TALL" -> {
-                int blocks = Math.max(1, Math.round(textPx / 10.0f));
-                yield List.of("&#" + hex + "&l" + "█".repeat(blocks));
+                int blocks = grad != null ? 12 : Math.max(1, Math.round(textPx / 10.0f));
+                String raw = "█".repeat(blocks);
+                if (grad != null) {
+                    yield List.of(SmallCapsUtil.toMiniMessageGradient(raw, "b", grad));
+                }
+                yield List.of("&#" + hex + "&l" + raw);
             }
             case "PIN" -> {
-                int blocks = Math.max(1, Math.round(textPx / 10.0f));
+                int blocks = grad != null ? 12 : Math.max(1, Math.round(textPx / 10.0f));
+                String topBar = grad != null
+                        ? SmallCapsUtil.toMiniMessageGradient("▄".repeat(blocks), "b", grad)
+                        : "&#" + hex + "&l" + "▄".repeat(blocks);
                 yield List.of(
-                        "&#" + hex + "&l" + "▄".repeat(blocks),
+                        topBar,
                         "&#" + hex + "&l┃",
                         "&#" + hex + "&l┃",
                         "&#" + hex + "&l┃",
@@ -141,28 +153,33 @@ public class PointsHologramModule implements SpawnModule {
                 );
             }
             default -> { // GRUESO (4px solid colored bar)
-                int blocks = Math.max(1, Math.round(textPx / 10.0f));
-                yield List.of("&#" + hex + "&l" + "▄".repeat(blocks));
+                int blocks = grad != null ? 12 : Math.max(1, Math.round(textPx / 10.0f));
+                String raw = "▄".repeat(blocks);
+                if (grad != null) {
+                    yield List.of(SmallCapsUtil.toMiniMessageGradient(raw, "b", grad));
+                }
+                yield List.of("&#" + hex + "&l" + raw);
             }
         };
     }
 
     private float computeUnderlineScaleX(SpawnPoint pt, float baseScale) {
         int textPx = SmallCapsUtil.measureSmallCapsVisualWidthPx(pt.getDisplayName());
+        boolean hasGrad = pt.getGradientSpec() != null;
         return switch (underlineStyle) {
             case "FINO", "THIN" -> {
-                int spaces = Math.max(1, Math.round((textPx - 1.0f) / 4.0f));
+                int spaces = hasGrad ? 24 : Math.max(1, Math.round((textPx - 1.0f) / 4.0f));
                 float barRenderedPx = spaces * 4.0f + 1.0f;
                 yield baseScale * (textPx / barRenderedPx);
             }
             case "ALTO", "TALL", "GRUESO" -> {
-                int blocks = Math.max(1, Math.round(textPx / 10.0f));
+                int blocks = hasGrad ? 12 : Math.max(1, Math.round(textPx / 10.0f));
                 float barRenderedPx = blocks * 10.0f;
                 yield baseScale * (textPx / barRenderedPx);
             }
             case "PIN" -> baseScale; // No deformar el palo vertical ┃ ni la punta ▼
             default -> {
-                int blocks = Math.max(1, Math.round(textPx / 10.0f));
+                int blocks = hasGrad ? 12 : Math.max(1, Math.round(textPx / 10.0f));
                 float barRenderedPx = blocks * 10.0f;
                 yield baseScale * (textPx / barRenderedPx);
             }
@@ -247,8 +264,10 @@ public class PointsHologramModule implements SpawnModule {
         double x = round2(playerLoc.getX());
         double y = round2(playerLoc.getY() + heightOffset);
         double z = round2(playerLoc.getZ());
+        float yaw = round2Float(playerLoc.getYaw());
+        float pitch = 0f;
 
-        SpawnPoint pt = new SpawnPoint(id, cleanName, hex, playerLoc.getWorld().getName(), x, y, z, scale, true);
+        SpawnPoint pt = new SpawnPoint(id, cleanName, hex, playerLoc.getWorld().getName(), x, y, z, yaw, pitch, scale, true);
         points.put(id, pt);
         savePoints();
         upsertFancyHologram(pt);
@@ -262,7 +281,9 @@ public class PointsHologramModule implements SpawnModule {
                 playerLoc.getWorld().getName(),
                 round2(playerLoc.getX()),
                 round2(playerLoc.getY() + heightOffset),
-                round2(playerLoc.getZ())
+                round2(playerLoc.getZ()),
+                round2Float(playerLoc.getYaw()),
+                0f
         );
         savePoints();
         if (pt.isVisible()) upsertFancyHologram(pt);
@@ -290,6 +311,16 @@ public class PointsHologramModule implements SpawnModule {
     public String recolorPoint(String id, String rawHexOrRandom) {
         SpawnPoint pt = getPoint(id);
         if (pt == null) return null;
+        String grad = SmallCapsUtil.normalizeGradientSpec(rawHexOrRandom);
+        if (grad != null) {
+            pt.setGradientSpec(grad);
+            if (!"RAINBOW".equals(grad)) {
+                pt.setHexColor(grad.split(":")[0]);
+            }
+            savePoints();
+            if (pt.isVisible()) upsertFancyHologram(pt);
+            return grad;
+        }
         String hex;
         if (rawHexOrRandom == null || rawHexOrRandom.equalsIgnoreCase("random") || rawHexOrRandom.equalsIgnoreCase("aleatorio")) {
             List<String> used = new ArrayList<>();
@@ -301,6 +332,7 @@ public class PointsHologramModule implements SpawnModule {
             hex = SmallCapsUtil.normalizeHex(rawHexOrRandom);
             if (hex == null) return null;
         }
+        pt.setGradientSpec(null);
         pt.setHexColor(hex);
         savePoints();
         if (pt.isVisible()) upsertFancyHologram(pt);
@@ -560,13 +592,16 @@ public class PointsHologramModule implements SpawnModule {
             String name = p.getString("name", id);
             String hex = SmallCapsUtil.normalizeHex(p.getString("hex", "FEEB00"));
             if (hex == null) hex = "FEEB00";
+            String gradient = SmallCapsUtil.normalizeGradientSpec(p.getString("gradient", null));
             String world = p.getString("world", plugin.getConfig().getString("settings.spawn-world", "SpawnBrutal"));
             double x = p.getDouble("x", 0.5);
             double y = p.getDouble("y", 85.0);
             double z = p.getDouble("z", 0.5);
+            float yaw = (float) p.getDouble("yaw", 0.0);
+            float pitch = (float) p.getDouble("pitch", 0.0);
             float scale = clampScale((float) p.getDouble("scale", defaultScale));
             boolean visible = p.getBoolean("visible", true);
-            points.put(id.toLowerCase(Locale.ROOT), new SpawnPoint(id.toLowerCase(Locale.ROOT), name, hex, world, x, y, z, scale, visible));
+            points.put(id.toLowerCase(Locale.ROOT), new SpawnPoint(id.toLowerCase(Locale.ROOT), name, hex, gradient, world, x, y, z, yaw, pitch, scale, visible));
         }
     }
 
@@ -576,10 +611,15 @@ public class PointsHologramModule implements SpawnModule {
             String base = "points." + pt.getId() + ".";
             yml.set(base + "name", pt.getDisplayName());
             yml.set(base + "hex", pt.getHexColor());
+            if (pt.getGradientSpec() != null) {
+                yml.set(base + "gradient", pt.getGradientSpec());
+            }
             yml.set(base + "world", pt.getWorldName());
             yml.set(base + "x", pt.getX());
             yml.set(base + "y", pt.getY());
             yml.set(base + "z", pt.getZ());
+            yml.set(base + "yaw", round2(pt.getYaw()));
+            yml.set(base + "pitch", round2(pt.getPitch()));
             yml.set(base + "scale", round2(pt.getScale()));
             yml.set(base + "visible", pt.isVisible());
         }
@@ -609,5 +649,9 @@ public class PointsHologramModule implements SpawnModule {
 
     private double round2(double v) {
         return Math.round(v * 100.0) / 100.0;
+    }
+
+    private float round2Float(float v) {
+        return Math.round(v * 100.0f) / 100.0f;
     }
 }

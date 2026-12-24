@@ -30,8 +30,10 @@ public class AtlasGuiManager {
     private static final String GLYPH_WARPS_FIRST = "\uEF22";
     private static final String GLYPH_WARPS_LAST = "\uEF23";
     private static final String GLYPH_WARP_OPTIONS = "\uEF24";
+    private static final String GLYPH_WARPS_HUB = "\uEF25";
 
     private static final int[] WARP_TITLE_CENTERS = {33, 87, 141};
+    private static final int[] HUB_TITLE_CENTERS = {52, 124};
 
     private final ThunderAtlasPlugin plugin;
 
@@ -268,6 +270,103 @@ public class AtlasGuiManager {
         player.openInventory(inv);
     }
 
+    public void openWarpsHubMenu(Player player) {
+        Component title = TextUtil.buildRow0PillTitle(
+                GLYPH_WARPS_HUB,
+                "WARPS",
+                HUB_TITLE_CENTERS,
+                new String[]{"Servidor", "Jugadores"},
+                new String[]{"#18A6F0", "#59E94F"}
+        );
+        AtlasHolder holder = new AtlasHolder(ViewType.WARPS_HUB);
+        Inventory inv = Bukkit.createInventory(holder, 54, title);
+        holder.setInventory(inv);
+
+        // Tarjeta Izquierda (Cols 1..3, Filas 1..4, ancla slot 20): Warps del Servidor
+        List<String> serverLore = List.of(
+                "&8ᴢᴏɴᴀꜱ ᴏꜰɪᴄɪᴀʟᴇꜱ · ꜱᴘᴀᴡɴʙʀᴜᴛᴀʟ",
+                "",
+                " &fExplora todas las ubicaciones",
+                " &foficiales del servidor con viaje",
+                " &frápido y guía GPS en el suelo.",
+                "",
+                " &8| &fZonas disponibles: &#FEEB00" + plugin.getZoneManager().getZones().size(),
+                "",
+                "&#18A6F0▶ Click para abrir Warps del Servidor"
+        );
+        ItemStack serverArt = createIaItemWithFallback(
+                "thunder_atlas:warp_spawn",
+                "thunder_atlas:warp_default",
+                Material.NETHER_STAR,
+                "&#18A6F0&lWarps del Servidor",
+                serverLore,
+                false
+        );
+        ItemStack serverHitbox = createIaItem(
+                "thunder_atlas:invisible_hitbox",
+                Material.LIGHT_BLUE_STAINED_GLASS_PANE,
+                "&#18A6F0&lWarps del Servidor",
+                serverLore,
+                false
+        );
+        for (int r = 1; r <= 4; r++) {
+            for (int c = 1; c <= 3; c++) {
+                int s = r * 9 + c;
+                inv.setItem(s, s == 20 ? serverArt : serverHitbox.clone());
+            }
+        }
+
+        // Tarjeta Derecha (Cols 5..7, Filas 1..4, ancla slot 24): Warps de Jugadores
+        List<String> playerLore = List.of(
+                "&8ᴘᴡᴀʀᴘꜱ · ᴄᴏᴍᴜɴɪᴅᴀᴅ",
+                "",
+                " &fVisita tiendas, granjas,",
+                " &farenas y bases creadas por",
+                " &fotros jugadores de ThunderMC.",
+                "",
+                " &8| &fComando directo: &e/pwarp",
+                "",
+                "&#59E94F▶ Click para abrir Warps de Jugadores"
+        );
+        ItemStack playerArt = createIaItemWithFallback(
+                "thunder_atlas:warp_granja",
+                "thunder_atlas:warp_default",
+                Material.CAMPFIRE,
+                "&#59E94F&lWarps de Jugadores",
+                playerLore,
+                false
+        );
+        ItemStack playerHitbox = createIaItem(
+                "thunder_atlas:invisible_hitbox",
+                Material.LIME_STAINED_GLASS_PANE,
+                "&#59E94F&lWarps de Jugadores",
+                playerLore,
+                false
+        );
+        for (int r = 1; r <= 4; r++) {
+            for (int c = 5; c <= 7; c++) {
+                int s = r * 9 + c;
+                inv.setItem(s, s == 24 ? playerArt : playerHitbox.clone());
+            }
+        }
+
+        // Navbar inferior (49 Cerrar, 53 Dashboard)
+        ItemStack closeBtn = new ItemStack(Material.DARK_OAK_DOOR);
+        applyMeta(closeBtn, "&cCerrar Menú", List.of("&7Salir del menú de warps"), false);
+        inv.setItem(49, closeBtn);
+
+        inv.setItem(53, createModelItem(
+                "ommited_diseno_20261205:cuboide/item/ia_auto/iconic_book",
+                Material.BOOK,
+                "&#FEEB00&l← Dashboard",
+                List.of("&7Volver al Menú General (/menu)"),
+                false
+        ));
+
+        player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 0.7f, 1.15f);
+        player.openInventory(inv);
+    }
+
     public void openWarpsMenu(Player player) {
         openWarpsMenu(player, 0);
     }
@@ -353,12 +452,12 @@ public class AtlasGuiManager {
             }
         }
 
-        // Navbar inferior limpia (Fila 5: 45 Mapa 2D, 48 Pág. Anterior, 49 Cerrar, 50 Pág. Siguiente, 53 Dashboard)
-        inv.setItem(45, createModelItem(
-                "ommited_diseno_20261205:cuboide/item/ia_auto/iconic_scroll_open",
-                Material.MAP,
-                "&#4DB2FF&lMapa 2D",
-                List.of("&7Abrir vista aérea interactiva", "&7de SpawnBrutal."),
+        // Navbar inferior limpia (Fila 5: 45 Volver al Hub, 48 Pág. Anterior, 49 Cerrar, 50 Pág. Siguiente, 53 Dashboard)
+        inv.setItem(45, createIaItem(
+                "thunder_levels:arrow_back",
+                Material.ARROW,
+                "&e← Volver",
+                List.of("&7Regresar a Servidor / Jugadores"),
                 false
         ));
 
@@ -561,7 +660,7 @@ public class AtlasGuiManager {
         );
         inv.setItem(25, gpsItem);
 
-        // Navbar inferior (Fila 5: 45 Volver a Warps, 49 Cerrar, 53 Mapa 2D)
+        // Navbar inferior (Fila 5: 45 Volver a Warps, 49 Cerrar, 53 Dashboard)
         inv.setItem(45, createIaItem(
                 "thunder_levels:arrow_back",
                 Material.ARROW,
@@ -575,10 +674,10 @@ public class AtlasGuiManager {
         inv.setItem(49, closeBtn);
 
         inv.setItem(53, createModelItem(
-                "ommited_diseno_20261205:cuboide/item/ia_auto/iconic_scroll_open",
-                Material.MAP,
-                "&#4DB2FF&lVer Mapa 2D",
-                List.of("&7Abrir el mapa interactivo 2D"),
+                "ommited_diseno_20261205:cuboide/item/ia_auto/iconic_book",
+                Material.BOOK,
+                "&#FEEB00&l← Dashboard",
+                List.of("&7Volver al Menú General (/menu)"),
                 false
         ));
 
@@ -712,6 +811,7 @@ public class AtlasGuiManager {
     }
 
     public enum ViewType {
+        WARPS_HUB,
         MAP_2D,
         WARPS_LIST,
         WARP_OPTIONS,

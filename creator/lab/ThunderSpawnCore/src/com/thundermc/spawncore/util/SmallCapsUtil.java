@@ -119,6 +119,95 @@ public final class SmallCapsUtil {
         return clean;
     }
 
+    /**
+     * Normaliza una especificación de degradado: "RAINBOW" o lista de hex separados por ':' o ','.
+     * Devuelve null si no es válida.
+     */
+    public static String normalizeGradientSpec(String raw) {
+        if (raw == null || raw.isBlank()) return null;
+        String trimmed = raw.trim().toUpperCase(Locale.ROOT);
+        if (trimmed.equals("RAINBOW") || trimmed.equals("ARCOIRIS")) {
+            return "RAINBOW";
+        }
+        String[] parts = trimmed.split("[:,]");
+        if (parts.length < 2) return null;
+        List<String> valid = new ArrayList<>(parts.length);
+        for (String p : parts) {
+            String h = normalizeHex(p);
+            if (h == null) return null;
+            valid.add(h);
+        }
+        return String.join(":", valid);
+    }
+
+    /**
+     * Convierte texto + tag MiniMessage (ej. "st" o "b") en un degradado continuo MiniMessage
+     * compatible nativamente con FancyHolograms (<gradient:#A:#B> o <rainbow>).
+     */
+    public static String toMiniMessageGradient(String content, String wrapTag, String gradientSpec) {
+        if (content == null || content.isEmpty()) return "";
+        String norm = normalizeGradientSpec(gradientSpec);
+        String inner = (wrapTag != null && !wrapTag.isEmpty())
+                ? "<" + wrapTag + ">" + content + "</" + wrapTag + ">"
+                : content;
+        if (norm == null) return inner;
+        if ("RAINBOW".equals(norm)) {
+            return "<rainbow>" + inner + "</rainbow>";
+        }
+        String[] stops = norm.split(":");
+        StringBuilder tags = new StringBuilder();
+        for (String s : stops) {
+            tags.append(":#").append(s);
+        }
+        return "<gradient" + tags + ">" + inner + "</gradient>";
+    }
+
+    /**
+     * Aplica un degradado carácter a carácter usando formato legacy hex (&#RRGGBB + formatCodes + char).
+     */
+    public static String applyHexGradient(String chars, String formatCodes, String gradientSpec) {
+        if (chars == null || chars.isEmpty()) return "";
+        String norm = normalizeGradientSpec(gradientSpec);
+        if (norm == null) return formatCodes + chars;
+
+        int len = chars.length();
+        StringBuilder sb = new StringBuilder(len * 14);
+        String fmt = formatCodes != null ? formatCodes : "";
+
+        if ("RAINBOW".equals(norm)) {
+            for (int i = 0; i < len; i++) {
+                float t = len == 1 ? 0f : (float) i / (float) (len - 1);
+                float hue = t * 0.85f;
+                sb.append("&#").append(hsvToHex(hue, 0.95f, 1.0f)).append(fmt).append(chars.charAt(i));
+            }
+            return sb.toString();
+        }
+
+        String[] stops = norm.split(":");
+        int[][] rgbStops = new int[stops.length][3];
+        for (int i = 0; i < stops.length; i++) {
+            rgbStops[i][0] = Integer.parseInt(stops[i].substring(0, 2), 16);
+            rgbStops[i][1] = Integer.parseInt(stops[i].substring(2, 4), 16);
+            rgbStops[i][2] = Integer.parseInt(stops[i].substring(4, 6), 16);
+        }
+
+        for (int i = 0; i < len; i++) {
+            float t = len == 1 ? 0f : (float) i / (float) (len - 1);
+            float scaled = t * (stops.length - 1);
+            int idx = Math.min(stops.length - 2, (int) Math.floor(scaled));
+            float localT = scaled - idx;
+            int r = Math.round(rgbStops[idx][0] + (rgbStops[idx + 1][0] - rgbStops[idx][0]) * localT);
+            int g = Math.round(rgbStops[idx][1] + (rgbStops[idx + 1][1] - rgbStops[idx][1]) * localT);
+            int b = Math.round(rgbStops[idx][2] + (rgbStops[idx + 1][2] - rgbStops[idx][2]) * localT);
+            String hex = String.format(Locale.ROOT, "%02X%02X%02X",
+                    Math.max(0, Math.min(255, r)),
+                    Math.max(0, Math.min(255, g)),
+                    Math.max(0, Math.min(255, b)));
+            sb.append("&#").append(hex).append(fmt).append(chars.charAt(i));
+        }
+        return sb.toString();
+    }
+
     private static Float hexToHue(String hex) {
         String clean = normalizeHex(hex);
         if (clean == null) return null;

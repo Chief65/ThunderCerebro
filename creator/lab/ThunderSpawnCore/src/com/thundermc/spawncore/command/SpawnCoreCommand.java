@@ -186,11 +186,16 @@ public class SpawnCoreCommand implements CommandExecutor, TabCompleter {
                 String raw = args.length >= 3 ? args[2] : "random";
                 String applied = mod.recolorPoint(args[1], raw);
                 if (applied == null) {
-                    sender.sendMessage(SmallCapsUtil.legacy("&c✖ Punto no encontrado o hex inválido (usa random o #RRGGBB)."));
+                    sender.sendMessage(SmallCapsUtil.legacy("&c✖ Punto no encontrado o hex/degradado inválido (usa random, rainbow, #RRGGBB o #HEX1:#HEX2)."));
                     return true;
                 }
-                sender.sendMessage(SmallCapsUtil.legacy(prefix + "&a✔ Color de &e" + args[1]
-                        + " &aactualizado: &#" + applied + "&m              &r &8(&#" + applied + "#" + applied + "&8)"));
+                if (applied.contains(":") || "RAINBOW".equals(applied)) {
+                    sender.sendMessage(SmallCapsUtil.legacy(prefix + "&a✔ Degradado de &e" + args[1]
+                            + " &aactualizado: " + SmallCapsUtil.applyHexGradient("              ", "&m", applied) + "&r &8(&f" + applied + "&8)"));
+                } else {
+                    sender.sendMessage(SmallCapsUtil.legacy(prefix + "&a✔ Color de &e" + args[1]
+                            + " &aactualizado: &#" + applied + "&m              &r &8(&#" + applied + "#" + applied + "&8)"));
+                }
             }
             case "alturaall", "yall" -> {
                 if (args.length < 2) {
@@ -329,7 +334,7 @@ public class SpawnCoreCommand implements CommandExecutor, TabCompleter {
         sender.sendMessage(SmallCapsUtil.legacy(" &e/tsc altura <id> <+/-n> &8- &fSube o baja el holograma"));
         sender.sendMessage(SmallCapsUtil.legacy(" &e/tsc renombrar <id> <nombre> &8- &fCambia el nombre en Small Caps"));
         sender.sendMessage(SmallCapsUtil.legacy(" &e/tsc color <id> [random|#HEX] &8- &fCambia el color del subrayado"));
-        sender.sendMessage(SmallCapsUtil.legacy(" &e/tsc escala <id> <valor> &8/ &eescalaall <valor> &8- &fAjusta tamaño (default 24.0)"));
+        sender.sendMessage(SmallCapsUtil.legacy(" &e/tsc escala <id> <valor> &8/ &eescalaall <valor> &8- &fAjusta tamaño (default 9.0)"));
         sender.sendMessage(SmallCapsUtil.legacy(" &e/tsc altura <id> <+/-n> &8/ &ealturaall <+/-n> &8- &fSube o baja hologramas (creación +3)"));
         sender.sendMessage(SmallCapsUtil.legacy(" &e/tsc separacion <-0.50..0.0> &8- &fAcerca/aleja la línea de color respecto al texto"));
         sender.sendMessage(SmallCapsUtil.legacy(" &e/tsc estilo <fino|grueso|alto|pin> &8- &fCambia el grosor/pin de la línea"));
@@ -359,7 +364,7 @@ public class SpawnCoreCommand implements CommandExecutor, TabCompleter {
                     if (s.startsWith(pref)) out.add(s);
                 }
             } else if (sub.equals("escalaall") || sub.equals("scaleall")) {
-                for (String s : List.of("20.0", "24.0", "28.0", "32.0")) {
+                for (String s : List.of("8.0", "10.0", "12.0", "16.0")) {
                     if (s.startsWith(pref)) out.add(s);
                 }
             } else if (sub.equals("separacion") || sub.equals("gap") || sub.equals("lineaoffset")) {
