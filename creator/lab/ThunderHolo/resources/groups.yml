@@ -1,0 +1,18 @@
+# ThunderHolo - Plantillas de Grupos
+# Cualquier propiedad definida aquí se aplica a todos los hologramas del grupo
+# salvo que el holograma individual en holograms.yml la sobrescriba.
+
+groups:
+  default:
+    scale: 1.0
+    billboard: CENTER          # CENTER | FIXED | HORIZONTAL | VERTICAL
+    text-alignment: CENTER     # CENTER | LEFT | RIGHT
+    background: TRANSPARENT    # TRANSPARENT | DEFAULT | #AARRGGBB | #RRGGBB
+    text-shadow: true
+    see-through: false
+    visibility-distance: 48
+    update-interval: -1        # -1 desactivado; >0 segundos para refrescar PlaceholderAPI
+    small-caps: false
+    translation-y: 0.0
+    default-lines:
+      - "&f{name}"

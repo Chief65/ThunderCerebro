@@ -1,0 +1,11 @@
+# ThunderHolo - Configuración General
+settings:
+  prefix: "&#FEEB00&lThunderHolo &8» &7"
+  # Prefijo interno usado en FancyHolograms para no colisionar con otros hologramas (th_<id>)
+  hologram-prefix: "th_"
+  # Desplazamiento vertical por defecto al ejecutar /tholo crear (respecto a los pies del jugador)
+  default-height-offset: 1.5
+  # Grupo por defecto si el jugador no ha seleccionado uno con /tholo usargrupo
+  default-group: "default"
+  # Convertir texto base a SmallCaps automáticamente si el grupo o holograma lo activa
+  small-caps-default: false

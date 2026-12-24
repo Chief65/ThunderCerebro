@@ -1,0 +1,21 @@
+name: ThunderHolo
+version: 1.0.0
+main: com.thundermc.holo.ThunderHoloPlugin
+api-version: "1.21"
+author: ThunderStudios
+description: Herramienta rápida para crear y gestionar hologramas de FancyHolograms por posición, nombre y grupos.
+softdepend:
+  - FancyHolograms
+  - PlaceholderAPI
+
+commands:
+  tholo:
+    description: Gestión rápida de hologramas de FancyHolograms individuales y por grupos
+    aliases: [th, thologram, holobuilder]
+    permission: thundermc.holo.admin
+    usage: /tholo <crear|usargrupo|grupo|lista|tp|mover|altura|alturagrupo|escala|escalagrupo|renombrar|linea|addlinea|ocultar|mostrar|borrar|sync|reload>
+
+permissions:
+  thundermc.holo.admin:
+    description: Acceso administrativo completo a ThunderHolo
+    default: op
