@@ -1,0 +1,18 @@
+name: ThunderTutorial
+version: 1.0.0
+main: com.thunderstudios.tutorial.ThunderTutorialPlugin
+api-version: 1.21
+authors: [ThunderStudios]
+description: Cinematica inicial, sprites 2D de Valyr, voz narrada y tutorial progresivo hacia el Refugio Thunder.
+softdepend: [ItemsAdder, TAB, FancyNpcs, PlaceholderAPI, Vault, floodgate]
+
+commands:
+  tutorial:
+    description: Comando principal de ThunderTutorial
+    aliases: [tt, thundertutorial]
+    usage: /tutorial <start|skip|setpoint|advance|testvoice|reset|reload>
+
+permissions:
+  thundertutorial.admin:
+    description: Permite configurar puntos de camara, probar voces y reiniciar tutoriales
+    default: op

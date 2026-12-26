@@ -1,0 +1,50 @@
+{
+  "narrator_01": {
+    "ms": 7170,
+    "ticks": 144
+  },
+  "narrator_02": {
+    "ms": 6790,
+    "ticks": 136
+  },
+  "narrator_03": {
+    "ms": 5500,
+    "ticks": 110
+  },
+  "narrator_04": {
+    "ms": 7910,
+    "ticks": 159
+  },
+  "narrator_05": {
+    "ms": 7310,
+    "ticks": 147
+  },
+  "narrator_06": {
+    "ms": 8980,
+    "ticks": 180
+  },
+  "narrator_07": {
+    "ms": 8830,
+    "ticks": 177
+  },
+  "narrator_08": {
+    "ms": 8510,
+    "ticks": 171
+  },
+  "narrator_09": {
+    "ms": 8830,
+    "ticks": 177
+  },
+  "narrator_10": {
+    "ms": 9770,
+    "ticks": 196
+  },
+  "narrator_11": {
+    "ms": 7200,
+    "ticks": 144
+  },
+  "narrator_12": {
+    "ms": 9110,
+    "ticks": 183
+  }
+}

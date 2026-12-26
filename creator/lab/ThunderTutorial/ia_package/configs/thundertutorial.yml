@@ -1,0 +1,72 @@
+info:
+  namespace: thundertutorial
+font_images:
+  valyr_normal:
+    path: font/valyr_normal
+    scale_ratio: 16
+    y_position: 11
+    symbol: "\uE201"
+  valyr_sarcastico:
+    path: font/valyr_sarcastico
+    scale_ratio: 16
+    y_position: 11
+    symbol: "\uE202"
+  valyr_asustado:
+    path: font/valyr_asustado
+    scale_ratio: 16
+    y_position: 11
+    symbol: "\uE203"
+  valyr_epico:
+    path: font/valyr_epico
+    scale_ratio: 16
+    y_position: 11
+    symbol: "\uE204"
+items:
+  intro_logo_thunder:
+    display_name: " "
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/intro_logo_thunder
+  intro_slide_1:
+    display_name: " "
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/intro_slide_1
+  intro_slide_2:
+    display_name: " "
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/intro_slide_2
+  intro_slide_3:
+    display_name: " "
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/intro_slide_3
+  intro_slide_4:
+    display_name: " "
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/intro_slide_4
+  intro_slide_5:
+    display_name: " "
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/intro_slide_5
+  intro_slide_6:
+    display_name: " "
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/intro_slide_6
+  intro_bg_castle:
+    display_name: " "
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/intro_bg_castle

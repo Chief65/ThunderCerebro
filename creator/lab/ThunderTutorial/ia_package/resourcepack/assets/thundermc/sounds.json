@@ -1,0 +1,106 @@
+{
+  "lore.intro_bgm": {
+    "sounds": [
+      {
+        "name": "thundermc:lore/intro_bgm",
+        "stream": true
+      }
+    ]
+  },
+  "lore.narrator_01": {
+    "sounds": [
+      {
+        "name": "thundermc:lore/narrator_01",
+        "stream": false
+      }
+    ]
+  },
+  "lore.narrator_02": {
+    "sounds": [
+      {
+        "name": "thundermc:lore/narrator_02",
+        "stream": false
+      }
+    ]
+  },
+  "lore.narrator_03": {
+    "sounds": [
+      {
+        "name": "thundermc:lore/narrator_03",
+        "stream": false
+      }
+    ]
+  },
+  "lore.narrator_04": {
+    "sounds": [
+      {
+        "name": "thundermc:lore/narrator_04",
+        "stream": false
+      }
+    ]
+  },
+  "lore.narrator_05": {
+    "sounds": [
+      {
+        "name": "thundermc:lore/narrator_05",
+        "stream": false
+      }
+    ]
+  },
+  "lore.narrator_06": {
+    "sounds": [
+      {
+        "name": "thundermc:lore/narrator_06",
+        "stream": false
+      }
+    ]
+  },
+  "lore.narrator_07": {
+    "sounds": [
+      {
+        "name": "thundermc:lore/narrator_07",
+        "stream": false
+      }
+    ]
+  },
+  "lore.narrator_08": {
+    "sounds": [
+      {
+        "name": "thundermc:lore/narrator_08",
+        "stream": false
+      }
+    ]
+  },
+  "lore.narrator_09": {
+    "sounds": [
+      {
+        "name": "thundermc:lore/narrator_09",
+        "stream": false
+      }
+    ]
+  },
+  "lore.narrator_10": {
+    "sounds": [
+      {
+        "name": "thundermc:lore/narrator_10",
+        "stream": false
+      }
+    ]
+  },
+  "lore.narrator_11": {
+    "sounds": [
+      {
+        "name": "thundermc:lore/narrator_11",
+        "stream": false
+      }
+    ]
+  },
+  "lore.narrator_12": {
+    "sounds": [
+      {
+        "name": "thundermc:lore/narrator_12",
+        "stream": false
+      }
+    ]
+  }
+}

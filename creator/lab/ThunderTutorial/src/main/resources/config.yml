@@ -1,0 +1,42 @@
+dialogue:
+  chars-per-tick: 1
+
+sprites:
+  enabled: true
+  normal: "\uE201"
+  sarcastic: "\uE202"
+  scared: "\uE203"
+  epic: "\uE204"
+
+cinematic:
+  auto-start-on-first-join: true
+  skip-unlock-ticks: 100
+
+crypt:
+  required-kills: 3
+  spawn-count: 3
+  prevent-death: true
+
+narrator:
+  durations:
+    narrator_01: 164
+    narrator_02: 143
+    narrator_03: 125
+    narrator_04: 175
+    narrator_05: 136
+    narrator_06: 160
+    narrator_07: 197
+    narrator_08: 189
+    narrator_09: 184
+    narrator_10: 202
+    narrator_11: 153
+    narrator_12: 191
+
+locations:
+  crypt:
+    spawn: { world: "world", x: 60.0, y: 72.0, z: 6.0, yaw: 0.0, pitch: 0.0 }
+    mob-spawn: { world: "world", x: 66.0, y: 72.0, z: 12.0, yaw: 0.0, pitch: 0.0 }
+  refuge:
+    spawn: { world: "world", x: 100.0, y: 72.0, z: 100.0, yaw: 0.0, pitch: 0.0 }
+    forge: { world: "world", x: 112.0, y: 72.0, z: 100.0, yaw: 0.0, pitch: 0.0 }
+    portal: { world: "world", x: 125.0, y: 72.0, z: 100.0, yaw: 0.0, pitch: 0.0 }
