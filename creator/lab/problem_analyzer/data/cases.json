@@ -1,0 +1,335 @@
+{
+  "active_case_id": "thunderemote-wol",
+  "cases": [
+    {
+      "id": "s3-black-screen",
+      "title": "MSI GV62 7RD — Pantalla negra al despertar de Sleep (S3)",
+      "symptom": "Al poner el portátil en modo Sleep (Suspensión S3) y volver a encenderlo, el equipo enciende (ventiladores/LEDs/sistema activo) pero la pantalla interna se queda completamente negra/apagada.",
+      "system_facts": [
+        "Equipo: MSI GV62 7RD (MS-16J9 REV:1.0) | Windows 11 Home (22000)",
+        "iGPU: Intel(R) HD Graphics 630 (Driver 31.0.101.2114, 2022-08-24)",
+        "dGPU: NVIDIA GeForce GTX 1050 (Driver 31.0.15.2647, 2022-10-25)",
+        "powercfg /a: Standby (S3) y Hibernate disponibles; Hybrid Sleep deshabilitado por hypervisor",
+        "Estado (2026-12-28): Bug raiz de Sleep (S3) SIN RESOLVER (T6 DDU pendiente). Mitigacion alternativa activa: Hibernacion (S4) verificada en T7; botones/tapa ajustados."
+      ],
+      "tests": [
+        {
+          "id": "T1",
+          "title": "Reinicio rápido de driver gráfico al despertar (Win+Ctrl+Shift+B)",
+          "hypothesis": "Windows despierta correctamente del estado S3, pero el subsistema de vídeo (DWM / Intel HD 630) no reinicializa la salida eDP del panel interno.",
+          "steps": "1. Pon el portátil en Sleep.\n2. Despiértalo con el botón de encendido o teclado.\n3. Con la pantalla negra, pulsa a la vez: Win + Ctrl + Shift + B.\n4. Escucha si suena un pitido corto de Windows y espera 5 segundos.",
+          "command": "",
+          "verify": "ÉXITO si la pantalla vuelve a dar imagen (o parpadea y enciende). FALLO si suena el pitido pero sigue negra, o si no suena nada.",
+          "status": "FALLO",
+          "notes": "",
+          "updated_at": "2026-12-28 22:03:01"
+        },
+        {
+          "id": "T2",
+          "title": "Aislamiento con monitor externo (HDMI / MiniDP) o verificación de red",
+          "hypothesis": "El sistema operativo y la GPU están vivos tras S3, pero falla únicamente el encendido/backlight del panel interno eDP.",
+          "steps": "1. Despierta el portátil de Sleep (pantalla interna negra).\n2. Conecta un monitor/TV por HDMI (o haz ping al portátil desde otro dispositivo).\n3. Pulsa Win + P, flecha abajo y Enter para intentar duplicar/extender pantalla.",
+          "command": "",
+          "verify": "Anota en Notas: (a) si da imagen en HDMI, (b) si responde a ping/red, o (c) si el teclado (Bloq Mayús) cambia el LED al pulsarlo.",
+          "status": "DESCARTADA",
+          "notes": "",
+          "updated_at": "2026-12-28 22:11:43"
+        },
+        {
+          "id": "T3",
+          "title": "Auditoría de Intel Management Engine (MEI) y errores Kernel-Power en S3",
+          "hypothesis": "En portátiles Intel 7ª Gen (Kaby Lake / MS-16J9), el controlador Intel MEI o un fallo de transición ACPI/GPU deja registro en Event Viewer tras un S3 fallido.",
+          "steps": "1. Tras forzar apagado y volver a encender, abre PowerShell.\n2. Copia y ejecuta el comando para inspeccionar el estado de Intel MEI, ASPM y los últimos eventos críticos/error de energía y display.",
+          "command": "Get-PnpDevice | Where-Object {$_.FriendlyName -match 'Management Engine|Graphics|NVIDIA'} | Select-Object Status, Class, FriendlyName; Get-WinEvent -FilterHashtable @{LogName='System'; Level=1,2,3} -MaxEvents 15 | Select-Object TimeCreated, ProviderName, Id, Message",
+          "verify": "ÉXITO si obtenemos diagnóstico claro (ej. error de nvlddmkm, igfx o MEI) y pégalo en Notas. FALLO si no aparece ningún evento útil.",
+          "status": "FALLO",
+          "notes": "Solo Kernel-Power 41 y EventLog 6008 por apagado forzado + gupdate 7000/7009. Sin errores de igfx, nvlddmkm, MEI ni ACPI.",
+          "updated_at": "2026-12-28 22:25:46"
+        },
+        {
+          "id": "T4",
+          "title": "Aislar GPU dedicada (deshabilitar temporalmente GTX 1050 en S3)",
+          "hypothesis": "En arquitectura NVIDIA Optimus, el cambio de estado D3cold->D0 de la GTX 1050 al salir de S3 cuelga la inicialización del bus gráfico.",
+          "steps": "1. Abre Administrador de dispositivos -> Adaptadores de pantalla.\n2. Clic derecho en 'NVIDIA GeForce GTX 1050' -> Deshabilitar dispositivo.\n3. Pon el portátil en Sleep y vuelve a despertarlo.\n4. Vuelve a habilitar la GTX 1050 al terminar la prueba.",
+          "command": "devmgmt.msc",
+          "verify": "ÉXITO si al deshabilitar la GTX 1050 la pantalla SÍ despierta de Sleep (confirma culpa de Optimus/driver NVIDIA). FALLO si sigue negra.",
+          "status": "FALLO",
+          "notes": "",
+          "updated_at": "2026-12-28 22:08:42"
+        },
+        {
+          "id": "T5",
+          "title": "Desactivar ahorro de energía en Intel MEI y revisar PCIe ASPM",
+          "hypothesis": "Windows apaga el dispositivo Intel Management Engine Interface o el enlace PCIe durante S3 y no logra rearmar la secuencia de vídeo al volver a S0.",
+          "steps": "1. Abre Administrador de dispositivos -> Dispositivos del sistema.\n2. Busca 'Intel(R) Management Engine Interface' -> Propiedades -> Administración de energía.\n3. Desmarca 'Permitir que el equipo apague este dispositivo para ahorrar energía'.\n4. Prueba Sleep y despertar.",
+          "command": "devmgmt.msc",
+          "verify": "ÉXITO si despierta con imagen. FALLO si sigue quedando la pantalla negra.",
+          "status": "DESCARTADA",
+          "notes": "Ahorro de energia en Intel MEI #1 ya desmarcado y PCIe ASPM ya en Off (0x00000000 AC/DC).",
+          "updated_at": "2026-12-28 22:25:46"
+        },
+        {
+          "id": "T6",
+          "title": "Actualización limpia de drivers Intel HD 630 + NVIDIA (DDU)",
+          "hypothesis": "Los drivers actuales son de agosto/octubre 2022 y presentan incompatibilidad con actualizaciones acumulativas de Windows 11 en la transición S3->S0.",
+          "steps": "1. Descargar Display Driver Uninstaller (DDU) y los últimos drivers WHQL de Intel HD 630 y GTX 1050.\n2. Limpiar en Modo Seguro con DDU (primero NVIDIA, luego Intel).\n3. Instalar primero driver Intel HD 630, reiniciar, luego driver NVIDIA.\n4. Probar Sleep y despertar.",
+          "command": "",
+          "verify": "ÉXITO si la pantalla vuelve tras Sleep de forma consistente (probar 2 veces seguidas).",
+          "status": "PENDIENTE",
+          "notes": "Pendiente (no ejecutada aun; el bug raiz S3 sigue sin resolver).",
+          "updated_at": ""
+        },
+        {
+          "id": "T7",
+          "title": "Mitigación estructural: Sustituir Sleep (S3) por Hibernación (S4)",
+          "hypothesis": "Si el firmware ACPI/EC del MSI GV62 7RD tiene un bug irreversible con S3 en Windows 11, Hibernación (S4) guarda la sesión en disco y reinicializa la GPU desde cero al encender.",
+          "steps": "1. Ejecuta el comando para probar hibernación inmediata (guarda todas tus ventanas).\n2. Vuelve a encender con el botón de encendido.\n3. Si funciona sin fallo, configurar botón/tapa para usar Hibernar en lugar de Suspender.",
+          "command": "shutdown /h",
+          "verify": "ÉXITO si al volver de hibernación la pantalla enciende con todas tus apps abiertas.",
+          "status": "EXITO",
+          "notes": "SOLUCION ALTERNATIVA (NO repara S3 de raiz). S4 despierta pantalla y restaura sesion. UIBUTTON_ACTION=1, PBUTTONACTION=2, SBUTTONACTION=2 (Hibernate), LIDACTION=0. Para terminal IA 24/7 debe quedar en S0.",
+          "updated_at": "2026-12-28 22:25:46"
+        }
+      ],
+      "history": [
+        {
+          "timestamp": "2026-12-28 22:03:01",
+          "test_id": "T1",
+          "title": "Reinicio rápido de driver gráfico al despertar (Win+Ctrl+Shift+B)",
+          "status": "FALLO",
+          "notes": ""
+        },
+        {
+          "timestamp": "2026-12-28 22:08:28",
+          "test_id": "T2",
+          "title": "Aislamiento con monitor externo (HDMI / MiniDP) o verificación de red",
+          "status": "DESCARTADA",
+          "notes": ""
+        },
+        {
+          "timestamp": "2026-12-28 22:08:42",
+          "test_id": "T4",
+          "title": "Aislar GPU dedicada (deshabilitar temporalmente GTX 1050 en S3)",
+          "status": "FALLO",
+          "notes": ""
+        },
+        {
+          "timestamp": "2026-12-28 22:11:37",
+          "test_id": "T3",
+          "title": "Auditoría de Intel Management Engine (MEI) y errores Kernel-Power en S3",
+          "status": "FALLO",
+          "notes": ""
+        },
+        {
+          "timestamp": "2026-12-28 22:11:43",
+          "test_id": "T2",
+          "title": "Aislamiento con monitor externo (HDMI / MiniDP) o verificación de red",
+          "status": "DESCARTADA",
+          "notes": ""
+        },
+        {
+          "timestamp": "2026-12-28 22:14:17",
+          "test_id": "T5",
+          "title": "Desactivar ahorro de energía en Intel MEI y revisar PCIe ASPM",
+          "status": "DESCARTADA",
+          "notes": ""
+        },
+        {
+          "timestamp": "2026-12-28 22:15:45",
+          "test_id": "T6",
+          "title": "Actualización limpia de drivers Intel HD 630 + NVIDIA (DDU)",
+          "status": "EXITO",
+          "notes": ""
+        },
+        {
+          "timestamp": "2026-12-28 22:25:46",
+          "test_id": "T3",
+          "title": "Auditoría de Intel Management Engine (MEI) y errores Kernel-Power en S3",
+          "status": "FALLO",
+          "notes": "Solo Kernel-Power 41 y EventLog 6008 por apagado forzado + gupdate 7000/7009. Sin errores de igfx, nvlddmkm, MEI ni ACPI."
+        },
+        {
+          "timestamp": "2026-12-28 22:25:46",
+          "test_id": "T5",
+          "title": "Desactivar ahorro de energía en Intel MEI y revisar PCIe ASPM",
+          "status": "DESCARTADA",
+          "notes": "Ahorro de energia en Intel MEI #1 ya desmarcado y PCIe ASPM ya en Off (0x00000000 AC/DC)."
+        },
+        {
+          "timestamp": "2026-12-28 22:25:46",
+          "test_id": "T7",
+          "title": "Mitigación estructural: Sustituir Sleep (S3) por Hibernación (S4)",
+          "status": "EXITO",
+          "notes": "SOLUCION ALTERNATIVA (NO repara S3 de raiz). S4 despierta pantalla y restaura sesion. UIBUTTON_ACTION=1, PBUTTONACTION=2, SBUTTONACTION=2 (Hibernate), LIDACTION=0. Para terminal IA 24/7 debe quedar en S0."
+        }
+      ]
+    },
+    {
+      "id": "thunderemote-wol",
+      "title": "ThundeRemote — Wake-on-LAN (encender PC por cable LAN desde móvil)",
+      "symptom": "Al apagar el PC (S5), el LED del puerto LAN no queda encendido y la app ThundeRemote del móvil no logra encender el portátil por Wake-on-LAN. Anteriormente funcionó una vez antes de cambios de configuración.",
+      "system_facts": [
+        "Equipo: MSI GV62 7RD (MS-16J9 REV:1.0) | Windows 11 Home (22000)",
+        "NIC: Qualcomm Atheros AR8171/8175 PCI-E Gigabit Ethernet (Driver 2.1.0.27, 2017-09-18)",
+        "Driver WoL: *WakeOnMagicPacket=1, *WakeOnPattern=1, ShutdownWake=1, *EEE=0, PnPCapabilities=0",
+        "Energia OS: powercfg wake_armed incluye AR8171/8175 | HiberbootEnabled=0 | ASPM=0 | S4 (Hibernacion) verificado funcional en caso s3-black-screen",
+        "BIOS MSI: Wake-up on LAN = Enabled (confirmado por Sr Ramos 2026-12-28)",
+        "SOLUCION RAIZ VERIFICADA (2026-12-28): Con Wake-up on LAN = Enabled en BIOS MSI y AC conectado, en apagado total (S5 puro, HiberbootEnabled=0) el LED LAN permanece encendido y el PC despierta por WoL."
+      ],
+      "tests": [
+        {
+          "id": "W1",
+          "title": "Recepción en vivo del Magic Packet desde app ThundeRemote (PC encendido S0)",
+          "hypothesis": "La app móvil ThundeRemote (o la red/MAC/puerto/Tailscale) no está entregando el Magic Packet UDP 7/9 al adaptador Ethernet del PC.",
+          "steps": "1. Con el PC encendido y cable LAN conectado, ejecuta el comando en PowerShell.\n2. En los siguientes 25 segundos, pulsa Encender PC en la app ThundeRemote del móvil (conectado al mismo Wi-Fi local).",
+          "command": "cd C:\\Users\\PC\\Desktop\\ThunderCerebro\\creator\\output\\thunder_remote; python -c \"import wol_diag as w; s=w.get_wol_status(); print(s['adapter']); print(w.listen_magic_packet(s['adapter']['mac'],25))\"",
+          "verify": "EXITO si received=True y matches_ethernet_mac=True. FALLO si received=False o la MAC no coincide.",
+          "status": "EXITO",
+          "notes": "Magic Packet recibido en UDP 9 desde 192.168.1.12 (102 bytes, MAC 30:9C:23:16:22:A2 exacta). App movil y red local descartadas como causa.",
+          "updated_at": "2026-12-28 22:32:30"
+        },
+        {
+          "id": "W2",
+          "title": "Prueba de LED LAN y WoL desde Hibernación (S4) con cargador AC",
+          "hypothesis": "El EC del MSI GV62 7RD corta corriente al puerto LAN en apagado puro S5, pero podría mantenerlo energizado en Hibernación S4 (estado ya validado sin pantalla negra).",
+          "steps": "1. Con cable LAN y cargador AC conectados, ejecuta shutdown /h.\n2. Observa si el LED del puerto RJ45 queda encendido/parpadeando.\n3. Si queda encendido, pulsa Encender PC en ThundeRemote.",
+          "command": "shutdown /h",
+          "verify": "EXITO si el LED queda encendido en S4 y el PC arranca desde ThundeRemote. FALLO si el LED se apaga por completo en S4.",
+          "status": "EXITO",
+          "notes": "LED LAN permanece encendido en Hibernacion (S4) con AC conectado y ThundeRemote enciende el PC correctamente por WoL. Explica por que dejo de funcionar en S5 puro tras desactivar Fast Startup (HiberbootEnabled=0).",
+          "updated_at": "2026-12-28 22:35:27"
+        },
+        {
+          "id": "W3",
+          "title": "Probar HiberbootEnabled = 1 (Inicio Rápido) en Apagado normal",
+          "hypothesis": "La vez que WoL funcionó antes de los cambios, Windows tenía Inicio Rápido activado (HiberbootEnabled=1, apagado híbrido S4) y al desactivarlo pasó a S5 puro sin energía en LAN.",
+          "steps": "1. Activa HiberbootEnabled=1 temporalmente.\n2. Apaga Windows desde el menú Inicio (Shut down).\n3. Observa el LED LAN y prueba WoL desde ThundeRemote.",
+          "command": "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power\" /v HiberbootEnabled /t REG_DWORD /d 1 /f",
+          "verify": "EXITO si el LED LAN queda encendido tras apagar y despierta por WoL. FALLO si el LED sigue apagado.",
+          "status": "DESCARTADA",
+          "notes": "No necesaria: WoL confirmado funcional en apagado total (S5) con HiberbootEnabled=0 tras habilitar Wake-up on LAN en BIOS.",
+          "updated_at": "2026-12-28 22:53:25"
+        },
+        {
+          "id": "W4",
+          "title": "Auditoría de BIOS MSI (ErP/EuP y Wake on LAN / PCI-E)",
+          "hypothesis": "En la BIOS del MSI GV62 7RD (DEL al arrancar; menú oculto Ctrl Der + Shift Der + Alt Izq + F2), ErP/EuP está habilitado (corta 5VSB a LAN en S4/S5) o Resume by PCI-E deshabilitado.",
+          "steps": "1. Reinicia y entra a BIOS con DEL.\n2. Revisa Power Management / Advanced (si no aparece, usa Ctrl Der + Shift Der + Alt Izq + F2).\n3. Desactiva ErP/EuP y habilita Wake on LAN / Resume by PCI-E.\n4. Guarda, apaga el PC y observa el LED LAN.",
+          "command": "",
+          "verify": "EXITO si tras ajustar BIOS el LED LAN queda encendido al apagar y despierta por WoL. FALLO si no existe opción o sigue apagado.",
+          "status": "EXITO",
+          "notes": "Apagado total (S5 puro) verificado por Sr Ramos: LED LAN permanece encendido y el PC se enciende por WoL tras activar Wake-up on LAN = Enabled en BIOS MSI.",
+          "updated_at": "2026-12-28 22:53:25"
+        },
+        {
+          "id": "W5",
+          "title": "Revisión de propiedades avanzadas restantes y driver Qualcomm AR8171",
+          "hypothesis": "Alguna propiedad avanzada (WOL & Shutdown Link Speed) o el driver 2017 de Qualcomm Atheros en Windows 11 22000 impide dejar el bit PME armado al apagar.",
+          "steps": "1. Inspecciona todas las propiedades avanzadas de Qualcomm Atheros AR8171/8175.\n2. Verifica WOL & Shutdown Link Speed (10 Mbps First vs Not Speed Down) o driver alternativo.",
+          "command": "Get-NetAdapterAdvancedProperty -Name Ethernet | ft DisplayName, DisplayValue",
+          "verify": "EXITO si tras ajustar propiedad/driver el PC despierta por WoL. FALLO si persiste sin cambio.",
+          "status": "DESCARTADA",
+          "notes": "No necesaria: driver Qualcomm AR8171 y propiedades actuales funcionan correctamente en S4 y S5 tras habilitar Wake-up on LAN en BIOS.",
+          "updated_at": "2026-12-28 22:53:25"
+        }
+      ],
+      "history": [
+        {
+          "timestamp": "2026-12-28 22:32:30",
+          "test_id": "W1",
+          "title": "Recepción en vivo del Magic Packet desde app ThundeRemote (PC encendido S0)",
+          "status": "EXITO",
+          "notes": "Magic Packet recibido en UDP 9 desde 192.168.1.12 (102 bytes, MAC 30:9C:23:16:22:A2 exacta). App movil y red local descartadas como causa."
+        },
+        {
+          "timestamp": "2026-12-28 22:35:27",
+          "test_id": "W2",
+          "title": "Prueba de LED LAN y WoL desde Hibernación (S4) con cargador AC",
+          "status": "EXITO",
+          "notes": "LED LAN permanece encendido en Hibernacion (S4) con AC conectado y ThundeRemote enciende el PC correctamente por WoL. Explica por que dejo de funcionar en S5 puro tras desactivar Fast Startup (HiberbootEnabled=0)."
+        },
+        {
+          "timestamp": "2026-12-28 22:49:08",
+          "test_id": "W4",
+          "title": "Auditoría de BIOS MSI (ErP/EuP y Wake on LAN / PCI-E)",
+          "status": "PENDIENTE",
+          "notes": "BIOS actualizada por Sr Ramos: Wake-up on LAN = Enabled. Pendiente verificar en apagado S5 si el LED LAN queda encendido y despierta por WoL."
+        },
+        {
+          "timestamp": "2026-12-28 22:52:52",
+          "test_id": "W4",
+          "title": "Auditoría de BIOS MSI (ErP/EuP y Wake on LAN / PCI-E)",
+          "status": "EXITO",
+          "notes": "BIOS MSI Wake-up on LAN = Enabled. Comprobacion de Wake-on-LAN verificada por Sr Ramos: EXITO, el equipo se enciende."
+        },
+        {
+          "timestamp": "2026-12-28 22:53:25",
+          "test_id": "W4",
+          "title": "Auditoría de BIOS MSI (ErP/EuP y Wake on LAN / PCI-E)",
+          "status": "EXITO",
+          "notes": "Apagado total (S5 puro) verificado por Sr Ramos: LED LAN permanece encendido y el PC se enciende por WoL tras activar Wake-up on LAN = Enabled en BIOS MSI."
+        },
+        {
+          "timestamp": "2026-12-28 22:53:25",
+          "test_id": "W3",
+          "title": "Probar HiberbootEnabled = 1 (Inicio Rápido) en Apagado normal",
+          "status": "DESCARTADA",
+          "notes": "No necesaria: WoL confirmado funcional en apagado total (S5) con HiberbootEnabled=0 tras habilitar Wake-up on LAN en BIOS."
+        },
+        {
+          "timestamp": "2026-12-28 22:53:25",
+          "test_id": "W5",
+          "title": "Revisión de propiedades avanzadas restantes y driver Qualcomm AR8171",
+          "status": "DESCARTADA",
+          "notes": "No necesaria: driver Qualcomm AR8171 y propiedades actuales funcionan correctamente en S4 y S5 tras habilitar Wake-up on LAN en BIOS."
+        }
+      ]
+    },
+    {
+      "id": "thunderemote-remote-todo",
+      "title": "ThundeRemote — Tareas por hacer: Acceso fuera de casa (4G/5G) y arranque automático",
+      "symptom": "[POR HACER — No es un problema/bug] Hoja de ruta pendiente para usar y encender el PC con ThundeRemote desde datos móviles (4G/5G) u otra red Wi-Fi.",
+      "system_facts": [
+        "Acceso remoto actual: config.json escucha en 0.0.0.0:8765 con allowed_cidrs LAN + Tailscale (100.64.0.0/10), sin Tailscale/Cloudflare instalado aun.",
+        "WoL externo: Magic Packet es Layer 2/broadcast local; Tailscale no enciende el PC en S5, requiere router con WoL/VPN o dispositivo puente 24/7 en LAN.",
+        "Autostart actual: ThunderRemote_AutoStart.vbs en carpeta Startup del usuario (se ejecuta tras iniciar sesion en Windows, no en pantalla de bloqueo)."
+      ],
+      "tests": [
+        {
+          "id": "P1",
+          "title": "Instalar y configurar Tailscale en PC y móvil para acceso 4G/5G a ThundeRemote",
+          "hypothesis": "Tailscale asignara IP privada 100.x.y.z:8765 cifrada por WireGuard y ya permitida en config.json sin abrir puertos.",
+          "steps": "1. Instalar Tailscale en Windows y en el movil con la misma cuenta.\n2. Activar ambos y verificar IP 100.x.y.z.\n3. Probar acceso desde 4G/5G.",
+          "command": "",
+          "verify": "EXITO si carga ThundeRemote desde datos moviles.",
+          "status": "PENDIENTE",
+          "notes": "Por hacer: instalar Tailscale en PC y movil.",
+          "updated_at": ""
+        },
+        {
+          "id": "P2",
+          "title": "Definir e implementar encendido WoL desde fuera de casa (router o puente 24/7)",
+          "hypothesis": "Al estar apagado (S5), un nodo encendido en la LAN (router con WoL/VPN o dispositivo puente 24/7) debe emitir el Magic Packet a 30:9C:23:16:22:A2.",
+          "steps": "1. Revisar modelo de router (soporte WoL remoto, VPN WireGuard/OpenVPN o ARP estatico).\n2. Si el router no lo soporta, evaluar puente 24/7 (Raspberry/MiniPC/ESP32).",
+          "command": "",
+          "verify": "EXITO si el PC enciende en S5 desde 4G/5G.",
+          "status": "PENDIENTE",
+          "notes": "Por hacer: revisar capacidades del router o definir puente 24/7.",
+          "updated_at": ""
+        },
+        {
+          "id": "P3",
+          "title": "Verificar flujo de inicio de sesión Windows tras WoL para ThunderRemote_AutoStart.vbs",
+          "hypothesis": "Startup del usuario solo arranca tras login; si Windows pide PIN/password tras WoL, ThundeRemote no estara activo hasta iniciar sesion.",
+          "steps": "1. Encender el PC por WoL y observar si entra directo al escritorio o se queda en pantalla de bloqueo.\n2. Ajustar autologon o estrategia de arranque si aplica.",
+          "command": "",
+          "verify": "EXITO si tras encender por WoL, ThundeRemote queda operativo sin intervencion fisica.",
+          "status": "PENDIENTE",
+          "notes": "Por hacer: comprobar si el equipo pide PIN/contrasena al arrancar.",
+          "updated_at": ""
+        }
+      ],
+      "history": []
+    }
+  ]
+}
