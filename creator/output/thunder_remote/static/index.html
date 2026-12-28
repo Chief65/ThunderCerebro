@@ -1,0 +1,2301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#080b10" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="ThunderRemote" />
+<link rel="icon" type="image/png" sizes="192x192" href="/static/icon-192.png" />
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.json" />
+<title>ThunderRemote</title>
+<style>
+  :root {
+    --bg: #080b10;
+    --bg-elev: #0e131b;
+    --surface: #121822;
+    --surface2: #182130;
+    --surface3: #212c3f;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.15);
+    --gold: #FEEB00;
+    --gold-soft: rgba(254, 235, 0, 0.14);
+    --gold-border: rgba(254, 235, 0, 0.36);
+    --cyan: #38bdf8;
+    --text: #eef2f8;
+    --text-soft: #b6c2d4;
+    --muted: #768499;
+    --green: #22c55e;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --mono: ui-monospace, "Cascadia Code", "Fira Code", Consolas, Menlo, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0; padding: 0;
+    height: 100dvh; width: 100%;
+    background: var(--bg); color: var(--text);
+    font-family: var(--sans);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .hidden { display: none !important; }
+
+  /* Subtle scrollbars */
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 4px; }
+
+  /* =========================================================
+     LOGIN SCREEN
+     ========================================================= */
+  #loginView {
+    height: 100dvh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+    background:
+      radial-gradient(ellipse 80% 45% at 50% -10%, rgba(254, 235, 0, 0.09), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 85% 110%, rgba(56, 189, 248, 0.05), transparent 70%),
+      var(--bg);
+  }
+  .login-card {
+    width: 100%; max-width: 372px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px;
+    padding: 28px 24px 24px 24px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+  }
+  .login-logo {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 10px;
+  }
+  .logo-badge {
+    width: 38px; height: 38px; border-radius: 11px;
+    background: var(--gold); color: #080b10;
+    display: grid; place-items: center;
+    font-family: var(--mono); font-weight: 900; font-size: 16px;
+    box-shadow: 0 4px 18px rgba(254, 235, 0, 0.25);
+  }
+  .brand-stack { display: flex; flex-direction: column; gap: 1px; }
+  .brand-name { font-family: var(--mono); font-size: 16.5px; font-weight: 800; letter-spacing: 0.6px; }
+  .brand-tag { font-size: 11px; color: var(--muted); font-family: var(--mono); letter-spacing: 0.3px; }
+  .subtitle { font-size: 13px; color: var(--text-soft); margin: 8px 0 22px 0; line-height: 1.48; }
+  .field-label {
+    display: block; font-size: 11px; font-weight: 700; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 7px;
+  }
+  .input-box {
+    width: 100%; padding: 13px 14px; border-radius: var(--radius-md);
+    border: 1px solid var(--border-strong); background: var(--bg); color: var(--text);
+    font-size: 15.5px; outline: none; margin-bottom: 14px;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+  .input-box:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(254, 235, 0, 0.12);
+  }
+  .btn-primary {
+    width: 100%; padding: 13px 16px; border-radius: var(--radius-md); border: none;
+    background: var(--gold); color: #080b10;
+    font-weight: 800; font-size: 14.5px; letter-spacing: 0.2px;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    transition: opacity 0.15s, transform 0.1s;
+  }
+  .btn-primary:active { opacity: 0.88; transform: scale(0.99); }
+  .btn-bio {
+    width: 100%; padding: 12px 16px; border-radius: var(--radius-md); margin-top: 10px;
+    background: rgba(254, 235, 0, 0.06); color: var(--gold);
+    border: 1px solid var(--gold-border);
+    font-weight: 700; font-size: 13.5px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .btn-bio:active { background: rgba(254, 235, 0, 0.14); transform: scale(0.99); }
+  .sec-note {
+    margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);
+    font-size: 10.5px; color: var(--muted); text-align: center;
+    font-family: var(--mono); letter-spacing: 0.2px;
+  }
+  .err-msg {
+    color: #fca5a5; font-size: 12.5px; margin-top: 10px; min-height: 18px;
+    text-align: center; font-weight: 500;
+  }
+
+  /* =========================================================
+     APP SHELL & TOP NAV
+     ========================================================= */
+  #appView {
+    height: 100dvh; display: flex; flex-direction: column;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .nav-header {
+    background: rgba(14, 19, 27, 0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 7px 10px;
+    display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+  }
+  .segmented {
+    flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+    background: var(--bg); padding: 3px; border-radius: 11px;
+    border: 1px solid var(--border);
+  }
+  .seg-btn {
+    border: none; background: transparent; color: var(--muted);
+    font-weight: 700; font-size: 12.5px; padding: 9px 6px; border-radius: 8px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+    transition: background 0.16s ease, color 0.16s ease; white-space: nowrap;
+  }
+  .seg-btn svg { flex-shrink: 0; opacity: 0.85; }
+  .seg-btn.active {
+    background: var(--surface2); color: #ffffff;
+    box-shadow: inset 0 0 0 1px var(--border-strong);
+  }
+  .seg-btn.active svg { color: var(--gold); opacity: 1; }
+  .unread-dot {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--gold);
+    box-shadow: 0 0 6px var(--gold);
+  }
+  .icon-btn {
+    position: relative;
+    width: 38px; height: 38px; border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface); color: var(--text-soft); cursor: pointer;
+    display: grid; place-items: center; flex-shrink: 0;
+    transition: background 0.14s, color 0.14s;
+  }
+  .icon-btn:active { background: var(--surface2); color: #fff; }
+  .conn-dot {
+    position: absolute; top: 6px; right: 6px;
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--muted);
+    box-shadow: 0 0 0 2px var(--surface);
+    transition: background 0.25s;
+  }
+  .conn-dot.ok { background: var(--green); }
+  .conn-dot.warn { background: var(--amber); }
+  .conn-dot.err { background: var(--red); }
+
+  .conn-banner {
+    background: rgba(245, 158, 11, 0.12);
+    border-bottom: 1px solid rgba(245, 158, 11, 0.28);
+    color: #fde68a; font-family: var(--mono); font-size: 11px;
+    padding: 5px 12px; text-align: center; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+
+  .screen-page { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+
+  /* =========================================================
+     SCREEN 1: CONSOLA CLI
+     ========================================================= */
+  .cli-strip {
+    background: #0b0f16; border-bottom: 1px solid var(--border);
+    padding: 7px 10px; display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; flex-shrink: 0;
+  }
+  .cli-chat-meta {
+    flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px;
+  }
+  .cli-select-wrap {
+    flex: 1; min-width: 0; position: relative; display: flex; align-items: center;
+  }
+  .cli-chat-select {
+    width: 100%; min-width: 0; appearance: none; -webkit-appearance: none;
+    background: transparent; color: var(--text);
+    border: none; font-family: var(--sans); font-size: 13px; font-weight: 700;
+    outline: none; text-overflow: ellipsis; cursor: pointer;
+    padding: 3px 20px 3px 2px;
+  }
+  .cli-chat-select option { background: #11161f; color: #ecf1f8; }
+  .cli-select-chevron {
+    position: absolute; right: 2px; pointer-events: none; color: var(--muted);
+  }
+  .cli-conv-code {
+    font-family: var(--mono); font-size: 10px; color: #263042;
+    flex-shrink: 0; user-select: none; letter-spacing: 0.3px;
+  }
+  .cli-new-btn {
+    flex-shrink: 0; background: var(--surface2); color: var(--text);
+    border: 1px solid var(--border-strong); border-radius: 999px;
+    padding: 5px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px;
+    transition: background 0.14s, border-color 0.14s;
+  }
+  .cli-new-btn:active { background: var(--surface3); border-color: var(--gold-border); }
+
+  .console-wrap {
+    flex: 1; min-height: 0; position: relative; background: var(--bg);
+    display: flex; flex-direction: column;
+  }
+  #consoleFeed {
+    flex: 1; overflow-y: auto; padding: 14px 12px 24px 12px;
+    font-size: 14px; line-height: 1.56;
+    -webkit-overflow-scrolling: touch;
+  }
+  .empty-console {
+    height: 100%; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    color: var(--muted); gap: 8px; padding: 28px;
+  }
+  .empty-console .em-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--surface); border: 1px solid var(--border);
+    display: grid; place-items: center; color: var(--gold);
+    font-family: var(--mono); font-weight: 900; font-size: 15px;
+  }
+  .empty-console p { margin: 0; font-size: 12.5px; max-width: 260px; line-height: 1.45; }
+
+  .scroll-fab {
+    position: absolute; right: 14px; bottom: 12px;
+    background: rgba(24, 33, 48, 0.94); backdrop-filter: blur(8px);
+    color: var(--gold); border: 1px solid var(--gold-border);
+    border-radius: 999px; padding: 7px 13px;
+    font-family: var(--mono); font-size: 11px; font-weight: 700;
+    cursor: pointer; box-shadow: 0 8px 22px rgba(0,0,0,0.6); z-index: 10;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+
+  /* CONSOLE ENTRIES - CLI VERTICAL + USER RIGHT */
+  .entry-user {
+    margin: 12px 0 10px auto; max-width: 86%; width: fit-content;
+    padding: 9px 13px; background: #192232;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px 16px 4px 16px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  }
+  .entry-user.pending { opacity: 0.62; border-style: dashed; border-color: var(--gold-border); }
+  .entry-meta {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    font-family: var(--mono); font-size: 10px; font-weight: 700; margin-bottom: 4px;
+    letter-spacing: 0.45px;
+  }
+  .entry-user .entry-meta { color: #8b9bb4; justify-content: flex-end; }
+  .entry-user-body {
+    font-family: var(--sans); font-size: 14px; color: #f8fafc;
+    white-space: pre-wrap; word-break: break-word; line-height: 1.44;
+  }
+
+  .entry-tools {
+    margin: 5px 0; padding: 5px 10px;
+    background: rgba(18, 24, 34, 0.55); border-left: 2px solid #26354d;
+    border-radius: 0 8px 8px 0;
+    font-family: var(--mono); font-size: 11.5px; color: var(--muted);
+  }
+  .entry-tools summary {
+    cursor: pointer; color: #7dd3fc; font-weight: 600; list-style: none;
+    display: flex; align-items: center; gap: 6px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .entry-tools summary::-webkit-details-marker { display: none; }
+  .tool-list { margin-top: 6px; padding-top: 5px; border-top: 1px solid var(--border); }
+  .tool-row {
+    padding: 2.5px 0 2.5px 8px; border-left: 2px solid #2a3a54; margin: 2.5px 0;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .tool-name { color: #7dd3fc; font-weight: 600; }
+
+  .entry-assistant {
+    margin: 6px 0 16px 0; padding: 2px 2px 12px 2px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    color: var(--text); word-break: break-word;
+  }
+  .entry-assistant .entry-meta { color: var(--green); }
+  .entry-assistant h3 {
+    color: var(--gold); font-family: var(--mono); font-size: 13px;
+    margin: 13px 0 5px 0; font-weight: 800; letter-spacing: 0.2px;
+  }
+  .entry-assistant h4 {
+    color: #e2e8f0; font-family: var(--mono); font-size: 12.2px;
+    margin: 10px 0 4px 0; font-weight: 700;
+  }
+  .entry-assistant p { margin: 5px 0; }
+  .entry-assistant ul, .entry-assistant ol { margin: 5px 0 7px 19px; padding: 0; }
+  .entry-assistant li { margin: 3.5px 0; }
+  .entry-assistant blockquote {
+    margin: 7px 0; padding: 6px 10px;
+    border-left: 3px solid var(--gold-border);
+    background: rgba(254, 235, 0, 0.04);
+    color: var(--text-soft); border-radius: 0 8px 8px 0;
+    font-size: 13px;
+  }
+  .entry-assistant strong { color: #ffffff; font-weight: 700; }
+  .entry-assistant em { color: var(--text-soft); font-style: italic; }
+  .entry-assistant code.inline {
+    font-family: var(--mono); background: #172030; color: #fde68a;
+    padding: 1.5px 5px; border-radius: 5px; font-size: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .code-card {
+    margin: 9px 0; background: #05080d; border: 1px solid var(--border-strong);
+    border-radius: 10px; overflow: hidden;
+  }
+  .code-head {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #0f1520; padding: 5px 10px; font-family: var(--mono);
+    font-size: 10.5px; color: var(--muted); border-bottom: 1px solid var(--border);
+  }
+  .copy-btn {
+    background: var(--surface2); color: var(--gold); border: 1px solid var(--border-strong);
+    border-radius: 6px; padding: 3px 9px; font-family: var(--mono); font-size: 10.5px; font-weight: 700;
+    cursor: pointer;
+  }
+  .copy-btn:active { background: var(--surface3); }
+  .code-card pre {
+    margin: 0; padding: 10px 11px; overflow-x: auto; font-family: var(--mono);
+    font-size: 12px; color: #d5e5ff; line-height: 1.48;
+  }
+  .md-table {
+    width: 100%; border-collapse: collapse; margin: 8px 0;
+    font-family: var(--mono); font-size: 11.5px; display: block; overflow-x: auto;
+  }
+  .md-table th, .md-table td { border: 1px solid #222e42; padding: 5px 8px; text-align: left; }
+  .md-table th { background: #131b29; color: var(--gold); }
+
+  .busy-row {
+    margin: 10px 0 4px 0; padding: 9px 12px; border-radius: 10px;
+    background: rgba(254, 235, 0, 0.06); border: 1px solid var(--gold-border);
+    color: var(--gold); font-family: var(--mono); font-size: 12px;
+    display: flex; align-items: center; gap: 9px;
+  }
+  .spinner {
+    width: 12px; height: 12px; border-radius: 50%;
+    border: 2px solid rgba(254, 235, 0, 0.25); border-top-color: var(--gold);
+    animation: spin 0.8s linear infinite; flex-shrink: 0;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* PROMPT COMPOSER (CHATGPT MOBILE STYLE) */
+  .composer {
+    background: var(--bg);
+    padding: 6px 10px 10px 10px; flex-shrink: 0;
+  }
+  .composer-pill {
+    background: #151c27; border: 1px solid var(--border-strong); border-radius: 26px;
+    padding: 5px 6px 5px 7px; display: flex; align-items: flex-end; gap: 6px;
+    transition: border-color 0.16s ease;
+  }
+  .composer-pill:focus-within { border-color: rgba(254, 235, 0, 0.42); }
+  .stop-btn {
+    height: 34px; padding: 0 11px; border-radius: 18px;
+    background: rgba(255, 255, 255, 0.05); color: var(--text-soft);
+    border: 1px solid var(--border);
+    font-family: var(--sans); font-size: 11.5px; font-weight: 700;
+    cursor: pointer; flex-shrink: 0;
+    transition: background 0.16s, color 0.16s, border-color 0.16s;
+  }
+  .stop-btn.active-busy {
+    background: rgba(239, 68, 68, 0.18); color: #fecaca;
+    border-color: rgba(239, 68, 68, 0.48);
+  }
+  .stop-btn:active { background: rgba(239, 68, 68, 0.32); color: #fff; }
+  #promptInput {
+    flex: 1; min-height: 34px; max-height: 128px; resize: none;
+    background: transparent; color: var(--text); border: none;
+    padding: 7px 6px; font-size: 15px; font-family: var(--sans);
+    line-height: 1.36; outline: none;
+  }
+  #promptInput::placeholder { color: #64748b; }
+  #sendBtn {
+    width: 34px; height: 34px; border-radius: 50%; border: none;
+    background: #2b3547; color: #7c8aa1; font-weight: 900; font-size: 16px;
+    cursor: pointer; flex-shrink: 0; display: grid; place-items: center;
+    transition: background 0.16s, color 0.16s, transform 0.1s;
+  }
+  #sendBtn.ready { background: #ffffff; color: #080b10; }
+  #sendBtn:active { transform: scale(0.93); }
+
+  /* =========================================================
+     SCREEN 2: ESCRITORIO PC
+     ========================================================= */
+  .pc-bar {
+    background: var(--bg-elev); border-bottom: 1px solid var(--border);
+    padding: 6px 8px; display: flex; align-items: center; gap: 6px;
+    overflow-x: auto; flex-shrink: 0;
+  }
+  .pill-btn {
+    flex-shrink: 0; background: var(--surface2); color: var(--text);
+    border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+    padding: 6px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+    transition: background 0.14s, border-color 0.14s;
+  }
+  .pill-btn:active { background: var(--surface3); }
+  .pill-btn.control-on {
+    background: rgba(239, 68, 68, 0.22); border-color: rgba(239, 68, 68, 0.72); color: #fff;
+  }
+  .pc-meta {
+    margin-left: auto; flex-shrink: 0; font-family: var(--mono);
+    font-size: 11px; color: var(--muted); padding: 0 4px;
+  }
+
+  .screen-wrap {
+    flex: 1; min-height: 0; position: relative; overflow: auto;
+    background: #04060a; display: flex; align-items: center; justify-content: center;
+  }
+  .screen-wrap.control-border { outline: 2px solid rgba(239, 68, 68, 0.75); outline-offset: -2px; }
+  .screen-inner { position: relative; display: flex; align-items: center; justify-content: center; line-height: 0; }
+  #screenImg {
+    display: block; max-width: 100vw; max-height: 100%; object-fit: contain;
+    user-select: none; -webkit-user-drag: none; touch-action: manipulation;
+  }
+  .tap-dot {
+    position: absolute; width: 24px; height: 24px; margin-left: -12px; margin-top: -12px;
+    border-radius: 50%; border: 2px solid var(--gold); background: rgba(254, 235, 0, 0.22);
+    pointer-events: none; animation: pop 0.45s ease-out forwards;
+  }
+  @keyframes pop { from { transform: scale(0.5); opacity: 1; } to { transform: scale(1.85); opacity: 0; } }
+
+  .keys-bar {
+    background: var(--bg-elev); border-top: 1px solid var(--border);
+    padding: 7px 8px; display: flex; gap: 6px; overflow-x: auto; flex-shrink: 0;
+  }
+  .keys-bar button {
+    flex-shrink: 0; background: var(--surface2); color: var(--text);
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: 7px 11px; font-family: var(--mono); font-size: 11.5px; font-weight: 600; cursor: pointer;
+  }
+  .keys-bar button:active { background: var(--gold); color: #080b10; }
+
+  /* =========================================================
+     SCREEN 3: EMULADOR MINECRAFT
+     ========================================================= */
+  .mc-viewport {
+    flex: 1; min-height: 0; position: relative; overflow: hidden;
+    background: #040609; display: flex; align-items: center; justify-content: center;
+    touch-action: none; user-select: none;
+  }
+  .mc-viewport.control-border { outline: 2px solid rgba(34, 197, 94, 0.75); outline-offset: -2px; }
+  .mc-screen-inner { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+  #mcScreenImg {
+    max-width: 100%; max-height: 100%; object-fit: contain;
+    user-select: none; -webkit-user-drag: none; pointer-events: none;
+  }
+  #mcScreenImg.fill-stretch { width: 100%; height: 100%; object-fit: fill; }
+  .mc-hud {
+    position: absolute; inset: 0; pointer-events: none; z-index: 15;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 8px;
+  }
+  .mc-top-row {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 6px;
+  }
+  .mc-util-cluster { display: flex; gap: 5px; flex-wrap: wrap; pointer-events: auto; }
+  .mc-chat-bar {
+    position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+    width: min(94%, 440px); z-index: 30; pointer-events: auto;
+    background: rgba(12, 16, 24, 0.96); border: 1px solid var(--gold-border);
+    border-radius: 12px; padding: 6px; display: flex; gap: 6px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+  }
+  .mc-chat-bar input {
+    flex: 1; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 10px; font-size: 14px; font-family: var(--mono); outline: none;
+  }
+  .mc-chat-bar button {
+    background: var(--gold); color: #080b10; border: none; border-radius: 8px;
+    padding: 0 12px; font-weight: 800; font-size: 12.5px; cursor: pointer;
+  }
+  .mc-bottom-area { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+  .mc-pads-row { display: flex; justify-content: space-between; align-items: flex-end; width: 100%; }
+  .mc-left-pad { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; pointer-events: auto; }
+  .mc-dpad { display: grid; grid-template-columns: repeat(3, 46px); grid-template-rows: repeat(3, 46px); gap: 4px; }
+  .mc-mod-row { display: flex; gap: 5px; }
+  .mc-right-pad { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; pointer-events: auto; }
+  .mc-action-grid { display: grid; grid-template-columns: repeat(2, 58px); gap: 6px; }
+  .mc-sub-row { display: flex; gap: 5px; }
+  .mc-btn {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(14, 20, 30, 0.64);
+    backdrop-filter: blur(4px);
+    color: #f1f5f9; border-radius: 11px;
+    font-family: var(--mono); font-weight: 800; font-size: 12px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    cursor: pointer; touch-action: none; user-select: none;
+    transition: transform 0.06s, background 0.08s, border-color 0.08s;
+    min-height: 36px; padding: 4px 8px;
+  }
+  .mc-btn small { font-size: 9px; font-weight: 600; color: var(--muted); line-height: 1; margin-top: 2px; }
+  .mc-btn.pressed, .mc-btn:active {
+    background: rgba(254, 235, 0, 0.34); border-color: var(--gold); color: #fff;
+    transform: scale(0.94);
+  }
+  .mc-btn.toggled {
+    background: rgba(34, 197, 94, 0.32); border-color: var(--green); color: #bbf7d0;
+  }
+  .mc-btn.atk { height: 54px; background: rgba(239, 68, 68, 0.28); border-color: rgba(239, 68, 68, 0.6); }
+  .mc-btn.atk.pressed { background: rgba(239, 68, 68, 0.62); border-color: #fca5a5; }
+  .mc-btn.use { height: 54px; background: rgba(56, 189, 248, 0.24); border-color: rgba(56, 189, 248, 0.55); }
+  .mc-btn.use.pressed { background: rgba(56, 189, 248, 0.55); border-color: #bae6fd; }
+  .mc-btn.jump {
+    grid-column: span 2; height: 44px;
+    background: rgba(34, 197, 94, 0.22); border-color: rgba(34, 197, 94, 0.5);
+  }
+  .mc-hotbar-wrap {
+    display: flex; align-items: center; justify-content: center; gap: 3px;
+    overflow-x: auto; pointer-events: auto; padding: 3px 4px;
+    background: rgba(9, 12, 17, 0.74); border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 10px; align-self: center; max-width: 100%;
+  }
+  .mc-slot {
+    min-width: 30px; height: 32px; border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(24, 32, 45, 0.78);
+    color: var(--text); font-family: var(--mono); font-size: 12px; font-weight: 800;
+    cursor: pointer; touch-action: manipulation; padding: 0 6px;
+  }
+  .mc-slot.active-slot { border-color: var(--gold); background: rgba(254, 235, 0, 0.24); color: var(--gold); }
+  .mc-slot.inv-btn { background: rgba(168, 85, 247, 0.26); border-color: rgba(168, 85, 247, 0.55); color: #e9d5ff; }
+  @media (max-height: 540px) {
+    .mc-dpad { grid-template-columns: repeat(3, 38px); grid-template-rows: repeat(3, 38px); }
+    .mc-action-grid { grid-template-columns: repeat(2, 50px); }
+    .mc-btn.atk, .mc-btn.use { height: 44px; }
+  }
+  .mc-rotate-prompt {
+    flex: 1; display: none; flex-direction: column; align-items: center; justify-content: center;
+    padding: 28px; text-align: center; gap: 14px; background: var(--bg);
+  }
+  .mc-rotate-icon {
+    width: 64px; height: 64px; border-radius: 16px;
+    background: var(--surface); border: 1px solid var(--border-strong); color: var(--gold);
+    display: grid; place-items: center;
+  }
+  .mc-rotate-title { font-family: var(--mono); font-size: 15.5px; font-weight: 800; color: #fff; }
+  .mc-rotate-sub { font-size: 13px; color: var(--muted); max-width: 300px; line-height: 1.48; }
+
+  @media (orientation: portrait) {
+    #mcPage .pc-bar, #mcPage #mcViewport { display: none !important; }
+    #mcPage .mc-rotate-prompt { display: flex; }
+  }
+  @media (orientation: landscape) {
+    body.mc-active .nav-header, body.mc-active .conn-banner { display: none !important; }
+    #mcPage { position: fixed; inset: 0; width: 100vw; height: 100dvh; z-index: 40; background: #000; }
+    #mcPage .mc-rotate-prompt { display: none !important; }
+    #mcPage .pc-bar {
+      position: absolute; top: 6px; left: 50%; transform: translateX(-50%); z-index: 28;
+      background: rgba(9, 12, 17, 0.62); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 999px;
+      padding: 4px 8px; max-width: 96vw;
+    }
+    #mcPage .pc-bar .pill-btn { padding: 4px 8px; font-size: 11px; }
+    #mcViewport { width: 100%; height: 100%; }
+    #mcScreenImg { width: 100%; height: 100%; object-fit: contain; }
+    body.pc-active .nav-header, body.pc-active .conn-banner { display: none !important; }
+    body.pc-active #pcPage {
+      position: fixed; inset: 0; width: 100vw; height: 100dvh; z-index: 40;
+      display: flex; flex-direction: column; background: #000;
+    }
+    body.pc-active #pcPage .pc-bar {
+      position: static; transform: none; max-width: none; border-radius: 0;
+      padding: 4px 8px; flex-shrink: 0;
+    }
+    body.pc-active #pcPage .pc-bar .pill-btn { padding: 4px 8px; font-size: 11px; }
+    body.pc-active #pcPage #screenWrap { flex: 1; min-height: 0; width: 100%; overflow: auto; }
+    body.pc-active #pcPage #screenInner { width: 100%; height: 100%; }
+    body.pc-active #pcPage #screenImg.fit-full {
+      width: 100%; height: 100%; max-width: none; max-height: none; object-fit: contain;
+    }
+    body.pc-active #pcPage .keys-bar {
+      position: static; transform: none; max-width: none; border-radius: 0;
+      padding: 4px 8px; flex-shrink: 0;
+    }
+    body.pc-active #pcPage .keys-bar button { padding: 4px 8px; font-size: 10.5px; }
+  }
+
+  /* =========================================================
+     SETTINGS BOTTOM SHEET MODAL
+     ========================================================= */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(4, 6, 10, 0.76);
+    backdrop-filter: blur(6px); z-index: 80;
+    display: flex; align-items: flex-end; justify-content: center;
+  }
+  .sheet {
+    width: 100%; max-width: 480px; max-height: 88dvh; overflow-y: auto;
+    background: var(--surface); border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 14px 16px calc(20px + env(safe-area-inset-bottom)) 16px;
+    box-shadow: 0 -14px 48px rgba(0, 0, 0, 0.72);
+  }
+  .sheet-grab {
+    width: 36px; height: 4px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18); margin: 0 auto 12px auto;
+  }
+  .sheet-head {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+  }
+  .sheet-title { font-family: var(--mono); font-size: 13.5px; font-weight: 800; color: var(--gold); letter-spacing: 0.5px; }
+  .sheet-section {
+    background: var(--bg-elev); border: 1px solid var(--border);
+    border-radius: 14px; padding: 12px; margin-bottom: 12px;
+  }
+  .section-heading {
+    font-family: var(--mono); font-size: 10.5px; font-weight: 700;
+    color: var(--muted); text-transform: uppercase; letter-spacing: 0.7px;
+    margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .sheet-group { margin-bottom: 10px; }
+  .sheet-group:last-child { margin-bottom: 0; }
+  .sheet-group label.blk {
+    display: block; font-size: 11px; font-weight: 600; color: var(--text-soft);
+    margin-bottom: 5px;
+  }
+  .sheet select {
+    width: 100%; background: var(--bg); color: var(--text);
+    border: 1px solid var(--border-strong); border-radius: 10px;
+    padding: 10px 11px; font-size: 12.5px; font-family: var(--mono); outline: none;
+  }
+  .sheet-row { display: flex; gap: 8px; }
+  .sheet-row > * { flex: 1; min-width: 0; }
+
+  /* Clean modern CSS toggle switch */
+  .toggle-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 8px 2px; font-size: 13px; color: var(--text);
+    border-bottom: 1px solid var(--border);
+  }
+  .toggle-row:last-child { border-bottom: none; padding-bottom: 2px; }
+  .switch {
+    position: relative; display: inline-block; width: 40px; height: 22px; flex-shrink: 0;
+  }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; cursor: pointer; inset: 0;
+    background: #263144; border-radius: 999px; transition: background 0.18s;
+  }
+  .slider::before {
+    content: ""; position: absolute; height: 16px; width: 16px; left: 3px; bottom: 3px;
+    background: #cbd5e1; border-radius: 50%; transition: transform 0.18s, background 0.18s;
+  }
+  .switch input:checked + .slider { background: var(--gold); }
+  .switch input:checked + .slider::before { transform: translateX(18px); background: #080b10; }
+
+  .btn-secondary {
+    width: 100%; padding: 10px 12px; border-radius: 10px;
+    background: var(--surface2); color: var(--text); border: 1px solid var(--border-strong);
+    font-weight: 700; font-size: 12.5px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    transition: background 0.14s, border-color 0.14s;
+  }
+  .btn-secondary:active { background: var(--surface3); }
+  .btn-secondary:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-secondary.accent { border-color: var(--gold-border); color: var(--gold); background: rgba(254, 235, 0, 0.06); }
+  .btn-danger {
+    width: 100%; padding: 11px 12px; border-radius: 10px; margin-top: 8px;
+    background: rgba(239, 68, 68, 0.12); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.38);
+    font-weight: 700; font-size: 12.5px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  }
+  .btn-danger:active { background: rgba(239, 68, 68, 0.24); }
+
+  .wol-kv {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 5px 0; border-bottom: 1px solid var(--border);
+    font-family: var(--mono); font-size: 11.5px;
+  }
+  .wol-kv:last-child { border-bottom: none; }
+  .wol-kv .k { color: var(--muted); }
+  .wol-kv .v { color: var(--text); font-weight: 700; text-align: right; word-break: break-all; }
+  .wol-copy-btn {
+    background: var(--surface2); color: var(--gold); border: 1px solid var(--border-strong);
+    border-radius: 6px; padding: 2px 7px; font-size: 10px; font-weight: 700; cursor: pointer;
+    margin-left: 6px;
+  }
+  .wol-checks { margin-top: 8px; display: flex; flex-direction: column; gap: 5px; }
+  .wol-check {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    font-size: 11.5px; padding: 6px 8px; border-radius: 8px;
+    background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border);
+  }
+  .wol-badge {
+    font-family: var(--mono); font-size: 10px; font-weight: 800;
+    padding: 2px 7px; border-radius: 6px; white-space: nowrap;
+  }
+  .wol-badge.ok { background: rgba(34, 197, 94, 0.14); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.36); }
+  .wol-badge.warn { background: rgba(245, 158, 11, 0.15); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.38); }
+  .wol-badge.fail { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+  .wol-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
+  .wol-actions .span-2 { grid-column: span 2; }
+  .wol-test-res {
+    margin-top: 8px; padding: 8px 10px; border-radius: 9px; font-size: 11.5px;
+    line-height: 1.45; font-family: var(--mono); display: none;
+    background: var(--bg); border: 1px solid var(--border-strong); color: var(--text);
+  }
+  .wol-test-res.show { display: block; }
+  .wol-test-res.ok { border-color: rgba(34, 197, 94, 0.55); color: #bbf7d0; }
+  .wol-test-res.err { border-color: rgba(239, 68, 68, 0.55); color: #fecaca; }
+  .wol-note { margin-top: 8px; font-size: 11px; color: var(--muted); line-height: 1.4; }
+
+  #toast {
+    position: fixed; top: 58px; left: 50%; transform: translateX(-50%) translateY(-6px);
+    background: rgba(18, 24, 34, 0.96); backdrop-filter: blur(10px);
+    border: 1px solid var(--border-strong);
+    color: var(--text); padding: 8px 14px; border-radius: 10px;
+    font-size: 12.5px; font-weight: 600; z-index: 120; pointer-events: none;
+    opacity: 0; transition: opacity 0.2s, transform 0.2s; max-width: 92vw; text-align: center;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  #toast.ok { border-color: rgba(34, 197, 94, 0.55); color: #bbf7d0; }
+  #toast.err { border-color: rgba(239, 68, 68, 0.55); color: #fecaca; }
+</style>
+</head>
+<body>
+
+<div id="toast"></div>
+
+<!-- LOGIN VIEW -->
+<div id="loginView">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="logo-badge">&gt;_</div>
+      <div class="brand-stack">
+        <span class="brand-name">THUNDER REMOTE</span>
+        <span class="brand-tag">CLI · ESCRITORIO · MINECRAFT</span>
+      </div>
+    </div>
+    <div class="subtitle">Puente cifrado en red local para Consola Antigravity CLI y control seguro de tu PC.</div>
+    <label class="field-label" for="pwdInput">Contrasena personal</label>
+    <input id="pwdInput" class="input-box" type="password" placeholder="Introduce tu clave..." autocomplete="current-password" />
+    <button id="loginBtn" class="btn-primary">Desbloquear Puente</button>
+    <button id="biometricBtn" class="btn-bio hidden">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 12C2 6.5 6.5 2 12 2a10 10 0 0 1 8 4"></path>
+        <path d="M5 19.5C5.5 18 6 15 6 12c0-.7.12-1.37.34-2"></path>
+        <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"></path>
+        <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"></path>
+        <path d="M8.65 22c.21-.66.45-1.32.57-2"></path>
+        <path d="M14 13.12c0 2.38 0 6.38-1 8.88"></path>
+        <path d="M2 16h.01"></path>
+        <path d="M21.8 16c.2-2 .131-5.354 0-6"></path>
+        <path d="M9 6.8a6 6 0 0 1 9 5.2c0 .47 0 1.17-.02 2"></path>
+      </svg>
+      <span>Desbloquear con Huella</span>
+    </button>
+    <div id="loginErr" class="err-msg"></div>
+    <div class="sec-note">PBKDF2-SHA256 · LAN / Tailscale · 1 Sesion Activa</div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="appView" class="hidden">
+  <header class="nav-header">
+    <nav class="segmented">
+      <button id="tabChat" class="seg-btn active">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="4 17 10 11 4 5"></polyline>
+          <line x1="12" y1="19" x2="20" y2="19"></line>
+        </svg>
+        <span>Consola</span>
+        <span id="unreadDot" class="unread-dot hidden"></span>
+      </button>
+      <button id="tabPc" class="seg-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+          <line x1="8" y1="21" x2="16" y2="21"></line>
+          <line x1="12" y1="17" x2="12" y2="21"></line>
+        </svg>
+        <span>Escritorio</span>
+      </button>
+      <button id="tabMc" class="seg-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+          <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+          <line x1="12" y1="22.08" x2="12" y2="12"></line>
+        </svg>
+        <span>Minecraft</span>
+      </button>
+    </nav>
+    <button id="settingsBtn" class="icon-btn" title="Ajustes y seguridad" aria-label="Ajustes">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
+      <span id="connDot" class="conn-dot"></span>
+    </button>
+  </header>
+
+  <div id="connBanner" class="conn-banner hidden">
+    <span class="spinner" style="border-top-color:#fde68a;border-color:rgba(253,230,138,0.25);"></span>
+    <span>Reconectando con el PC...</span>
+  </div>
+
+  <!-- SCREEN 1: CONSOLA CLI -->
+  <section id="chatPage" class="screen-page">
+    <div id="cliStrip" class="cli-strip">
+      <div class="cli-chat-meta">
+        <div class="cli-select-wrap">
+          <select id="cliChatSelect" class="cli-chat-select" title="Selecciona en que chat PowerShell escribes"></select>
+          <svg class="cli-select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+        <span id="cliConvCode" class="cli-conv-code"></span>
+      </div>
+      <button id="newCliChatBtn" class="cli-new-btn" title="Abrir nuevo chat agy en ThunderCerebro">+ Nuevo</button>
+    </div>
+
+    <div class="console-wrap">
+      <div id="consoleFeed"></div>
+      <button id="scrollFab" class="scroll-fab hidden">&#8595; Ultimo</button>
+    </div>
+
+    <div class="composer">
+      <div class="composer-pill">
+        <button id="cliCtrlCBtn" class="stop-btn" title="Pausar ejecucion en el CLI (Ctrl+C)">Pausar</button>
+        <textarea id="promptInput" rows="1" placeholder="Pregunta lo que quieras..."></textarea>
+        <button id="sendBtn" aria-label="Enviar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: ESCRITORIO PC -->
+  <section id="pcPage" class="screen-page hidden">
+    <div class="pc-bar">
+      <button id="controlBtn" class="pill-btn">Solo Ver</button>
+      <button id="clickModeBtn" class="pill-btn hidden">Clic Izq</button>
+      <button id="zoomBtn" class="pill-btn">1x</button>
+      <button id="focusWinBtn" class="pill-btn">Foco CLI</button>
+      <button id="qualCycleBtn" class="pill-btn">15fps</button>
+      <button id="pcExitFullBtn" class="pill-btn">Salir</button>
+      <span id="fpsInfo" class="pc-meta">IDLE</span>
+    </div>
+
+    <div id="screenWrap" class="screen-wrap">
+      <div id="screenInner" class="screen-inner">
+        <img id="screenImg" class="fit-full" alt="Escritorio PC en tiempo real" />
+      </div>
+    </div>
+
+    <div class="keys-bar">
+      <button data-keys="enter">Enter</button>
+      <button data-keys="esc">Esc</button>
+      <button data-keys="ctrl,c">Ctrl+C</button>
+      <button data-keys="up">&#8593;</button>
+      <button data-keys="down">&#8595;</button>
+      <button data-wheel="360">Scroll &#8593;</button>
+      <button data-wheel="-360">Scroll &#8595;</button>
+      <button data-keys="pgup">PgUp</button>
+      <button data-keys="pgdn">PgDn</button>
+      <button data-keys="tab">Tab</button>
+      <button data-keys="backspace">Borrar</button>
+      <button data-keys="alt,tab">Alt+Tab</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: EMULADOR MINECRAFT -->
+  <section id="mcPage" class="screen-page hidden">
+    <div class="mc-rotate-prompt">
+      <div class="mc-rotate-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+          <line x1="6" y1="12" x2="6.01" y2="12"></line>
+        </svg>
+      </div>
+      <div class="mc-rotate-title">Gira el movil a horizontal</div>
+      <div class="mc-rotate-sub">El modo Minecraft funciona en pantalla completa horizontal. En vertical puedes volver arriba a Consola o Escritorio.</div>
+      <button id="mcForceLandscapeBtn" class="pill-btn" style="padding:10px 16px;font-size:13px;">Forzar horizontal</button>
+    </div>
+
+    <div class="pc-bar">
+      <button id="mcControlBtn" class="pill-btn">Solo Ver</button>
+      <button id="mcFocusBtn" class="pill-btn">Foco MC</button>
+      <button id="mcF11Btn" class="pill-btn" title="Pantalla completa en PC">F11</button>
+      <button id="mcModeBtn" class="pill-btn">Camara</button>
+      <button id="mcSensBtn" class="pill-btn">1.2x</button>
+      <button id="mcFitBtn" class="pill-btn">Ajustar</button>
+      <button id="mcHudBtn" class="pill-btn">HUD ON</button>
+      <button id="mcQualBtn" class="pill-btn">15fps</button>
+      <button id="mcChatToggleBtn" class="pill-btn">Chat /</button>
+      <button id="mcExitFullBtn" class="pill-btn">Salir</button>
+      <span id="mcFpsInfo" class="pc-meta">IDLE</span>
+    </div>
+
+    <div id="mcViewport" class="mc-viewport">
+      <div id="mcScreenInner" class="mc-screen-inner">
+        <img id="mcScreenImg" alt="Minecraft en tiempo real" />
+      </div>
+
+      <div id="mcChatBar" class="mc-chat-bar hidden">
+        <input id="mcChatInput" type="text" placeholder="Escribe comando /... o chat" autocomplete="off" />
+        <button id="mcChatSendBtn">Enviar</button>
+        <button id="mcChatCloseBtn" style="background:var(--surface2);color:var(--text);">X</button>
+      </div>
+
+      <div id="mcHud" class="mc-hud">
+        <div class="mc-top-row">
+          <div class="mc-util-cluster">
+            <button class="mc-btn" data-mc-tap="esc">ESC</button>
+            <button class="mc-btn" data-mc-tap="tab">TAB</button>
+          </div>
+          <div class="mc-util-cluster">
+            <button class="mc-btn" data-mc-tap="f5">F5</button>
+            <button class="mc-btn" data-mc-tap="f3">F3</button>
+            <button class="mc-btn" data-mc-tap="f1">F1</button>
+          </div>
+        </div>
+
+        <div class="mc-bottom-area">
+          <div class="mc-pads-row">
+            <div class="mc-left-pad">
+              <div class="mc-dpad">
+                <div></div>
+                <button class="mc-btn" data-mc-hold="w">W</button>
+                <div></div>
+                <button class="mc-btn" data-mc-hold="a">A</button>
+                <button id="mcAutoWalkBtn" class="mc-btn" title="Auto caminar (W)">W+</button>
+                <button class="mc-btn" data-mc-hold="d">D</button>
+                <div></div>
+                <button class="mc-btn" data-mc-hold="s">S</button>
+                <div></div>
+              </div>
+              <div class="mc-mod-row">
+                <button id="mcShiftBtn" class="mc-btn" data-mc-toggle="shift">SHIFT<small>Agachar</small></button>
+                <button id="mcCtrlBtn" class="mc-btn" data-mc-toggle="ctrl">CTRL<small>Sprint</small></button>
+              </div>
+            </div>
+
+            <div class="mc-right-pad">
+              <div class="mc-sub-row">
+                <button class="mc-btn" data-mc-tap="q">Q<small>Soltar</small></button>
+                <button class="mc-btn" data-mc-tap="f">F<small>2a Mano</small></button>
+                <button class="mc-btn" data-mc-btn="middle">PICK<small>Bloque</small></button>
+              </div>
+              <div class="mc-action-grid">
+                <button class="mc-btn atk" data-mc-btn="left">PICAR<small>Clic Izq</small></button>
+                <button class="mc-btn use" data-mc-btn="right">USAR<small>Clic Der</small></button>
+                <button class="mc-btn jump" data-mc-hold="space">SALTAR (SPACE)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mc-hotbar-wrap">
+            <button class="mc-slot" id="mcWheelUp">&#9664;</button>
+            <button class="mc-slot active-slot" data-mc-slot="1">1</button>
+            <button class="mc-slot" data-mc-slot="2">2</button>
+            <button class="mc-slot" data-mc-slot="3">3</button>
+            <button class="mc-slot" data-mc-slot="4">4</button>
+            <button class="mc-slot" data-mc-slot="5">5</button>
+            <button class="mc-slot" data-mc-slot="6">6</button>
+            <button class="mc-slot" data-mc-slot="7">7</button>
+            <button class="mc-slot" data-mc-slot="8">8</button>
+            <button class="mc-slot" data-mc-slot="9">9</button>
+            <button class="mc-slot" id="mcWheelDn">&#9654;</button>
+            <button class="mc-slot inv-btn" data-mc-tap="e">INV (E)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- SETTINGS / SECURITY DRAWER -->
+<div id="settingsModal" class="modal-backdrop hidden">
+  <div class="sheet">
+    <div class="sheet-grab"></div>
+    <div class="sheet-head">
+      <span class="sheet-title">AJUSTES &amp; DIAGNOSTICO</span>
+      <button id="closeSettingsBtn" class="pill-btn">Cerrar</button>
+    </div>
+
+    <div class="sheet-section">
+      <div class="section-heading"><span>Consola CLI</span></div>
+      <div class="sheet-group">
+        <label class="blk" for="convSelect">Historial visible</label>
+        <select id="convSelect"><option value="auto">Auto (Activa mas reciente)</option></select>
+      </div>
+      <div class="sheet-group">
+        <label class="blk" for="winSelect">Ventana PowerShell destino</label>
+        <select id="winSelect"></select>
+        <button id="launchTermBtn" class="btn-secondary" style="margin-top:8px;">&gt;_ Abrir Terminal Jordan (ThunderCerebro)</button>
+      </div>
+      <div class="sheet-group">
+        <div class="toggle-row">
+          <span>Auto-Enter al enviar prompt</span>
+          <label class="switch"><input type="checkbox" id="autoEnterChk" checked /><span class="slider"></span></label>
+        </div>
+        <div class="toggle-row">
+          <span>Pegar con Ctrl+Shift+V</span>
+          <label class="switch"><input type="checkbox" id="shiftPasteChk" /><span class="slider"></span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="sheet-section">
+      <div class="section-heading"><span>Pantalla &amp; Video</span></div>
+      <div class="sheet-row">
+        <div>
+          <label class="blk" for="monSelect">Monitor</label>
+          <select id="monSelect"></select>
+        </div>
+        <div>
+          <label class="blk" for="qualSelect">Calidad</label>
+          <select id="qualSelect">
+            <option value="low">4G Ahorro (6fps · 1024px)</option>
+            <option value="med" selected>Media (15fps · 1280px)</option>
+            <option value="high">Alta (30fps · 1600px)</option>
+            <option value="ultra">Full HD (30fps · 1920px)</option>
+            <option value="max60">60fps FHD (1920px)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="sheet-section">
+      <div class="section-heading"><span>Wake-on-LAN (Encendido Remoto)</span></div>
+      <div id="wolSummary"><div class="wol-kv"><span class="k">Estado</span><span class="v">Cargando...</span></div></div>
+      <div id="wolChecks" class="wol-checks"></div>
+      <div class="wol-actions">
+        <button id="wolRefreshBtn" class="btn-secondary">Actualizar WOL</button>
+        <button id="wolSelfTestBtn" class="btn-secondary">Test Red LAN</button>
+        <button id="wolListenBtn" class="btn-secondary accent span-2">Probar Magic Packet desde Movil (25s)</button>
+      </div>
+      <div id="wolTestRes" class="wol-test-res"></div>
+      <div class="wol-note">
+        Prueba en vivo sin apagar el PC: pulsa el boton superior para enviar y verificar un Magic Packet real desde tu movil.
+      </div>
+    </div>
+
+    <div class="sheet-section">
+      <div class="section-heading"><span>Sistema &amp; Seguridad</span></div>
+      <button id="refreshAllBtn" class="btn-secondary">Sincronizar ventanas, consola y WOL</button>
+      <button id="nativeCfgBtn" class="btn-secondary hidden" style="margin-top:8px;">Configurar IP / MAC en la App</button>
+      <button id="installAppBtn" class="btn-secondary accent" style="margin-top:8px;">Instalar como App (PWA)</button>
+      <button id="shutdownPcBtn" class="btn-danger">Apagar PC (5s)</button>
+      <button id="revokeBtn" class="btn-danger">Cerrar sesion y revocar accesos</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  let ws = null;
+  let wsReconnectDelay = 1200;
+  let wsReconnectTimer = null;
+  let activeTab = "chat";
+  let controlEnabled = false;
+  let clickMode = "left_click";
+  let zoomLevel = 1;
+  let windowsCache = [];
+  let lastBlobUrl = null;
+  let toastTimer = null;
+  let userScrolledUp = false;
+  let currentConvShort = "";
+  let codeRegistry = [];
+  let isBusy = false;
+
+  function showToast(msg, ok = true) {
+    const t = $("toast");
+    t.textContent = msg;
+    t.className = "show " + (ok ? "ok" : "err");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { t.className = ""; }, 2600);
+  }
+
+  function escHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  // Cross-context clipboard copy (works in HTTPS, Android native bridge, AND plain HTTP LAN)
+  async function copyTextReliable(text) {
+    if (!text) return false;
+    try {
+      if (window.ThunderNative && typeof window.ThunderNative.copyToClipboard === "function") {
+        window.ThunderNative.copyToClipboard(text);
+        return true;
+      }
+    } catch (_) {}
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (_) {}
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      ta.remove();
+      return ok;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function setConnStatus(state) {
+    const dot = $("connDot");
+    const banner = $("connBanner");
+    dot.className = "conn-dot " + (state === "ok" ? "ok" : (state === "warn" ? "warn" : "err"));
+    banner.classList.toggle("hidden", state === "ok");
+  }
+
+  function updateContextStrip() {
+    const convCodeEl = $("cliConvCode");
+    if (convCodeEl) convCodeEl.textContent = currentConvShort || "";
+  }
+
+  function renderConsoleMarkdown(raw) {
+    const localBlocks = [];
+    let text = String(raw).replace(/```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/g, (_, lang, code) => {
+      const idx = localBlocks.length;
+      localBlocks.push({ lang: lang || "text", code: code.replace(/\n$/, "") });
+      return `@@CB_${idx}@@`;
+    });
+
+    text = escHtml(text);
+    text = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label) => `<code class="inline">${label}</code>`);
+    text = text.replace(/`([^`\n]+)`/g, '<code class="inline">$1</code>');
+    text = text.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    text = text.replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, "$1<em>$2</em>");
+
+    const lines = text.split("\n");
+    const out = [];
+    let listTag = null;
+    let inTable = false, tableRows = [];
+
+    const flushTable = () => {
+      if (!inTable) return;
+      let h = '<table class="md-table">';
+      tableRows.forEach((row, rIdx) => {
+        if (rIdx === 1 && /^[\s|:-]+$/.test(row)) return;
+        const cells = row.replace(/^\||\|$/g, "").split("|").map(c => c.trim());
+        const tag = rIdx === 0 ? "th" : "td";
+        h += "<tr>" + cells.map(c => `<${tag}>${c}</${tag}>`).join("") + "</tr>";
+      });
+      out.push(h + "</table>");
+      tableRows = []; inTable = false;
+    };
+    const flushList = () => {
+      if (listTag) { out.push(`</${listTag}>`); listTag = null; }
+    };
+
+    for (const line of lines) {
+      const tr = line.trim();
+      if (/^\|.+\|$/.test(tr)) { flushList(); inTable = true; tableRows.push(tr); continue; }
+      flushTable();
+      if (/^@@CB_(\d+)@@$/.test(tr)) { flushList(); out.push(tr); }
+      else if (/^####\s+/.test(tr)) { flushList(); out.push(`<h4>${tr.replace(/^####\s+/, "")}</h4>`); }
+      else if (/^#{1,3}\s+/.test(tr)) { flushList(); out.push(`<h3>${tr.replace(/^#{1,3}\s+/, "")}</h3>`); }
+      else if (/^&gt;\s*/.test(tr)) { flushList(); out.push(`<blockquote>${tr.replace(/^&gt;\s*/, "")}</blockquote>`); }
+      else if (/^[-*]\s+/.test(tr)) {
+        if (listTag !== "ul") { flushList(); out.push("<ul>"); listTag = "ul"; }
+        out.push(`<li>${tr.replace(/^[-*]\s+/, "")}</li>`);
+      } else if (/^\d+\.\s+/.test(tr)) {
+        if (listTag !== "ol") { flushList(); out.push("<ol>"); listTag = "ol"; }
+        out.push(`<li>${tr.replace(/^\d+\.\s+/, "")}</li>`);
+      } else if (/^---+$/.test(tr)) {
+        flushList(); out.push('<hr style="border:none;border-top:1px solid rgba(255,255,255,0.08);margin:10px 0;" />');
+      } else if (!tr) {
+        flushList();
+      } else {
+        flushList(); out.push(`<p>${line}</p>`);
+      }
+    }
+    flushList(); flushTable();
+
+    let html = out.join("");
+    html = html.replace(/@@CB_(\d+)@@/g, (_, idxStr) => {
+      const cb = localBlocks[Number(idxStr)];
+      const regIdx = codeRegistry.length;
+      codeRegistry.push(cb.code);
+      return `<div class="code-card"><div class="code-head"><span>${escHtml(cb.lang)}</span><button class="copy-btn" data-copy-idx="${regIdx}">Copiar</button></div><pre>${escHtml(cb.code)}</pre></div>`;
+    });
+    return html;
+  }
+
+  function buildEventNode(ev) {
+    if (ev.kind === "user") {
+      const div = document.createElement("div");
+      div.className = "entry-user";
+      div.innerHTML = `<div class="entry-meta"><span>&#10095; SR RAMOS</span><span>${escHtml(ev.time || "")}</span></div><div class="entry-user-body">${escHtml(ev.text)}</div>`;
+      return div;
+    }
+    if (ev.kind === "tools") {
+      const det = document.createElement("details");
+      det.className = "entry-tools";
+      const items = ev.items || [];
+      const last = items[items.length - 1] || { name: "tool", summary: "" };
+      const sum = items.length === 1
+        ? `&#9656; ${escHtml(last.name)}${last.summary ? " · " + escHtml(last.summary) : ""}`
+        : `&#9656; ${items.length} pasos · ${escHtml(last.name)}${last.summary ? " (" + escHtml(last.summary) + ")" : ""}`;
+      let rows = "";
+      items.forEach(it => {
+        rows += `<div class="tool-row"><span class="tool-name">${escHtml(it.name)}</span>${it.summary ? " · " + escHtml(it.summary) : ""}</div>`;
+      });
+      det.innerHTML = `<summary>${sum}</summary><div class="tool-list">${rows}</div>`;
+      return det;
+    }
+    const div = document.createElement("div");
+    div.className = "entry-assistant";
+    const bodyHtml = renderConsoleMarkdown(ev.text || "");
+    div.innerHTML = `<div class="entry-meta"><span>&#9679; JORDAN</span><span>${escHtml(ev.time || "")}</span></div>${bodyHtml}`;
+    bindCopyButtons(div);
+    return div;
+  }
+
+  function bindCopyButtons(root) {
+    root.querySelectorAll(".copy-btn").forEach(btn => {
+      btn.onclick = async () => {
+        const txt = codeRegistry[Number(btn.dataset.copyIdx)] || "";
+        const ok = await copyTextReliable(txt);
+        const old = btn.textContent;
+        btn.textContent = ok ? "Copiado" : "Error";
+        setTimeout(() => { btn.textContent = old; }, 1400);
+      };
+    });
+  }
+
+  function syncBusyIndicator(busy) {
+    isBusy = Boolean(busy);
+    $("cliCtrlCBtn").classList.toggle("active-busy", isBusy);
+    const feed = $("consoleFeed");
+    const existing = feed.querySelector(".busy-row");
+    if (isBusy && !existing) {
+      const row = document.createElement("div");
+      row.className = "busy-row";
+      row.innerHTML = '<span class="spinner"></span><span>Jordan ejecutando en el CLI...</span>';
+      feed.appendChild(row);
+    } else if (!isBusy && existing) {
+      existing.remove();
+    }
+  }
+
+  function renderEmptyConsoleIfNeeded() {
+    const feed = $("consoleFeed");
+    if (!feed.children.length) {
+      feed.innerHTML = '<div class="empty-console"><div class="em-icon">&gt;_</div><p>Sin mensajes en esta sesion todavia. Escribe un prompt abajo para enviarlo a tu PowerShell CLI.</p></div>';
+    }
+  }
+
+  function handleChatSync(payload) {
+    const feed = $("consoleFeed");
+    const wasNearBottom = !userScrolledUp || (feed.scrollHeight - feed.scrollTop - feed.clientHeight < 90);
+    currentConvShort = payload.short_id || "";
+    updateContextStrip();
+
+    feed.querySelectorAll(".entry-user.pending, .empty-console").forEach(el => el.remove());
+
+    if (payload.mode === "full") {
+      feed.innerHTML = "";
+      codeRegistry = [];
+      (payload.events || []).forEach(ev => feed.appendChild(buildEventNode(ev)));
+      renderEmptyConsoleIfNeeded();
+    } else if (payload.mode === "delta") {
+      const busyEl = feed.querySelector(".busy-row");
+      if (busyEl) busyEl.remove();
+
+      if (payload.replace_last && feed.lastElementChild && feed.lastElementChild.classList.contains("entry-tools")) {
+        const wasOpen = feed.lastElementChild.tagName === "DETAILS" && feed.lastElementChild.open;
+        const newNode = buildEventNode(payload.replace_last);
+        if (wasOpen && newNode.tagName === "DETAILS") newNode.open = true;
+        feed.replaceChild(newNode, feed.lastElementChild);
+      }
+      const appended = payload.appended || [];
+      appended.forEach(ev => feed.appendChild(buildEventNode(ev)));
+      if (appended.length > 0 && activeTab !== "chat") {
+        $("unreadDot").classList.remove("hidden");
+      }
+    }
+
+    syncBusyIndicator(Boolean(payload.busy));
+
+    if (wasNearBottom) {
+      feed.scrollTop = feed.scrollHeight;
+      $("scrollFab").classList.add("hidden");
+    }
+  }
+
+  // Feed scroll tracking + dismiss keyboard on vertical swipe over chat
+  let feedTouchStartY = 0;
+  $("consoleFeed").addEventListener("touchstart", (e) => {
+    if (e.touches && e.touches.length) feedTouchStartY = e.touches[0].clientY;
+  }, { passive: true });
+  $("consoleFeed").addEventListener("touchmove", (e) => {
+    if (e.touches && e.touches.length) {
+      const dy = e.touches[0].clientY - feedTouchStartY;
+      if (Math.abs(dy) > 18 && document.activeElement === $("promptInput")) {
+        $("promptInput").blur();
+      }
+    }
+  }, { passive: true });
+  $("consoleFeed").addEventListener("scroll", () => {
+    const f = $("consoleFeed");
+    userScrolledUp = (f.scrollHeight - f.scrollTop - f.clientHeight) > 90;
+    $("scrollFab").classList.toggle("hidden", !userScrolledUp);
+  });
+  $("scrollFab").onclick = () => {
+    const f = $("consoleFeed");
+    f.scrollTop = f.scrollHeight;
+    userScrolledUp = false;
+    $("scrollFab").classList.add("hidden");
+  };
+
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", () => {
+      if (activeTab === "chat" && !userScrolledUp) {
+        const f = $("consoleFeed");
+        f.scrollTop = f.scrollHeight;
+      }
+    });
+  }
+
+  // Auto-grow textarea + active send button state
+  function syncSendBtnState() {
+    const hasText = $("promptInput").value.trim().length > 0;
+    $("sendBtn").classList.toggle("ready", hasText);
+  }
+  $("promptInput").addEventListener("input", () => {
+    const ta = $("promptInput");
+    ta.style.height = "34px";
+    ta.style.height = Math.min(128, ta.scrollHeight) + "px";
+    syncSendBtnState();
+  });
+
+  // Tab switch
+  async function tryLandscapeFullscreen() {
+    try {
+      if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+        await document.documentElement.requestFullscreen();
+      }
+    } catch (_) {}
+    try {
+      if (screen.orientation && screen.orientation.lock) {
+        await screen.orientation.lock("landscape");
+      }
+    } catch (_) {}
+  }
+
+  function exitLandscapeFullscreen() {
+    try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (_) {}
+    try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); } catch (_) {}
+  }
+
+  async function focusMinecraftOnPc() {
+    if (!sendJSON({ type: "launch_minecraft" })) {
+      showToast("Sin conexion con el PC", false);
+      return;
+    }
+    showToast("Enfocando Minecraft en pantalla completa...", true);
+    setTimeout(loadWindows, 2500);
+  }
+
+  function switchTab(tab) {
+    if (activeTab === "mc" && tab !== "mc") {
+      releaseAllMcInputs();
+      exitLandscapeFullscreen();
+    }
+    activeTab = tab;
+    const isChat = tab === "chat";
+    const isPc = tab === "pc";
+    const isMc = tab === "mc";
+    document.body.classList.toggle("mc-active", isMc);
+    document.body.classList.toggle("pc-active", isPc);
+    $("tabChat").classList.toggle("active", isChat);
+    $("tabPc").classList.toggle("active", isPc);
+    $("tabMc").classList.toggle("active", isMc);
+    $("chatPage").classList.toggle("hidden", !isChat);
+    $("pcPage").classList.toggle("hidden", !isPc);
+    $("mcPage").classList.toggle("hidden", !isMc);
+    if (isChat) {
+      $("unreadDot").classList.add("hidden");
+      sendJSON({ type: "config", paused: true });
+      if (!userScrolledUp) $("consoleFeed").scrollTop = $("consoleFeed").scrollHeight;
+    } else {
+      applyQuality();
+      sendJSON({ type: "config", paused: false });
+      if (isMc) {
+        focusMinecraftOnPc();
+        tryLandscapeFullscreen();
+      }
+    }
+  }
+
+  window.addEventListener("orientationchange", () => {
+    if (activeTab === "mc" && window.matchMedia("(orientation: landscape)").matches) {
+      focusMinecraftOnPc();
+    }
+  });
+  if (window.matchMedia) {
+    window.matchMedia("(orientation: landscape)").addEventListener("change", (e) => {
+      if (activeTab === "mc" && e.matches) focusMinecraftOnPc();
+    });
+  }
+  $("tabChat").onclick = () => switchTab("chat");
+  $("tabPc").onclick = () => switchTab("pc");
+  $("tabMc").onclick = () => switchTab("mc");
+  $("mcForceLandscapeBtn").onclick = tryLandscapeFullscreen;
+  $("mcExitFullBtn").onclick = () => { exitLandscapeFullscreen(); switchTab("chat"); };
+  $("pcExitFullBtn").onclick = () => { switchTab("chat"); };
+
+  // Settings drawer
+  let wolCache = null;
+  const openSettings = () => {
+    $("settingsModal").classList.remove("hidden");
+    loadWolStatus();
+  };
+  const closeSettings = () => { $("settingsModal").classList.add("hidden"); };
+  $("settingsBtn").onclick = openSettings;
+  $("closeSettingsBtn").onclick = closeSettings;
+  $("settingsModal").addEventListener("click", ev => { if (ev.target === $("settingsModal")) closeSettings(); });
+
+  // Native Android bridge helpers
+  function initNativeUi() {
+    try {
+      if (window.ThunderNative) {
+        if (typeof ThunderNative.hasBiometricSupport === "function" && ThunderNative.hasBiometricSupport()) {
+          $("biometricBtn").classList.remove("hidden");
+          $("biometricBtn").onclick = () => ThunderNative.promptBiometricLogin();
+        }
+        if (typeof ThunderNative.openNativeSettings === "function") {
+          $("nativeCfgBtn").classList.remove("hidden");
+          $("nativeCfgBtn").onclick = () => {
+            closeSettings();
+            ThunderNative.openNativeSettings();
+          };
+        }
+        // Inside native APK, hide PWA install button (already installed natively)
+        $("installAppBtn").classList.add("hidden");
+      }
+    } catch (_) {}
+  }
+
+  window.__onBiometricUnlock = (pwd) => {
+    if (!pwd) return;
+    $("pwdInput").value = pwd;
+    doLogin(true);
+  };
+
+  async function checkAuth() {
+    initNativeUi();
+    try {
+      const r = await fetch("/api/auth/status");
+      const d = await r.json();
+      if (d.authenticated) {
+        enterApp();
+        return;
+      }
+      if (window.ThunderNative && typeof ThunderNative.hasSavedBiometricCreds === "function" && ThunderNative.hasSavedBiometricCreds()) {
+        setTimeout(() => { try { ThunderNative.promptBiometricLogin(); } catch (_) {} }, 220);
+      }
+    } catch (_) {}
+  }
+
+  async function doLogin(fromBiometric = false) {
+    $("loginErr").textContent = "";
+    const password = $("pwdInput").value;
+    if (!password) return;
+    try {
+      const r = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password })
+      });
+      const d = await r.json();
+      if (d.ok) {
+        if (!fromBiometric && window.ThunderNative && typeof ThunderNative.savePasswordForBiometric === "function") {
+          try { ThunderNative.savePasswordForBiometric(password); } catch (_) {}
+        }
+        $("pwdInput").value = "";
+        enterApp();
+      } else {
+        $("loginErr").textContent = d.error || "Acceso denegado";
+      }
+    } catch (_) {
+      $("loginErr").textContent = "Error de conexion con el PC";
+    }
+  }
+  $("loginBtn").onclick = () => doLogin(false);
+  $("pwdInput").addEventListener("keydown", e => { if (e.key === "Enter") doLogin(false); });
+
+  function enterApp() {
+    $("loginView").classList.add("hidden");
+    $("appView").classList.remove("hidden");
+    loadWindows();
+    loadConversations();
+    connectWS();
+  }
+
+  async function loadWindows() {
+    try {
+      const r = await fetch("/api/windows");
+      if (r.status === 401) { location.reload(); return; }
+      const d = await r.json();
+      if (!d.ok) return;
+      windowsCache = d.windows || [];
+
+      // Strict PowerShell / Windows Terminal / agy filter for Consola CLI
+      const cliWins = windowsCache.filter(w => {
+        const t = w.title || "";
+        const excluded = /visual studio code|cursor\s*-|chrome|edge|firefox|discord|minecraft/i.test(t);
+        if (excluded) return false;
+        return Boolean(w.is_cli) || /powershell|windows terminal|\bagy\b|antigravity|thundercerebro/i.test(t);
+      });
+
+      const prevWin = $("winSelect").value;
+      $("winSelect").innerHTML = "";
+      if (cliWins.length === 0) {
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "Sin PowerShell CLI abierto";
+        $("winSelect").appendChild(opt);
+      } else {
+        cliWins.forEach(w => {
+          const opt = document.createElement("option");
+          opt.value = w.hwnd;
+          opt.textContent = w.title.slice(0, 48);
+          $("winSelect").appendChild(opt);
+        });
+        if (prevWin && cliWins.some(w => String(w.hwnd) === prevWin)) $("winSelect").value = prevWin;
+      }
+
+      const cliSel = $("cliChatSelect");
+      if (cliSel) {
+        const prevCli = cliSel.value || $("winSelect").value;
+        cliSel.innerHTML = "";
+        if (cliWins.length === 0) {
+          const opt = document.createElement("option");
+          opt.value = "";
+          opt.textContent = "Sin chat PowerShell abierto (+ Nuevo)";
+          cliSel.appendChild(opt);
+        } else {
+          cliWins.forEach((w, idx) => {
+            const opt = document.createElement("option");
+            opt.value = w.hwnd;
+            const cleanTitle = (w.title || "").replace(/^Windows PowerShell\s*[-–]?\s*/i, "").trim() || `PowerShell CLI #${idx + 1}`;
+            opt.textContent = cleanTitle.slice(0, 44);
+            cliSel.appendChild(opt);
+          });
+          if (prevCli && cliWins.some(w => String(w.hwnd) === prevCli)) {
+            cliSel.value = prevCli;
+          }
+          $("winSelect").value = cliSel.value;
+        }
+      }
+      updateContextStrip();
+
+      const mons = d.monitors || [];
+      const prevMon = $("monSelect").value || "0";
+      $("monSelect").innerHTML = "";
+      mons.forEach(m => {
+        const opt = document.createElement("option");
+        opt.value = m.index;
+        opt.textContent = `Monitor ${m.index + 1} (${m.width}x${m.height})`;
+        $("monSelect").appendChild(opt);
+      });
+      $("monSelect").value = prevMon;
+    } catch (_) {}
+  }
+
+  async function loadConversations() {
+    try {
+      const r = await fetch("/api/conversations");
+      if (!r.ok) return;
+      const d = await r.json();
+      const prev = $("convSelect").value || "auto";
+      $("convSelect").innerHTML = '<option value="auto">Auto (Activa mas reciente)</option>';
+      (d.conversations || []).forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c.id;
+        opt.textContent = `${c.short_id} · ${c.title}`;
+        $("convSelect").appendChild(opt);
+      });
+      if ([...$("convSelect").options].some(o => o.value === prev)) {
+        $("convSelect").value = prev;
+      }
+    } catch (_) {}
+  }
+
+  $("winSelect").onchange = () => {
+    if ($("cliChatSelect")) $("cliChatSelect").value = $("winSelect").value;
+    updateContextStrip();
+  };
+  $("cliChatSelect").onchange = () => {
+    $("winSelect").value = $("cliChatSelect").value;
+    updateContextStrip();
+    const hwnd = Number($("cliChatSelect").value || 0);
+    if (hwnd) sendJSON({ type: "focus_window", hwnd });
+  };
+  $("newCliChatBtn").onclick = () => {
+    if (!sendJSON({ type: "launch_terminal", force: true, with_context: false })) {
+      showToast("Sin conexion con el PC", false);
+      return;
+    }
+    showToast("Abriendo nuevo chat PowerShell CLI...", true);
+    setTimeout(() => { loadWindows(); loadConversations(); }, 2500);
+  };
+  $("convSelect").onchange = () => {
+    sendJSON({ type: "chat_config", conv_id: $("convSelect").value });
+    closeSettings();
+  };
+  $("refreshAllBtn").onclick = () => {
+    loadWindows();
+    loadConversations();
+    loadWolStatus();
+    sendJSON({ type: "chat_config", conv_id: $("convSelect").value });
+    showToast("Ventanas, consola y WOL sincronizados", true);
+  };
+
+  function setWolTestResult(msg, ok = null) {
+    const box = $("wolTestRes");
+    box.textContent = msg;
+    box.className = "wol-test-res show" + (ok === true ? " ok" : ok === false ? " err" : "");
+  }
+
+  async function loadWolStatus() {
+    try {
+      const r = await fetch("/api/wol/status");
+      const d = await r.json();
+      if (!d.ok) {
+        $("wolSummary").innerHTML = `<div class="wol-kv"><span class="k">Error</span><span class="v">${escHtml(d.error || "No disponible")}</span></div>`;
+        return;
+      }
+      wolCache = d;
+      const a = d.adapter || {};
+      const verdict = d.os_ready
+        ? '<span class="wol-badge ok">WINDOWS LISTO</span>'
+        : '<span class="wol-badge fail">REVISAR</span>';
+      $("wolSummary").innerHTML = `
+        <div class="wol-kv"><span class="k">Veredicto SO</span><span class="v">${verdict}</span></div>
+        <div class="wol-kv"><span class="k">Adaptador</span><span class="v">${escHtml(a.name)} · ${escHtml(a.link_speed || a.status)}</span></div>
+        <div class="wol-kv"><span class="k">MAC Ethernet</span><span class="v">${escHtml(a.mac)}<button type="button" id="copyWolMacBtn" class="wol-copy-btn">Copiar</button></span></div>
+        <div class="wol-kv"><span class="k">IP / Broadcast</span><span class="v">${escHtml(a.ip || "-")} / ${escHtml(a.broadcast || "-")}</span></div>
+        <div class="wol-kv"><span class="k">Red / Driver</span><span class="v">${escHtml(a.network_category)} · v${escHtml(a.driver_version || "-")}</span></div>`;
+      const copyBtn = $("copyWolMacBtn");
+      if (copyBtn) {
+        copyBtn.onclick = async () => {
+          const ok = await copyTextReliable(a.mac || "");
+          showToast(ok ? ("MAC copiada: " + a.mac) : ("MAC: " + a.mac), true);
+        };
+      }
+      $("wolChecks").innerHTML = (d.checks || []).map(c => {
+        const badgeText = c.state === "ok" ? "OK" : (c.state === "warn" ? "AVISO" : "FALLO");
+        return `<div class="wol-check"><span>${escHtml(c.label)}<br><small style="color:var(--muted)">${escHtml(c.detail)}</small></span><span class="wol-badge ${c.state}">${badgeText}</span></div>`;
+      }).join("");
+    } catch (_) {
+      $("wolSummary").innerHTML = `<div class="wol-kv"><span class="k">Error</span><span class="v">Sin conexion</span></div>`;
+    }
+  }
+
+  $("wolRefreshBtn").onclick = () => loadWolStatus();
+
+  $("wolSelfTestBtn").onclick = async () => {
+    const a = (wolCache && wolCache.adapter) || {};
+    if (!a.mac) { showToast("Actualiza primero el estado WOL", false); return; }
+    $("wolSelfTestBtn").disabled = true;
+    setWolTestResult(`Enviando Magic Packet de prueba a ${a.broadcast}:9...`);
+    try {
+      const r = await fetch("/api/wol/selftest", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mac: a.mac, broadcast: a.broadcast || "192.168.1.255", port: 9 })
+      });
+      const d = await r.json();
+      if (d.ok && d.loopback_received) {
+        setWolTestResult(`OK: Magic Packet (${d.bytes}B) enviado a ${d.target_broadcast} para MAC ${d.mac} y recibido en UDP:9.`, true);
+      } else if (d.ok) {
+        setWolTestResult(`ENVIADO (${d.bytes}B) a ${d.target_broadcast}, pero Windows no lo recibio de vuelta (posible bloqueo de Firewall en perfil Public).`, false);
+      } else {
+        setWolTestResult(`ERROR: ${d.error || "Fallo en test"}`, false);
+      }
+    } catch (_) {
+      setWolTestResult("Error de red ejecutando test WOL.", false);
+    } finally {
+      $("wolSelfTestBtn").disabled = false;
+    }
+  };
+
+  $("wolListenBtn").onclick = async () => {
+    $("wolListenBtn").disabled = true;
+    if (!wolCache || !wolCache.adapter || !wolCache.adapter.mac) {
+      setWolTestResult("Cargando datos del adaptador Ethernet...");
+      await loadWolStatus();
+    }
+    const a = (wolCache && wolCache.adapter) || {};
+    const hasNative = Boolean(window.ThunderNative && typeof window.ThunderNative.sendTestWol === "function");
+    setWolTestResult("Escuchando UDP 9 y 7 durante 25s...");
+    try {
+      const r = await fetch("/api/wol/listen", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mac: a.mac || "", timeout: 25, has_native: hasNative })
+      });
+      if (!r.ok) {
+        setWolTestResult(`ERROR HTTP ${r.status}: reinicia ThunderRemote si acabas de actualizarlo.`, false);
+        $("wolListenBtn").disabled = false;
+        return;
+      }
+      const start = await r.json();
+      if (!start.ok) {
+        setWolTestResult(`ERROR: ${start.error || "No se pudo iniciar escucha"}`, false);
+        $("wolListenBtn").disabled = false;
+        return;
+      }
+      if (hasNative && a.mac) {
+        setWolTestResult(`Escuchando UDP 9/7... Enviando rafaga WoL desde el movil hacia ${a.broadcast} y ${a.ip}...`);
+        setTimeout(() => {
+          try { window.ThunderNative.sendTestWol(a.mac, a.broadcast || "192.168.1.255", a.ip || ""); } catch (_) {}
+        }, 350);
+      }
+      let pollErrs = 0;
+      const poll = async () => {
+        try {
+          const pr = await fetch("/api/wol/listen");
+          const st = await pr.json();
+          pollErrs = 0;
+          if (st.running) {
+            const elapsed = Number(st.elapsed || 0);
+            setWolTestResult(`Escuchando UDP 9 y 7 (${elapsed}s / 25s)...`);
+            setTimeout(poll, 1100);
+            return;
+          }
+          const d = st.result || {};
+          if (!d.ok) {
+            setWolTestResult(`ERROR: ${d.error || "No se pudo escuchar"}`, false);
+          } else if (d.received) {
+            if (d.matches_ethernet_mac) {
+              setWolTestResult(`RECIBIDO OK desde ${d.source_ip}:${d.source_port} -> UDP:${d.dest_port} | MAC ${d.packet_mac} coincide (${d.bytes}B). La red Wi-Fi -> LAN funciona.`, true);
+            } else {
+              setWolTestResult(`RECIBIDO pero MAC NO COINCIDE: llego ${d.packet_mac} (esperada: ${d.expected_mac}).`, false);
+            }
+          } else {
+            setWolTestResult(`SIN PAQUETES en ${d.timeout_sec || 25}s. Revisa que el movil este en el mismo Wi-Fi y sin VPN activa.`, false);
+          }
+          $("wolListenBtn").disabled = false;
+        } catch (_) {
+          pollErrs++;
+          if (pollErrs < 4) {
+            setTimeout(poll, 1400);
+          } else {
+            setWolTestResult("Error consultando el resultado de la escucha WOL.", false);
+            $("wolListenBtn").disabled = false;
+          }
+        }
+      };
+      setTimeout(poll, 900);
+    } catch (_) {
+      setWolTestResult("Error de conexion iniciando la escucha WOL.", false);
+      $("wolListenBtn").disabled = false;
+    }
+  };
+
+  function connectWS() {
+    if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) return;
+    if (wsReconnectTimer) { clearTimeout(wsReconnectTimer); wsReconnectTimer = null; }
+    setConnStatus("warn");
+    const proto = location.protocol === "https:" ? "wss:" : "ws:";
+    ws = new WebSocket(`${proto}//${location.host}/ws`);
+    ws.binaryType = "blob";
+
+    ws.onopen = () => {
+      wsReconnectDelay = 1200;
+      setConnStatus("ok");
+      sendJSON({ type: "chat_config", conv_id: $("convSelect").value });
+      sendJSON({ type: "config", paused: activeTab === "chat" });
+      if (activeTab !== "chat") applyQuality();
+    };
+    ws.onerror = () => { setConnStatus("err"); };
+    ws.onclose = (ev) => {
+      if (ev.code === 4001) { location.reload(); return; }
+      setConnStatus("err");
+      wsReconnectTimer = setTimeout(() => {
+        wsReconnectDelay = Math.min(6000, Math.round(wsReconnectDelay * 1.4));
+        connectWS();
+      }, wsReconnectDelay);
+    };
+    ws.onmessage = (ev) => {
+      if (ev.data instanceof Blob) {
+        sendJSON({ type: "ack" });
+        const kb = Math.round(ev.data.size / 1024) + " KB";
+        $("fpsInfo").textContent = kb;
+        $("mcFpsInfo").textContent = kb;
+        const url = URL.createObjectURL(ev.data);
+        const img = activeTab === "mc" ? $("mcScreenImg") : $("screenImg");
+        img.onload = () => {
+          if (lastBlobUrl) URL.revokeObjectURL(lastBlobUrl);
+          lastBlobUrl = url;
+        };
+        img.src = url;
+      } else {
+        try {
+          const msg = JSON.parse(ev.data);
+          if (msg.type === "chat_sync") handleChatSync(msg);
+          else if (msg.type === "status") showToast(msg.msg, msg.ok);
+        } catch (_) {}
+      }
+    };
+  }
+
+  function sendJSON(obj) {
+    if (ws && ws.readyState === WebSocket.OPEN) {
+      ws.send(JSON.stringify(obj));
+      return true;
+    }
+    return false;
+  }
+
+  // Exact relative coordinate mapping respecting object-fit: contain letterboxing
+  function getContainedImageCoords(imgEl, clientX, clientY) {
+    const rect = imgEl.getBoundingClientRect();
+    if (!rect.width || !rect.height) return null;
+    const nw = imgEl.naturalWidth || rect.width;
+    const nh = imgEl.naturalHeight || rect.height;
+    const style = getComputedStyle(imgEl);
+    let renderW = rect.width, renderH = rect.height, offsetX = 0, offsetY = 0;
+    if (style.objectFit === "contain" && nw > 0 && nh > 0) {
+      const boxRatio = rect.width / rect.height;
+      const imgRatio = nw / nh;
+      if (imgRatio > boxRatio) {
+        renderW = rect.width;
+        renderH = rect.width / imgRatio;
+        offsetY = (rect.height - renderH) / 2;
+      } else {
+        renderH = rect.height;
+        renderW = rect.height * imgRatio;
+        offsetX = (rect.width - renderW) / 2;
+      }
+    }
+    const rx = (clientX - rect.left - offsetX) / renderW;
+    const ry = (clientY - rect.top - offsetY) / renderH;
+    return {
+      rx: Math.max(0, Math.min(1, rx)),
+      ry: Math.max(0, Math.min(1, ry)),
+      pxX: clientX - rect.left,
+      pxY: clientY - rect.top
+    };
+  }
+
+  const qualPresets = {
+    low:   { label: "6fps",     fps: 6,  quality: 48, max_width: 1024 },
+    med:   { label: "15fps",    fps: 15, quality: 65, max_width: 1280 },
+    high:  { label: "30fps HD", fps: 30, quality: 72, max_width: 1600 },
+    ultra: { label: "30fps FHD",fps: 30, quality: 76, max_width: 1920 },
+    max60: { label: "60fps FHD",fps: 60, quality: 64, max_width: 1920 }
+  };
+  function applyQuality() {
+    const q = $("qualSelect").value;
+    const p = qualPresets[q] || qualPresets.med;
+    $("qualCycleBtn").textContent = p.label;
+    $("mcQualBtn").textContent = p.label;
+    sendJSON({ type: "config", monitor: Number($("monSelect").value || 0), fps: p.fps, quality: p.quality, max_width: p.max_width });
+  }
+  $("qualSelect").onchange = applyQuality;
+  $("monSelect").onchange = applyQuality;
+  function cycleQuality() {
+    const keys = ["low", "med", "high", "ultra", "max60"];
+    const next = keys[(keys.indexOf($("qualSelect").value) + 1) % keys.length];
+    $("qualSelect").value = next;
+    applyQuality();
+  }
+  $("qualCycleBtn").onclick = cycleQuality;
+  $("mcQualBtn").onclick = cycleQuality;
+
+  $("focusWinBtn").onclick = () => {
+    const hwnd = Number($("winSelect").value || 0);
+    if (hwnd) sendJSON({ type: "focus_window", hwnd });
+    else showToast("No hay ventana PowerShell CLI abierta", false);
+  };
+
+  const zooms = [1, 1.5, 2.2];
+  $("zoomBtn").onclick = () => {
+    zoomLevel = zooms[(zooms.indexOf(zoomLevel) + 1) % zooms.length];
+    $("zoomBtn").textContent = zoomLevel + "x";
+    const img = $("screenImg");
+    if (zoomLevel === 1) {
+      img.classList.add("fit-full");
+      img.style.width = ""; img.style.maxWidth = ""; img.style.maxHeight = "";
+    } else {
+      img.classList.remove("fit-full");
+      img.style.maxWidth = "none"; img.style.maxHeight = "none";
+      img.style.width = Math.round(window.innerWidth * zoomLevel) + "px";
+    }
+  };
+
+  function setControlEnabled(val) {
+    controlEnabled = val;
+    const label = controlEnabled ? "Control ON" : "Solo Ver";
+    $("controlBtn").textContent = label;
+    $("controlBtn").classList.toggle("control-on", controlEnabled);
+    $("screenWrap").classList.toggle("control-border", controlEnabled);
+    $("clickModeBtn").classList.toggle("hidden", !controlEnabled);
+
+    $("mcControlBtn").textContent = label;
+    $("mcControlBtn").classList.toggle("control-on", controlEnabled);
+    $("mcViewport").classList.toggle("control-border", controlEnabled);
+
+    if (!controlEnabled) releaseAllMcInputs();
+    sendJSON({ type: "config", control_enabled: controlEnabled });
+    showToast(controlEnabled ? "Control tactil ACTIVADO" : "Modo Solo Ver", !controlEnabled);
+  }
+  $("controlBtn").onclick = () => setControlEnabled(!controlEnabled);
+  $("mcControlBtn").onclick = () => setControlEnabled(!controlEnabled);
+
+  const clickModes = [["left_click", "Clic Izq"], ["right_click", "Clic Der"], ["double_click", "Doble Clic"]];
+  $("clickModeBtn").onclick = () => {
+    const idx = (clickModes.findIndex(m => m[0] === clickMode) + 1) % clickModes.length;
+    clickMode = clickModes[idx][0];
+    $("clickModeBtn").textContent = clickModes[idx][1];
+  };
+
+  $("screenImg").addEventListener("click", (ev) => {
+    if (!controlEnabled) { showToast("Pulsa 'Solo Ver' arriba para activar el control tactil", false); return; }
+    const coords = getContainedImageCoords($("screenImg"), ev.clientX, ev.clientY);
+    if (!coords) return;
+    const imgRect = $("screenImg").getBoundingClientRect();
+    const innerRect = $("screenInner").getBoundingClientRect();
+    const dot = document.createElement("div");
+    dot.className = "tap-dot";
+    dot.style.left = (ev.clientX - innerRect.left) + "px";
+    dot.style.top = (ev.clientY - innerRect.top) + "px";
+    $("screenInner").appendChild(dot);
+    setTimeout(() => dot.remove(), 460);
+    sendJSON({ type: "mouse", x: coords.rx, y: coords.ry, action: clickMode });
+  });
+
+  document.querySelectorAll(".keys-bar button").forEach(btn => {
+    btn.onclick = () => {
+      if (!controlEnabled) { showToast("Activa 'Control ON' para enviar teclas", false); return; }
+      if (btn.dataset.keys) sendJSON({ type: "key", keys: btn.dataset.keys.split(",") });
+      else if (btn.dataset.wheel) sendJSON({ type: "mouse", x: 0.5, y: 0.5, action: "wheel", delta: Number(btn.dataset.wheel) });
+    };
+  });
+
+  function sendPrompt() {
+    const ta = $("promptInput");
+    const text = ta.value.trim();
+    if (!text) return;
+    const hwnd = Number($("winSelect").value || 0);
+    if (!hwnd) {
+      showToast("No hay chat PowerShell seleccionado. Pulsa '+ Nuevo'.", false);
+      return;
+    }
+    const winObj = windowsCache.find(w => w.hwnd === hwnd);
+    const sent = sendJSON({
+      type: "send_prompt",
+      hwnd,
+      expected_title: winObj ? winObj.title.slice(0, 24) : "",
+      text,
+      auto_enter: $("autoEnterChk").checked,
+      ctrl_shift_v: $("shiftPasteChk").checked
+    });
+    if (!sent) {
+      showToast("Sin conexion con el PC. Reconectando...", false);
+      connectWS();
+      return;
+    }
+
+    const feed = $("consoleFeed");
+    feed.querySelectorAll(".empty-console").forEach(el => el.remove());
+    const pend = document.createElement("div");
+    pend.className = "entry-user pending";
+    pend.innerHTML = `<div class="entry-meta"><span>&#10095; SR RAMOS</span><span>ENVIANDO...</span></div><div class="entry-user-body">${escHtml(text)}</div>`;
+    feed.appendChild(pend);
+    feed.scrollTop = feed.scrollHeight;
+    userScrolledUp = false;
+
+    ta.value = "";
+    ta.style.height = "34px";
+    syncSendBtnState();
+  }
+  $("sendBtn").onclick = sendPrompt;
+
+  $("cliCtrlCBtn").onclick = () => {
+    const hwnd = Number($("winSelect").value || 0);
+    if (!hwnd) { showToast("No hay ventana CLI seleccionada", false); return; }
+    const winObj = windowsCache.find(w => w.hwnd === hwnd);
+    if (!sendJSON({
+      type: "send_ctrl_c",
+      hwnd,
+      expected_title: winObj ? winObj.title.slice(0, 24) : ""
+    })) {
+      showToast("Sin conexion con el PC", false);
+    }
+  };
+
+  $("revokeBtn").onclick = async () => {
+    await fetch("/api/auth/revoke_all", { method: "POST" });
+    location.reload();
+  };
+
+  // =========================================================
+  // MINECRAFT TOUCH EMULATOR LOGIC
+  // =========================================================
+  let mcMode = "camera";
+  const mcSensList = [0.7, 1.2, 1.8, 2.5];
+  let mcSensIdx = 1;
+  let mcHudVisible = true;
+  let mcFillStretch = false;
+  const mcToggled = { shift: false, ctrl: false, w: false };
+
+  function releaseAllMcInputs() {
+    mcToggled.shift = false;
+    mcToggled.ctrl = false;
+    mcToggled.w = false;
+    $("mcShiftBtn").classList.remove("toggled");
+    $("mcCtrlBtn").classList.remove("toggled");
+    $("mcAutoWalkBtn").classList.remove("toggled");
+    document.querySelectorAll("#mcHud .mc-btn.pressed").forEach(b => b.classList.remove("pressed"));
+    sendJSON({ type: "release_all" });
+  }
+
+  function requireMcControl() {
+    if (!controlEnabled) {
+      showToast("Pulsa 'Solo Ver' para activar Control ON", false);
+      return false;
+    }
+    return true;
+  }
+
+  $("mcFocusBtn").onclick = focusMinecraftOnPc;
+  $("launchTermBtn").onclick = () => {
+    if (!sendJSON({ type: "launch_terminal", force: true })) {
+      showToast("Sin conexion con el PC", false);
+      return;
+    }
+    showToast("Abriendo terminal Jordan en ThunderCerebro...", true);
+    setTimeout(loadWindows, 2200);
+  };
+  $("mcF11Btn").onclick = () => {
+    if (requireMcControl()) sendJSON({ type: "key", keys: ["f11"] });
+  };
+  $("mcFitBtn").onclick = () => {
+    mcFillStretch = !mcFillStretch;
+    $("mcScreenImg").classList.toggle("fill-stretch", mcFillStretch);
+    $("mcFitBtn").textContent = mcFillStretch ? "Llenar" : "Ajustar";
+  };
+  $("shutdownPcBtn").onclick = () => {
+    if (confirm("¿Seguro que quieres apagar tu PC? Se apagara en 5 segundos.")) {
+      sendJSON({ type: "shutdown_pc", confirm: true });
+      closeSettings();
+    }
+  };
+
+  const mcModes = [["camera", "Camara"], ["cursor_left", "Cursor Izq"], ["cursor_right", "Cursor Der"]];
+  $("mcModeBtn").onclick = () => {
+    const next = (mcModes.findIndex(m => m[0] === mcMode) + 1) % mcModes.length;
+    mcMode = mcModes[next][0];
+    $("mcModeBtn").textContent = mcModes[next][1];
+    showToast(mcMode === "camera" ? "Arrastra para girar camara" : "Toca pantalla para clic en inventario/menu", true);
+  };
+  $("mcSensBtn").onclick = () => {
+    mcSensIdx = (mcSensIdx + 1) % mcSensList.length;
+    $("mcSensBtn").textContent = mcSensList[mcSensIdx] + "x";
+  };
+  $("mcHudBtn").onclick = () => {
+    mcHudVisible = !mcHudVisible;
+    $("mcHud").classList.toggle("hidden", !mcHudVisible);
+    $("mcHudBtn").textContent = mcHudVisible ? "HUD ON" : "HUD OFF";
+  };
+
+  document.querySelectorAll("[data-mc-hold]").forEach(btn => {
+    const key = btn.dataset.mcHold;
+    const onDown = (ev) => {
+      ev.preventDefault(); ev.stopPropagation();
+      if (!requireMcControl()) return;
+      try { btn.setPointerCapture(ev.pointerId); } catch (_) {}
+      btn.classList.add("pressed");
+      sendJSON({ type: "key_state", key, down: true });
+    };
+    const onUp = (ev) => {
+      ev.preventDefault(); ev.stopPropagation();
+      if (!btn.classList.contains("pressed")) return;
+      btn.classList.remove("pressed");
+      sendJSON({ type: "key_state", key, down: false });
+    };
+    btn.addEventListener("pointerdown", onDown);
+    btn.addEventListener("pointerup", onUp);
+    btn.addEventListener("pointercancel", onUp);
+  });
+
+  document.querySelectorAll("[data-mc-btn]").forEach(btn => {
+    const mb = btn.dataset.mcBtn;
+    const onDown = (ev) => {
+      ev.preventDefault(); ev.stopPropagation();
+      if (!requireMcControl()) return;
+      try { btn.setPointerCapture(ev.pointerId); } catch (_) {}
+      btn.classList.add("pressed");
+      sendJSON({ type: "mouse_btn", button: mb, down: true });
+    };
+    const onUp = (ev) => {
+      ev.preventDefault(); ev.stopPropagation();
+      if (!btn.classList.contains("pressed")) return;
+      btn.classList.remove("pressed");
+      sendJSON({ type: "mouse_btn", button: mb, down: false });
+    };
+    btn.addEventListener("pointerdown", onDown);
+    btn.addEventListener("pointerup", onUp);
+    btn.addEventListener("pointercancel", onUp);
+  });
+
+  document.querySelectorAll("[data-mc-tap]").forEach(btn => {
+    btn.addEventListener("pointerdown", (ev) => {
+      ev.preventDefault(); ev.stopPropagation();
+      if (!requireMcControl()) return;
+      sendJSON({ type: "key", keys: [btn.dataset.mcTap] });
+    });
+  });
+
+  document.querySelectorAll("[data-mc-toggle]").forEach(btn => {
+    btn.addEventListener("pointerdown", (ev) => {
+      ev.preventDefault(); ev.stopPropagation();
+      if (!requireMcControl()) return;
+      const k = btn.dataset.mcToggle;
+      mcToggled[k] = !mcToggled[k];
+      btn.classList.toggle("toggled", mcToggled[k]);
+      sendJSON({ type: "key_state", key: k, down: mcToggled[k] });
+    });
+  });
+
+  $("mcAutoWalkBtn").addEventListener("pointerdown", (ev) => {
+    ev.preventDefault(); ev.stopPropagation();
+    if (!requireMcControl()) return;
+    mcToggled.w = !mcToggled.w;
+    $("mcAutoWalkBtn").classList.toggle("toggled", mcToggled.w);
+    sendJSON({ type: "key_state", key: "w", down: mcToggled.w });
+  });
+
+  document.querySelectorAll("[data-mc-slot]").forEach(btn => {
+    btn.addEventListener("pointerdown", (ev) => {
+      ev.preventDefault(); ev.stopPropagation();
+      if (!requireMcControl()) return;
+      document.querySelectorAll("[data-mc-slot]").forEach(s => s.classList.remove("active-slot"));
+      btn.classList.add("active-slot");
+      sendJSON({ type: "key", keys: [btn.dataset.mcSlot] });
+    });
+  });
+  $("mcWheelUp").addEventListener("pointerdown", (ev) => {
+    ev.preventDefault(); ev.stopPropagation();
+    if (requireMcControl()) sendJSON({ type: "mouse", x: 0.5, y: 0.5, action: "wheel", delta: 120 });
+  });
+  $("mcWheelDn").addEventListener("pointerdown", (ev) => {
+    ev.preventDefault(); ev.stopPropagation();
+    if (requireMcControl()) sendJSON({ type: "mouse", x: 0.5, y: 0.5, action: "wheel", delta: -120 });
+  });
+
+  let camPid = null, camLastX = 0, camLastY = 0, camAccX = 0, camAccY = 0, camMoved = false;
+  let camFlushTimer = null;
+
+  function flushCamDelta() {
+    if (camAccX !== 0 || camAccY !== 0) {
+      const sens = mcSensList[mcSensIdx];
+      const dx = Math.round(camAccX * sens);
+      const dy = Math.round(camAccY * sens);
+      camAccX = 0; camAccY = 0;
+      if (dx !== 0 || dy !== 0) sendJSON({ type: "mouse_rel", dx, dy });
+    }
+  }
+
+  $("mcViewport").addEventListener("pointerdown", (ev) => {
+    if (ev.target.closest(".mc-hud") && ev.target !== $("mcHud")) return;
+    if (ev.target.closest(".mc-chat-bar")) return;
+    if (!requireMcControl()) return;
+    if (camPid !== null) return;
+    camPid = ev.pointerId;
+    camLastX = ev.clientX;
+    camLastY = ev.clientY;
+    camMoved = false;
+    try { $("mcViewport").setPointerCapture(ev.pointerId); } catch (_) {}
+    if (mcMode === "camera" && !camFlushTimer) {
+      camFlushTimer = setInterval(flushCamDelta, 32);
+    }
+  });
+
+  $("mcViewport").addEventListener("pointermove", (ev) => {
+    if (ev.pointerId !== camPid || mcMode !== "camera") return;
+    const dx = ev.clientX - camLastX;
+    const dy = ev.clientY - camLastY;
+    camLastX = ev.clientX;
+    camLastY = ev.clientY;
+    if (Math.abs(dx) > 1 || Math.abs(dy) > 1) camMoved = true;
+    camAccX += dx;
+    camAccY += dy;
+  });
+
+  function endCamTouch(ev) {
+    if (ev.pointerId !== camPid) return;
+    camPid = null;
+    if (camFlushTimer) { clearInterval(camFlushTimer); camFlushTimer = null; }
+    flushCamDelta();
+    if (mcMode !== "camera" && !camMoved) {
+      const coords = getContainedImageCoords($("mcScreenImg"), ev.clientX, ev.clientY);
+      if (coords) {
+        const action = mcMode === "cursor_right" ? "right_click" : "left_click";
+        sendJSON({ type: "mouse", x: coords.rx, y: coords.ry, action });
+      }
+    }
+  }
+  $("mcViewport").addEventListener("pointerup", endCamTouch);
+  $("mcViewport").addEventListener("pointercancel", endCamTouch);
+
+  $("mcChatToggleBtn").onclick = () => {
+    const bar = $("mcChatBar");
+    bar.classList.toggle("hidden");
+    if (!bar.classList.contains("hidden")) $("mcChatInput").focus();
+  };
+  $("mcChatCloseBtn").onclick = () => $("mcChatBar").classList.add("hidden");
+  function sendMcChat() {
+    if (!requireMcControl()) return;
+    const inp = $("mcChatInput");
+    const text = inp.value.trim();
+    if (!text) return;
+    sendJSON({ type: "mc_chat", text });
+    inp.value = "";
+    $("mcChatBar").classList.add("hidden");
+  }
+  $("mcChatSendBtn").onclick = sendMcChat;
+  $("mcChatInput").addEventListener("keydown", e => { if (e.key === "Enter") sendMcChat(); });
+
+  // =========================================================
+  // PWA SERVICE WORKER & INSTALL PROMPT
+  // =========================================================
+  let deferredInstallPrompt = null;
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+  }
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    $("installAppBtn").textContent = "Instalar App ahora (PWA)";
+  });
+  $("installAppBtn").onclick = async () => {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      const res = await deferredInstallPrompt.userChoice;
+      if (res && res.outcome === "accepted") showToast("App instalada en pantalla de inicio", true);
+      deferredInstallPrompt = null;
+      return;
+    }
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    if (isIOS) {
+      showToast("iOS Safari: Compartir -> 'Anadir a pantalla de inicio'", true);
+    } else {
+      showToast("Android Chrome: Menu -> 'Anadir a pantalla de inicio'", true);
+    }
+  };
+
+  checkAuth();
+})();
+</script>
+</body>
+</html>

@@ -54,3 +54,10 @@ messages_en.yml
 animated_config.yml
 velocity.toml
 *_db.json
+
+# ThunderRemote secrets & APK build artifacts
+creator/output/thunder_remote/config.json
+creator/output/thunder_remote/audit.log
+creator/output/thunder_remote_apk/build/
+*.jks
+*.idsig
