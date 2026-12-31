@@ -1,0 +1,18 @@
+services:
+  thunderhub:
+    build: .
+    container_name: thunderhub
+    restart: unless-stopped
+    ports:
+      - "${THUNDERHUB_PORT:-8080}:8080"
+    env_file:
+      - .env
+    environment:
+      - THUNDERHUB_DATA_DIR=/app/data
+    volumes:
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/api/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

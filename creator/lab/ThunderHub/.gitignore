@@ -1,0 +1,8 @@
+# Datos locales, credenciales, SQLite y perfiles de navegador (NUNCA subir a Git)
+data/
+.env
+__pycache__/
+*.pyc
+*.pyo
+*.log
+*.bak
